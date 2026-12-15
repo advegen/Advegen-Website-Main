@@ -65,4 +65,68 @@ export const home = {
     onDemand:
       'On demand: UI/UX, graphics and video editing. Content Creation is on demand and not included as a core service.',
   },
+  selectedWork: {
+    label: 'Work',
+    heading: 'Selected work.',
+    body: 'Projects appear on the Work page once publication permission is confirmed.',
+    link: { label: 'View work', href: '/work/' },
+  },
+  process: {
+    label: 'Process',
+    heading: 'How the work moves.',
+    items: [
+      {
+        index: '01',
+        name: 'Discovery',
+        text: 'Identify pain points and deliverables first. The conversation sets the scope before any quote.',
+      },
+      {
+        index: '02',
+        name: 'Strategy',
+        text: 'Break the business down to its pillars and decide what is true and durable enough to build on.',
+      },
+      {
+        index: '03',
+        name: 'Execution',
+        text: 'Rebuild the image around those pillars. Make the claim only when the work can carry it.',
+      },
+      {
+        index: '04',
+        name: 'Refinement',
+        text: 'Test the work against the five filters: strategy, memorability, longevity, future-oriented and market-based. Then refine.',
+      },
+    ],
+  },
+  faq: {
+    label: 'FAQ',
+    heading: 'Questions and answers.',
+    items: [
+      {
+        question: 'What does Advegen do?',
+        answer:
+          'Advegen is a creative marketing agency doing branding, based in Pakistan and working remotely. The core services are Branding, SEO and Content.',
+      },
+      {
+        question: 'How is a project priced?',
+        answer:
+          'A discovery call identifies pain points and deliverables first. We then quote a scope priced to your budget. Fixed packages are not published on the site.',
+      },
+      {
+        question: 'What is the process?',
+        answer:
+          'Discovery, Strategy, Execution and Refinement. Each stage builds on the one before it.',
+      },
+      {
+        question: 'How do I get in touch?',
+        answer:
+          'Use the contact page, WhatsApp or LinkedIn. The phone number is +92 316 2821983.',
+      },
+    ],
+  },
+  finalCta: {
+    label: 'Next step',
+    heading: 'Tell us about the business.',
+    body: 'A discovery call identifies pain points and deliverables first. We then quote a scope priced to your budget.',
+    cta: { label: 'Start a conversation', href: '/contact/' },
+  },
 } as const;

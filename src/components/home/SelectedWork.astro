@@ -1,0 +1,93 @@
+---
+import { home } from '../../content/home';
+
+const { selectedWork } = home;
+---
+
+<section class="selected" aria-labelledby="selected-heading">
+  <div class="container">
+    <div class="selected-grid grid-shell">
+      <div class="selected-head">
+        <p class="selected-label">{selectedWork.label}</p>
+        <h2 class="selected-heading" id="selected-heading">{selectedWork.heading}</h2>
+      </div>
+      <div class="selected-panel">
+        <p class="selected-body">{selectedWork.body}</p>
+        <a class="selected-link" href={selectedWork.link.href}>
+          {selectedWork.link.label}
+          <span aria-hidden="true"> →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .selected {
+    background-color: var(--color-white);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .selected-grid {
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .selected-head,
+  .selected-panel {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .selected-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .selected-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .selected-panel {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .selected-body {
+    margin: 0 0 16px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .selected-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .selected-link:hover {
+    color: var(--color-velvet-violet);
+  }
+
+  @media (min-width: 900px) {
+    .selected-head {
+      grid-column: span 5;
+    }
+
+    .selected-panel {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

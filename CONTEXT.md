@@ -43,7 +43,7 @@
 - `_legacy/src/`, `_legacy/docs/`, `_legacy/scripts/`, `_legacy/eleventy.config.js`, `_legacy/.htmlvalidate.json`, `_legacy/package.json`, `_legacy/package-lock.json`, `_legacy/tsconfig.json`, `_legacy/README.md` (quarantined legacy v1, Step 0.2)
 - `assets/fonts/` (WOFF2 subsets + `source/`), `assets/logos/` (five raster files), `assets/ASSET_MANIFEST.md`
 - Root authority: `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `CONTEXT.md`, `STATE.md`, `GOVERNANCE_POLICIES.md`, `PACKAGE_PLAN.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`
-- New app tree: `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`, `src/components/home/Hero.astro`, `src/components/home/Problem.astro`, `src/components/home/ServicesOverview.astro`, `src/content/site.ts`, `src/content/home.ts`, `src/styles/global.css`, `public/assets/fonts/` (six WOFF2), `public/assets/logos/advegen-primary.jpg`, `scripts/check-brand.mjs`, `astro.config.mjs`, `vercel.json`, `tsconfig.json`
+- New app tree: `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`, `src/components/home/Hero.astro`, `src/components/home/Problem.astro`, `src/components/home/ServicesOverview.astro`, `src/components/home/SelectedWork.astro`, `src/components/home/Process.astro`, `src/components/home/Faq.astro`, `src/components/home/FinalCta.astro`, `src/content/site.ts`, `src/content/home.ts`, `src/styles/global.css`, `public/assets/fonts/` (six WOFF2), `public/assets/logos/advegen-primary.jpg`, `scripts/check-brand.mjs`, `astro.config.mjs`, `vercel.json`, `tsconfig.json`
 - `_design_refs/`: `final-brand-kit-2026.pdf`; `kit-page-01.png` to `kit-page-12.png` (1280x720 each; pages 1 cover, 2 strategic evolution, 3 logo suite, 4 logo integrity, 5 colour system, 6 supporting tokens, 7 contrast matrix, 8 hero architecture mockup, 9 stationery/social mockup, 10 chart order, 11 buttons and alerts, 12 back cover)
 - Design source limit: brand kit only; no separate website designer handoff PDF supplied, so the layout grid in `DESIGN_SPEC.md` is a proposal awaiting confirmation
 
@@ -54,7 +54,7 @@
 
 ## 4. ACTIVE ROUTES & LAYOUTS
 - Shared layout (Step 3.2): `BaseLayout.astro` wraps `SiteHeader`, `main`, `SiteFooter`. Header nav: Services `/services/`, Work `/work/`, Brandvegen `/brandvegen/`, Meet Advegen `/meet-advegen/`, Contact `/contact/`. Footer adds Privacy `/privacy/`, Terms `/terms/`, phone `+92 316 2821983`, WhatsApp and LinkedIn. Logo mark: supplied dark-surface raster `advegen-primary.jpg` on Royal Purple tile; vector artwork still `[NEED]`.
-- Routes built: `/` hero, approach and services sections (Steps 3.1 and 3.3; lower sections pending Step 3.4). Remaining 11 public routes pending Steps 3.3 to 3.5.
+- Routes built: `/` complete with hero, approach, services, selected work empty state, process, FAQ and final CTA (Steps 3.1, 3.3, 3.4). Social proof and testimonials omitted pending approved real material. Remaining 11 public routes pending Step 3.5.
 
 ## 5. ENVIRONMENT VARIABLE KEYS (NEVER STORE VALUES)
 - `(Conditional — add only if Step 4.1 approves Supabase or another provider)`

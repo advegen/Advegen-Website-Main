@@ -1,0 +1,100 @@
+---
+import { home } from '../../content/home';
+
+const { process } = home;
+---
+
+<section class="process" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="process-head">
+      <p class="process-label">{process.label}</p>
+      <h2 class="process-heading" id="process-heading">{process.heading}</h2>
+    </div>
+
+    <ol class="process-list grid-shell">
+      {
+        process.items.map((item) => (
+          <li class="process-card">
+            <p class="process-index">{item.index}</p>
+            <h3 class="process-name">{item.name}</h3>
+            <p class="process-text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process {
+    background-color: var(--color-bg-inverse);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .process-head {
+    margin-bottom: 32px;
+  }
+
+  .process-label {
+    margin: 0 0 12px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .process-heading {
+    margin: 0;
+    color: var(--color-white);
+    font-size: var(--text-h2);
+  }
+
+  .process-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    row-gap: 16px;
+  }
+
+  .process-card {
+    grid-column: span 4;
+    min-width: 0;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-royal-purple);
+  }
+
+  .process-index {
+    margin: 0 0 12px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .process-name {
+    margin: 0 0 10px;
+    color: var(--color-white);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .process-text {
+    margin: 0;
+    color: var(--color-soft-lilac);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px) {
+    .process-list {
+      column-gap: 24px;
+    }
+
+    .process-card {
+      grid-column: span 3;
+    }
+  }
+</style>
