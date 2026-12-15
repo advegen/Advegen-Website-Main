@@ -48,28 +48,61 @@ Semantic tokens: `--color-bg-primary: #FAF8FC`, `--color-bg-secondary: #F4EFF8`,
 
 ## 2. NEW SITE ARCHITECTURE & ROUTE MAP
 
-Draft for the Step 1.4 owner gate. Public count is 12: six core routes plus six `/work/` proof pages. The proof pages publish only after per-brand permission (see `GOVERNANCE_POLICIES.md`).
+Owner-supplied sitemap diagram integrated 15 December 2026. Public count is 12: six top-level routes, three service detail pages and three team detail pages. Confirmed route names are kept (About is `/meet-advegen/`, Team detail is `/meet-advegen/<member>/`).
+
+```
+Landing page (/)
+├─ Hero Section
+├─ Social proof
+├─ Problem statement
+├─ Solution aka Services
+├─ Selected works
+├─ Process
+├─ Testimonials
+├─ FAQ's
+├─ Final CTA
+└─ Footer
+├─ About (/meet-advegen/)
+│  ├─ Hero Section · Story · Team · Our values · Why choose us · Footer
+│  └─ Team Detail page (/meet-advegen/<member>/)
+│     ├─ Hero Section · About · What I Bring to the Table · Selected Work · Connect with me · Footer
+├─ Works (/work/)
+│  ├─ Hero Section · Featured Projects · Extra shots · Footer
+├─ Services (/services/)
+│  ├─ Hero Section · Services · Footer
+│  └─ Services detail page (/services/<service>/)
+│     ├─ Hero Section · Problem · Approach · What customer receives · Process · Outcome · Related work · FAQ's · Footer
+└─ Contact (/contact/)
+   ├─ Hero Section · Contact Form · Social links · FAQ's · Footer
+```
+
+Brandvegen (`/brandvegen/`) is retained from the confirmed decisions and is not shown in the diagram.
 
 ### Public pages (12)
 
 | # | Route | Page | Notes |
 |---|---|---|---|
-| 1 | `/` | Home | One H1, one primary action |
-| 2 | `/services/` | Services | Branding, SEO, Content; on-demand UI/UX, graphics, video editing; Content Creation not covered |
-| 3 | `/work/` | Work | Proof of Concept merged here; publish no proof brand until cleared |
-| 4 | `/brandvegen/` | Brandvegen | Education programme; no enrolment, date or price |
-| 5 | `/meet-advegen/` | Meet Advegen | Team overview; replaces `/about/` |
-| 6 | `/contact/` | Contact | Discovery call; pain points then quote |
-| 7 | `/work/yuka-coffee/` | Yuka Coffee | Pending publication permission |
-| 8 | `/work/crumble/` | Crumble | Pending publication permission |
-| 9 | `/work/emplowise/` | Emplowise | Pending publication permission |
-| 10 | `/work/alfaaz/` | Alfaaz | Pending publication permission |
-| 11 | `/work/discreet/` | D I S C R E E T | Pending publication permission |
-| 12 | `/work/cortex-ai/` | Cortex AI | Pending publication permission |
+| 1 | `/` | Landing page | Hero, social proof, problem statement, solution, selected works, process, testimonials, FAQ, final CTA |
+| 2 | `/meet-advegen/` | About | Hero, story, team, our values, why choose us |
+| 3 | `/meet-advegen/muhammad-ali/` | Team detail | Founder |
+| 4 | `/meet-advegen/tooba-sheikh/` | Team detail | Team Manager, leads SEO |
+| 5 | `/meet-advegen/abdul-hadi/` | Team detail | Content Strategist, contract |
+| 6 | `/work/` | Works | Hero, featured projects, extra shots |
+| 7 | `/services/` | Services | Branding, SEO, Content overview |
+| 8 | `/services/branding/` | Service detail | Branding |
+| 9 | `/services/seo/` | Service detail | SEO |
+| 10 | `/services/content/` | Service detail | Content |
+| 11 | `/contact/` | Contact | Hero, contact form, social links, FAQ |
+| 12 | `/brandvegen/` | Brandvegen | Retained; no enrolment, date or price |
+
+Notes:
+- Social proof and Testimonials render only with approved real material. Never placeholders, invented logos, quotes or metrics.
+- Extra shots on `/work/` render only images with cleared rights.
+- Member pages stay out of the main navigation. Earlier decision called member pages unlisted; sitemap inclusion is confirmed here per the supplied diagram. If owner prefers noindex, `sitemap.xml` lists 9 URLs.
 
 ### Unlisted pages (not in sitemap)
 
-`/terms/`, `/privacy/`, `/waitlist/` (free landing page, waitlist only), `/meet-advegen/muhammad-ali/`, `/meet-advegen/tooba-sheikh/`, `/meet-advegen/abdul-hadi/`, `/thanks/`, `/404`, `/500`, `/easter-egg/`.
+`/terms/`, `/privacy/`, `/waitlist/` (free landing page, waitlist only), `/thanks/`, `/404`, `/500`, `/easter-egg/`.
 
 ## 3. LEGACY ROUTE MIGRATION & REDIRECT MAP
 
@@ -91,67 +124,65 @@ Draft for the Step 1.4 owner gate. Public count is 12: six core routes plus six 
 
 Draft keyword map for the Step 1.4 owner gate. One primary keyword per page. Search volumes are not recorded; no fabricated metrics.
 
-| Route | Primary keyword (draft) | Intent |
+| Route | Primary keyword | Intent |
 |---|---|---|
 | `/` | branding agency Pakistan | Commercial |
 | `/services/` | branding, SEO and content services | Commercial |
+| `/services/branding/` | branding services Pakistan | Commercial |
+| `/services/seo/` | SEO services Pakistan | Commercial |
+| `/services/content/` | content services Pakistan | Commercial |
 | `/work/` | branding portfolio | Commercial |
 | `/brandvegen/` | branding course in Pakistan | Commercial |
 | `/meet-advegen/` | branding agency team | Informational |
+| `/meet-advegen/muhammad-ali/` | Muhammad Ali Advegen | Informational |
+| `/meet-advegen/tooba-sheikh/` | Tooba Sheikh Advegen | Informational |
+| `/meet-advegen/abdul-hadi/` | Abdul Hadi Advegen | Informational |
 | `/contact/` | contact Advegen | Transactional |
-| `/work/<brand>/` | `<brand name>` | Informational |
 
 - Title 50–60 characters, description 140–160 characters, written in the copy step and checked against the copy rails.
 - Canonical: `https://advegen.com<route>`; OG title and description per page.
-- JSON-LD: `Organization` sitewide; `Service` on `/services/`; `Person` and `ProfilePage` on Meet Advegen and member pages; `CreativeWork` and `BreadcrumbList` on `/work/` proof pages.
-- `sitemap.xml` lists the 12 public pages only; `robots.txt` disallows `/waitlist/`, `/thanks/`, `/meet-advegen/*/` member paths and the easter egg.
-- `[APPROVAL: Stage 01 sitemap, page list and keyword map]`
+- JSON-LD: `Organization` sitewide; `Service` on `/services/` and each service detail page; `Person` and `ProfilePage` on Meet Advegen and member pages; `BreadcrumbList` on service and team detail pages.
+- `sitemap.xml` lists the public pages; `robots.txt` disallows `/waitlist/`, `/thanks/` and the easter egg.
+- `[APPROVED 15 Dec 2026: Stage 01 page list and sitemap from owner diagram; keyword map approved as draft]`
 
 ## 5. SECTION-BY-SECTION COMPONENT & INTERACTION INVENTORY
 
-### `/` Home
+### `/` Landing page (sections per owner diagram)
 1. Header/nav (shared), no-JS fallback.
 2. Hero: H1 brand statement, lede, one primary CTA, one quiet secondary link. Deep Plum surface.
-3. The Pillar Doctrine short block.
-4. Three pillars: Break marketing down to its foundation; Build a narrative that influences perception; Redefine brands.
-5. Services overview: Branding, SEO, Content; on-demand line.
-6. Work preview: only approved real work; if none is cleared, show no cards and link to `/work/`.
+3. Social proof: only approved real proof; omit when none cleared.
+4. Problem statement: the Pillar Doctrine short form.
+5. Solution aka Services: Branding, SEO, Content; on-demand line.
+6. Selected works: only approved real work; empty state links to `/work/`.
 7. Process: Discovery, Strategy, Execution, Refinement.
-8. Closing CTA: one action.
-9. Footer (shared) with legal links.
+8. Testimonials: only approved real quotes; omit when none cleared.
+9. FAQ's: answers from approved facts only.
+10. Final CTA: one action.
+11. Footer (shared) with legal links.
 
-### `/services/`
-1. Hero and intro.
-2. Branding block. 3. SEO block. 4. Content block. Each covers problem, what we do, deliverables.
-5. On-demand line: UI/UX, graphics, video editing. State that Content Creation is on-demand and not covered.
-6. How a quote works: discovery call, pain points, deliverables, quote set to budget.
-7. Closing CTA.
+### `/meet-advegen/` (About)
+1. Hero. 2. Story. 3. Team: Muhammad Ali (Founder), Tooba Sheikh (Team Manager, leads SEO), Abdul Hadi (Content Strategist, contract) with links to team detail; Arsal Haider Jaffri and Saad (Co-Founders, honorable mentions). 4. Our values. 5. Why choose us. 6. Footer.
+
+### `/meet-advegen/<member>/` (Team detail)
+1. Hero. 2. About. 3. What I Bring to the Table. 4. Selected Work only with cleared rights. 5. Connect with me. 6. Footer.
 
 ### `/work/`
-1. Intro.
-2. Proof cards, only for brands with permission.
-3. Empty state without permission: no invented logos, metrics or case studies.
-4. Closing CTA.
+1. Hero. 2. Featured Projects only with publication permission. 3. Extra shots only with cleared rights. 4. Footer. Empty state: no invented logos, metrics or case studies.
 
-### `/work/<brand>/`
-1. Brand summary and the three pillars applied.
-2. What was built. 3. Outcome only where verified.
-4. Next proof link and CTA. Publication blocked until per-brand permission.
+### `/services/`
+1. Hero. 2. Services overview: Branding, SEO, Content, each linking to its detail page. 3. On-demand line: UI/UX, graphics, video editing; Content Creation is on-demand and not covered. 4. Footer.
+
+### `/services/<service>/` (Service detail: branding, seo, content)
+1. Hero. 2. Problem. 3. Approach. 4. What customer receives. 5. Process. 6. Outcome only where verified. 7. Related work only with permission. 8. FAQ's. 9. Footer.
+
+### `/contact/`
+1. Hero. 2. Contact form: name, email, business, website, pain points, deliverables, budget; consent, privacy link; success and error states. 3. Social links: WhatsApp, LinkedIn. 4. FAQ's. 5. Footer. `[NEED: form provider and endpoint]`
 
 ### `/brandvegen/`
 1. Intro: education programme by Abdul Hadi with the Advegen team.
 2. Three stages: study and apply branding hands-on (mentor-led); launch own studio or personal brand; become a brand marketer and join Advegen.
 3. Enrolment, date and price: do not publish; `[NEED]`.
 4. Closing CTA to `/contact/`.
-
-### `/meet-advegen/`
-1. Intro. 2. Team list: Muhammad Ali (Founder), Tooba Sheikh (Team Manager, leads SEO), Abdul Hadi (Content Strategist, contract), Arsal Haider Jaffri and Saad (Co-Founders, honorable mentions). 3. Links to member pages. 4. CTA.
-
-### `/contact/`
-1. Intro and expectation of a discovery call.
-2. Contact methods: phone, WhatsApp, LinkedIn.
-3. Form: name, email, business, website, pain points, deliverables, budget; consent, privacy link; success and error states.
-4. `[NEED: form provider and endpoint]`
 
 ### `/waitlist/` (unlisted)
 1. Free landing page offer; waitlist only; no numbers; terms in Terms of Service section 17.

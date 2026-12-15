@@ -21,7 +21,8 @@
 - `[CONFIRMED 15 Dec 2026: "Understand before creating." NOT approved, retired. Philosophy: break the business down to its pillars, then rebuild its image before any wild bold claim; analyse the brand into focus instead of leading with USP/MVP/tagline; five filters: strategy, memorability, longevity, future-oriented, market-based]`
 - `[CONFIRMED 15 Dec 2026: category is "creative marketing agency doing branding"; "strategy-first branding company" retired]`
 - `[CONFIRM: use of supplied monochrome logo PNG variants]`
-- `[APPROVAL: 12-page public route list and keyword map in DESIGN_SPEC.md §2 and §4]`
+- `[CONFIRMED 15 Dec 2026: 12-page public route list and sitemap in DESIGN_SPEC.md §2 from owner diagram; keyword map accepted as draft in §4]`
+- `[CONFIRM: whether team detail pages are indexable or noindex; DESIGN_SPEC lists them in the 12, earlier note called member pages unlisted]`
 - `[CONFIRM: layout grid values, 1200px container and 12/4 column proposal in DESIGN_SPEC.md §1]`
 - `[NEED: form provider and endpoint]`
 
@@ -111,3 +112,4 @@
 - 15 Dec 2026 — Owner finalised Boldonse and Plus Jakarta Sans as the fonts. Plus Jakarta Sans stays body, UI and labels; the Geist, Inter and Instrument Sans options were not adopted. Typography spec bumped to v1.1 and §9 closed; updated BRAND_AUTHORITY_v2, DESIGN_SPEC, LOCK v4.3, UI rule, ASSET_MANIFEST and GOVERNANCE_POLICIES to match.
 - 15 Dec 2026 — Phase 0 executed with owner instruction to start the build. Repo restored from backup bundle, pre-rebuild snapshot archived, `legacy-v1` branch created, legacy v1 source and build files quarantined in `_legacy/`, `.gitignore`/`.vercelignore` updated. No site build, install, commit or deploy yet.
 - 15 Dec 2026 — Phase 0 committed as `2085276` on `main`. Phase 1 executed: `_design_refs/` holds the brand kit PDF and 12 page PNGs; `DESIGN_SPEC.md` v1.0 written; authority ingestion and brand compliance gate passed. Step 1.4 awaiting owner approval of the 12-page list and keyword map. No install, build or deploy.
+- 15 Dec 2026 — Owner supplied the sitemap diagram (Landing with hero, social proof, problem statement, solution, selected works, process, testimonials, FAQ, final CTA; About with team detail; Works with featured projects and extra shots; Services with service detail; Contact with form, social links and FAQ) and approved it. Integrated into `DESIGN_SPEC.md` §2, §4 and §5 without changing confirmed route names: About `/meet-advegen/`, Team detail `/meet-advegen/<member>/`, Service detail `/services/<service>/`, Brandvegen retained. Phase 1 complete.

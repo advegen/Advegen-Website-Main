@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
-ACTIVE_PHASE: 1
-ACTIVE_STEP: 1.4
-STEPS_IN_SESSION: 7
+ACTIVE_PHASE: 2
+ACTIVE_STEP: 2.1
+STEPS_IN_SESSION: 8
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -41,9 +41,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **1.3 Brand & Copy Compliance Gate:** Cross-check `DESIGN_SPEC.md` against Final Brand Kit 2026 v2.0 + Brand Personality v2.0; reject or correct any conflicting colour, type, logo, margin, radius, shadow, motion, voice, mockup content or claim before Phase 2.
   - Verify: written pass result recorded in `STATE.md`; zero unresolved brand or copy conflicts.
   - Result: PASS. Palette matches kit tokens; no retired v1 colour; type matches `TYPOGRAPHY_SPEC.md` v1.1; logo rules and clear space match §3 of the authority; no gradients, shadows or mockup copy (73%, +42%, strategy-led digital studio, Brand Discovery and others excluded); motion limited to transform, opacity and colour.
-- [ ] **1.4 SEO Research, Keyword Map & Sitemap Lock (Stage 01):** Record goals and audience, competitor analysis, keyword research, page plan, sitemap and URLs, and keyword mapping in `DESIGN_SPEC.md` and `CONTEXT.md`; approve the page list and sitemap before Phase 2; mark one primary keyword per page and no keyword stuffing or doorway pages.
+- [x] **1.4 SEO Research, Keyword Map & Sitemap Lock (Stage 01):** Record goals and audience, competitor analysis, keyword research, page plan, sitemap and URLs, and keyword mapping in `DESIGN_SPEC.md` and `CONTEXT.md`; approve the page list and sitemap before Phase 2; mark one primary keyword per page and no keyword stuffing or doorway pages.
   - Verify: sitemap, URL map, keyword map and page list approved in writing; no route added without approval.
-  - Result: `DESIGN_SPEC.md` §2 and §4 hold the draft route map, redirect map and keyword map. Waiting for owner approval of the 12-page list and keyword map before marking done. No competitor analysis or search-volume figures recorded because none have been researched with real data yet.
+  - Result: Owner supplied the sitemap diagram 15 Dec 2026 and instructed to integrate it and proceed. `DESIGN_SPEC.md` §2 now carries the full page tree, 12 public routes and unlisted set; §4 has one keyword per route; §5 has the section inventory from the diagram. Brandvegen and confirmed route names kept. Keyword map approved as draft; no search-volume or competitor figures invented.
 
 ## PHASE 2: NEW TOOL STACK & DESIGN TOKENS
 - [ ] **2.1 Clean `package.json` & Strict TS:** Configure clean Astro 5, strict `tsconfig.json`, React (islands only), Tailwind CSS v4, and `npm run check` (`astro check`) matching the new architecture. Do not add Supabase here unless Step 4.1 approves it.
