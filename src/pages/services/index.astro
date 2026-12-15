@@ -2,12 +2,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { servicesOverview, serviceCards, onDemandLine } from '../../content/services';
+import { serviceSchema } from '../../lib/schema';
+
+const schema = serviceCards.map((item) =>
+  serviceSchema({ name: item.name, description: item.summary, path: item.href }),
+);
 ---
 
 <BaseLayout
   title={servicesOverview.meta.title}
   description={servicesOverview.meta.description}
   canonical={servicesOverview.meta.canonical}
+  schema={schema}
 >
   <PageHero
     label={servicesOverview.hero.label}

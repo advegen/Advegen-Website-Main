@@ -1,6 +1,98 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/about/",
+      "destination": "/meet-advegen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/meet-advegen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/",
+      "destination": "/meet-advegen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team",
+      "destination": "/meet-advegen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ali-nisar/",
+      "destination": "/meet-advegen/muhammad-ali/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ali-nisar",
+      "destination": "/meet-advegen/muhammad-ali/",
+      "statusCode": 301
+    },
+    {
+      "source": "/abdul-hadi/",
+      "destination": "/meet-advegen/abdul-hadi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/abdul-hadi",
+      "destination": "/meet-advegen/abdul-hadi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/brand-breakdowns/",
+      "destination": "/work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/brand-breakdowns",
+      "destination": "/work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/advegen-website/",
+      "destination": "/work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/advegen-website",
+      "destination": "/work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/advegen-method/",
+      "destination": "/work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/advegen-method",
+      "destination": "/work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/extreme-commerce/",
+      "destination": "/work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/extreme-commerce",
+      "destination": "/work/",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin/",
+      "destination": "/admin"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -13,8 +105,14 @@
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains; preload"
         },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"

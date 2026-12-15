@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 5
-ACTIVE_STEP: 5.5
-STEPS_IN_SESSION: 1
+ACTIVE_STEP: 5.6
+STEPS_IN_SESSION: 2
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -118,8 +118,14 @@ Each step records its exact verification command and result under the step befor
     - Facts and mockups: every published claim traces to the approved fact base; zero `[NEED]`, `[CONFIRM]`, `[APPROVAL]`, TODO or FIXME markers in `src/`; zero Brand Kit mockup stats, services, category labels or CTAs; no invented proof, clients, metrics, quotes, awards, discounts or guarantees.
     - Voice and docs: Brand Personality v2.0 voice and decision filter pass (clear, useful, strategic, supportable, purposeful, confidence-building). User-facing docs (`PRIVACY_POLICY.md`, `TERMS_OF_SERVICE.md`, `PACKAGE_PLAN.md`, `GOVERNANCE_POLICIES.md`, `SEO_PLAN_v1.md`, `TYPOGRAPHY_SPEC.md`) scan clean. Internal governance logs, lock, authority and design spec quote rail terms and use em dashes in internal prose only, and are not published copy.
     - Commands: `npm run check` 0 errors, 0 warnings, 0 hints (56 files); `npm run build` built 19 pages plus the Vercel server function; `npm run check:brand` passed.
-- [ ] **5.5 SEO, Redirects, Schema & Metadata Audit:** Verify every legacy route has a 301 or documented replacement, redirect map tests, canonical, title, description, OG title/description, sitemap, robots and JSON-LD.
+- [x] **5.5 SEO, Redirects, Schema & Metadata Audit:** Verify every legacy route has a 301 or documented replacement, redirect map tests, canonical, title, description, OG title/description, sitemap, robots and JSON-LD.
   - Verify: redirect test and metadata audit recorded; zero broken internal links.
+  - Result: PASS with zero defects. Added legacy redirects, JSON-LD, sitemap, robots and metadata checks.
+    - Redirect map: `vercel.json` carries 301 redirects for all eight legacy routes in `DESIGN_SPEC.md` §3, with both trailing-slash and non-slash sources (`/about/`, `/team/`, `/ali-nisar/`, `/abdul-hadi/`, `/work/brand-breakdowns/`, `/work/advegen-website/`, `/work/advegen-method/`, `/work/extreme-commerce/`). `/admin/` is handled by `src/pages/admin.ts` (`prerender = false`, `ALL` returns HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex`) plus `/admin/` and `/admin/:path*` rewrites. Dev-server test: `/admin` returned 410, `/admin/` returned 410, `/sitemap.xml` returned 200 and `/robots.txt` returned 200. Built Vercel route config maps `^/admin/?$` to the server function. Live Vercel header and redirect verification remains scheduled for Step 8.4 because the Vercel CLI is absent.
+    - Sitemap and robots: `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts` prerender to static `/sitemap.xml` and `/robots.txt`. Sitemap lists exactly the 12 public URLs from `DESIGN_SPEC.md` §2. Robots allows `/`, disallows `/waitlist/`, `/thanks/` and `/easter-egg/`, and references `https://advegen.com/sitemap.xml`.
+    - JSON-LD: `src/lib/schema.ts` builds `Organization` sitewide in `BaseLayout.astro`. `/services/` emits three `Service` nodes; each service detail page emits `Service` and `BreadcrumbList`; `/meet-advegen/` emits `ProfilePage` with all three `Person` entries; each member page emits `Person`, `ProfilePage` and `BreadcrumbList`. All 19 built routes contain one valid JSON-LD block with `Organization`; Chromium confirmed CSP allows the data block.
+    - Metadata: all 19 routes carry canonical, title, description, `og:title`, `og:description`, `og:url`, `og:type`, `twitter:title` and `twitter:description`. Canonicals match `https://advegen.com<route>`. Public page titles measure 50 to 57 characters and descriptions 142 to 159 characters; the seven unlisted routes carry `noindex`. All 304 internal anchors across the 19 built HTML routes resolve to existing built targets with zero broken links.
+    - Commands: `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 static pages plus static sitemap and robots and the Vercel server function; `npm run check:brand` passed.
 - [ ] **5.6 Mobile Reflow & 200% Text Audit:** Test 320, 360, 390, 414, 768, 844 landscape, 1024, 1280, 1440 and 200% root text at 320 to 767 for horizontal scroll, clipping and unclipped descendants.
   - Verify: audit table in `STATE.md`; zero defects.
 - [ ] **5.7 Performance Budget Audit:** Measure mobile Lighthouse (Performance >=90, Accessibility 100, Best Practices >=95, SEO 100), LCP <=2.0s, CLS <=0.1, INP <=200ms, JS <=80KB gzip per route, CSS <=40KB gzip, image formats/sizing and font strategy.

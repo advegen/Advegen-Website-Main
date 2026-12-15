@@ -3,12 +3,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { about } from '../../content/about';
 import { team } from '../../content/site';
+import { teamProfiles } from '../../content/teamProfiles';
+import { teamProfilePageSchema } from '../../lib/schema';
+
+const profiles = team
+  .filter((member) => member.listed)
+  .map((member) => teamProfiles[member.slug as keyof typeof teamProfiles]);
+const schema = [teamProfilePageSchema(about.meta.description, profiles)];
 ---
 
 <BaseLayout
   title={about.meta.title}
   description={about.meta.description}
   canonical={about.meta.canonical}
+  schema={schema}
 >
   <PageHero label={about.hero.label} heading={about.hero.heading} lede={about.hero.lede} />
 

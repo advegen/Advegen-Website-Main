@@ -2,14 +2,25 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MemberProfile from '../../components/MemberProfile.astro';
 import { teamProfiles } from '../../content/teamProfiles';
+import { personSchema, profilePageSchema, breadcrumbSchema } from '../../lib/schema';
 
 const profile = teamProfiles['abdul-hadi'];
+const schema = [
+  personSchema(profile),
+  profilePageSchema(profile),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Meet Advegen', path: '/meet-advegen/' },
+    { name: profile.name, path: profile.meta.canonical },
+  ]),
+];
 ---
 
 <BaseLayout
   title={profile.meta.title}
   description={profile.meta.description}
   canonical={profile.meta.canonical}
+  schema={schema}
 >
   <MemberProfile profile={profile} />
 </BaseLayout>
