@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
-ACTIVE_PHASE: 5
-ACTIVE_STEP: 6.3
-STEPS_IN_SESSION: 6
+ACTIVE_PHASE: 7
+ACTIVE_STEP: 7.1
+STEPS_IN_SESSION: 7
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -174,8 +174,12 @@ Each step records its exact verification command and result under the step befor
 - [x] **6.2 Form Resilience, Reduced Motion & `404.astro`:** Add client draft persistence, `prefers-reduced-motion` fallbacks, and a custom `src/pages/404.astro` matching `DESIGN_SPEC.md`.
   - Verify: `npm run build` passes; 404 route returns expected status and layout.
   - Result: Added sessionStorage draft persistence in `src/scripts/enhance-form.ts` keyed as `advegen:draft:contact` and `advegen:draft:waitlist`. Drafts save text, email, URL and textarea values only, exclude consent, honeypot and timestamp fields, restore only empty fields on form init, survive ClientRouter navigation, and clear on successful submit; storage failures fall back silently. Custom `src/pages/404.astro` already matches `DESIGN_SPEC.md` with MessagePage layout, noindex and internal links. Reduced-motion fallback in `src/styles/global.css` disables animations, transitions, smooth scrolling and the root view transition. Playwright confirmed contact fields restored after reload with consent unchecked and honeypot empty, successful submit cleared the draft and reset fields, waitlist draft restored, and zero page errors. Dev check on `/does-not-exist` returned HTTP 404 with title "Page not found | Advegen | Branding built on strategy", `noindex` and the custom layout; built Vercel config keeps the catch-all 404 status mapping. Commands: `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 pages plus sitemap, robots and the Vercel server function; `npm run check:brand` passed.
-- [ ] **6.3 No-JS Fallback & Keyboard Pass:** Verify navigation, menus and forms work without JavaScript; complete full keyboard pass with visible focus and no traps.
+- [x] **6.3 No-JS Fallback & Keyboard Pass:** Verify navigation, menus and forms work without JavaScript; complete full keyboard pass with visible focus and no traps.
   - Verify: no-JS and keyboard checklist recorded in `STATE.md`; zero blockers.
+  - Result: PASS with zero blockers, no code changes required.
+    - No-JS checklist: Playwright with JavaScript disabled loaded `/`, `/services/`, `/contact/` and `/waitlist/`; header showed 5 visible nav links and footer 11 visible links; FAQ `details` opened and closed natively; `/` to `/services/` to `/contact/` navigation worked through plain links; `/contact/` rendered a native POST form to `/api/contact` with 11 controls and `/waitlist/` rendered a native POST form to `/api/waitlist` with 7 controls. Native validation blocked an empty submit with the browser message "Please fill out this field." With a temporary mock provider configured on a dev server, valid contact and waitlist submissions each completed by native POST with a 303 redirect to `/thanks/` showing the success heading. Zero console or page errors.
+    - Keyboard checklist: across all 19 built routes, 424 tab stops were visited, every focusable control showed a visible focus indicator with minimum outline width 2px, every expected focusable target was reached, and zero keyboard traps or page errors occurred. First Tab focused the skip link visibly at `top: 16px`; Enter moved focus to `main#main`. FAQ summaries toggled with Enter and Space; the custom consent checkbox toggled with Space.
+    - Commands: audits returned `PROBLEMS: 0`; `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 pages plus sitemap, robots and the Vercel server function; `npm run check:brand` passed.
 
 ## PHASE 7: DOCUMENTATION UPGRADE (PASS 1 — TECHNICAL & VERCEL OPS)
 - [ ] **7.1 `.env.example` & `README.md`:** Document new project structure, setup commands, env keys and Vercel CLI deployment flow.
