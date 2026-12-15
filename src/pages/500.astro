@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MessagePage from '../components/MessagePage.astro';
+import { serverError } from '../content/system';
+---
+
+<BaseLayout
+  title={serverError.meta.title}
+  description={serverError.meta.description}
+  canonical={serverError.meta.canonical}
+  noindex
+>
+  <MessagePage
+    label={serverError.label}
+    heading={serverError.heading}
+    body={serverError.body}
+    links={serverError.links}
+  />
+</BaseLayout>
