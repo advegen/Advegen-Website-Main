@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MessagePage from '../components/MessagePage.astro';
+import { notFound } from '../content/system';
+---
+
+<BaseLayout
+  title={notFound.meta.title}
+  description={notFound.meta.description}
+  canonical={notFound.meta.canonical}
+  noindex
+>
+  <MessagePage
+    label={notFound.label}
+    heading={notFound.heading}
+    body={notFound.body}
+    links={notFound.links}
+  />
+</BaseLayout>
