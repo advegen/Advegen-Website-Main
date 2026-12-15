@@ -70,7 +70,7 @@
 - CLI Authenticated: `yes` — Vercel CLI 69.2.0 as `advegen` (global agent setup 15 Dec 2026)
 - Project Linked (`.vercel/project.json`): `yes` — `advegen/advegen-rebuild` (ignored by git; do not read internals)
 - Adapter: `@astrojs/vercel`
-- Last Preview URL: `https://advegen-rebuild-247osf667-advegen.vercel.app` (deployment protection enabled; smoke-tested via `vercel curl`)
+- Last Preview URL: `https://advegen-rebuild-84dh0amci-advegen.vercel.app` (15 Dec 2026 redesign enrichment; deployment protection enabled; smoke-tested via `vercel curl`; all routes, 404, 410 and 301 checks passed)
 - Production URL: `https://advegen-rebuild.vercel.app` (Vercel auto-assigned the first `vercel deploy` to production; fixed preview not yet promoted; no production release approval, no tag, `advegen.com` unchanged)
 - Environment: no `FORM_PROVIDER_URL` or `FORM_PROVIDER_TOKEN` set; `/api/contact` and `/api/waitlist` return HTTP 503 fallback
 
