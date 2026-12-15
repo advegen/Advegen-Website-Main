@@ -36,6 +36,17 @@ export const footerLegal: NavItem[] = [
   { label: 'Terms', href: '/terms/' },
 ];
 
+export const footer = {
+  tagline: site.tagline,
+  statement: site.description,
+  location: 'Pakistan, remote',
+  exploreLabel: 'Explore',
+  contactLabel: 'Contact',
+  socialLabel: 'Social',
+  whatsappLabel: 'WhatsApp',
+  linkedinLabel: 'LinkedIn',
+} as const;
+
 export const team: TeamMember[] = [
   { slug: 'muhammad-ali', name: 'Muhammad Ali', role: 'Founder', listed: true },
   {

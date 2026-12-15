@@ -1,0 +1,215 @@
+---
+import { footer, footerLegal, primaryNav, site } from '../content/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid grid-shell">
+      <div class="footer-brand">
+        <a class="footer-brand-link" href="/" aria-label="Advegen home">
+          <img
+            class="footer-mark"
+            src="/assets/logos/advegen-primary.jpg"
+            alt=""
+            width="48"
+            height="48"
+          />
+        </a>
+        <p class="footer-tagline">{footer.tagline}</p>
+        <p class="footer-statement">{footer.statement}</p>
+        <p class="footer-location">{footer.location}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer">
+        <p class="footer-label">{footer.exploreLabel}</p>
+        <ul class="footer-list">
+          {
+            primaryNav.map((item) => (
+              <li>
+                <a class="footer-link" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <p class="footer-label">{footer.contactLabel}</p>
+        <ul class="footer-list">
+          <li>
+            <a class="footer-link" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+          </li>
+        </ul>
+        <p class="footer-label footer-label-secondary">{footer.socialLabel}</p>
+        <ul class="footer-list">
+          <li>
+            <a
+              class="footer-link"
+              href={site.whatsapp}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {footer.whatsappLabel}
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer-link"
+              href={site.linkedin}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {footer.linkedinLabel}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p class="footer-copy">© {year} {site.name}. All rights reserved.</p>
+      <ul class="footer-legal-list">
+        {
+          footerLegal.map((item) => (
+            <li>
+              <a class="footer-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-bg-inverse);
+    color: var(--color-soft-lilac);
+    padding-block: 56px 32px;
+  }
+
+  .footer-grid {
+    row-gap: 32px;
+  }
+
+  .footer-brand,
+  .footer-col {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .footer-brand-link {
+    display: inline-flex;
+    padding: 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .footer-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+
+  .footer-tagline {
+    margin: 16px 0 8px;
+    color: var(--color-saffron);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  .footer-statement {
+    margin: 0 0 12px;
+    max-width: 34ch;
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  .footer-location {
+    margin: 0;
+    color: var(--color-soft-lilac);
+    font-size: var(--text-small);
+  }
+
+  .footer-label {
+    margin: 0 0 8px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-label-secondary {
+    margin-top: 24px;
+  }
+
+  .footer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+    color: var(--color-white);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .footer-link:hover {
+    color: var(--color-saffron);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-royal-purple);
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: var(--text-label);
+  }
+
+  .footer-legal-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 900px) {
+    .footer-brand {
+      grid-column: span 6;
+    }
+
+    .footer-col {
+      grid-column: span 3;
+    }
+  }
+</style>

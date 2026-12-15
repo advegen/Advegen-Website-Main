@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 3
-ACTIVE_STEP: 3.2
-STEPS_IN_SESSION: 11
+ACTIVE_STEP: 3.3
+STEPS_IN_SESSION: 12
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -12,7 +12,7 @@ SEO_PLAN_VERSION: v1
 Each step records its exact verification command and result under the step before it is marked `[x]`.
 
 ## BLOCKERS
-- Open items before Step 3.2: `[NEED: vector logo artwork]`, `[NEED: logo colour source of truth]`, `[CONFIRM: use of supplied monochrome logo PNG variants]`. Nav and footer need an approved logo lockup.
+- Step 3.2 logo lockup resolved: owner approved proceeding with the supplied dark-surface raster `assets/logos/advegen-primary.jpg` as the header and footer mark with kit colour tokens and clear space. `[NEED: vector logo artwork]`, `[NEED: logo colour source of truth]` and `[CONFIRM: use of supplied monochrome logo PNG variants]` remain open for production asset replacement.
 - Vercel CLI is not installed in this sandbox, so `vercel whoami` could not run and `.vercel/` is absent. Resolve at Step 8.2 when deploying.
 - Later gates: `[NEED: form provider and endpoint]` for Step 4.2, legal placeholders, Brandvegen enrolment/date/price, proof brand permissions.
 
@@ -61,8 +61,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **3.1 Base Layout & Design Grid Shell:** Build `src/layouts/BaseLayout.astro` matching `DESIGN_SPEC.md` grid container, typography, and metadata structure; copy comes from typed content files.
   - Verify: `npm run check` passes; layout renders at 320px and 1440px without horizontal overflow.
   - Result: `src/layouts/BaseLayout.astro` with metadata, canonical, OG, skip link and font preload; typed `src/content/site.ts`; container 1200px and 4/12 column grid shell; `npm run check` passes; Playwright shows scrollWidth equals viewport at 320 and 1440.
-- [ ] **3.2 Navigation & Footer:** Build global header/nav and footer matching `DESIGN_SPEC.md` and its corresponding single `_design_refs/` render; include no-JS fallback and approved logo lockup.
+- [x] **3.2 Navigation & Footer:** Build global header/nav and footer matching `DESIGN_SPEC.md` and its corresponding single `_design_refs/` render; include no-JS fallback and approved logo lockup.
   - Verify: `npm run build` passes; keyboard tab order and focus visible verified; logo contrast lockup approved.
+  - Result: `src/components/SiteHeader.astro` (supplied dark-surface logo raster on Royal Purple tile, primary nav) and `src/components/SiteFooter.astro` (Deep Plum, Saffron labels, nav, phone, WhatsApp, LinkedIn, Privacy, Terms) mounted in `BaseLayout.astro`; logo copied to `public/assets/logos/advegen-primary.jpg`. Nav is always-visible wrapping list, so no JavaScript is needed. Playwright at 320 and 1440: no horizontal overflow, logos load, tab order is skip link, brand home, five primary links, footer brand, five footer links, phone, social and legal; `:focus-visible` 2px royal purple ring on light, saffron on Deep Plum; 44px minimum targets. `npm run check` 0 errors, `npm run build` 1 page, `npm run check:brand` passed.
 - [ ] **3.3 Primary Landing (`/`) — Above-the-Fold & Core Sections:** Build `/` hero and primary sections from `DESIGN_SPEC.md` + one section PNG slice; one H1, one primary action; Saffron CTA with Charcoal text where shown.
   - Verify: `npm run check` passes; section matches slice; copy self-audit passes.
 - [ ] **3.4 Primary Landing (`/`) — Lower Sections & Proof/CTA:** Complete remaining `/` sections from `DESIGN_SPEC.md` + one section PNG slice; no invented proof, mockup stats or claims.
