@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { servicesOverview, serviceCards, onDemandLine } from '../../content/services';
+---
+
+<BaseLayout
+  title={servicesOverview.meta.title}
+  description={servicesOverview.meta.description}
+  canonical={servicesOverview.meta.canonical}
+>
+  <PageHero
+    label={servicesOverview.hero.label}
+    heading={servicesOverview.hero.heading}
+    lede={servicesOverview.hero.lede}
+  />
+
+  <section class="services-page" aria-labelledby="services-list-heading">
+    <div class="container">
+      <div class="services-page-head">
+        <p class="services-page-label">{servicesOverview.list.label}</p>
+        <h2 class="services-page-heading" id="services-list-heading">
+          {servicesOverview.list.heading}
+        </h2>
+      </div>
+
+      <ul class="services-page-list grid-shell">
+        {
+          serviceCards.map((item) => (
+            <li class="services-page-card">
+              <p class="services-page-index">{item.index}</p>
+              <h3 class="services-page-name">{item.name}</h3>
+              <p class="services-page-summary">{item.summary}</p>
+              <a class="services-page-link" href={item.href}>
+                {item.linkLabel}<span aria-hidden="true"> →</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="services-page-note">{onDemandLine}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .services-page {
+    background-color: var(--color-bg-primary);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .services-page-head {
+    margin-bottom: 32px;
+  }
+
+  .services-page-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .services-page-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .services-page-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    row-gap: 16px;
+  }
+
+  .services-page-card {
+    grid-column: span 4;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+  }
+
+  .services-page-index {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .services-page-name {
+    margin: 0 0 12px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .services-page-summary {
+    margin: 0 0 20px;
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .services-page-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: auto;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .services-page-link:hover {
+    color: var(--color-velvet-violet);
+  }
+
+  .services-page-note {
+    margin: 24px 0 0;
+    color: var(--color-charcoal);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px) {
+    .services-page-list {
+      column-gap: 24px;
+    }
+  }
+</style>
