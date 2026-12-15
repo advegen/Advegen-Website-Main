@@ -1,3 +1,6 @@
+import { onDemandLine, serviceCards } from './services';
+import { processSteps } from './process';
+
 export const home = {
   meta: {
     title: 'Advegen | Branding agency in Pakistan built on strategy',
@@ -37,33 +40,8 @@ export const home = {
   services: {
     label: 'What we do',
     heading: 'Three core services.',
-    items: [
-      {
-        index: '01',
-        name: 'Branding',
-        summary:
-          'Brand intelligence and audit, brand strategy development, and complete brand transformation.',
-        href: '/services/branding/',
-        linkLabel: 'Explore branding',
-      },
-      {
-        index: '02',
-        name: 'SEO',
-        summary: 'Tooba Sheikh leads the SEO work at Advegen.',
-        href: '/services/seo/',
-        linkLabel: 'Explore SEO',
-      },
-      {
-        index: '03',
-        name: 'Content',
-        summary:
-          'Content work with Abdul Hadi, Content Strategist at Advegen on contract.',
-        href: '/services/content/',
-        linkLabel: 'Explore content',
-      },
-    ],
-    onDemand:
-      'On demand: UI/UX, graphics and video editing. Content Creation is on demand and not included as a core service.',
+    items: serviceCards,
+    onDemand: onDemandLine,
   },
   selectedWork: {
     label: 'Work',
@@ -74,28 +52,7 @@ export const home = {
   process: {
     label: 'Process',
     heading: 'How the work moves.',
-    items: [
-      {
-        index: '01',
-        name: 'Discovery',
-        text: 'Identify pain points and deliverables first. The conversation sets the scope before any quote.',
-      },
-      {
-        index: '02',
-        name: 'Strategy',
-        text: 'Break the business down to its pillars and decide what is true and durable enough to build on.',
-      },
-      {
-        index: '03',
-        name: 'Execution',
-        text: 'Rebuild the image around those pillars. Make the claim only when the work can carry it.',
-      },
-      {
-        index: '04',
-        name: 'Refinement',
-        text: 'Test the work against the five filters: strategy, memorability, longevity, future-oriented and market-based. Then refine.',
-      },
-    ],
+    items: processSteps,
   },
   faq: {
     label: 'FAQ',

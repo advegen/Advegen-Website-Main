@@ -1,0 +1,86 @@
+---
+interface Props {
+  label: string;
+  heading: string;
+  body: string;
+  action: { label: string; href: string };
+}
+
+const { label, heading, body, action } = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-panel">
+      <p class="cta-label">{label}</p>
+      <h2 class="cta-heading">{heading}</h2>
+      <p class="cta-body">{body}</p>
+      <a class="cta-button" href={action.href}>{action.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background-color: var(--color-bg-primary);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .cta-panel {
+    padding: clamp(32px, 6vw, 64px);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-bg-inverse);
+  }
+
+  .cta-label {
+    margin: 0 0 12px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .cta-heading {
+    margin: 0 0 16px;
+    color: var(--color-white);
+    font-size: var(--text-h2);
+  }
+
+  .cta-body {
+    margin: 0 0 28px;
+    max-width: 56ch;
+    color: var(--color-soft-lilac);
+    line-height: 1.65;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-saffron);
+    color: var(--color-charcoal);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .cta-button:hover {
+    background-color: var(--color-saffron-hover);
+  }
+
+  .cta-button:active {
+    background-color: var(--color-saffron-pressed);
+  }
+
+  .cta-panel :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 3px;
+  }
+</style>

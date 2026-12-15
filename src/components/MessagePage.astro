@@ -1,0 +1,59 @@
+---
+import PageHero from './PageHero.astro';
+
+interface Props {
+  label: string;
+  heading: string;
+  body: string;
+  links: readonly { label: string; href: string }[];
+}
+
+const { label, heading, body, links } = Astro.props;
+---
+
+<PageHero label={label} heading={heading} lede={body} />
+
+<section class="message-links">
+  <div class="container">
+    <ul class="message-list">
+      {
+        links.map((link) => (
+          <li>
+            <a class="message-link" href={link.href}>
+              {link.label}<span aria-hidden="true"> →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .message-links {
+    background-color: var(--color-bg-primary);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .message-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .message-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .message-link:hover {
+    color: var(--color-velvet-violet);
+  }
+</style>

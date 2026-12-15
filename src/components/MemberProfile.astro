@@ -1,0 +1,219 @@
+---
+import PageHero from './PageHero.astro';
+import type { TeamProfile } from '../content/teamProfiles';
+
+interface Props {
+  profile: TeamProfile;
+}
+
+const { profile } = Astro.props;
+---
+
+<PageHero label={profile.role} heading={profile.name} lede={profile.heroLede} />
+
+<section class="member-section member-white" aria-labelledby="member-about">
+  <div class="container">
+    <div class="member-grid grid-shell">
+      <div class="member-head">
+        <p class="member-label">About</p>
+        <h2 class="member-heading" id="member-about">{profile.about.heading}</h2>
+      </div>
+      <div class="member-body">
+        {
+          profile.about.paragraphs.map((paragraph) => (
+            <p class="member-text">{paragraph}</p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="member-section member-paper" aria-labelledby="member-bring">
+  <div class="container">
+    <div class="member-grid grid-shell">
+      <div class="member-head">
+        <p class="member-label">Contribution</p>
+        <h2 class="member-heading" id="member-bring">{profile.bring.heading}</h2>
+      </div>
+      <div class="member-body">
+        <ul class="member-list">
+          {
+            profile.bring.items.map((item) => (
+              <li class="member-list-item">{item}</li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="member-section member-white" aria-labelledby="member-work">
+  <div class="container">
+    <div class="member-grid grid-shell">
+      <div class="member-head">
+        <p class="member-label">Work</p>
+        <h2 class="member-heading" id="member-work">{profile.work.heading}</h2>
+      </div>
+      <div class="member-body">
+        <div class="member-panel">
+          <p class="member-text">{profile.work.body}</p>
+          <a class="member-link" href={profile.work.link.href}>
+            {profile.work.link.label}<span aria-hidden="true"> →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="member-section member-paper" aria-labelledby="member-connect">
+  <div class="container">
+    <div class="member-grid grid-shell">
+      <div class="member-head">
+        <p class="member-label">Connect</p>
+        <h2 class="member-heading" id="member-connect">{profile.connect.heading}</h2>
+      </div>
+      <div class="member-body">
+        <p class="member-text">{profile.connect.body}</p>
+        <ul class="member-connect-list">
+          {
+            profile.connect.links.map((link) => (
+              <li>
+                <a
+                  class="member-connect-link"
+                  href={link.href}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  target={link.external ? '_blank' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .member-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .member-white {
+    background-color: var(--color-white);
+  }
+
+  .member-paper {
+    background-color: var(--color-bg-primary);
+  }
+
+  .member-grid {
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .member-head,
+  .member-body {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .member-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .member-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .member-body {
+    max-width: 64ch;
+  }
+
+  .member-text {
+    margin: 0 0 16px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .member-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+
+  .member-list-item {
+    padding: 16px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    line-height: 1.6;
+  }
+
+  .member-panel {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .member-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .member-link:hover {
+    color: var(--color-velvet-violet);
+  }
+
+  .member-connect-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .member-connect-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .member-connect-link:hover {
+    color: var(--color-velvet-violet);
+  }
+
+  @media (min-width: 900px) {
+    .member-head {
+      grid-column: span 5;
+    }
+
+    .member-body {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import PageHero from './PageHero.astro';
+import type { LegalDocument } from '../content/legal';
+
+interface Props {
+  doc: LegalDocument;
+}
+
+const { doc } = Astro.props;
+---
+
+<PageHero label={doc.label} heading={doc.heading} lede={doc.lastUpdated} />
+
+<section class="legal">
+  <div class="container">
+    <div class="legal-panel">
+      <p class="legal-notice">{doc.notice}</p>
+      {
+        doc.sections.map((section, index) => (
+          <section class="legal-section" aria-labelledby={`legal-section-${index}`}>
+            <h2 class="legal-heading" id={`legal-section-${index}`}>
+              {index + 1}. {section.heading}
+            </h2>
+            {section.paragraphs?.map((paragraph) => (
+              <p class="legal-text">{paragraph}</p>
+            ))}
+            {section.items && (
+              <ul class="legal-list">
+                {section.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+
+      <section class="legal-section" aria-labelledby="legal-contact">
+        <h2 class="legal-heading" id="legal-contact">{doc.contact.heading}</h2>
+        <p class="legal-text">{doc.contact.text}</p>
+        <ul class="legal-contact-list">
+          {
+            doc.contact.links.map((link) => (
+              <li>
+                <a
+                  class="legal-link"
+                  href={link.href}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  target={link.external ? '_blank' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .legal {
+    background-color: var(--color-bg-primary);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .legal-panel {
+    max-width: 820px;
+    padding: clamp(24px, 5vw, 56px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+  }
+
+  .legal-notice {
+    margin: 0 0 32px;
+    padding: 16px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-charcoal);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  .legal-section {
+    margin-top: 32px;
+  }
+
+  .legal-section:first-of-type {
+    margin-top: 0;
+  }
+
+  .legal-heading {
+    margin: 0 0 12px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .legal-text {
+    margin: 0 0 14px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .legal-list {
+    margin: 0 0 8px;
+    padding-left: 20px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .legal-list li {
+    margin-bottom: 8px;
+  }
+
+  .legal-contact-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .legal-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .legal-link:hover {
+    color: var(--color-velvet-violet);
+  }
+</style>

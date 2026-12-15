@@ -1,0 +1,62 @@
+---
+interface Props {
+  label: string;
+  heading: string;
+  lede?: string;
+  status?: string;
+}
+
+const { label, heading, lede, status } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="page-hero-label">{label}</p>
+    <h1 class="page-hero-heading">{heading}</h1>
+    {lede && <p class="page-hero-lede">{lede}</p>}
+    {status && <p class="page-hero-status">{status}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background-color: var(--color-bg-inverse);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .page-hero-label {
+    margin: 0 0 14px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .page-hero-heading {
+    margin: 0;
+    color: var(--color-white);
+    font-size: var(--text-h1);
+  }
+
+  .page-hero-lede {
+    margin: 18px 0 0;
+    max-width: 58ch;
+    color: var(--color-soft-lilac);
+    line-height: 1.65;
+  }
+
+  .page-hero-status {
+    display: inline-flex;
+    margin: 20px 0 0;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-royal-purple);
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+</style>

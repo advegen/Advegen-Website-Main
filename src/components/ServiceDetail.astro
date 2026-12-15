@@ -1,0 +1,274 @@
+---
+import PageHero from './PageHero.astro';
+import FaqSection from './FaqSection.astro';
+import { processSteps } from '../content/process';
+import type { ServiceDetailRecord } from '../content/services';
+
+interface Props {
+  service: ServiceDetailRecord;
+  idPrefix: string;
+}
+
+const { service, idPrefix } = Astro.props;
+---
+
+<PageHero label={service.hero.label} heading={service.hero.heading} lede={service.hero.lede} />
+
+<section class="svc-section svc-white" aria-labelledby={`${idPrefix}-problem`}>
+  <div class="container">
+    <div class="svc-grid grid-shell">
+      <div class="svc-head">
+        <p class="svc-label">{service.problem.label}</p>
+        <h2 class="svc-heading" id={`${idPrefix}-problem`}>{service.problem.heading}</h2>
+      </div>
+      <div class="svc-body">
+        {
+          service.problem.paragraphs.map((paragraph) => (
+            <p class="svc-text">{paragraph}</p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc-section svc-paper" aria-labelledby={`${idPrefix}-approach`}>
+  <div class="container">
+    <div class="svc-grid grid-shell">
+      <div class="svc-head">
+        <p class="svc-label">{service.approach.label}</p>
+        <h2 class="svc-heading" id={`${idPrefix}-approach`}>{service.approach.heading}</h2>
+      </div>
+      <div class="svc-body">
+        {
+          service.approach.paragraphs.map((paragraph) => (
+            <p class="svc-text">{paragraph}</p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc-section svc-white" aria-labelledby={`${idPrefix}-receives`}>
+  <div class="container">
+    <div class="svc-grid grid-shell">
+      <div class="svc-head">
+        <p class="svc-label">{service.receives.label}</p>
+        <h2 class="svc-heading" id={`${idPrefix}-receives`}>{service.receives.heading}</h2>
+      </div>
+      <div class="svc-body">
+        {
+          service.receives.paragraphs.map((paragraph) => (
+            <p class="svc-text">{paragraph}</p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc-process" aria-labelledby={`${idPrefix}-process`}>
+  <div class="container">
+    <div class="svc-process-head">
+      <p class="svc-process-label">Process</p>
+      <h2 class="svc-process-heading" id={`${idPrefix}-process`}>Discovery to refinement.</h2>
+    </div>
+    <ol class="svc-process-list grid-shell">
+      {
+        processSteps.map((step) => (
+          <li class="svc-step">
+            <p class="svc-step-index">{step.index}</p>
+            <h3 class="svc-step-name">{step.name}</h3>
+            <p class="svc-step-text">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="svc-section svc-soft" aria-labelledby={`${idPrefix}-related`}>
+  <div class="container">
+    <div class="svc-grid grid-shell">
+      <div class="svc-head">
+        <p class="svc-label">{service.related.label}</p>
+        <h2 class="svc-heading" id={`${idPrefix}-related`}>{service.related.heading}</h2>
+      </div>
+      <div class="svc-body">
+        <div class="svc-panel">
+          <p class="svc-text">{service.related.body}</p>
+          <a class="svc-link" href="/work/">
+            View work<span aria-hidden="true"> →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<FaqSection
+  id={`${idPrefix}-faq`}
+  label={service.faq.label}
+  heading={service.faq.heading}
+  items={service.faq.items}
+/>
+
+<style>
+  .svc-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .svc-white {
+    background-color: var(--color-white);
+  }
+
+  .svc-paper {
+    background-color: var(--color-bg-primary);
+  }
+
+  .svc-soft {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .svc-grid {
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .svc-head,
+  .svc-body {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .svc-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .svc-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .svc-body {
+    max-width: 64ch;
+  }
+
+  .svc-text {
+    margin: 0 0 16px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .svc-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .svc-panel {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+  }
+
+  .svc-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .svc-link:hover {
+    color: var(--color-velvet-violet);
+  }
+
+  .svc-process {
+    background-color: var(--color-bg-inverse);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .svc-process-head {
+    margin-bottom: 32px;
+  }
+
+  .svc-process-label {
+    margin: 0 0 12px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .svc-process-heading {
+    margin: 0;
+    color: var(--color-white);
+    font-size: var(--text-h2);
+  }
+
+  .svc-process-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    row-gap: 16px;
+  }
+
+  .svc-step {
+    grid-column: span 4;
+    min-width: 0;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-royal-purple);
+  }
+
+  .svc-step-index {
+    margin: 0 0 12px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .svc-step-name {
+    margin: 0 0 10px;
+    color: var(--color-white);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .svc-step-text {
+    margin: 0;
+    color: var(--color-soft-lilac);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px) {
+    .svc-head {
+      grid-column: span 5;
+    }
+
+    .svc-body {
+      grid-column: 7 / span 6;
+    }
+
+    .svc-process-list {
+      column-gap: 24px;
+    }
+
+    .svc-step {
+      grid-column: span 3;
+    }
+  }
+</style>
