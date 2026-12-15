@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 4
-ACTIVE_STEP: 4.1
-STEPS_IN_SESSION: 16
+ACTIVE_STEP: 4.2
+STEPS_IN_SESSION: 17
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -85,8 +85,9 @@ Each step records its exact verification command and result under the step befor
 | 320, 360, 390, 414, 480, 600, 767 | 200% | 19 | none | none |
 
 ## PHASE 4: BACKEND & INTERACTIVE DATA
-- [ ] **4.1 Data Decision & Typed Supabase Client if Required:** Decide from the approved route map whether a database, auth or storage is needed. If not required, record `4.1 N/A` with evidence and use a server form endpoint or approved provider; if required, obtain approval, then configure `src/lib/supabase.ts` with runtime env validation.
+- [x] **4.1 Data Decision & Typed Supabase Client if Required:** Decide from the approved route map whether a database, auth or storage is needed. If not required, record `4.1 N/A` with evidence and use a server form endpoint or approved provider; if required, obtain approval, then configure `src/lib/supabase.ts` with runtime env validation.
   - Verify: decision, approval and evidence recorded in `CONTEXT.md`; `npm run check` passes.
+  - Result: **4.1 N/A**. The approved route map is a static marketing site with typed content files and no accounts, user content, uploads, dashboards or server-side data. Supabase is not needed and remains uninstalled: `package.json` and `package-lock.json` list zero `@supabase/*` dependencies and `src/lib/supabase.ts` is absent. Decision and evidence recorded in `CONTEXT.md` §5 and §7. Contact and waitlist forms proceed to Step 4.2 using `/api/contact` and `/api/waitlist` server endpoints or an approved provider; `[NEED: form provider and endpoint]` stays open. Verification: dependency check returned `supabase deps: none`; `src/lib/supabase.ts: absent`; `npm run check` 0 errors, 0 warnings, 0 hints (51 files).
 - [ ] **4.2 Forms & Vercel Server Endpoints:** Build interactive forms and `export const prerender = false` API routes (`src/pages/api/*.ts`) with Zod validation, server-side validation, spam protection, explicit consent, privacy link, success/error states and provider fallback.
   - Verify: `npm run build` passes; form endpoint rejects invalid input and handles provider failure.
 

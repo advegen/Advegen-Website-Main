@@ -58,9 +58,9 @@
 - Routes built (Step 3.5): 12 public routes plus unlisted utility pages. Public: `/` (hero, problem, services, selected work empty state, process, FAQ, final CTA), `/meet-advegen/` and `/meet-advegen/<member>/` (muhammad-ali, tooba-sheikh, abdul-hadi), `/work/`, `/services/` and `/services/<service>/` (branding, seo, content), `/contact/`, `/brandvegen/`. Unlisted: `/terms/`, `/privacy/`, `/waitlist/`, `/thanks/`, `/404`, `/500`, `/easter-egg/`. Social proof, testimonials, work items and outcomes omitted pending approved real material. Legal routes carry draft-safe summaries, visible notice and `noindex` until legal review and placeholders are cleared. Contact and waitlist forms post to pending `/api/contact` and `/api/waitlist` handlers (Step 4.2; provider still `[NEED]`). Unlisted pages are `noindex`.
 
 ## 5. ENVIRONMENT VARIABLE KEYS (NEVER STORE VALUES)
-- `(Conditional — add only if Step 4.1 approves Supabase or another provider)`
-- `PUBLIC_SUPABASE_URL` — only if Supabase approved
-- `PUBLIC_SUPABASE_ANON_KEY` — only if Supabase approved
+- `(None approved at Step 4.1. No database, auth or storage required. Add only if the approved Step 4.2 form provider needs server-side keys.)`
+- `PUBLIC_SUPABASE_URL` — not used; Supabase not approved (Step 4.1 N/A)
+- `PUBLIC_SUPABASE_ANON_KEY` — not used; Supabase not approved (Step 4.1 N/A)
 
 ## 6. VERCEL DEPLOYMENT STATE
 - CLI Authenticated: `no` — Vercel CLI not installed in sandbox, `vercel whoami` could not run (Step 0.1)
@@ -70,8 +70,8 @@
 - Production URL: `none`
 
 ## 7. DATA ROUTE DECISION (`4.1`)
-- Status: `PENDING`
-- Evidence: `(Record N/A with evidence, or approval and provider)`
+- Status: `4.1 N/A` recorded 15 December 2026.
+- Evidence: The approved route map in `DESIGN_SPEC.md` §2 is a static marketing site: 12 public pages plus five unlisted utility pages, with typed content in `src/content/*.ts` compiled to 19 static pages. There are no user accounts, login, profiles, dashboards, user-generated content, uploads, dynamic listings, search, or server-side data to store or retrieve. Supabase is conditional under LOCK v4.3 §G-13; it is not installed (`package.json` and `package-lock.json` list no `@supabase/*` dependency) and `src/lib/supabase.ts` is absent. Contact and waitlist submissions will use the `/api/contact` and `/api/waitlist` server endpoints or an approved provider in Step 4.2; `[NEED: form provider and endpoint]` remains open. No environment keys are approved at this step.
 
 ## 8. APPROVALS LOG
 - 15 Dec 2026 — Owner approved amendment of Brand Personality v2.0 category noun to "creative marketing agency doing branding"; tagline "Branding built on strategy." unchanged. Applied to `BRAND_AUTHORITY_v2.md`, `.qoder/rules/advegen-copy.md`, `ADVEGEN_REBUILD_LOCK_v4.3.md`, this file. No site build or deploy authorised.
