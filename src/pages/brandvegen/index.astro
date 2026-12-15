@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { brandvegen } from '../../content/brandvegen';
+---
+
+<BaseLayout
+  title={brandvegen.meta.title}
+  description={brandvegen.meta.description}
+  canonical={brandvegen.meta.canonical}
+>
+  <PageHero
+    label={brandvegen.hero.label}
+    heading={brandvegen.hero.heading}
+    lede={brandvegen.hero.lede}
+    status={brandvegen.hero.status}
+  />
+
+  <section class="stages" aria-labelledby="brandvegen-stages">
+    <div class="container">
+      <div class="stages-head">
+        <p class="stages-label">{brandvegen.stages.label}</p>
+        <h2 class="stages-heading" id="brandvegen-stages">{brandvegen.stages.heading}</h2>
+      </div>
+      <ol class="stages-list grid-shell">
+        {
+          brandvegen.stages.items.map((item) => (
+            <li class="stages-card">
+              <p class="stages-index">{item.index}</p>
+              <h3 class="stages-name">{item.name}</h3>
+              <p class="stages-text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    label={brandvegen.cta.label}
+    heading={brandvegen.cta.heading}
+    body={brandvegen.cta.body}
+    action={brandvegen.cta.action}
+  />
+</BaseLayout>
+
+<style>
+  .stages {
+    background-color: var(--color-bg-primary);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .stages-head {
+    margin-bottom: 32px;
+  }
+
+  .stages-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .stages-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .stages-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    row-gap: 16px;
+  }
+
+  .stages-card {
+    grid-column: span 4;
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+  }
+
+  .stages-index {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .stages-name {
+    margin: 0 0 10px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .stages-text {
+    margin: 0;
+    color: var(--color-charcoal);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px) {
+    .stages-list {
+      column-gap: 24px;
+    }
+  }
+</style>
