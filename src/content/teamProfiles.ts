@@ -69,7 +69,7 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
         'Tooba Sheikh is Team Manager at Advegen and leads SEO. Advegen is a creative marketing agency doing branding in Pakistan and working remotely.',
       canonical: '/meet-advegen/tooba-sheikh/',
     },
-    heroLede: 'Team Manager at Advegen, leading the SEO work.',
+    heroLede: 'Team Manager at Advegen and leads the SEO work.',
     about: {
       heading: 'About Tooba Sheikh.',
       paragraphs: [

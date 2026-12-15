@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 5
-ACTIVE_STEP: 5.4
-STEPS_IN_SESSION: 0
+ACTIVE_STEP: 5.5
+STEPS_IN_SESSION: 1
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -109,8 +109,15 @@ Each step records its exact verification command and result under the step befor
     - Keyboard focus: tab pass across each route (30+ stops) confirmed every focused control has a 2px solid outline; outline contrast measured 9.93:1 to 14.25:1 (Royal Purple on light surfaces, Saffron on Deep Plum for hero, CTA panels and footer).
     - Touch targets: after adding `min-width: 44px` to footer links and 44x44 hit areas with visible checked/focus states to the contact and waitlist checkboxes, all controls meet 44x44 CSS px. The only remaining sub-44px targets are inline text links inside consent sentences ("Privacy policy", "Terms of service"), documented under the WCAG 2.2 AA 2.5.8 inline-text exception. Contact and waitlist pages keep `scrollWidth === clientWidth` at 320, 360, 390, 414, 768 and 1440.
     - Commands: Playwright audit returned zero violations; `npm run check` 0 errors, 0 warnings, 0 hints (56 files); `npm run build` built 19 pages plus the Vercel server function; `npm run check:brand` passed.
-- [ ] **5.4 Brand, Personality & Copy Audit:** Run brand guard and Copy System self-audit with Brand Personality v2.0 voice over content files, components and docs; check banned words, em dashes, exclamation marks, emojis, meta lengths, one H1/action, descriptive links, fact tags and zero mockup stats/services/CTAs.
+- [x] **5.4 Brand, Personality & Copy Audit:** Run brand guard and Copy System self-audit with Brand Personality v2.0 voice over content files, components and docs; check banned words, em dashes, exclamation marks, emojis, meta lengths, one H1/action, descriptive links, fact tags and zero mockup stats/services/CTAs.
   - Verify: brand guard, personality and copy audit pass with zero violations.
+  - Result: PASS with zero violations. `npm run check:brand` returned Brand guard passed. Copy audit over all 19 built routes, `src/content`, `src/components`, `src/pages` and user-facing docs returned zero issues.
+    - Fixed one banned word: `src/content/teamProfiles.ts` hero lede changed from "leading the SEO work" to "and leads the SEO work". `src/content/brandvegen.ts` clause changed to the exact status term "Cohort in preparation".
+    - Rails: zero banned hype words, em dashes, exclamation marks, emojis, rhetorical question headings, generic links, empty link names or missing `alt` attributes. en-GB spelling scan found zero US forms. Status terms are exact: "Cohort in preparation" appears in the Brandvegen badge, meta description and body; no other status labels are published.
+    - Metadata and structure: all 19 routes have one H1; meta titles measure 50 to 59 characters and descriptions 142 to 159 characters. One primary action per page: `/` repeats the same "Start a conversation" action in hero and closing CTA; `/brandvegen/`, `/contact/`, `/waitlist/` and `/work/` each have one primary action; remaining routes use navigation or informational links only.
+    - Facts and mockups: every published claim traces to the approved fact base; zero `[NEED]`, `[CONFIRM]`, `[APPROVAL]`, TODO or FIXME markers in `src/`; zero Brand Kit mockup stats, services, category labels or CTAs; no invented proof, clients, metrics, quotes, awards, discounts or guarantees.
+    - Voice and docs: Brand Personality v2.0 voice and decision filter pass (clear, useful, strategic, supportable, purposeful, confidence-building). User-facing docs (`PRIVACY_POLICY.md`, `TERMS_OF_SERVICE.md`, `PACKAGE_PLAN.md`, `GOVERNANCE_POLICIES.md`, `SEO_PLAN_v1.md`, `TYPOGRAPHY_SPEC.md`) scan clean. Internal governance logs, lock, authority and design spec quote rail terms and use em dashes in internal prose only, and are not published copy.
+    - Commands: `npm run check` 0 errors, 0 warnings, 0 hints (56 files); `npm run build` built 19 pages plus the Vercel server function; `npm run check:brand` passed.
 - [ ] **5.5 SEO, Redirects, Schema & Metadata Audit:** Verify every legacy route has a 301 or documented replacement, redirect map tests, canonical, title, description, OG title/description, sitemap, robots and JSON-LD.
   - Verify: redirect test and metadata audit recorded; zero broken internal links.
 - [ ] **5.6 Mobile Reflow & 200% Text Audit:** Test 320, 360, 390, 414, 768, 844 landscape, 1024, 1280, 1440 and 200% root text at 320 to 767 for horizontal scroll, clipping and unclipped descendants.

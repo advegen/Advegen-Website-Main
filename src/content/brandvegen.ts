@@ -35,7 +35,7 @@ export const brandvegen = {
   cta: {
     label: 'Brandvegen',
     heading: 'Talk to us about Brandvegen.',
-    body: 'The cohort is in preparation. Send a message through the contact page to ask about the programme.',
+    body: 'Cohort in preparation. Send a message through the contact page to ask about the programme.',
     action: { label: 'Start a conversation', href: '/contact/' },
   },
 } as const;
