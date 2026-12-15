@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
-ACTIVE_PHASE: 4
-ACTIVE_STEP: 4.2
-STEPS_IN_SESSION: 17
+ACTIVE_PHASE: 5
+ACTIVE_STEP: 5.1
+STEPS_IN_SESSION: 0
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -14,7 +14,7 @@ Each step records its exact verification command and result under the step befor
 ## BLOCKERS
 - Step 3.2 logo lockup resolved: owner approved proceeding with the supplied dark-surface raster `assets/logos/advegen-primary.jpg` as the header and footer mark with kit colour tokens and clear space. `[NEED: vector logo artwork]`, `[NEED: logo colour source of truth]` and `[CONFIRM: use of supplied monochrome logo PNG variants]` remain open for production asset replacement.
 - Vercel CLI is not installed in this sandbox, so `vercel whoami` could not run and `.vercel/` is absent. Resolve at Step 8.2 when deploying.
-- Later gates: `[NEED: form provider and endpoint]` for Step 4.2, legal placeholders, Brandvegen enrolment/date/price, proof brand permissions.
+- Form endpoints are implemented (Step 4.2) but remain unconfigured until `[NEED: form provider and endpoint]` is resolved; set `FORM_PROVIDER_URL` and optional `FORM_PROVIDER_TOKEN` before launch. Other later gates: legal placeholders, Brandvegen enrolment/date/price, proof brand permissions.
 
 ---
 
@@ -88,8 +88,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **4.1 Data Decision & Typed Supabase Client if Required:** Decide from the approved route map whether a database, auth or storage is needed. If not required, record `4.1 N/A` with evidence and use a server form endpoint or approved provider; if required, obtain approval, then configure `src/lib/supabase.ts` with runtime env validation.
   - Verify: decision, approval and evidence recorded in `CONTEXT.md`; `npm run check` passes.
   - Result: **4.1 N/A**. The approved route map is a static marketing site with typed content files and no accounts, user content, uploads, dashboards or server-side data. Supabase is not needed and remains uninstalled: `package.json` and `package-lock.json` list zero `@supabase/*` dependencies and `src/lib/supabase.ts` is absent. Decision and evidence recorded in `CONTEXT.md` §5 and §7. Contact and waitlist forms proceed to Step 4.2 using `/api/contact` and `/api/waitlist` server endpoints or an approved provider; `[NEED: form provider and endpoint]` stays open. Verification: dependency check returned `supabase deps: none`; `src/lib/supabase.ts: absent`; `npm run check` 0 errors, 0 warnings, 0 hints (51 files).
-- [ ] **4.2 Forms & Vercel Server Endpoints:** Build interactive forms and `export const prerender = false` API routes (`src/pages/api/*.ts`) with Zod validation, server-side validation, spam protection, explicit consent, privacy link, success/error states and provider fallback.
+- [x] **4.2 Forms & Vercel Server Endpoints:** Build interactive forms and `export const prerender = false` API routes (`src/pages/api/*.ts`) with Zod validation, server-side validation, spam protection, explicit consent, privacy link, success/error states and provider fallback.
   - Verify: `npm run build` passes; form endpoint rejects invalid input and handles provider failure.
+  - Result: Added Zod 3.25.76. `src/pages/api/contact.ts` and `src/pages/api/waitlist.ts` (`prerender = false`) share `src/lib/forms.ts`; server-side Zod schemas validate required fields, email, optional website URL, lengths and explicit consent. Spam protection covers same-origin check, off-screen `companyFax` honeypot, 1.2 second minimum `startedAt` timing and a 32KB payload cap. Delivery posts JSON to `FORM_PROVIDER_URL` with optional `FORM_PROVIDER_TOKEN` bearer auth and an 8 second timeout; missing provider returns 503 and provider failure returns 502, both with direct-contact fallback. `ContactForm.astro` and `/waitlist/` include hidden honeypot/timestamp fields, a `role=status` message region, fallback links and progressive `src/scripts/enhance-form.ts` fetch states; without JavaScript, a successful native POST redirects to `/thanks/` and failures return a noindex HTML error page with back and direct-contact links. Verification: `npm run check` 0 errors, 0 warnings, 0 hints (56 files); `npm run build` built 19 pages plus the Vercel server function; `npm run check:brand` passed. Curl: invalid contact and waitlist returned 400 with field errors; bad origin 403; honeypot and fast timestamp 400; valid JSON 200 with provider payload; native contact POST 303 to `/thanks/`; provider 500 returned 502 JSON and 502 HTML fallback. Playwright confirmed contact and waitlist success states, provider-failure error with fallback links, and client validation with `aria-invalid`; contact and waitlist pages have zero horizontal overflow at 320 and 1440.
 
 ## PHASE 5: AUDIT & LEGACY PURGE
 - [ ] **5.1 Legacy Isolation & Dead-Code Sweep:** Verify zero references to `_legacy/`, remove `_legacy/` once new routes pass verification (only with current-turn approval), and scan `src/` for `TODO`, `FIXME`, lorem ipsum or placeholder text.

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { waitlist } from '../../content/system';
+import { formMessages } from '../../content/forms';
 
 const { form } = waitlist;
 ---
@@ -21,7 +22,39 @@ const { form } = waitlist;
         <h2 class="waitlist-heading" id="waitlist-form-heading">{form.heading}</h2>
         <p class="waitlist-intro">{form.intro}</p>
 
-        <form class="waitlist-form" action={form.action} method="post">
+        <form
+          class="waitlist-form"
+          action={form.action}
+          method="post"
+          data-enhance
+          data-form-kind="waitlist"
+        >
+          <div class="waitlist-honeypot" aria-hidden="true">
+            <label for="waitlist-fax">Fax</label>
+            <input id="waitlist-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="startedAt" value="" data-form-started />
+          <div
+            class="form-status"
+            data-form-status
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            hidden
+          >
+          </div>
+          <div class="form-fallback" data-form-fallback hidden>
+            <p>{formMessages.fallback.intro}</p>
+            <ul>
+              {
+                formMessages.fallback.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
           <div class="waitlist-field">
             <label class="waitlist-field-label" for="waitlist-name">{form.fields.name} *</label>
             <input
@@ -81,6 +114,12 @@ const { form } = waitlist;
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { enhanceForms } from '../../scripts/enhance-form';
+
+  enhanceForms();
+</script>
 
 <style>
   .waitlist {
