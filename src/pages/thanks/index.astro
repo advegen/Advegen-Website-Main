@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MessagePage from '../../components/MessagePage.astro';
+import { thanks } from '../../content/system';
+---
+
+<BaseLayout
+  title={thanks.meta.title}
+  description={thanks.meta.description}
+  canonical={thanks.meta.canonical}
+  noindex
+>
+  <MessagePage
+    label={thanks.label}
+    heading={thanks.heading}
+    body={thanks.body}
+    links={thanks.links}
+  />
+</BaseLayout>
