@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
-ACTIVE_PHASE: 3
-ACTIVE_STEP: 3.6
-STEPS_IN_SESSION: 15
+ACTIVE_PHASE: 4
+ACTIVE_STEP: 4.1
+STEPS_IN_SESSION: 16
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -73,8 +73,16 @@ Each step records its exact verification command and result under the step befor
 - [x] **3.5 Secondary Routes & Dynamic Templates:** Build remaining routes/templates specified in `DESIGN_SPEC.md` (one route per sub-commit if multiple routes exist), including legal, contact, thanks, 404 and Brandvegen pages.
   - Verify: every route in the route map builds; no 404 on internal links.
   - Result: Built all remaining routes in per-route sub-commits `630ef41` to `9a80d96`: `/meet-advegen/` with `muhammad-ali`, `tooba-sheikh`, `abdul-hadi`, `/work/`, `/services/` with `branding`, `seo`, `content`, `/contact/`, `/brandvegen/`, `/terms/`, `/privacy/`, `/waitlist/`, `/thanks/`, `/404`, `/500` and `/easter-egg/`. Shared templates `PageHero`, `FaqSection`, `CtaBand`, `ServiceDetail`, `MemberProfile`, `LegalDocument`, `ContactForm`, `MessagePage` and typed content files added. Legal routes publish draft-safe summaries with a visible notice and `noindex` pending legal review and placeholder clearance; work and related-work sections use permission-pending empty states; unlisted pages are `noindex`. Contact and waitlist forms post to `/api/contact` and `/api/waitlist`, whose handlers remain pending Step 4.2 and `[NEED: form provider and endpoint]`. Verification: `npm run check` 0 errors/0 warnings/0 hints (51 files); `npm run build` 19 pages; `npm run check:brand` passed; internal-link audit 161 links, zero broken; title 50-60 chars and description 140-160 chars on all 19 routes; one H1 per route; zero em dashes, exclamation marks or emojis; Playwright at 320 and 1440 shows no horizontal overflow; `/404.html` and `/500.html` load cleanly (local static server maps `/404` to its own 404 handler).
-- [ ] **3.6 Responsive & Visual Parity Audit:** Verify layout fidelity at widths 320, 360, 390, 414, 768, 844 landscape, 1024, 1280 and 1440, plus 200% root text at 320 to 767, against `DESIGN_SPEC.md`.
+- [x] **3.6 Responsive & Visual Parity Audit:** Verify layout fidelity at widths 320, 360, 390, 414, 768, 844 landscape, 1024, 1280 and 1440, plus 200% root text at 320 to 767, against `DESIGN_SPEC.md`.
   - Verify: audit table recorded in `STATE.md`; no horizontal scroll, clipping or unclipped descendant outside the viewport.
+  - Result: Playwright audit across all 19 built routes at every required width found zero horizontal scroll, zero clipped elements and zero visible elements outside the viewport at normal text size. The 200% root-text pass exposed long display words overflowing at narrow widths; added `overflow-wrap: break-word` on body and `overflow-wrap: anywhere` on h1 to h3 in `src/styles/global.css`, then re-ran the 200% audit at 320, 360, 390, 414, 480, 600 and 767 with zero issues. `npm run check` 0 errors, `npm run build` 19 pages, `npm run check:brand` passed. Visual review of full-page captures at 320 and 1440 matches `DESIGN_SPEC.md` section order, type hierarchy, container width, card grid and Deep Plum, Saffron, soft lilac surfaces.
+
+| Viewport | Root text | Routes checked | Horizontal scroll | Clipping / outside viewport |
+| --- | --- | --- | --- | --- |
+| 320, 360, 390, 414 | 100% | 19 | none | none |
+| 768, 844 landscape | 100% | 19 | none | none |
+| 1024, 1280, 1440 | 100% | 19 | none | none |
+| 320, 360, 390, 414, 480, 600, 767 | 200% | 19 | none | none |
 
 ## PHASE 4: BACKEND & INTERACTIVE DATA
 - [ ] **4.1 Data Decision & Typed Supabase Client if Required:** Decide from the approved route map whether a database, auth or storage is needed. If not required, record `4.1 N/A` with evidence and use a server form endpoint or approved provider; if required, obtain approval, then configure `src/lib/supabase.ts` with runtime env validation.
