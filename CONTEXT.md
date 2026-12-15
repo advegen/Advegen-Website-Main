@@ -8,7 +8,7 @@
 - BRAND_PERSONALITY: `v2.0`
 - COPY_VERSION: `v2.0`
 - SEO_PLAN_VERSION: `v1`
-- DESIGN_SPEC_VERSION: `v1` after Step 1.2
+- DESIGN_SPEC_VERSION: `v1.0` (Step 1.2)
 - SITE_RELEASE: `v2.0.0-advegen`
 
 ## 0.1 OPEN BRAND ITEMS (`[NEED]` / `[CONFIRM]`)
@@ -21,6 +21,9 @@
 - `[CONFIRMED 15 Dec 2026: "Understand before creating." NOT approved, retired. Philosophy: break the business down to its pillars, then rebuild its image before any wild bold claim; analyse the brand into focus instead of leading with USP/MVP/tagline; five filters: strategy, memorability, longevity, future-oriented, market-based]`
 - `[CONFIRMED 15 Dec 2026: category is "creative marketing agency doing branding"; "strategy-first branding company" retired]`
 - `[CONFIRM: use of supplied monochrome logo PNG variants]`
+- `[APPROVAL: 12-page public route list and keyword map in DESIGN_SPEC.md §2 and §4]`
+- `[CONFIRM: layout grid values, 1200px container and 12/4 column proposal in DESIGN_SPEC.md §1]`
+- `[NEED: form provider and endpoint]`
 
 ## 0.2 SEO PLAN CONDITIONS
 - `[CONFIRM: Google Business Profile eligibility]`
@@ -41,6 +44,8 @@
 - `assets/fonts/` (WOFF2 subsets + `source/`), `assets/logos/` (five raster files), `assets/ASSET_MANIFEST.md`
 - Root authority: `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `CONTEXT.md`, `STATE.md`, `GOVERNANCE_POLICIES.md`, `PACKAGE_PLAN.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`
 - New app tree: `(Pending Phase 2–3)`
+- `_design_refs/`: `final-brand-kit-2026.pdf`; `kit-page-01.png` to `kit-page-12.png` (1280x720 each; pages 1 cover, 2 strategic evolution, 3 logo suite, 4 logo integrity, 5 colour system, 6 supporting tokens, 7 contrast matrix, 8 hero architecture mockup, 9 stationery/social mockup, 10 chart order, 11 buttons and alerts, 12 back cover)
+- Design source limit: brand kit only; no separate website designer handoff PDF supplied, so the layout grid in `DESIGN_SPEC.md` is a proposal awaiting confirmation
 
 ## 3. INSTALLED PACKAGES
 - No package manifest at root since Step 0.2 (legacy manifest moved to `_legacy/package.json`)
@@ -105,3 +110,4 @@
 - 15 Dec 2026 — Playwrite US Trad added as the cursive accent face (variable 100-400, SIL OFL 1.1); subsets saved to `assets/fonts/`, licence in `assets/fonts/source/OFL-PlaywriteUSTrad.txt`. Boldonse confirmed for display and bold headings. Body font: Plus Jakarta Sans marked interim; owner asked for a better suggestion. Recommended Geist, alternatives Inter and Instrument Sans; owner pick resolved the next entry.
 - 15 Dec 2026 — Owner finalised Boldonse and Plus Jakarta Sans as the fonts. Plus Jakarta Sans stays body, UI and labels; the Geist, Inter and Instrument Sans options were not adopted. Typography spec bumped to v1.1 and §9 closed; updated BRAND_AUTHORITY_v2, DESIGN_SPEC, LOCK v4.3, UI rule, ASSET_MANIFEST and GOVERNANCE_POLICIES to match.
 - 15 Dec 2026 — Phase 0 executed with owner instruction to start the build. Repo restored from backup bundle, pre-rebuild snapshot archived, `legacy-v1` branch created, legacy v1 source and build files quarantined in `_legacy/`, `.gitignore`/`.vercelignore` updated. No site build, install, commit or deploy yet.
+- 15 Dec 2026 — Phase 0 committed as `2085276` on `main`. Phase 1 executed: `_design_refs/` holds the brand kit PDF and 12 page PNGs; `DESIGN_SPEC.md` v1.0 written; authority ingestion and brand compliance gate passed. Step 1.4 awaiting owner approval of the 12-page list and keyword map. No install, build or deploy.

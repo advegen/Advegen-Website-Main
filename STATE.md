@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 1
-ACTIVE_STEP: 1.0
-STEPS_IN_SESSION: 3
+ACTIVE_STEP: 1.4
+STEPS_IN_SESSION: 7
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -29,16 +29,21 @@ Each step records its exact verification command and result under the step befor
   - Result: Moved `src/`, `docs/`, `scripts/`, `eleventy.config.js`, `.htmlvalidate.json`, `package.json`, `package-lock.json`, `tsconfig.json`, `README.md` into `_legacy/`. `.gitignore` and `.vercelignore` updated. No build file remains at root referencing `_legacy/`.
 
 ## PHASE 1: AUTHORITY INGESTION & DESIGNER HANDOFF EXTRACTION
-- [ ] **1.0 Brand Authority Ingestion:** Record Final Brand Kit 2026 v2.0 tokens, contrast governance, logo suite, semantic tokens and Brand Personality v2.0 voice rules as the active authority in `CONTEXT.md`; confirm `BRAND_AUTHORITY_v2.md` matches the supplied kit and no substitute identity is in force.
+- [x] **1.0 Brand Authority Ingestion:** Record Final Brand Kit 2026 v2.0 tokens, contrast governance, logo suite, semantic tokens and Brand Personality v2.0 voice rules as the active authority in `CONTEXT.md`; confirm `BRAND_AUTHORITY_v2.md` matches the supplied kit and no substitute identity is in force.
   - Verify: `CONTEXT.md` lists Brand Kit v2.0 palette, logo rules, personality version and open items.
-- [ ] **1.1 Prepare Compressed Reference Slices:** Place designer PDF and downscaled section PNGs (<=1280px wide) into `_design_refs/` and list exact filenames in `CONTEXT.md`.
+  - Result: Authority already recorded in `CONTEXT.md` §0 and §10 and in `BRAND_AUTHORITY_v2.md`. Checked against `_design_refs/final-brand-kit-2026.pdf` pages 1 to 12: palette, contrast matrix, logo suite, semantics and typography match. No substitute identity in force.
+- [x] **1.1 Prepare Compressed Reference Slices:** Place designer PDF and downscaled section PNGs (<=1280px wide) into `_design_refs/` and list exact filenames in `CONTEXT.md`.
   - Verify: every file in `_design_refs/` is listed in `CONTEXT.md`; each PNG <=1280px wide.
-- [ ] **1.2 Extract `DESIGN_SPEC.md`:** Perform a single structured extraction of the designer PDF + PNGs into `DESIGN_SPEC.md` (tokens, typography, spacing, new route tree with legacy-route migration map, section-by-section blueprint, motion, SEO and redirect maps) without overriding the Final Brand Kit v2.0 rails.
+  - Result: `_design_refs/final-brand-kit-2026.pdf` plus `kit-page-01.png` to `kit-page-12.png` at 1280x720. No separate website designer handoff PDF was supplied; the brand kit is the only designer source. Listed in `CONTEXT.md` §2.
+- [x] **1.2 Extract `DESIGN_SPEC.md`:** Perform a single structured extraction of the designer PDF + PNGs into `DESIGN_SPEC.md` (tokens, typography, spacing, new route tree with legacy-route migration map, section-by-section blueprint, motion, SEO and redirect maps) without overriding the Final Brand Kit v2.0 rails.
   - Verify: `DESIGN_SPEC.md` has no `(Pending` or `[NEED]` placeholders except approved open items; route and redirect maps complete.
-- [ ] **1.3 Brand & Copy Compliance Gate:** Cross-check `DESIGN_SPEC.md` against Final Brand Kit 2026 v2.0 + Brand Personality v2.0; reject or correct any conflicting colour, type, logo, margin, radius, shadow, motion, voice, mockup content or claim before Phase 2.
+  - Result: `DESIGN_SPEC.md` v1.0 written: tokens, type, grid proposal, 12 public routes, unlisted routes, redirect map, keyword map draft, section inventory, motion. Remaining placeholders are approved open items: radius scale, hairline token, vector logo, grid values, form provider, plus the Step 1.4 approval gate.
+- [x] **1.3 Brand & Copy Compliance Gate:** Cross-check `DESIGN_SPEC.md` against Final Brand Kit 2026 v2.0 + Brand Personality v2.0; reject or correct any conflicting colour, type, logo, margin, radius, shadow, motion, voice, mockup content or claim before Phase 2.
   - Verify: written pass result recorded in `STATE.md`; zero unresolved brand or copy conflicts.
+  - Result: PASS. Palette matches kit tokens; no retired v1 colour; type matches `TYPOGRAPHY_SPEC.md` v1.1; logo rules and clear space match §3 of the authority; no gradients, shadows or mockup copy (73%, +42%, strategy-led digital studio, Brand Discovery and others excluded); motion limited to transform, opacity and colour.
 - [ ] **1.4 SEO Research, Keyword Map & Sitemap Lock (Stage 01):** Record goals and audience, competitor analysis, keyword research, page plan, sitemap and URLs, and keyword mapping in `DESIGN_SPEC.md` and `CONTEXT.md`; approve the page list and sitemap before Phase 2; mark one primary keyword per page and no keyword stuffing or doorway pages.
   - Verify: sitemap, URL map, keyword map and page list approved in writing; no route added without approval.
+  - Result: `DESIGN_SPEC.md` §2 and §4 hold the draft route map, redirect map and keyword map. Waiting for owner approval of the 12-page list and keyword map before marking done. No competitor analysis or search-volume figures recorded because none have been researched with real data yet.
 
 ## PHASE 2: NEW TOOL STACK & DESIGN TOKENS
 - [ ] **2.1 Clean `package.json` & Strict TS:** Configure clean Astro 5, strict `tsconfig.json`, React (islands only), Tailwind CSS v4, and `npm run check` (`astro check`) matching the new architecture. Do not add Supabase here unless Step 4.1 approves it.
