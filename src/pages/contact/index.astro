@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { contact } from '../../content/contact';
+---
+
+<BaseLayout
+  title={contact.meta.title}
+  description={contact.meta.description}
+  canonical={contact.meta.canonical}
+>
+  <PageHero label={contact.hero.label} heading={contact.hero.heading} lede={contact.hero.lede} />
+
+  <section class="contact-section contact-white" aria-labelledby="contact-form-heading">
+    <div class="container">
+      <div class="contact-grid grid-shell">
+        <div class="contact-head">
+          <p class="contact-label">{contact.form.label}</p>
+          <h2 class="contact-heading" id="contact-form-heading">{contact.form.heading}</h2>
+        </div>
+        <div class="contact-body">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section contact-soft" aria-labelledby="contact-social-heading">
+    <div class="container">
+      <div class="contact-grid grid-shell">
+        <div class="contact-head">
+          <p class="contact-label">{contact.social.label}</p>
+          <h2 class="contact-heading" id="contact-social-heading">{contact.social.heading}</h2>
+        </div>
+        <div class="contact-body">
+          <p class="contact-text">{contact.social.intro}</p>
+          <ul class="contact-social-list">
+            {
+              contact.social.links.map((link) => (
+                <li>
+                  <a
+                    class="contact-social-link"
+                    href={link.href}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    target={link.external ? '_blank' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    id="contact-faq"
+    label={contact.faq.label}
+    heading={contact.faq.heading}
+    items={contact.faq.items}
+  />
+</BaseLayout>
+
+<style>
+  .contact-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .contact-white {
+    background-color: var(--color-white);
+  }
+
+  .contact-soft {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .contact-grid {
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .contact-head,
+  .contact-body {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .contact-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .contact-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .contact-text {
+    margin: 0 0 16px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .contact-social-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .contact-social-link:hover {
+    color: var(--color-velvet-violet);
+  }
+
+  @media (min-width: 900px) {
+    .contact-head {
+      grid-column: span 4;
+    }
+
+    .contact-body {
+      grid-column: 6 / span 7;
+    }
+  }
+</style>
