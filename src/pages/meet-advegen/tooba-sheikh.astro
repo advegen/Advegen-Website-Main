@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MemberProfile from '../../components/MemberProfile.astro';
+import { teamProfiles } from '../../content/teamProfiles';
+
+const profile = teamProfiles['tooba-sheikh'];
+---
+
+<BaseLayout
+  title={profile.meta.title}
+  description={profile.meta.description}
+  canonical={profile.meta.canonical}
+>
+  <MemberProfile profile={profile} />
+</BaseLayout>
