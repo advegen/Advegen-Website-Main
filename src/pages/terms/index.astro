@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegalDocument from '../../components/LegalDocument.astro';
+import { terms } from '../../content/legal';
+---
+
+<BaseLayout
+  title={terms.meta.title}
+  description={terms.meta.description}
+  canonical={terms.meta.canonical}
+  noindex
+>
+  <LegalDocument doc={terms} />
+</BaseLayout>
