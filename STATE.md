@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 7
-ACTIVE_STEP: 7.4
-STEPS_IN_SESSION: 10
+ACTIVE_STEP: 7.5.1
+STEPS_IN_SESSION: 11
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -191,8 +191,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **7.3 Brand & Copy Documentation:** Document the active Final Brand Kit v2.0, Brand Personality v2.0, copy rails, fact base, content model, `[NEED]` register and approval history.
   - Verify: docs match `BRAND_AUTHORITY_v2.md` and `CONTEXT.md`; zero contradictions.
   - Result: Added `BRAND_AND_COPY.md` covering the active Final Brand Kit 2026 v2.0 palette, contrast, logo protection, surface, motion and typography, Brand Personality v2.0 foundation, dimensions, voice, behaviour, decision filter and non-approved mockup content, copy rails and banned word list, fact base including Brandvegen and proof restrictions, typed content model across all 12 `src/content/*.ts` files, the full `[NEED]` register and dated approval history. Verified against `BRAND_AUTHORITY_v2.md` and `CONTEXT.md`: 22 hex values matched the locked tokens and authority, 21 referenced paths exist, all open register items and fixed facts are present, zero `[NEED]`, `[CONFIRM]` or `[APPROVAL]` markers exist in `src/`, no em dashes, exclamation marks or emojis occur, and `npm run check:brand` passed.
-- [ ] **7.4 Deploy & Rollback Runbook:** Write the runbook for preview gate, production gate, DNS cutover with TTL step, redirect verification and rollback to the last known good tag.
+- [x] **7.4 Deploy & Rollback Runbook:** Write the runbook for preview gate, production gate, DNS cutover with TTL step, redirect verification and rollback to the last known good tag.
   - Verify: runbook steps match `vercel.json`, `STATE.md` and the lock.
+  - Result: Added `DEPLOY_RUNBOOK.md` covering current deployment state and gates, pre-flight checks, Vercel CLI login, link and env sync, preview route and status checks, gated production release and tag creation, the 16-entry legacy redirect map, canonical host checks, DNS cutover with TTL lowering and wait step, post-launch 24-hour watch and rollback to the previous DNS target and last known good tag. Verified against `vercel.json`, `STATE.md` and the lock: all 16 redirect rules, two rewrites, seven header values, 12 public routes, robots paths, package scripts, env keys and lock gate phrases match, with zero em dashes, exclamation marks or emojis.
 
 ## PHASE 7.5: DOCUMENTATION UPGRADE (PASS 2 — DRIFT SYNC & HANDOFF)
 - [ ] **7.5.1 Code-to-Doc Parity Audit:** Cross-verify every file path, script, route and env var across `README.md`, `ARCHITECTURE.md`, `CONTEXT.md` and `HANDOFF.md`.
