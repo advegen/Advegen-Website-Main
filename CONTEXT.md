@@ -73,8 +73,8 @@
 - CLI Authenticated: `yes` — Vercel CLI 69.2.0 as `advegen` (global agent setup 15 Dec 2026)
 - Project Linked (`.vercel/project.json`): `yes` — `advegen/advegen-rebuild` (ignored by git; do not read internals)
 - Adapter: `@astrojs/vercel`
-- Last Preview URL: `https://advegen-rebuild-89mb4s64b-advegen.vercel.app` (15 Dec 2026 landing doctrine pass; Vercel Authentication disabled on the project so the preview opens publicly; plain `curl` returned HTTP 200 on `/`, `/services/` and `/contact/`; all 12 public routes, four utility routes, `/easter-egg/`, `/sitemap.xml` and `/robots.txt` returned HTTP 200 via `vercel curl`; landing light/dark switch and method sections confirmed)
-- Production URL: `https://advegen-rebuild.vercel.app` (Step 8.3 release 15 Dec 2026; alias of deployment `https://advegen-rebuild-a62p3xc7v-advegen.vercel.app`; all routes verified HTTP 200 via plain `curl`; tag `v2.0.0-advegen`; `advegen.com` DNS unchanged pending Step 8.4 approval)
+- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-89mb4s64b-advegen.vercel.app`, 15 Dec 2026 landing doctrine pass; Vercel Authentication disabled on the project so the preview opens publicly; plain `curl` returned HTTP 200 on `/`, `/services/` and `/contact/`; all 12 public routes, four utility routes, `/easter-egg/`, `/sitemap.xml` and `/robots.txt` returned HTTP 200 via `vercel curl`; landing light/dark switch and method sections confirmed). After each preview deploy, reassign the alias with `vercel alias set <deployment-url> advegen-preview.vercel.app`.
+- Production URL: `https://advegen.vercel.app` (project domain, follows production) and `https://advegen-rebuild.vercel.app` (Step 8.3 release 15 Dec 2026; alias of deployment `https://advegen-rebuild-a62p3xc7v-advegen.vercel.app`; all routes verified HTTP 200 via plain `curl`; tag `v2.0.0-advegen`; `advegen.com` DNS unchanged pending Step 8.4 approval)
 - Environment: no `FORM_PROVIDER_URL` or `FORM_PROVIDER_TOKEN` set; `/api/contact` and `/api/waitlist` return HTTP 503 fallback
 
 ## 7. DATA ROUTE DECISION (`4.1`)
