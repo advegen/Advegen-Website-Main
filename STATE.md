@@ -1,6 +1,6 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
-ACTIVE_PHASE: 7
+ACTIVE_PHASE: 8
 ACTIVE_STEP: 8.2
 STEPS_IN_SESSION: 14
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
@@ -13,7 +13,7 @@ Each step records its exact verification command and result under the step befor
 
 ## BLOCKERS
 - Step 3.2 logo lockup resolved: owner approved proceeding with the supplied dark-surface raster `assets/logos/advegen-primary.jpg` as the header and footer mark with kit colour tokens and clear space. `[NEED: vector logo artwork]`, `[NEED: logo colour source of truth]` and `[CONFIRM: use of supplied monochrome logo PNG variants]` remain open for production asset replacement.
-- Vercel CLI is not installed in this sandbox, so `vercel whoami` could not run and `.vercel/` is absent. Resolve at Step 8.2 when deploying.
+- Vercel global agent setup completed 15 Dec 2026: CLI 69.2.0 at `/usr/local/node/bin/vercel`, authenticated as `advegen`; standalone Vercel skills installed for Qoder at `~/.qoder/skills/`; Vercel MCP configured at `~/.qoder/settings.json` with `https://mcp.vercel.com`; authenticated MCP `list_teams` returned team Advegen. Project not linked and `.vercel/` absent per global setup rule; resolve at Step 8.2.
 - Form endpoints are implemented (Step 4.2) but remain unconfigured until `[NEED: form provider and endpoint]` is resolved; set `FORM_PROVIDER_URL` and optional `FORM_PROVIDER_TOKEN` before launch. Other later gates: legal placeholders, Brandvegen enrolment/date/price, proof brand permissions.
 
 ---
