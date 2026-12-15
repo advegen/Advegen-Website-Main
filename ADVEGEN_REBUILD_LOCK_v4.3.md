@@ -202,7 +202,7 @@ Hard colour rules:
 - Ochre Gold is the accessible small-text twin on light.
 - Deep Teal is charts and success only. Brick Red is error only.
 - Do not use the retired v1 palette in new work: `#43225E`, `#2D133D`, `#4F2B62`, `#C1A4D2`, `#F3F0F6`, `#1C1A1F`, `#E4DFEA`, `#5F5866`. It is legacy reference only.
-- No hairline token is documented in the v2.0 kit. Use a 1px neutral divider from the approved kit render and record `[NEED: hairline token]` until confirmed. Do not invent a new hue.
+- No hairline token is documented in the v2.0 kit. 1px neutral divider `#E4E2E7` was sampled from the approved kit render and recorded 15 Dec 2026 by owner direction. Do not invent a new hue.
 
 ### Type
 - Typography spec v1.1 finalised 15 December 2026: Boldonse display (400 only), Playwrite US Trad cursive accents (variable 100 to 400), Plus Jakarta Sans body, UI and labels (variable 200 to 800), SIL Open Font License 1.1. See `TYPOGRAPHY_SPEC.md`. League Spartan and Manrope retired.
@@ -222,7 +222,7 @@ Hard colour rules:
 
 ### Surface and motion
 - Flat, editorial, structured. No gradients, shadows, glow, blur, glass, 3D or bevels.
-- Rounded containers are part of the Final Brand Kit v2.0 visual language: logo tile, cards, inputs and buttons. The old blanket 0px radius rule is retired. Use only radius tokens recorded in `DESIGN_SPEC.md`; exact scale is `[NEED: radius scale]` until the designer handoff.
+- Rounded containers are part of the Final Brand Kit v2.0 visual language: logo tile, cards, inputs and buttons. The old blanket 0px radius rule is retired. Use only radius tokens recorded in `DESIGN_SPEC.md`; scale confirmed 15 Dec 2026 as golden-ratio steps 4/7/11/18/29px plus pill.
 - Motion animates only `transform`, `opacity` and colour.
 - Reduced-motion fallback required.
 - No-JS fallback required for navigation, menus and forms.

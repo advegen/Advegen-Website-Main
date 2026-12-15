@@ -60,8 +60,8 @@ Protection:
 ## 4. SURFACE, RADIUS AND UI STATES
 
 - Flat, editorial, structured. No gradients, shadows, glow, blur, glass, 3D or bevels.
-- Rounded containers are part of the v2.0 language: logo tile, cards, inputs and buttons. The old blanket 0px radius rule is retired. Radius scale: `[NEED: radius scale]`.
-- Hairline or border token: `[NEED: hairline token]`. Use a 1px neutral divider from the approved render until confirmed.
+- Rounded containers are part of the v2.0 language: logo tile, cards, inputs and buttons. The old blanket 0px radius rule is retired. Radius scale (owner direction 15 Dec 2026, kit guidance plus golden ratio): `4 / 7 / 11 / 18 / 29px` plus pill.
+- Hairline or border token: 1px neutral `#E4E2E7`, sampled from the approved kit render (owner direction 15 Dec 2026).
 - Button luminance: Default `#F5B82E` (10.0:1), Hover 10% darker step-down (8.0:1), Pressed 20% darker step-down (6.4:1), Focus 2px Royal Purple ring (10.0:1).
 - Semantic alerts: Success Deep Teal, Warning Ochre, Error Brick Red.
 - Motion animates only `transform`, `opacity` and colour; reduced-motion fallback; no custom cursor; no scroll-jacking.
@@ -179,8 +179,7 @@ The Final Brand Kit contains illustrative layouts. Do not publish or treat as fa
 
 - `[CONFIRMED 15 Dec 2026: typography, Boldonse display + Playwrite US Trad cursive + Plus Jakarta Sans body, OFL 1.1; see TYPOGRAPHY_SPEC.md]`
 - `[CONFIRMED 15 Dec 2026: body font, Plus Jakarta Sans final; Geist, Inter and Instrument Sans not adopted]`
-- `[NEED: radius scale]`
-- `[NEED: hairline token]`
+- `[CONFIRMED 15 Dec 2026: radius scale 4/7/11/18/29px plus pill; hairline #E4E2E7 from kit render]`
 - `[NEED: vector logo artwork]`
 - `[CONFIRMED 15 Dec 2026: font licence evidence, OFL files in assets/fonts/source/]`
 - `[NEED: logo colour source of truth: supplied raster logos sample #411F5B and #FF9900; kit tokens are #3D1A54 and #F5B82E]`

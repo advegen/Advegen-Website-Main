@@ -1,22 +1,11 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../content/site';
 ---
 
-<!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Advegen | Branding built on strategy</title>
-    <meta
-      name="description"
-      content="Advegen is a creative marketing agency doing branding. We break the business down to its pillars and rebuild the image around them."
-    />
-  </head>
-  <body>
-    <main>
-      <h1>Branding built on strategy.</h1>
-      <p>Base shell only. Layout is built in Phase 3.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Advegen | Branding built on strategy" description={site.description}>
+  <section class="container">
+    <h1>Branding built on strategy.</h1>
+    <p>Base layout shell. Sections are built in Phase 3.</p>
+  </section>
+</BaseLayout>

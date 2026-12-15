@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
-ACTIVE_PHASE: 2
-ACTIVE_STEP: 2.2
-STEPS_IN_SESSION: 9
+ACTIVE_PHASE: 3
+ACTIVE_STEP: 3.2
+STEPS_IN_SESSION: 11
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -12,8 +12,9 @@ SEO_PLAN_VERSION: v1
 Each step records its exact verification command and result under the step before it is marked `[x]`.
 
 ## BLOCKERS
-- Phase 0 complete. Carried open items block Step 2.2 (token lock), not Phase 1: `[NEED: radius scale]`, `[NEED: hairline token]`, `[NEED: vector logo artwork]`, `[NEED: logo colour source of truth]`.
+- Open items before Step 3.2: `[NEED: vector logo artwork]`, `[NEED: logo colour source of truth]`, `[CONFIRM: use of supplied monochrome logo PNG variants]`. Nav and footer need an approved logo lockup.
 - Vercel CLI is not installed in this sandbox, so `vercel whoami` could not run and `.vercel/` is absent. Resolve at Step 8.2 when deploying.
+- Later gates: `[NEED: form provider and endpoint]` for Step 4.2, legal placeholders, Brandvegen enrolment/date/price, proof brand permissions.
 
 ---
 
@@ -49,16 +50,17 @@ Each step records its exact verification command and result under the step befor
 - [x] **2.1 Clean `package.json` & Strict TS:** Configure clean Astro 5, strict `tsconfig.json`, React (islands only), Tailwind CSS v4, and `npm run check` (`astro check`) matching the new architecture. Do not add Supabase here unless Step 4.1 approves it.
   - Verify: `npm run check` passes; `package.json` has no unused dependencies.
   - Result: Astro 5.18.2, @astrojs/react 4.4.2, @astrojs/vercel 9.0.5, Tailwind 4.3.5, TypeScript strict; `npm run check` reports 0 errors, 0 warnings, 0 hints. No Supabase installed.
-- [ ] **2.2 Design Token Lock (`@theme`):** Generate `src/styles/global.css` Tailwind v4 `@theme` variables, contrast pairs, semantic tokens, radius tokens and self-hosted WOFF2 font imports strictly from Final Brand Kit 2026 v2.0 and approved `DESIGN_SPEC.md`; run the brand guard.
+- [x] **2.2 Design Token Lock (`@theme`):** Generate `src/styles/global.css` Tailwind v4 `@theme` variables, contrast pairs, semantic tokens, radius tokens and self-hosted WOFF2 font imports strictly from Final Brand Kit 2026 v2.0 and approved `DESIGN_SPEC.md`; run the brand guard.
   - Verify: brand guard script passes; every token matches the locked v2.0 hex/font/contrast map.
-  - Result: PARTIAL. `src/styles/global.css` holds the 11 locked colours, semantic tokens, type scale, `@font-face` rules and WOFF2 fonts in `public/assets/fonts/`; brand guard passes. Radius scale and hairline token are still `[NEED]`; no arbitrary values added. Step waits on owner.
+  - Result: `src/styles/global.css` holds 11 locked colours, hairline `#E4E2E7`, semantic tokens, type scale, gold-ratio radius tokens 4/7/11/18/29px plus pill, `@font-face` rules and WOFF2 fonts in `public/assets/fonts/`; brand guard passes.
 - [x] **2.3 Vercel Adapter & Routing Config:** Configure `@astrojs/vercel` (`output: 'static'`) in `astro.config.mjs` and `vercel.json` (clean URLs, security headers, asset caching) for the new route structure.
   - Verify: `npm run build` succeeds; `vercel.json` contains the required security headers.
   - Result: Adapter set in `astro.config.mjs`; `vercel.json` has CSP, HSTS, nosniff, frame deny, referrer policy, permissions policy and immutable asset cache. `npm run build` completes with 1 page.
 
 ## PHASE 3: NEW STRUCTURE UI/UX REBUILD (ONE SECTION/ROUTE PER STEP)
-- [ ] **3.1 Base Layout & Design Grid Shell:** Build `src/layouts/BaseLayout.astro` matching `DESIGN_SPEC.md` grid container, typography, and metadata structure; copy comes from typed content files.
+- [x] **3.1 Base Layout & Design Grid Shell:** Build `src/layouts/BaseLayout.astro` matching `DESIGN_SPEC.md` grid container, typography, and metadata structure; copy comes from typed content files.
   - Verify: `npm run check` passes; layout renders at 320px and 1440px without horizontal overflow.
+  - Result: `src/layouts/BaseLayout.astro` with metadata, canonical, OG, skip link and font preload; typed `src/content/site.ts`; container 1200px and 4/12 column grid shell; `npm run check` passes; Playwright shows scrollWidth equals viewport at 320 and 1440.
 - [ ] **3.2 Navigation & Footer:** Build global header/nav and footer matching `DESIGN_SPEC.md` and its corresponding single `_design_refs/` render; include no-JS fallback and approved logo lockup.
   - Verify: `npm run build` passes; keyboard tab order and focus visible verified; logo contrast lockup approved.
 - [ ] **3.3 Primary Landing (`/`) — Above-the-Fold & Core Sections:** Build `/` hero and primary sections from `DESIGN_SPEC.md` + one section PNG slice; one H1, one primary action; Saffron CTA with Charcoal text where shown.

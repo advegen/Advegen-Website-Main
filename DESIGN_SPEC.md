@@ -9,7 +9,7 @@
 - **Contrast:** Charcoal on Saffron 10.0:1 AAA CTA; Saffron on Deep Plum 10.1:1 AAA hero kickers/KPIs; Royal Purple on Saffron 7.8:1 AAA badges/subheaders; Ochre on White 5.5:1 AA small text on light; Saffron on White 1.8:1 fill only, never text.
 - **Type:** Boldonse display and bold headings (400 only); Playwrite US Trad for short cursive accents (100 to 400); Plus Jakarta Sans body, UI and labels (variable 200 to 800). Finalised 15 Dec 2026; see `TYPOGRAPHY_SPEC.md` for files, subsets, CSS and proposed scale. Self-hosted WOFF2, subset, `font-display: swap`. League Spartan and Manrope retired.
 - **Logo:** supplied artwork only; 50% inner delta clear space; 16px digital / 6mm print minimum; three official lockups (dark, light, accent); no rotation, shadow, outline, skew or recolouring. Raster only until vector artwork arrives.
-- **Surface:** Rounded containers per v2.0 kit (logo tile, cards, inputs, buttons). `[NEED: radius scale]`; `[NEED: hairline token]`. No gradients, shadows, glow, blur, glass, 3D or bevels.
+- **Surface:** Rounded containers per v2.0 kit (logo tile, cards, inputs, buttons). Radius scale: 4 / 7 / 11 / 18 / 29px plus pill, golden-ratio steps derived from the kit's subtle rounding. Hairline: 1px neutral `#E4E2E7` sampled from the approved kit render. No gradients, shadows, glow, blur, glass, 3D or bevels.
 - **Motion:** `transform`, `opacity` and colour only; reduced-motion fallback; no scroll-jacking; no custom cursor.
 - **Mockup copy is not approved:** do not use Brand Kit example stats (73%, +42%, 94%), mockup services (Brand Discovery, Digital Experience, Acquisition Systems), mockup category (strategy-led digital studio) or mockup CTAs.
 
@@ -29,8 +29,9 @@
 | `--color-deep-teal` | `#1E6B6B` | Charts and success only |
 | `--color-brick-red` | `#B83A3A` | Error only |
 | `--color-white` | `#FFFFFF` | Primary light surface |
+| `--color-hairline` | `#E4E2E7` | 1px neutral divider, sampled from kit render |
 
-Semantic tokens: `--color-bg-primary: #FAF8FC`, `--color-bg-secondary: #F4EFF8`, `--color-bg-inverse: #240E33`, `--color-text-primary: #1A1622`, `--color-text-muted: #9A6B00` (on light only), `--color-accent: #F5B82E`, `--color-border: [NEED: hairline token]`.
+Semantic tokens: `--color-bg-primary: #FAF8FC`, `--color-bg-secondary: #F4EFF8`, `--color-bg-inverse: #240E33`, `--color-text-primary: #1A1622`, `--color-text-muted: #9A6B00` (on light only), `--color-accent: #F5B82E`, `--color-border: #E4E2E7`.
 
 ### Typography
 - Display/H1/H2: Boldonse 400, `font-synthesis: none`.
@@ -43,8 +44,8 @@ Semantic tokens: `--color-bg-primary: #FAF8FC`, `--color-bg-secondary: #F4EFF8`,
 - Desktop: 12 columns, `24px` gutter. Mobile: 4 columns, `16px` gutter.
 - Section vertical padding: `clamp(4rem, 8vw, 7rem)`.
 - Stack spacing: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px.
-- Radius: `[NEED: radius scale]` (kit approves rounded tile, cards, inputs, buttons).
-- Hairline: `[NEED: hairline token]`; use 1px neutral divider from approved render until confirmed.
+- Radius: golden-ratio scale `4 / 7 / 11 / 18 / 29px` plus `pill`. Use xs for badges, sm for inputs, md for buttons and cards, lg for panels, xl for large surfaces.
+- Hairline: 1px `#E4E2E7`, recorded in the token set.
 
 ## 2. NEW SITE ARCHITECTURE & ROUTE MAP
 

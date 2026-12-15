@@ -17,7 +17,7 @@ globs: src/**/*.astro,src/**/*.tsx,src/**/*.ts,src/**/*.css,src/content/**/*,src
 - Saffron is a fill and emphasis colour, never small text on white. Charcoal is the text on Saffron.
 - Type: Boldonse display and bold headings (400 only), Playwrite US Trad for short cursive accents (100-400), Plus Jakarta Sans body, UI and labels (variable 200-800). Finalised 15 Dec 2026; see `TYPOGRAPHY_SPEC.md`. Self-hosted WOFF2, subset, `font-display: swap`. League Spartan and Manrope retired.
 - Logo: supplied artwork only. Three official lockups: Dark Surface on Royal Purple, Light Surface on white/Lilac Paper, Accent Surface on Saffron. 50% inner delta clear space; 16px digital / 6mm print minimum; never rotate, skew, outline, shadow, stretch or recolour. Do not use monochrome PNG variants without approval.
-- Surface: rounded containers per the v2.0 kit (logo tile, cards, inputs, buttons). `[NEED: radius scale]`; `[NEED: hairline token]`. No forced 0px radius. No gradients, shadows, glow, blur, glass, 3D or bevels.
+- Surface: rounded containers per the v2.0 kit (logo tile, cards, inputs, buttons). Radius 4/7/11/18/29px plus pill; hairline #E4E2E7. No forced 0px radius. No gradients, shadows, glow, blur, glass, 3D or bevels.
 - Motion animates only `transform`, `opacity` and colour. Reduced-motion fallback required. No custom cursor. No scroll-jacking.
 - No em dashes, exclamation marks or emojis in UI copy.
 - Brand Kit mockup stats, services, category labels and CTAs are illustrative; never publish them.

@@ -13,8 +13,7 @@
 
 ## 0.1 OPEN BRAND ITEMS (`[NEED]` / `[CONFIRM]`)
 - `[CONFIRMED 15 Dec 2026: typography final, Boldonse display + Playwrite US Trad cursive + Plus Jakarta Sans body, OFL 1.1; TYPOGRAPHY_SPEC.md]`
-- `[NEED: radius scale]` — rounded containers are approved in principle; exact scale pending
-- `[NEED: hairline token]` — 1px neutral divider pending
+- `[CONFIRMED 15 Dec 2026: radius scale 4/7/11/18/29px plus pill, golden-ratio steps from kit rounding; hairline #E4E2E7 sampled from kit render]`
 - `[NEED: vector logo artwork]`
 - `[CONFIRMED 15 Dec 2026: font licence evidence, OFL files in assets/fonts/source/]`
 - `[NEED: logo colour source of truth: raster logos sample #411F5B and #FF9900 vs kit tokens #3D1A54 and #F5B82E]`
@@ -44,7 +43,7 @@
 - `_legacy/src/`, `_legacy/docs/`, `_legacy/scripts/`, `_legacy/eleventy.config.js`, `_legacy/.htmlvalidate.json`, `_legacy/package.json`, `_legacy/package-lock.json`, `_legacy/tsconfig.json`, `_legacy/README.md` (quarantined legacy v1, Step 0.2)
 - `assets/fonts/` (WOFF2 subsets + `source/`), `assets/logos/` (five raster files), `assets/ASSET_MANIFEST.md`
 - Root authority: `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `CONTEXT.md`, `STATE.md`, `GOVERNANCE_POLICIES.md`, `PACKAGE_PLAN.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`
-- New app tree: `src/pages/index.astro` (base shell), `src/styles/global.css`, `public/assets/fonts/` (six WOFF2), `scripts/check-brand.mjs`, `astro.config.mjs`, `vercel.json`, `tsconfig.json`
+- New app tree: `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, `src/content/site.ts`, `src/styles/global.css`, `public/assets/fonts/` (six WOFF2), `scripts/check-brand.mjs`, `astro.config.mjs`, `vercel.json`, `tsconfig.json`
 - `_design_refs/`: `final-brand-kit-2026.pdf`; `kit-page-01.png` to `kit-page-12.png` (1280x720 each; pages 1 cover, 2 strategic evolution, 3 logo suite, 4 logo integrity, 5 colour system, 6 supporting tokens, 7 contrast matrix, 8 hero architecture mockup, 9 stationery/social mockup, 10 chart order, 11 buttons and alerts, 12 back cover)
 - Design source limit: brand kit only; no separate website designer handoff PDF supplied, so the layout grid in `DESIGN_SPEC.md` is a proposal awaiting confirmation
 
@@ -114,3 +113,4 @@
 - 15 Dec 2026 — Phase 0 committed as `2085276` on `main`. Phase 1 executed: `_design_refs/` holds the brand kit PDF and 12 page PNGs; `DESIGN_SPEC.md` v1.0 written; authority ingestion and brand compliance gate passed. Step 1.4 awaiting owner approval of the 12-page list and keyword map. No install, build or deploy.
 - 15 Dec 2026 — Owner supplied the sitemap diagram (Landing with hero, social proof, problem statement, solution, selected works, process, testimonials, FAQ, final CTA; About with team detail; Works with featured projects and extra shots; Services with service detail; Contact with form, social links and FAQ) and approved it. Integrated into `DESIGN_SPEC.md` §2, §4 and §5 without changing confirmed route names: About `/meet-advegen/`, Team detail `/meet-advegen/<member>/`, Service detail `/services/<service>/`, Brandvegen retained. Phase 1 complete.
 - 15 Dec 2026 — Phase 2 started. Committed `aa6d815` for sitemap. Installed Astro 5 + React + Tailwind v4; strict TS; `src/styles/global.css` tokens and fonts; `scripts/check-brand.mjs`; `astro.config.mjs`; `vercel.json`. Steps 2.1 and 2.3 done. Step 2.2 partial, waiting on radius scale and hairline token.
+- 15 Dec 2026 — Owner directed token resolution from the brand kit plus golden ratio. Radius scale set as 4/7/11/18/29px plus pill, derived from kit rounding; hairline set as #E4E2E7 sampled from the kit render. Step 2.2 closed. Phase 3 Step 3.1 executed: `BaseLayout.astro`, typed `site.ts`, container and grid shell; check and width tests passed. Step 3.2 expects an approved logo lockup.
