@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 7
-ACTIVE_STEP: 7.5.2
-STEPS_IN_SESSION: 12
+ACTIVE_STEP: 8.1
+STEPS_IN_SESSION: 13
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -198,9 +198,10 @@ Each step records its exact verification command and result under the step befor
 ## PHASE 7.5: DOCUMENTATION UPGRADE (PASS 2 — DRIFT SYNC & HANDOFF)
 - [x] **7.5.1 Code-to-Doc Parity Audit:** Cross-verify every file path, script, route and env var across `README.md`, `ARCHITECTURE.md`, `CONTEXT.md` and `HANDOFF.md`.
   - Verify: parity audit recorded in `STATE.md`; zero mismatches.
-  - Result: Parity audit run across `README.md`, `ARCHITECTURE.md` and `CONTEXT.md` returned zero mismatches. Verified 79 file paths in the architecture tree exist and cover all files under `src/`, `scripts/` and `public/assets/`, every backticked repo path and root file resolves, all five package scripts are documented and match `package.json`, 35 documented routes and endpoints match route files, sitemap, redirects and `vercel.json`, and `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` match `src/lib/forms.ts` and `.env.example`. `HANDOFF.md` does not exist yet because Step 7.5.2 creates it; final parity including `HANDOFF.md` runs at Step 7.5.2.
-- [ ] **7.5.2 `HANDOFF.md` Lock:** Write `HANDOFF.md` locking `DESIGN_SPEC.md` compliance, Final Brand Kit v2.0 and Brand Personality v2.0 compliance, Vercel env sync steps and post-launch rules.
+  - Result: Parity audit run across `README.md`, `ARCHITECTURE.md` and `CONTEXT.md` returned zero mismatches. Verified 79 file paths in the architecture tree exist and cover all files under `src/`, `scripts/` and `public/assets/`, every backticked repo path and root file resolves, all five package scripts are documented and match `package.json`, 35 documented routes and endpoints match route files, sitemap, redirects and `vercel.json`, and `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` match `src/lib/forms.ts` and `.env.example`. Final parity rerun after Step 7.5.2 included `HANDOFF.md` across all four documents and returned zero issues.
+- [x] **7.5.2 `HANDOFF.md` Lock:** Write `HANDOFF.md` locking `DESIGN_SPEC.md` compliance, Final Brand Kit v2.0 and Brand Personality v2.0 compliance, Vercel env sync steps and post-launch rules.
   - Verify: `HANDOFF.md` exists and references lock v4.3, `SEO_PLAN_v1.md` and release `v2.0.0-advegen`.
+  - Result: Added `HANDOFF.md` locking release `v2.0.0-advegen`, lock v4.3, `DESIGN_SPEC.md` route and section compliance, Final Brand Kit v2.0 palette, typography, logo, radius and surface compliance, Brand Personality v2.0 and copy compliance, fact base and content model references, Vercel environment sync commands and gates, post-launch SEO and monitoring rules, rollback rule and documentation map. Verified: file exists; references `ADVEGEN_REBUILD_LOCK_v4.3.md`, lock v4.3, `SEO_PLAN_v1.md` and release `v2.0.0-advegen`; final code-to-doc parity audit across `README.md`, `ARCHITECTURE.md`, `CONTEXT.md` and `HANDOFF.md` returned zero issues; copy scan found zero em dashes, exclamation marks or emojis.
 
 ## PHASE 8: REPO BUILD & VERCEL DEPLOYMENT
 - [ ] **8.1 Clean Production Compile:** Run `rm -rf dist .astro && npm run check && npm run build` and verify clean static/serverless output.
