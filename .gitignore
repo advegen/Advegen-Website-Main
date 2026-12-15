@@ -7,3 +7,6 @@ _site/
 !.env.example
 _legacy/
 _design_refs/
+.astro/
+dist/
+.vercel/

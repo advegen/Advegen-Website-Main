@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 2
-ACTIVE_STEP: 2.1
-STEPS_IN_SESSION: 8
+ACTIVE_STEP: 2.2
+STEPS_IN_SESSION: 9
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -46,12 +46,15 @@ Each step records its exact verification command and result under the step befor
   - Result: Owner supplied the sitemap diagram 15 Dec 2026 and instructed to integrate it and proceed. `DESIGN_SPEC.md` §2 now carries the full page tree, 12 public routes and unlisted set; §4 has one keyword per route; §5 has the section inventory from the diagram. Brandvegen and confirmed route names kept. Keyword map approved as draft; no search-volume or competitor figures invented.
 
 ## PHASE 2: NEW TOOL STACK & DESIGN TOKENS
-- [ ] **2.1 Clean `package.json` & Strict TS:** Configure clean Astro 5, strict `tsconfig.json`, React (islands only), Tailwind CSS v4, and `npm run check` (`astro check`) matching the new architecture. Do not add Supabase here unless Step 4.1 approves it.
+- [x] **2.1 Clean `package.json` & Strict TS:** Configure clean Astro 5, strict `tsconfig.json`, React (islands only), Tailwind CSS v4, and `npm run check` (`astro check`) matching the new architecture. Do not add Supabase here unless Step 4.1 approves it.
   - Verify: `npm run check` passes; `package.json` has no unused dependencies.
+  - Result: Astro 5.18.2, @astrojs/react 4.4.2, @astrojs/vercel 9.0.5, Tailwind 4.3.5, TypeScript strict; `npm run check` reports 0 errors, 0 warnings, 0 hints. No Supabase installed.
 - [ ] **2.2 Design Token Lock (`@theme`):** Generate `src/styles/global.css` Tailwind v4 `@theme` variables, contrast pairs, semantic tokens, radius tokens and self-hosted WOFF2 font imports strictly from Final Brand Kit 2026 v2.0 and approved `DESIGN_SPEC.md`; run the brand guard.
   - Verify: brand guard script passes; every token matches the locked v2.0 hex/font/contrast map.
-- [ ] **2.3 Vercel Adapter & Routing Config:** Configure `@astrojs/vercel` (`output: 'static'`) in `astro.config.mjs` and `vercel.json` (clean URLs, security headers, asset caching) for the new route structure.
+  - Result: PARTIAL. `src/styles/global.css` holds the 11 locked colours, semantic tokens, type scale, `@font-face` rules and WOFF2 fonts in `public/assets/fonts/`; brand guard passes. Radius scale and hairline token are still `[NEED]`; no arbitrary values added. Step waits on owner.
+- [x] **2.3 Vercel Adapter & Routing Config:** Configure `@astrojs/vercel` (`output: 'static'`) in `astro.config.mjs` and `vercel.json` (clean URLs, security headers, asset caching) for the new route structure.
   - Verify: `npm run build` succeeds; `vercel.json` contains the required security headers.
+  - Result: Adapter set in `astro.config.mjs`; `vercel.json` has CSP, HSTS, nosniff, frame deny, referrer policy, permissions policy and immutable asset cache. `npm run build` completes with 1 page.
 
 ## PHASE 3: NEW STRUCTURE UI/UX REBUILD (ONE SECTION/ROUTE PER STEP)
 - [ ] **3.1 Base Layout & Design Grid Shell:** Build `src/layouts/BaseLayout.astro` matching `DESIGN_SPEC.md` grid container, typography, and metadata structure; copy comes from typed content files.

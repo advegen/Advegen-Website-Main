@@ -44,14 +44,14 @@
 - `_legacy/src/`, `_legacy/docs/`, `_legacy/scripts/`, `_legacy/eleventy.config.js`, `_legacy/.htmlvalidate.json`, `_legacy/package.json`, `_legacy/package-lock.json`, `_legacy/tsconfig.json`, `_legacy/README.md` (quarantined legacy v1, Step 0.2)
 - `assets/fonts/` (WOFF2 subsets + `source/`), `assets/logos/` (five raster files), `assets/ASSET_MANIFEST.md`
 - Root authority: `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `CONTEXT.md`, `STATE.md`, `GOVERNANCE_POLICIES.md`, `PACKAGE_PLAN.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`
-- New app tree: `(Pending Phase 2–3)`
+- New app tree: `src/pages/index.astro` (base shell), `src/styles/global.css`, `public/assets/fonts/` (six WOFF2), `scripts/check-brand.mjs`, `astro.config.mjs`, `vercel.json`, `tsconfig.json`
 - `_design_refs/`: `final-brand-kit-2026.pdf`; `kit-page-01.png` to `kit-page-12.png` (1280x720 each; pages 1 cover, 2 strategic evolution, 3 logo suite, 4 logo integrity, 5 colour system, 6 supporting tokens, 7 contrast matrix, 8 hero architecture mockup, 9 stationery/social mockup, 10 chart order, 11 buttons and alerts, 12 back cover)
 - Design source limit: brand kit only; no separate website designer handoff PDF supplied, so the layout grid in `DESIGN_SPEC.md` is a proposal awaiting confirmation
 
 ## 3. INSTALLED PACKAGES
-- No package manifest at root since Step 0.2 (legacy manifest moved to `_legacy/package.json`)
+- Root `package.json` (Step 2.1): Astro 5.18.2, `@astrojs/react` 4.4.2, `@astrojs/vercel` 9.0.5, Tailwind CSS 4.3.5, `@tailwindcss/vite` 4.3.5, React 19, `@astrojs/check` 0.9.12, TypeScript 5.7.2, `@types/react`, `@types/react-dom`. Node engine >=22; sandbox Node 22.23.2, npm 10.9.8.
 - Legacy v1 devDependencies recorded for reference: `@11ty/eleventy ^3.1.8`, `esbuild ^0.24.0`, `lightningcss ^1.28.0`, `typescript ^5.7.2`, `html-validate ^9.2.0` (Node engine >=20)
-- New stack dependencies: `(Pending Step 2.1)`
+- `npm run check` passes with 0 errors; `npm run build` builds 1 page; `npm run check:brand` passes.
 
 ## 4. ACTIVE ROUTES & LAYOUTS
 - `(Pending Phase 3)`
@@ -113,3 +113,4 @@
 - 15 Dec 2026 — Phase 0 executed with owner instruction to start the build. Repo restored from backup bundle, pre-rebuild snapshot archived, `legacy-v1` branch created, legacy v1 source and build files quarantined in `_legacy/`, `.gitignore`/`.vercelignore` updated. No site build, install, commit or deploy yet.
 - 15 Dec 2026 — Phase 0 committed as `2085276` on `main`. Phase 1 executed: `_design_refs/` holds the brand kit PDF and 12 page PNGs; `DESIGN_SPEC.md` v1.0 written; authority ingestion and brand compliance gate passed. Step 1.4 awaiting owner approval of the 12-page list and keyword map. No install, build or deploy.
 - 15 Dec 2026 — Owner supplied the sitemap diagram (Landing with hero, social proof, problem statement, solution, selected works, process, testimonials, FAQ, final CTA; About with team detail; Works with featured projects and extra shots; Services with service detail; Contact with form, social links and FAQ) and approved it. Integrated into `DESIGN_SPEC.md` §2, §4 and §5 without changing confirmed route names: About `/meet-advegen/`, Team detail `/meet-advegen/<member>/`, Service detail `/services/<service>/`, Brandvegen retained. Phase 1 complete.
+- 15 Dec 2026 — Phase 2 started. Committed `aa6d815` for sitemap. Installed Astro 5 + React + Tailwind v4; strict TS; `src/styles/global.css` tokens and fonts; `scripts/check-brand.mjs`; `astro.config.mjs`; `vercel.json`. Steps 2.1 and 2.3 done. Step 2.2 partial, waiting on radius scale and hairline token.
