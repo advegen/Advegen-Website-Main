@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { work } from '../../content/work';
+---
+
+<BaseLayout title={work.meta.title} description={work.meta.description} canonical={work.meta.canonical}>
+  <PageHero label={work.hero.label} heading={work.hero.heading} lede={work.hero.lede} />
+
+  <section class="work-section work-white" aria-labelledby="work-featured">
+    <div class="container">
+      <div class="work-grid grid-shell">
+        <div class="work-head">
+          <p class="work-label">{work.featured.label}</p>
+          <h2 class="work-heading" id="work-featured">{work.featured.heading}</h2>
+        </div>
+        <div class="work-body">
+          <div class="work-panel">
+            <p class="work-text">{work.featured.body}</p>
+            <a class="work-link" href={work.featured.link.href}>
+              {work.featured.link.label}<span aria-hidden="true"> →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-section work-soft" aria-labelledby="work-extra">
+    <div class="container">
+      <div class="work-grid grid-shell">
+        <div class="work-head">
+          <p class="work-label">{work.extra.label}</p>
+          <h2 class="work-heading" id="work-extra">{work.extra.heading}</h2>
+        </div>
+        <div class="work-body">
+          <p class="work-text">{work.extra.body}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .work-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .work-white {
+    background-color: var(--color-white);
+  }
+
+  .work-soft {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .work-grid {
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .work-head,
+  .work-body {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .work-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .work-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .work-body {
+    max-width: 64ch;
+  }
+
+  .work-panel {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .work-text {
+    margin: 0 0 16px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .work-link:hover {
+    color: var(--color-velvet-violet);
+  }
+
+  @media (min-width: 900px) {
+    .work-head {
+      grid-column: span 5;
+    }
+
+    .work-body {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>
