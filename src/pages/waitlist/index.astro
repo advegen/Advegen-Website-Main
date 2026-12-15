@@ -92,14 +92,17 @@ const { form } = waitlist;
           </div>
           <div class="waitlist-field">
             <label class="waitlist-consent" for="waitlist-consent">
-              <input
-                class="waitlist-checkbox"
-                id="waitlist-consent"
-                name="consent"
-                type="checkbox"
-                value="yes"
-                required
-              />
+              <span class="waitlist-check">
+                <input
+                  class="waitlist-checkbox"
+                  id="waitlist-consent"
+                  name="consent"
+                  type="checkbox"
+                  value="yes"
+                  required
+                />
+                <span class="waitlist-checkbox-box" aria-hidden="true"></span>
+              </span>
               <span>
                 {form.fields.consent} Read the <a href={form.privacy.href}>{form.privacy.label}</a> and
                 <a href={form.terms.href}>{form.terms.label}</a>.
@@ -195,17 +198,59 @@ const { form } = waitlist;
     cursor: pointer;
   }
 
-  .waitlist-consent a {
-    color: var(--color-royal-purple);
-    text-underline-offset: 3px;
+  .waitlist-check {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -12px;
   }
 
   .waitlist-checkbox {
-    flex: none;
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .waitlist-checkbox-box {
+    display: grid;
+    place-items: center;
     width: 20px;
     height: 20px;
-    margin-top: 2px;
-    accent-color: var(--color-royal-purple);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-white);
+    pointer-events: none;
+  }
+
+  .waitlist-checkbox:checked + .waitlist-checkbox-box {
+    border-color: var(--color-royal-purple);
+    background-color: var(--color-royal-purple);
+  }
+
+  .waitlist-checkbox:checked + .waitlist-checkbox-box::after {
+    content: '';
+    width: 5px;
+    height: 10px;
+    border: solid var(--color-white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+
+  .waitlist-checkbox:focus-visible + .waitlist-checkbox-box {
+    outline: 2px solid var(--color-royal-purple);
+    outline-offset: 2px;
+  }
+
+  .waitlist-consent a {
+    color: var(--color-royal-purple);
+    text-underline-offset: 3px;
   }
 
   .waitlist-submit {

@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 5
-ACTIVE_STEP: 5.3
-STEPS_IN_SESSION: 2
+ACTIVE_STEP: 5.4
+STEPS_IN_SESSION: 0
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -99,8 +99,16 @@ Each step records its exact verification command and result under the step befor
 - [x] **5.2 Strict Type & Build Check:** Run `npm run check && npm run build` and resolve all TypeScript, Astro, or CSS warnings.
   - Verify: `npm run check && npm run build` exits 0 with zero warnings.
   - Result: Ran exact command `npm run check && npm run build`. `astro check` reported 0 errors, 0 warnings, 0 hints across 56 files. `astro build` completed with zero TypeScript, Astro or CSS warnings, built 19 static pages, emitted client assets and bundled the Vercel server function. Command exited 0 with no fixes required.
-- [ ] **5.3 Accessibility & Contrast Check:** Verify WCAG 2.2 AA contrast against the Final Brand Kit v2.0 contrast matrix, semantic landmarks, heading order, image `alt` tags, skip link, keyboard focus rings and 44x44 CSS px touch targets.
+- [x] **5.3 Accessibility & Contrast Check:** Verify WCAG 2.2 AA contrast against the Final Brand Kit v2.0 contrast matrix, semantic landmarks, heading order, image `alt` tags, skip link, keyboard focus rings and 44x44 CSS px touch targets.
   - Verify: audit checklist recorded in `STATE.md`; automated a11y check passes.
+  - Result: Automated Playwright audit across all 19 built routes passed with zero contrast, landmark, heading, `alt`, skip-link or keyboard focus defects.
+    - Contrast: computed foreground against alpha-composited ancestor backgrounds at 4.5:1 normal and 3:1 large text. Found and fixed Ochre `#9A6B00` labels on tinted surfaces (Lilac Paper 4.44:1, Soft Lilac 4.14:1) by switching those labels to Royal Purple in `ServicesOverview.astro`, `brandvegen/index.astro`, `contact/index.astro`, `meet-advegen/index.astro`, `MemberProfile.astro`, `services/index.astro`, `ServiceDetail.astro` and `work/index.astro`; Ochre remains on White at 5.5:1. Re-audit returned 0 failures. Brand Kit matrix pairs retained: Charcoal on Saffron 10.0:1, Saffron on Deep Plum 10.1:1, Royal Purple on Saffron 7.8:1, Ochre on White 5.5:1; Saffron used as fill only, never text on white.
+    - Landmarks and headings: every route has 1 header, 1 `main#main`, 1 footer and 2 navs (header and footer); exactly one H1 per route with zero skipped heading levels.
+    - Images: zero `<img>` elements missing an `alt` attribute.
+    - Skip link: `a.skip-link` with `href="#main"` targets `main#main` (`tabindex="-1"`); first Tab focuses it visibly at `top: 16px` on every route, and Enter activates `#main`.
+    - Keyboard focus: tab pass across each route (30+ stops) confirmed every focused control has a 2px solid outline; outline contrast measured 9.93:1 to 14.25:1 (Royal Purple on light surfaces, Saffron on Deep Plum for hero, CTA panels and footer).
+    - Touch targets: after adding `min-width: 44px` to footer links and 44x44 hit areas with visible checked/focus states to the contact and waitlist checkboxes, all controls meet 44x44 CSS px. The only remaining sub-44px targets are inline text links inside consent sentences ("Privacy policy", "Terms of service"), documented under the WCAG 2.2 AA 2.5.8 inline-text exception. Contact and waitlist pages keep `scrollWidth === clientWidth` at 320, 360, 390, 414, 768 and 1440.
+    - Commands: Playwright audit returned zero violations; `npm run check` 0 errors, 0 warnings, 0 hints (56 files); `npm run build` built 19 pages plus the Vercel server function; `npm run check:brand` passed.
 - [ ] **5.4 Brand, Personality & Copy Audit:** Run brand guard and Copy System self-audit with Brand Personality v2.0 voice over content files, components and docs; check banned words, em dashes, exclamation marks, emojis, meta lengths, one H1/action, descriptive links, fact tags and zero mockup stats/services/CTAs.
   - Verify: brand guard, personality and copy audit pass with zero violations.
 - [ ] **5.5 SEO, Redirects, Schema & Metadata Audit:** Verify every legacy route has a 301 or documented replacement, redirect map tests, canonical, title, description, OG title/description, sitemap, robots and JSON-LD.
