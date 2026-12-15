@@ -39,6 +39,7 @@
 - Legacy Quarantine Folder: `_legacy/` (moved Step 0.2; ignored by git and Vercel). Step 5.1 confirmed zero references in `src/`, scripts and build config; removal remains pending explicit approval.
 - Active Rebuild Root: `./` — keeps `.qoder/`, `AGENTS.md`, lock docs, `BRAND_AUTHORITY_v2.md`, `SEO_PLAN_v1.md`, `STATE.md`, `CONTEXT.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, legal drafts, `assets/`, `.git/`; `.vercel/` linked at Step 8.2 and ignored by git
 - Repo restore source: `/data/backups/advegen-website-2026-12-02.bundle` cloned 15 Dec 2026; HEAD `main` at `d5f0fd2`
+- Git remote: `origin` points to the local backup bundle `/data/backups/advegen-website-2026-12-02.bundle`; it is not pushable (`git push --dry-run origin main` exits 1). Local commits and release tag `v2.0.0-advegen` exist on `main`; pushing needs an approved repository URL.
 
 ## 2. VERIFIED DIRECTORY TREE (NEW STRUCTURE)
 - `_legacy/src/`, `_legacy/docs/`, `_legacy/scripts/`, `_legacy/eleventy.config.js`, `_legacy/.htmlvalidate.json`, `_legacy/package.json`, `_legacy/package-lock.json`, `_legacy/tsconfig.json`, `_legacy/README.md` (quarantined legacy v1, Step 0.2)
@@ -71,7 +72,7 @@
 - Project Linked (`.vercel/project.json`): `yes` — `advegen/advegen-rebuild` (ignored by git; do not read internals)
 - Adapter: `@astrojs/vercel`
 - Last Preview URL: `https://advegen-rebuild-84dh0amci-advegen.vercel.app` (15 Dec 2026 redesign enrichment; deployment protection enabled; smoke-tested via `vercel curl`; all routes, 404, 410 and 301 checks passed)
-- Production URL: `https://advegen-rebuild.vercel.app` (Vercel auto-assigned the first `vercel deploy` to production; fixed preview not yet promoted; no production release approval, no tag, `advegen.com` unchanged)
+- Production URL: `https://advegen-rebuild.vercel.app` (Step 8.3 release 15 Dec 2026; alias of deployment `https://advegen-rebuild-a62p3xc7v-advegen.vercel.app`; all routes verified HTTP 200 via plain `curl`; tag `v2.0.0-advegen`; `advegen.com` DNS unchanged pending Step 8.4 approval)
 - Environment: no `FORM_PROVIDER_URL` or `FORM_PROVIDER_TOKEN` set; `/api/contact` and `/api/waitlist` return HTTP 503 fallback
 
 ## 7. DATA ROUTE DECISION (`4.1`)
