@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 5
-ACTIVE_STEP: 5.1
-STEPS_IN_SESSION: 0
+ACTIVE_STEP: 5.2
+STEPS_IN_SESSION: 1
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -93,8 +93,9 @@ Each step records its exact verification command and result under the step befor
   - Result: Added Zod 3.25.76. `src/pages/api/contact.ts` and `src/pages/api/waitlist.ts` (`prerender = false`) share `src/lib/forms.ts`; server-side Zod schemas validate required fields, email, optional website URL, lengths and explicit consent. Spam protection covers same-origin check, off-screen `companyFax` honeypot, 1.2 second minimum `startedAt` timing and a 32KB payload cap. Delivery posts JSON to `FORM_PROVIDER_URL` with optional `FORM_PROVIDER_TOKEN` bearer auth and an 8 second timeout; missing provider returns 503 and provider failure returns 502, both with direct-contact fallback. `ContactForm.astro` and `/waitlist/` include hidden honeypot/timestamp fields, a `role=status` message region, fallback links and progressive `src/scripts/enhance-form.ts` fetch states; without JavaScript, a successful native POST redirects to `/thanks/` and failures return a noindex HTML error page with back and direct-contact links. Verification: `npm run check` 0 errors, 0 warnings, 0 hints (56 files); `npm run build` built 19 pages plus the Vercel server function; `npm run check:brand` passed. Curl: invalid contact and waitlist returned 400 with field errors; bad origin 403; honeypot and fast timestamp 400; valid JSON 200 with provider payload; native contact POST 303 to `/thanks/`; provider 500 returned 502 JSON and 502 HTML fallback. Playwright confirmed contact and waitlist success states, provider-failure error with fallback links, and client validation with `aria-invalid`; contact and waitlist pages have zero horizontal overflow at 320 and 1440.
 
 ## PHASE 5: AUDIT & LEGACY PURGE
-- [ ] **5.1 Legacy Isolation & Dead-Code Sweep:** Verify zero references to `_legacy/`, remove `_legacy/` once new routes pass verification (only with current-turn approval), and scan `src/` for `TODO`, `FIXME`, lorem ipsum or placeholder text.
+- [x] **5.1 Legacy Isolation & Dead-Code Sweep:** Verify zero references to `_legacy/`, remove `_legacy/` once new routes pass verification (only with current-turn approval), and scan `src/` for `TODO`, `FIXME`, lorem ipsum or placeholder text.
   - Verify: grep/scan returns zero references or placeholders; removal approved if performed.
+  - Result: Scanned `src/`, `scripts/`, `astro.config.mjs`, `vercel.json` and `package.json` for `_legacy`: zero references. Only intentional ignore/exclude entries in `.gitignore`, `.vercelignore` and `tsconfig.json`, plus governance docs and the ledger, mention `_legacy/`. Scanned `src/` for `TODO`, `FIXME`, `lorem ipsum`, `[NEED`, `[CONFIRM`, `[APPROVAL`, `TBD` and `XXX`: zero matches. The only `placeholder` matches are the legitimate `placeholder="https://"` input attribute and `::placeholder` CSS rule in `ContactForm.astro`; there is no placeholder copy. `_legacy/` remains present and ignored because removal requires explicit current-turn approval; it was not removed. Verification: targeted grep commands returned zero code/config references and zero placeholder markers; `test -d _legacy` confirmed the quarantine folder is present; `npm run check` 0 errors, 0 warnings, 0 hints (56 files).
 - [ ] **5.2 Strict Type & Build Check:** Run `npm run check && npm run build` and resolve all TypeScript, Astro, or CSS warnings.
   - Verify: `npm run check && npm run build` exits 0 with zero warnings.
 - [ ] **5.3 Accessibility & Contrast Check:** Verify WCAG 2.2 AA contrast against the Final Brand Kit v2.0 contrast matrix, semantic landmarks, heading order, image `alt` tags, skip link, keyboard focus rings and 44x44 CSS px touch targets.

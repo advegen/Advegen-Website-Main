@@ -36,7 +36,7 @@
 ## 1. LEGACY ARCHIVE & WORKSPACE STATUS
 - Legacy Git Branch: `legacy-v1` at `d5f0fd2` (verified Step 0.1)
 - Pre-rebuild snapshot: `/data/backups/advegen-pre-rebuild-2026-12-15.tar.gz` (sha256 `9bb437e8f5e13971966cf5ec90680917daf17a69a54b1efe2526d6126f26ed7b`, 233 entries); originals `advegen-website-2026-12-02.bundle`, `-source.zip`, `-build.zip` remain in `/data/backups/`
-- Legacy Quarantine Folder: `_legacy/` (moved Step 0.2; ignored by git and Vercel)
+- Legacy Quarantine Folder: `_legacy/` (moved Step 0.2; ignored by git and Vercel). Step 5.1 confirmed zero references in `src/`, scripts and build config; removal remains pending explicit approval.
 - Active Rebuild Root: `./` — keeps `.qoder/`, `AGENTS.md`, lock docs, `BRAND_AUTHORITY_v2.md`, `SEO_PLAN_v1.md`, `STATE.md`, `CONTEXT.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, legal drafts, `assets/`, `.git/`; `.vercel/` not present
 - Repo restore source: `/data/backups/advegen-website-2026-12-02.bundle` cloned 15 Dec 2026; HEAD `main` at `d5f0fd2`
 
