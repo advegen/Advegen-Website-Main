@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 5
-ACTIVE_STEP: 5.2
-STEPS_IN_SESSION: 1
+ACTIVE_STEP: 5.3
+STEPS_IN_SESSION: 2
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -96,8 +96,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **5.1 Legacy Isolation & Dead-Code Sweep:** Verify zero references to `_legacy/`, remove `_legacy/` once new routes pass verification (only with current-turn approval), and scan `src/` for `TODO`, `FIXME`, lorem ipsum or placeholder text.
   - Verify: grep/scan returns zero references or placeholders; removal approved if performed.
   - Result: Scanned `src/`, `scripts/`, `astro.config.mjs`, `vercel.json` and `package.json` for `_legacy`: zero references. Only intentional ignore/exclude entries in `.gitignore`, `.vercelignore` and `tsconfig.json`, plus governance docs and the ledger, mention `_legacy/`. Scanned `src/` for `TODO`, `FIXME`, `lorem ipsum`, `[NEED`, `[CONFIRM`, `[APPROVAL`, `TBD` and `XXX`: zero matches. The only `placeholder` matches are the legitimate `placeholder="https://"` input attribute and `::placeholder` CSS rule in `ContactForm.astro`; there is no placeholder copy. `_legacy/` remains present and ignored because removal requires explicit current-turn approval; it was not removed. Verification: targeted grep commands returned zero code/config references and zero placeholder markers; `test -d _legacy` confirmed the quarantine folder is present; `npm run check` 0 errors, 0 warnings, 0 hints (56 files).
-- [ ] **5.2 Strict Type & Build Check:** Run `npm run check && npm run build` and resolve all TypeScript, Astro, or CSS warnings.
+- [x] **5.2 Strict Type & Build Check:** Run `npm run check && npm run build` and resolve all TypeScript, Astro, or CSS warnings.
   - Verify: `npm run check && npm run build` exits 0 with zero warnings.
+  - Result: Ran exact command `npm run check && npm run build`. `astro check` reported 0 errors, 0 warnings, 0 hints across 56 files. `astro build` completed with zero TypeScript, Astro or CSS warnings, built 19 static pages, emitted client assets and bundled the Vercel server function. Command exited 0 with no fixes required.
 - [ ] **5.3 Accessibility & Contrast Check:** Verify WCAG 2.2 AA contrast against the Final Brand Kit v2.0 contrast matrix, semantic landmarks, heading order, image `alt` tags, skip link, keyboard focus rings and 44x44 CSS px touch targets.
   - Verify: audit checklist recorded in `STATE.md`; automated a11y check passes.
 - [ ] **5.4 Brand, Personality & Copy Audit:** Run brand guard and Copy System self-audit with Brand Personality v2.0 voice over content files, components and docs; check banned words, em dashes, exclamation marks, emojis, meta lengths, one H1/action, descriptive links, fact tags and zero mockup stats/services/CTAs.
