@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 7
-ACTIVE_STEP: 8.1
-STEPS_IN_SESSION: 13
+ACTIVE_STEP: 8.2
+STEPS_IN_SESSION: 14
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -204,8 +204,9 @@ Each step records its exact verification command and result under the step befor
   - Result: Added `HANDOFF.md` locking release `v2.0.0-advegen`, lock v4.3, `DESIGN_SPEC.md` route and section compliance, Final Brand Kit v2.0 palette, typography, logo, radius and surface compliance, Brand Personality v2.0 and copy compliance, fact base and content model references, Vercel environment sync commands and gates, post-launch SEO and monitoring rules, rollback rule and documentation map. Verified: file exists; references `ADVEGEN_REBUILD_LOCK_v4.3.md`, lock v4.3, `SEO_PLAN_v1.md` and release `v2.0.0-advegen`; final code-to-doc parity audit across `README.md`, `ARCHITECTURE.md`, `CONTEXT.md` and `HANDOFF.md` returned zero issues; copy scan found zero em dashes, exclamation marks or emojis.
 
 ## PHASE 8: REPO BUILD & VERCEL DEPLOYMENT
-- [ ] **8.1 Clean Production Compile:** Run `rm -rf dist .astro && npm run check && npm run build` and verify clean static/serverless output.
+- [x] **8.1 Clean Production Compile:** Run `rm -rf dist .astro && npm run check && npm run build` and verify clean static/serverless output.
   - Verify: command exits 0; zero warnings; no `_legacy/` or `_design_refs/` in output.
+  - Result: Ran exact command `rm -rf dist .astro && npm run check && npm run build`; exited 0. `astro check` reported 0 errors, 0 warnings and 0 hints across 60 files. `astro build` completed with output `static` and the `@astrojs/vercel` adapter, generating 19 HTML routes plus static `/sitemap.xml` and `/robots.txt`, copying static files and bundling the Vercel server function. Output verification found zero `_legacy/` or `_design_refs/` entries in `dist/` and `.vercel/output/`; `git status` remained clean.
 - [ ] **8.2 Vercel Env Sync & Preview Smoke Test:** Check `vercel env ls`, run `vercel deploy`, and verify HTTP `200` on all new routes.
   - Verify: every route returns HTTP 200 on the preview URL; preview URL recorded in `CONTEXT.md`.
 - [ ] **8.3 Vercel Production Release & Git Tag:** With explicit current-turn approval, run `vercel --prod`, verify live production HTTP `200` on every route, record URL in `CONTEXT.md`, and create tag `v2.0.0-advegen`.
