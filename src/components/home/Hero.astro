@@ -1,0 +1,204 @@
+---
+import { home } from '../../content/home';
+
+const { hero } = home;
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid grid-shell">
+      <div class="hero-copy">
+        <p class="hero-label">{hero.label}</p>
+        <h1 class="hero-heading">
+          {hero.heading} <span class="hero-heading-accent">{hero.headingAccent}</span>
+        </h1>
+        <p class="hero-lede">{hero.lede}</p>
+        <div class="hero-actions">
+          <a class="hero-cta" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+          <a class="hero-secondary" href={hero.secondaryLink.href}>
+            {hero.secondaryLink.label}
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label={hero.panel.label}>
+        <p class="hero-panel-label">{hero.panel.label}</p>
+        <p class="hero-panel-caption">{hero.panel.caption}</p>
+        <ol class="hero-panel-list">
+          {
+            hero.panel.items.map((item, index) => (
+              <li class="hero-panel-item">
+                <span class="hero-panel-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background-color: var(--color-bg-inverse);
+    color: var(--color-white);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .hero-grid {
+    row-gap: 40px;
+    align-items: center;
+  }
+
+  .hero-copy,
+  .hero-panel {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .hero-label {
+    margin: 0 0 16px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hero-heading {
+    margin: 0 0 20px;
+    font-size: var(--text-display);
+    line-height: 1.02;
+    color: var(--color-white);
+  }
+
+  .hero-heading-accent {
+    color: var(--color-saffron);
+  }
+
+  .hero-lede {
+    margin: 0 0 28px;
+    max-width: 54ch;
+    color: var(--color-soft-lilac);
+    font-size: var(--text-body);
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-saffron);
+    color: var(--color-charcoal);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .hero-cta:hover {
+    background-color: var(--color-saffron-hover);
+  }
+
+  .hero-cta:active {
+    background-color: var(--color-saffron-pressed);
+  }
+
+  .hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-white);
+    font-size: 1rem;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .hero-secondary:hover {
+    color: var(--color-saffron);
+  }
+
+  .hero :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 3px;
+  }
+
+  .hero-panel {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-royal-purple);
+  }
+
+  .hero-panel-label {
+    margin: 0 0 8px;
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hero-panel-caption {
+    margin: 0 0 20px;
+    color: var(--color-soft-lilac);
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  .hero-panel-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+
+  .hero-panel-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-velvet-violet);
+    color: var(--color-white);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .hero-panel-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .hero-panel-index {
+    color: var(--color-saffron);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 900px) {
+    .hero-copy {
+      grid-column: span 7;
+    }
+
+    .hero-panel {
+      grid-column: span 5;
+    }
+  }
+</style>

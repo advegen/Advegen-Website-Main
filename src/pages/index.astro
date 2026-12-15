@@ -1,11 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../content/site';
+import Hero from '../components/home/Hero.astro';
+import Problem from '../components/home/Problem.astro';
+import ServicesOverview from '../components/home/ServicesOverview.astro';
+import { home } from '../content/home';
 ---
 
-<BaseLayout title="Advegen | Branding built on strategy" description={site.description}>
-  <section class="container">
-    <h1>Branding built on strategy.</h1>
-    <p>Base layout shell. Sections are built in Phase 3.</p>
-  </section>
+<BaseLayout
+  title={home.meta.title}
+  description={home.meta.description}
+  canonical={home.meta.canonical}
+>
+  <Hero />
+  <Problem />
+  <ServicesOverview />
 </BaseLayout>

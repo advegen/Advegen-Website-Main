@@ -1,0 +1,86 @@
+---
+import { home } from '../../content/home';
+
+const { problem } = home;
+---
+
+<section class="problem">
+  <div class="container">
+    <div class="problem-grid grid-shell">
+      <div class="problem-head">
+        <p class="problem-label">{problem.label}</p>
+        <h2 class="problem-heading">{problem.heading}</h2>
+      </div>
+      <div class="problem-body">
+        {
+          problem.paragraphs.map((paragraph) => (
+            <p class="problem-text">{paragraph}</p>
+          ))
+        }
+        <p class="problem-accent">{problem.accent}</p>
+        <p class="problem-text">{problem.closing}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem {
+    background-color: var(--color-white);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .problem-grid {
+    row-gap: 24px;
+  }
+
+  .problem-head,
+  .problem-body {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .problem-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .problem-heading {
+    margin: 0;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .problem-body {
+    max-width: 64ch;
+  }
+
+  .problem-text {
+    margin: 0 0 16px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .problem-accent {
+    margin: 8px 0 16px;
+    color: var(--color-royal-purple);
+    font-family: var(--font-cursive);
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 900px) {
+    .problem-head {
+      grid-column: span 5;
+    }
+
+    .problem-body {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

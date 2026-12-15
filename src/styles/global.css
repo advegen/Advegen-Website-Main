@@ -133,6 +133,9 @@
   --color-border: #E4E2E7;
   --color-error: #B83A3A;
   --color-success: #1E6B6B;
+  /* Derived CTA luminance steps from Brand Authority v2.0 section 4. */
+  --color-saffron-hover: #DDA629;
+  --color-saffron-pressed: #C49325;
 }
 
 html {

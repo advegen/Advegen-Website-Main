@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 3
-ACTIVE_STEP: 3.3
-STEPS_IN_SESSION: 12
+ACTIVE_STEP: 3.4
+STEPS_IN_SESSION: 13
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -64,8 +64,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **3.2 Navigation & Footer:** Build global header/nav and footer matching `DESIGN_SPEC.md` and its corresponding single `_design_refs/` render; include no-JS fallback and approved logo lockup.
   - Verify: `npm run build` passes; keyboard tab order and focus visible verified; logo contrast lockup approved.
   - Result: `src/components/SiteHeader.astro` (supplied dark-surface logo raster on Royal Purple tile, primary nav) and `src/components/SiteFooter.astro` (Deep Plum, Saffron labels, nav, phone, WhatsApp, LinkedIn, Privacy, Terms) mounted in `BaseLayout.astro`; logo copied to `public/assets/logos/advegen-primary.jpg`. Nav is always-visible wrapping list, so no JavaScript is needed. Playwright at 320 and 1440: no horizontal overflow, logos load, tab order is skip link, brand home, five primary links, footer brand, five footer links, phone, social and legal; `:focus-visible` 2px royal purple ring on light, saffron on Deep Plum; 44px minimum targets. `npm run check` 0 errors, `npm run build` 1 page, `npm run check:brand` passed.
-- [ ] **3.3 Primary Landing (`/`) — Above-the-Fold & Core Sections:** Build `/` hero and primary sections from `DESIGN_SPEC.md` + one section PNG slice; one H1, one primary action; Saffron CTA with Charcoal text where shown.
+- [x] **3.3 Primary Landing (`/`) — Above-the-Fold & Core Sections:** Build `/` hero and primary sections from `DESIGN_SPEC.md` + one section PNG slice; one H1, one primary action; Saffron CTA with Charcoal text where shown.
   - Verify: `npm run check` passes; section matches slice; copy self-audit passes.
+  - Result: `src/content/home.ts` typed copy; `src/components/home/Hero.astro` (Deep Plum, Saffron kicker, Boldonse H1, Charcoal-on-Saffron CTA, five-filter panel), `Problem.astro` (Pillar Doctrine public short form with one Playwrite accent), `ServicesOverview.astro` (Branding, SEO, Content cards plus on-demand line); `src/pages/index.astro` uses meta title 55 chars, description 147 chars. CTA colours add derived hover `#DDA629` and pressed `#C49325` per authority §4; Boldonse preloaded. Copy self-audit: approved facts only, zero banned words, em dashes, exclamation marks or mockup copy; one H1. `npm run check` 0 errors, `npm run build` 1 page, `npm run check:brand` passed; Playwright at 320, 390, 768, 1440 shows no horizontal overflow and loaded assets.
 - [ ] **3.4 Primary Landing (`/`) — Lower Sections & Proof/CTA:** Complete remaining `/` sections from `DESIGN_SPEC.md` + one section PNG slice; no invented proof, mockup stats or claims.
   - Verify: `npm run check` passes; brand guard passes; copy self-audit passes.
 - [ ] **3.5 Secondary Routes & Dynamic Templates:** Build remaining routes/templates specified in `DESIGN_SPEC.md` (one route per sub-commit if multiple routes exist), including legal, contact, thanks, 404 and Brandvegen pages.
