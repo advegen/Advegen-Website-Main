@@ -1,0 +1,107 @@
+# CONTEXT.md — Advegen Clean-Slate Repo Map v4.3
+*Status: GROUNDED — Phase 0 complete 15 Dec 2026*
+
+## 0. LOCK & VERSION STATE
+- LOCK_VERSION: `v4.3`
+- REBRAND_LEVEL: `RB-2` (Confirm in Step 0.0; default because Final Brand Kit v2.0 is supplied)
+- BRAND_KIT_VERSION: `Final Brand Kit 2026 v2.0`
+- BRAND_PERSONALITY: `v2.0`
+- COPY_VERSION: `v2.0`
+- SEO_PLAN_VERSION: `v1`
+- DESIGN_SPEC_VERSION: `v1` after Step 1.2
+- SITE_RELEASE: `v2.0.0-advegen`
+
+## 0.1 OPEN BRAND ITEMS (`[NEED]` / `[CONFIRM]`)
+- `[CONFIRMED 15 Dec 2026: typography final, Boldonse display + Playwrite US Trad cursive + Plus Jakarta Sans body, OFL 1.1; TYPOGRAPHY_SPEC.md]`
+- `[NEED: radius scale]` — rounded containers are approved in principle; exact scale pending
+- `[NEED: hairline token]` — 1px neutral divider pending
+- `[NEED: vector logo artwork]`
+- `[CONFIRMED 15 Dec 2026: font licence evidence, OFL files in assets/fonts/source/]`
+- `[NEED: logo colour source of truth: raster logos sample #411F5B and #FF9900 vs kit tokens #3D1A54 and #F5B82E]`
+- `[CONFIRMED 15 Dec 2026: "Understand before creating." NOT approved, retired. Philosophy: break the business down to its pillars, then rebuild its image before any wild bold claim; analyse the brand into focus instead of leading with USP/MVP/tagline; five filters: strategy, memorability, longevity, future-oriented, market-based]`
+- `[CONFIRMED 15 Dec 2026: category is "creative marketing agency doing branding"; "strategy-first branding company" retired]`
+- `[CONFIRM: use of supplied monochrome logo PNG variants]`
+
+## 0.2 SEO PLAN CONDITIONS
+- `[CONFIRM: Google Business Profile eligibility]`
+- `[CONFIRM: local SEO focus and service areas]`
+- `[APPROVAL: Google Analytics setup, consent and privacy review]`
+- `[APPROVAL: Google Search Console, Bing Webmaster Tools and conversion tracking]`
+- `[APPROVAL: Stage 01 sitemap, page list and keyword map]`
+
+## 1. LEGACY ARCHIVE & WORKSPACE STATUS
+- Legacy Git Branch: `legacy-v1` at `d5f0fd2` (verified Step 0.1)
+- Pre-rebuild snapshot: `/data/backups/advegen-pre-rebuild-2026-12-15.tar.gz` (sha256 `9bb437e8f5e13971966cf5ec90680917daf17a69a54b1efe2526d6126f26ed7b`, 233 entries); originals `advegen-website-2026-12-02.bundle`, `-source.zip`, `-build.zip` remain in `/data/backups/`
+- Legacy Quarantine Folder: `_legacy/` (moved Step 0.2; ignored by git and Vercel)
+- Active Rebuild Root: `./` — keeps `.qoder/`, `AGENTS.md`, lock docs, `BRAND_AUTHORITY_v2.md`, `SEO_PLAN_v1.md`, `STATE.md`, `CONTEXT.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, legal drafts, `assets/`, `.git/`; `.vercel/` not present
+- Repo restore source: `/data/backups/advegen-website-2026-12-02.bundle` cloned 15 Dec 2026; HEAD `main` at `d5f0fd2`
+
+## 2. VERIFIED DIRECTORY TREE (NEW STRUCTURE)
+- `_legacy/src/`, `_legacy/docs/`, `_legacy/scripts/`, `_legacy/eleventy.config.js`, `_legacy/.htmlvalidate.json`, `_legacy/package.json`, `_legacy/package-lock.json`, `_legacy/tsconfig.json`, `_legacy/README.md` (quarantined legacy v1, Step 0.2)
+- `assets/fonts/` (WOFF2 subsets + `source/`), `assets/logos/` (five raster files), `assets/ASSET_MANIFEST.md`
+- Root authority: `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `CONTEXT.md`, `STATE.md`, `GOVERNANCE_POLICIES.md`, `PACKAGE_PLAN.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`
+- New app tree: `(Pending Phase 2–3)`
+
+## 3. INSTALLED PACKAGES
+- No package manifest at root since Step 0.2 (legacy manifest moved to `_legacy/package.json`)
+- Legacy v1 devDependencies recorded for reference: `@11ty/eleventy ^3.1.8`, `esbuild ^0.24.0`, `lightningcss ^1.28.0`, `typescript ^5.7.2`, `html-validate ^9.2.0` (Node engine >=20)
+- New stack dependencies: `(Pending Step 2.1)`
+
+## 4. ACTIVE ROUTES & LAYOUTS
+- `(Pending Phase 3)`
+
+## 5. ENVIRONMENT VARIABLE KEYS (NEVER STORE VALUES)
+- `(Conditional — add only if Step 4.1 approves Supabase or another provider)`
+- `PUBLIC_SUPABASE_URL` — only if Supabase approved
+- `PUBLIC_SUPABASE_ANON_KEY` — only if Supabase approved
+
+## 6. VERCEL DEPLOYMENT STATE
+- CLI Authenticated: `no` — Vercel CLI not installed in sandbox, `vercel whoami` could not run (Step 0.1)
+- Project Linked (`.vercel/project.json`): `absent` (not in backup bundle; link at Step 8.2)
+- Adapter: `@astrojs/vercel`
+- Last Preview URL: `none`
+- Production URL: `none`
+
+## 7. DATA ROUTE DECISION (`4.1`)
+- Status: `PENDING`
+- Evidence: `(Record N/A with evidence, or approval and provider)`
+
+## 8. APPROVALS LOG
+- 15 Dec 2026 — Owner approved amendment of Brand Personality v2.0 category noun to "creative marketing agency doing branding"; tagline "Branding built on strategy." unchanged. Applied to `BRAND_AUTHORITY_v2.md`, `.qoder/rules/advegen-copy.md`, `ADVEGEN_REBUILD_LOCK_v4.3.md`, this file. No site build or deploy authorised.
+- 15 Dec 2026 — Owner rejected "Understand before creating." as the philosophy and confirmed the replacement: break the business down to its pillars, then rebuild its image before any wild bold claim; deliberately analyse the brand into focus instead of leading with a USP, MVP or tagline; five filters: strategy, memorability, longevity, future-oriented, market-based. Applied to the same four files.
+- 15 Dec 2026 — Philosophy refined and written up as "The Pillar Doctrine" in `BRAND_AUTHORITY_v2.md` §6.1 to §6.2: rooted in Aristotle, Heraclitus, Wittgenstein, Popper and Berlin, and in Ogilvy, Ries and Trout, Neumeier, Sharp/Ehrenberg-Bass, Binet and Field, Porter and Martin, and Drucker. Five filters defined as pass/fail tests. Public short form drafted. Wording open to owner edits.
+- 15 Dec 2026 — Owner set hosting to Vercel: Hobby ($0) now, Pro when commercial launch begins. No deploy authorised.
+- 15 Dec 2026 — Owner confirmed path-based routes, no subdomains: `/brandvegen/`, `/meet-advegen/`, `/meet-advegen/<member>/`.
+- 15 Dec 2026 — Owner confirmed 12 public pages (Proof of Concept merged into `/work/`), other pages unlisted. Old live routes need 301s.
+- 15 Dec 2026 — Owner confirmed free landing page is waitlist-only, no published numbers; terms sit in Terms of Service.
+- 15 Dec 2026 — Owner confirmed Brandvegen is an education programme built by Abdul Hadi with the Advegen team; three stages: 1 study then apply branding hands-on (mentor-led), 2 launch own studio or become a personal brand, 3 become a brand marketer and join Advegen. Enrolment status, dates and price NOT confirmed — do not publish.
+- 15 Dec 2026 — Owner confirmed `/work/` proof-of-concept brands exist: Yuka Coffee, Crumble, Emplowise, Alfaaz, D I S C R E E T, Cortex AI. Publication permission PENDING per brand; publish none until cleared.
+- 15 Dec 2026 — Owner retired the four-pillar, 16-service breakdown. Services are Branding, SEO, Content; on demand are UI/UX, graphics, video editing; Content Creation is on-demand and not covered. Discovery calls identify pain points and deliverables, then quote a scope priced to the client's budget. No packages or pricing on site. Applied to brand fact lines in the authority files.
+
+## 9. SEO PROGRAMME STATE
+- Stage 01 Research & planning: `PENDING`
+- Stage 02 Website creation: `PENDING`
+- Stage 03 Content: `PENDING`
+- Stage 04 Launch & tracking: `PENDING`
+- Stage 05 Google Business Profile: `PENDING`
+- Stage 06 Local SEO: `PENDING`
+- Stage 07 Blogs, on-page and off-page SEO: `PENDING`
+- Stage 08 GEO: `PENDING`
+- Stage 09 Monitor & improve: `PENDING`
+- Analytics / tracking approval: `PENDING`
+- Keyword map and sitemap approval: `PENDING`
+
+## 10. WEBSITE DIRECTION DECISIONS (15 DEC 2026)
+- Hosting: Vercel Hobby ($0) now, Pro at commercial launch (launch gate). No subdomains: path-based routes `/brandvegen/`, `/meet-advegen/`, `/meet-advegen/<member>/`.
+- 12 public pages; Proof of Concept merged into `/work/`; Terms, Privacy, waitlist and member pages unlisted.
+- Services: Branding, SEO, Content. On demand: UI/UX, graphics, video editing. Content Creation on-demand and not covered. Quotes follow discovery call, pain points, deliverables, budget-fit quote.
+- Free landing page: waitlist only, no numbers, terms in Terms of Service section 17.
+- Brandvegen: three stages, built by Abdul Hadi with the Advegen team; enrolment, dates and price not confirmed.
+- Proof brands pending permission: Yuka Coffee, Crumble, Emplowise, Alfaaz, D I S C R E E T, Cortex AI.
+- Legal/policy drafts created: `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`, `PACKAGE_PLAN.md`, `GOVERNANCE_POLICIES.md`. All draft status; placeholders `[NEED]` must be cleared; legal review required before publish.
+- 15 Dec 2026 — Philosophy roots revised at owner request (`BRAND_AUTHORITY_v2.md` §6.1): Aristotle and Berlin removed as having no operating value; roots now name Marcus Aurelius, Dostoevsky, Camus, Michelangelo, Simone de Beauvoir (feminine identity), bell hooks and Byung-Chul Han (modern philosophy), with Wittgenstein, Popper and Heraclitus kept as guardrails. Old pillars studied in a pillar audit and kept where they still hold value; four service pillars and 16-service breakdown retired.
+- 15 Dec 2026 — Philosophy roots revised again at owner request (`BRAND_AUTHORITY_v2.md` §6.1, §6.3): Socrates replaces Aristotle; Bulleh Shah replaces Isaiah Berlin as the Sufi root; Hannah Arendt replaces Simone de Beauvoir as the feminine identity; old three pillars renamed: "Break marketing down to its foundation", "Build a narrative that influences perception", "Redefine brands".
+- 15 Dec 2026 — Brand assets ingested from owner's Google Drive (Fonts, Logos/Main Logos, Logos/Supporting Logos). Fonts: Boldonse (display, 400 only) and Plus Jakarta Sans (variable 200-800), both OFL 1.1; subsets converted to WOFF2 in `assets/fonts/`, licences in `assets/fonts/source/`. Typography spec v1.0 written to `TYPOGRAPHY_SPEC.md`; League Spartan and Manrope retired. Logo files: five raster images, no SVG, opaque backgrounds; sampled colours #411F5B / #FF9900 differ from kit tokens #3D1A54 / #F5B82E (owner decision open). Asset manifest at `assets/ASSET_MANIFEST.md`.
+- 15 Dec 2026 — Playwrite US Trad added as the cursive accent face (variable 100-400, SIL OFL 1.1); subsets saved to `assets/fonts/`, licence in `assets/fonts/source/OFL-PlaywriteUSTrad.txt`. Boldonse confirmed for display and bold headings. Body font: Plus Jakarta Sans marked interim; owner asked for a better suggestion. Recommended Geist, alternatives Inter and Instrument Sans; owner pick resolved the next entry.
+- 15 Dec 2026 — Owner finalised Boldonse and Plus Jakarta Sans as the fonts. Plus Jakarta Sans stays body, UI and labels; the Geist, Inter and Instrument Sans options were not adopted. Typography spec bumped to v1.1 and §9 closed; updated BRAND_AUTHORITY_v2, DESIGN_SPEC, LOCK v4.3, UI rule, ASSET_MANIFEST and GOVERNANCE_POLICIES to match.
+- 15 Dec 2026 — Phase 0 executed with owner instruction to start the build. Repo restored from backup bundle, pre-rebuild snapshot archived, `legacy-v1` branch created, legacy v1 source and build files quarantined in `_legacy/`, `.gitignore`/`.vercelignore` updated. No site build, install, commit or deploy yet.

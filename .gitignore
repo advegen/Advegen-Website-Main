@@ -5,3 +5,5 @@ _site/
 .env
 .env.*
 !.env.example
+_legacy/
+_design_refs/

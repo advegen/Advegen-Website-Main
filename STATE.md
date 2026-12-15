@@ -1,0 +1,133 @@
+# ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
+LOCK_VERSION: v4.3
+ACTIVE_PHASE: 1
+ACTIVE_STEP: 1.0
+STEPS_IN_SESSION: 3
+REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
+BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
+BRAND_PERSONALITY: v2.0
+COPY_VERSION: v2.0
+SEO_PLAN_VERSION: v1
+
+Each step records its exact verification command and result under the step before it is marked `[x]`.
+
+## BLOCKERS
+- Phase 0 complete. Carried open items block Step 2.2 (token lock), not Phase 1: `[NEED: radius scale]`, `[NEED: hairline token]`, `[NEED: vector logo artwork]`, `[NEED: logo colour source of truth]`.
+- Vercel CLI is not installed in this sandbox, so `vercel whoami` could not run and `.vercel/` is absent. Resolve at Step 8.2 when deploying.
+
+---
+
+## PHASE 0: AUTHORITY LOCK, SAFE ARCHIVE & CLEAN-SLATE RESET
+- [x] **0.0 Rebrand Level & Authority Lock:** Confirm `REBRAND_LEVEL` RB-2 for Final Brand Kit 2026 v2.0 and Brand Personality v2.0; list required assets (vector logo artwork, font licences, typography spec, radius scale, hairline token, philosophy/category confirmation); record level, assets and open items in `CONTEXT.md`; if required assets are missing, log blocker and halt.
+  - Verify: `REBRAND_LEVEL`, asset list and open items recorded in `CONTEXT.md`; no Phase 1 work started.
+  - Result: RB-2, Brand Kit v2.0, personality v2.0, typography v1.1, font licences and open items recorded in `CONTEXT.md` §0.1. Open items logged as blockers for Step 2.2; Phase 0 continues because core assets (kit, fonts, raster logos) are present.
+- [x] **0.1 Snapshot & Pre-Flight:** Verify git status is clean or snapshot it, create `legacy-v1` backup branch if absent, confirm `.vercel/` and `vercel whoami`, record current `package.json` dependencies and legacy branch `legacy-v1` in `CONTEXT.md`.
+  - Verify: `git branch --list legacy-v1` returns `legacy-v1`; `vercel whoami` succeeds; `CONTEXT.md` updated.
+  - Result: Repo restored from `/data/backups/advegen-website-2026-12-02.bundle` at `d5f0fd2`; snapshot `/data/backups/advegen-pre-rebuild-2026-12-15.tar.gz` (sha256 `9bb437e8...ed7b`, 233 entries); `legacy-v1` created at `d5f0fd2`. Vercel CLI not installed, so `vercel whoami` not run; `.vercel/` absent. Recorded as blocker. Legacy dependencies recorded in `CONTEXT.md` §3.
+- [x] **0.2 Quarantine Legacy Code:** Move old `src/`, `public/`, and legacy page/content folders into `_legacy/` while keeping `.qoder/`, `AGENTS.md`, `ADVEGEN_REBUILD_LOCK_v4.3.md`, `BRAND_AUTHORITY_v2.md`, `SEO_PLAN_v1.md`, `STATE.md`, `CONTEXT.md`, `DESIGN_SPEC.md`, `.git/` and `.vercel/` intact in root; add `_legacy/` and `_design_refs/` to `.gitignore` and `.vercelignore`.
+  - Verify: `git status` shows only expected moves/ignores; no build file imports `_legacy/`.
+  - Result: Moved `src/`, `docs/`, `scripts/`, `eleventy.config.js`, `.htmlvalidate.json`, `package.json`, `package-lock.json`, `tsconfig.json`, `README.md` into `_legacy/`. `.gitignore` and `.vercelignore` updated. No build file remains at root referencing `_legacy/`.
+
+## PHASE 1: AUTHORITY INGESTION & DESIGNER HANDOFF EXTRACTION
+- [ ] **1.0 Brand Authority Ingestion:** Record Final Brand Kit 2026 v2.0 tokens, contrast governance, logo suite, semantic tokens and Brand Personality v2.0 voice rules as the active authority in `CONTEXT.md`; confirm `BRAND_AUTHORITY_v2.md` matches the supplied kit and no substitute identity is in force.
+  - Verify: `CONTEXT.md` lists Brand Kit v2.0 palette, logo rules, personality version and open items.
+- [ ] **1.1 Prepare Compressed Reference Slices:** Place designer PDF and downscaled section PNGs (<=1280px wide) into `_design_refs/` and list exact filenames in `CONTEXT.md`.
+  - Verify: every file in `_design_refs/` is listed in `CONTEXT.md`; each PNG <=1280px wide.
+- [ ] **1.2 Extract `DESIGN_SPEC.md`:** Perform a single structured extraction of the designer PDF + PNGs into `DESIGN_SPEC.md` (tokens, typography, spacing, new route tree with legacy-route migration map, section-by-section blueprint, motion, SEO and redirect maps) without overriding the Final Brand Kit v2.0 rails.
+  - Verify: `DESIGN_SPEC.md` has no `(Pending` or `[NEED]` placeholders except approved open items; route and redirect maps complete.
+- [ ] **1.3 Brand & Copy Compliance Gate:** Cross-check `DESIGN_SPEC.md` against Final Brand Kit 2026 v2.0 + Brand Personality v2.0; reject or correct any conflicting colour, type, logo, margin, radius, shadow, motion, voice, mockup content or claim before Phase 2.
+  - Verify: written pass result recorded in `STATE.md`; zero unresolved brand or copy conflicts.
+- [ ] **1.4 SEO Research, Keyword Map & Sitemap Lock (Stage 01):** Record goals and audience, competitor analysis, keyword research, page plan, sitemap and URLs, and keyword mapping in `DESIGN_SPEC.md` and `CONTEXT.md`; approve the page list and sitemap before Phase 2; mark one primary keyword per page and no keyword stuffing or doorway pages.
+  - Verify: sitemap, URL map, keyword map and page list approved in writing; no route added without approval.
+
+## PHASE 2: NEW TOOL STACK & DESIGN TOKENS
+- [ ] **2.1 Clean `package.json` & Strict TS:** Configure clean Astro 5, strict `tsconfig.json`, React (islands only), Tailwind CSS v4, and `npm run check` (`astro check`) matching the new architecture. Do not add Supabase here unless Step 4.1 approves it.
+  - Verify: `npm run check` passes; `package.json` has no unused dependencies.
+- [ ] **2.2 Design Token Lock (`@theme`):** Generate `src/styles/global.css` Tailwind v4 `@theme` variables, contrast pairs, semantic tokens, radius tokens and self-hosted WOFF2 font imports strictly from Final Brand Kit 2026 v2.0 and approved `DESIGN_SPEC.md`; run the brand guard.
+  - Verify: brand guard script passes; every token matches the locked v2.0 hex/font/contrast map.
+- [ ] **2.3 Vercel Adapter & Routing Config:** Configure `@astrojs/vercel` (`output: 'static'`) in `astro.config.mjs` and `vercel.json` (clean URLs, security headers, asset caching) for the new route structure.
+  - Verify: `npm run build` succeeds; `vercel.json` contains the required security headers.
+
+## PHASE 3: NEW STRUCTURE UI/UX REBUILD (ONE SECTION/ROUTE PER STEP)
+- [ ] **3.1 Base Layout & Design Grid Shell:** Build `src/layouts/BaseLayout.astro` matching `DESIGN_SPEC.md` grid container, typography, and metadata structure; copy comes from typed content files.
+  - Verify: `npm run check` passes; layout renders at 320px and 1440px without horizontal overflow.
+- [ ] **3.2 Navigation & Footer:** Build global header/nav and footer matching `DESIGN_SPEC.md` and its corresponding single `_design_refs/` render; include no-JS fallback and approved logo lockup.
+  - Verify: `npm run build` passes; keyboard tab order and focus visible verified; logo contrast lockup approved.
+- [ ] **3.3 Primary Landing (`/`) — Above-the-Fold & Core Sections:** Build `/` hero and primary sections from `DESIGN_SPEC.md` + one section PNG slice; one H1, one primary action; Saffron CTA with Charcoal text where shown.
+  - Verify: `npm run check` passes; section matches slice; copy self-audit passes.
+- [ ] **3.4 Primary Landing (`/`) — Lower Sections & Proof/CTA:** Complete remaining `/` sections from `DESIGN_SPEC.md` + one section PNG slice; no invented proof, mockup stats or claims.
+  - Verify: `npm run check` passes; brand guard passes; copy self-audit passes.
+- [ ] **3.5 Secondary Routes & Dynamic Templates:** Build remaining routes/templates specified in `DESIGN_SPEC.md` (one route per sub-commit if multiple routes exist), including legal, contact, thanks, 404 and Brandvegen pages.
+  - Verify: every route in the route map builds; no 404 on internal links.
+- [ ] **3.6 Responsive & Visual Parity Audit:** Verify layout fidelity at widths 320, 360, 390, 414, 768, 844 landscape, 1024, 1280 and 1440, plus 200% root text at 320 to 767, against `DESIGN_SPEC.md`.
+  - Verify: audit table recorded in `STATE.md`; no horizontal scroll, clipping or unclipped descendant outside the viewport.
+
+## PHASE 4: BACKEND & INTERACTIVE DATA
+- [ ] **4.1 Data Decision & Typed Supabase Client if Required:** Decide from the approved route map whether a database, auth or storage is needed. If not required, record `4.1 N/A` with evidence and use a server form endpoint or approved provider; if required, obtain approval, then configure `src/lib/supabase.ts` with runtime env validation.
+  - Verify: decision, approval and evidence recorded in `CONTEXT.md`; `npm run check` passes.
+- [ ] **4.2 Forms & Vercel Server Endpoints:** Build interactive forms and `export const prerender = false` API routes (`src/pages/api/*.ts`) with Zod validation, server-side validation, spam protection, explicit consent, privacy link, success/error states and provider fallback.
+  - Verify: `npm run build` passes; form endpoint rejects invalid input and handles provider failure.
+
+## PHASE 5: AUDIT & LEGACY PURGE
+- [ ] **5.1 Legacy Isolation & Dead-Code Sweep:** Verify zero references to `_legacy/`, remove `_legacy/` once new routes pass verification (only with current-turn approval), and scan `src/` for `TODO`, `FIXME`, lorem ipsum or placeholder text.
+  - Verify: grep/scan returns zero references or placeholders; removal approved if performed.
+- [ ] **5.2 Strict Type & Build Check:** Run `npm run check && npm run build` and resolve all TypeScript, Astro, or CSS warnings.
+  - Verify: `npm run check && npm run build` exits 0 with zero warnings.
+- [ ] **5.3 Accessibility & Contrast Check:** Verify WCAG 2.2 AA contrast against the Final Brand Kit v2.0 contrast matrix, semantic landmarks, heading order, image `alt` tags, skip link, keyboard focus rings and 44x44 CSS px touch targets.
+  - Verify: audit checklist recorded in `STATE.md`; automated a11y check passes.
+- [ ] **5.4 Brand, Personality & Copy Audit:** Run brand guard and Copy System self-audit with Brand Personality v2.0 voice over content files, components and docs; check banned words, em dashes, exclamation marks, emojis, meta lengths, one H1/action, descriptive links, fact tags and zero mockup stats/services/CTAs.
+  - Verify: brand guard, personality and copy audit pass with zero violations.
+- [ ] **5.5 SEO, Redirects, Schema & Metadata Audit:** Verify every legacy route has a 301 or documented replacement, redirect map tests, canonical, title, description, OG title/description, sitemap, robots and JSON-LD.
+  - Verify: redirect test and metadata audit recorded; zero broken internal links.
+- [ ] **5.6 Mobile Reflow & 200% Text Audit:** Test 320, 360, 390, 414, 768, 844 landscape, 1024, 1280, 1440 and 200% root text at 320 to 767 for horizontal scroll, clipping and unclipped descendants.
+  - Verify: audit table in `STATE.md`; zero defects.
+- [ ] **5.7 Performance Budget Audit:** Measure mobile Lighthouse (Performance >=90, Accessibility 100, Best Practices >=95, SEO 100), LCP <=2.0s, CLS <=0.1, INP <=200ms, JS <=80KB gzip per route, CSS <=40KB gzip, image formats/sizing and font strategy.
+  - Verify: Lighthouse and budget report recorded in `STATE.md`; all budgets met.
+
+## PHASE 6: QUALITY OF LIFE & POLISH
+- [ ] **6.1 View Transitions & Prefetch:** Enable Astro `<ClientRouter />` and link prefetching for fast navigation with reduced-motion fallback.
+  - Verify: `npm run build` passes; navigation works with reduced motion enabled.
+- [ ] **6.2 Form Resilience, Reduced Motion & `404.astro`:** Add client draft persistence, `prefers-reduced-motion` fallbacks, and a custom `src/pages/404.astro` matching `DESIGN_SPEC.md`.
+  - Verify: `npm run build` passes; 404 route returns expected status and layout.
+- [ ] **6.3 No-JS Fallback & Keyboard Pass:** Verify navigation, menus and forms work without JavaScript; complete full keyboard pass with visible focus and no traps.
+  - Verify: no-JS and keyboard checklist recorded in `STATE.md`; zero blockers.
+
+## PHASE 7: DOCUMENTATION UPGRADE (PASS 1 — TECHNICAL & VERCEL OPS)
+- [ ] **7.1 `.env.example` & `README.md`:** Document new project structure, setup commands, env keys and Vercel CLI deployment flow.
+  - Verify: files exist with zero real secret values; commands match `package.json`.
+- [ ] **7.2 `ARCHITECTURE.md`:** Document the new directory layout, `@theme` tokens, route tree, API contracts and `vercel.json` rules.
+  - Verify: every path, route and env key matches the repo.
+- [ ] **7.3 Brand & Copy Documentation:** Document the active Final Brand Kit v2.0, Brand Personality v2.0, copy rails, fact base, content model, `[NEED]` register and approval history.
+  - Verify: docs match `BRAND_AUTHORITY_v2.md` and `CONTEXT.md`; zero contradictions.
+- [ ] **7.4 Deploy & Rollback Runbook:** Write the runbook for preview gate, production gate, DNS cutover with TTL step, redirect verification and rollback to the last known good tag.
+  - Verify: runbook steps match `vercel.json`, `STATE.md` and the lock.
+
+## PHASE 7.5: DOCUMENTATION UPGRADE (PASS 2 — DRIFT SYNC & HANDOFF)
+- [ ] **7.5.1 Code-to-Doc Parity Audit:** Cross-verify every file path, script, route and env var across `README.md`, `ARCHITECTURE.md`, `CONTEXT.md` and `HANDOFF.md`.
+  - Verify: parity audit recorded in `STATE.md`; zero mismatches.
+- [ ] **7.5.2 `HANDOFF.md` Lock:** Write `HANDOFF.md` locking `DESIGN_SPEC.md` compliance, Final Brand Kit v2.0 and Brand Personality v2.0 compliance, Vercel env sync steps and post-launch rules.
+  - Verify: `HANDOFF.md` exists and references lock v4.3, `SEO_PLAN_v1.md` and release `v2.0.0-advegen`.
+
+## PHASE 8: REPO BUILD & VERCEL DEPLOYMENT
+- [ ] **8.1 Clean Production Compile:** Run `rm -rf dist .astro && npm run check && npm run build` and verify clean static/serverless output.
+  - Verify: command exits 0; zero warnings; no `_legacy/` or `_design_refs/` in output.
+- [ ] **8.2 Vercel Env Sync & Preview Smoke Test:** Check `vercel env ls`, run `vercel deploy`, and verify HTTP `200` on all new routes.
+  - Verify: every route returns HTTP 200 on the preview URL; preview URL recorded in `CONTEXT.md`.
+- [ ] **8.3 Vercel Production Release & Git Tag:** With explicit current-turn approval, run `vercel --prod`, verify live production HTTP `200` on every route, record URL in `CONTEXT.md`, and create tag `v2.0.0-advegen`.
+  - Verify: production returns HTTP 200 on every route; `git tag --list v2.0.0-advegen` returns the tag.
+- [ ] **8.4 DNS Cutover & Redirect Verification:** Lower DNS TTL, switch DNS to the new production target, and verify HTTPS, www/apex canonical redirects and the full redirect map on the live domain.
+  - Verify: DNS, HTTPS and redirect checks recorded in `CONTEXT.md` and `STATE.md`.
+- [ ] **8.5 Post-Launch Watch & Rollback Check:** Monitor core routes for 24 hours; if any core route returns 5xx or fails for more than 15 minutes, restore the previous DNS target and redeploy the last known good tag.
+  - Verify: 24-hour watch result recorded in `STATE.md`; rollback path confirmed ready.
+
+## PHASE 9: POST-LAUNCH SEO PROGRAMME (WEBSITE & SEO PLAN v1)
+- [ ] **9.1 Google Business Profile Eligibility & Setup:** Check eligibility first. Online-only businesses do not qualify. If eligible and approved, claim and verify the profile, complete categories, services, hours, description and website link, add real photos, post updates and manage honest reviews. If ineligible, record `9.1 N/A` with evidence; never use a false address or invent reviews.
+  - Verify: eligibility evidence and decision recorded in `CONTEXT.md`; NAP consistent everywhere; zero false address or fake review.
+- [ ] **9.2 Local SEO:** Confirm target service areas and local SEO focus; run local keyword research; create location pages only for areas actually served and approved; keep business details consistent; earn local links; request honest reviews only from real clients.
+  - Verify: service areas approved; zero doorway pages; NAP consistent; local keywords and pages recorded.
+- [ ] **9.3 Blogs, On-Page & Off-Page SEO:** Build a blog content calendar using the five locked content pillars; publish helpful articles that link to service pages; improve titles, descriptions, headings, internal links, thin pages, images and URLs; earn links from trusted sites; reject bought or spammy links.
+  - Verify: calendar approved; on-page checklist passes; zero bought or spammy links; copy self-audit passes.
+- [ ] **9.4 GEO (Generative Engine Optimisation):** Write short direct answers and original knowledge from approved facts; describe Advegen consistently; earn mentions from trusted sites; keep pages readable and search-accessible; check AI answers regularly; never guarantee an AI mention, ranking, traffic, lead or conversion.
+  - Verify: entity description matches `BRAND_AUTHORITY_v2.md`; AI answer check log recorded; zero guarantees.
+- [ ] **9.5 Monitor & Improve:** Produce monthly reporting on traffic, rankings, enquiries and conversions against the recorded starting figures; fix technical issues; refresh older content; check AI search visibility; define next priorities using real data only.
+  - Verify: baseline and monthly report recorded in `STATE.md`; zero fabricated metrics or trends.

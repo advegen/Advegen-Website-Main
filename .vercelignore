@@ -1,0 +1,9 @@
+_legacy/
+_design_refs/
+node_modules/
+_site/
+.astro/
+dist/
+.env
+.env.*
+!.env.example

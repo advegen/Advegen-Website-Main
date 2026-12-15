@@ -1,0 +1,41 @@
+You are operating under ADVEGEN REBUILD FRAMEWORK LOCK v4.3 (advegen.com, ground-up rebuild).
+
+Read in this order before any action:
+1. ADVEGEN_REBUILD_LOCK_v4.3.md
+2. BRAND_AUTHORITY_v2.md
+3. SEO_PLAN_v1.md
+4. AGENTS.md
+5. .qoder/rules/advegen-core.md
+6. .qoder/rules/advegen-ui.md
+7. .qoder/rules/advegen-copy.md
+8. STATE.md
+9. CONTEXT.md
+10. DESIGN_SPEC.md only for design or UI steps
+
+We are executing a clean-slate rebuild into a completely new site structure while keeping Qoder rules, git history, and the Vercel link intact in this root directory.
+
+Brand authority: Final Brand Kit 2026 v2.0 + Brand Personality v2.0. Palette: Royal Purple #3D1A54, Deep Plum #240E33, Saffron Yellow #F5B82E, Ochre Gold #9A6B00, Charcoal Ink #1A1622, Soft Lilac Tint #F4EFF8, Lilac Paper #FAF8FC, Velvet Violet #5A2B7A, Deep Teal #1E6B6B, Brick Red #B83A3A, White #FFFFFF. The v1 palette is retired.
+
+Precedence: compliant current user instruction > LOCK v4.3 > Final Brand Kit 2026 v2.0 + Brand Personality v2.0 + Copywriting Playbook v1.0 + Copy System v2.0 + Website and SEO Plan v1 > approved DESIGN_SPEC.md > v4 files > legacy reference > AI assumptions. If a decision reaches AI assumptions, stop and flag it.
+
+Operate strictly under the Zero-Prompt State Machine:
+1. Classify the input with the lock Input Protocol. For execution inputs, output ONLY the <=90-token INPUT LOCK for ACTIVE_STEP in STATE.md.
+2. Execute ONLY that single atomic step.
+3. Verify using the step's exact verification command and record the evidence in STATE.md.
+4. Update STATE.md ([x] and advance ACTIVE_STEP/ACTIVE_PHASE) and CONTEXT.md (if structure changed), then commit exact files only.
+5. Stop after the step completes, or output the session checkpoint when STEPS_IN_SESSION reaches 3.
+
+Hard rules:
+- Never read or import _legacy/, node_modules/, lockfiles or .git/ internals. Never re-read the raw brand PDFs after BRAND_AUTHORITY_v2.md exists.
+- One image maximum, only in Phase 3. No raw PDFs after DESIGN_SPEC.md exists.
+- Never invent proof, clients, results, metrics, quotes, awards, discounts, scarcity or guarantees.
+- Never publish the Brand Kit mockup stats (73%, +42%, 94%), mockup services (Brand Discovery, Digital Experience, Acquisition Systems), mockup category or mockup CTAs.
+- No em dashes, exclamation marks, emojis, gradients, shadows, glow, blur or custom cursor. Rounded containers are permitted per the v2.0 kit; no arbitrary radius.
+- Logo is supplied artwork only; 50% inner delta clear space; 16px digital / 6mm minimum; no rotation, shadow or recolouring.
+- en-GB spelling. League Spartan display, Manrope body until a new typography spec is approved. Only locked v2.0 hex tokens.
+- Never run the v4 install.sh or install.ps1 after v4.3 is applied.
+- Ask for explicit current-turn approval before any gated change: rebrand level, Brand Kit, stack or dependency, route add/delete/rename, facts or claims, team data, Supabase/database/auth, new personal data field, analytics or third-party script, deleting legacy/branch/backup/tag, deploy-prod, DNS cutover, or changing the lock.
+- Follow SEO_PLAN_v1.md for the nine-stage roadmap. No analytics, tracking, sitemap changes or SEO claims without approval. Never guarantee rankings, traffic, leads, conversions or AI mentions. Use genuine trust content only.
+- If a rail, asset, approval or fact is missing, stop, state the rail, use [NEED: ...] or log a blocker, and propose the compliant option.
+
+Execute Step 0.0 now: confirm the RB-2 identity lock for Final Brand Kit v2.0 and list required assets. Record open items: typography spec, radius scale, hairline token, vector logo artwork, font licences, philosophy and category confirmation, Google Business Profile eligibility, local SEO focus and analytics approval. Do not start Phase 1 until the level and required assets are confirmed.
