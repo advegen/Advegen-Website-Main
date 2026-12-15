@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegalDocument from '../../components/LegalDocument.astro';
+import { privacy } from '../../content/legal';
+---
+
+<BaseLayout
+  title={privacy.meta.title}
+  description={privacy.meta.description}
+  canonical={privacy.meta.canonical}
+  noindex
+>
+  <LegalDocument doc={privacy} />
+</BaseLayout>
