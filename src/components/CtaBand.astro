@@ -11,7 +11,8 @@ const { label, heading, body, action } = Astro.props;
 
 <section class="cta-band">
   <div class="container">
-    <div class="cta-panel">
+    <div class="cta-panel" data-reveal>
+      <span class="cta-ring" aria-hidden="true"></span>
       <p class="cta-label">{label}</p>
       <h2 class="cta-heading">{heading}</h2>
       <p class="cta-body">{body}</p>
@@ -27,12 +28,26 @@ const { label, heading, body, action } = Astro.props;
   }
 
   .cta-panel {
+    position: relative;
+    overflow: hidden;
     padding: clamp(32px, 6vw, 64px);
     border-radius: var(--radius-xl);
     background-color: var(--color-bg-inverse);
   }
 
+  .cta-ring {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -90px;
+    bottom: -140px;
+    border: 1px solid var(--color-royal-purple);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
   .cta-label {
+    position: relative;
     margin: 0 0 12px;
     color: var(--color-saffron);
     font-size: var(--text-label);
@@ -43,12 +58,14 @@ const { label, heading, body, action } = Astro.props;
   }
 
   .cta-heading {
+    position: relative;
     margin: 0 0 16px;
     color: var(--color-white);
     font-size: var(--text-h2);
   }
 
   .cta-body {
+    position: relative;
     margin: 0 0 28px;
     max-width: 56ch;
     color: var(--color-soft-lilac);
@@ -56,6 +73,7 @@ const { label, heading, body, action } = Astro.props;
   }
 
   .cta-button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -69,14 +87,19 @@ const { label, heading, body, action } = Astro.props;
     font-weight: 700;
     line-height: 1.4;
     text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
   }
 
   .cta-button:hover {
     background-color: var(--color-saffron-hover);
+    transform: translateY(-2px);
   }
 
   .cta-button:active {
     background-color: var(--color-saffron-pressed);
+    transform: translateY(0);
   }
 
   .cta-panel :focus-visible {

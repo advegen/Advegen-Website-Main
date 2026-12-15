@@ -27,6 +27,7 @@ const schemaJson = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#240E33" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -64,5 +65,8 @@ const schemaJson = JSON.stringify({
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

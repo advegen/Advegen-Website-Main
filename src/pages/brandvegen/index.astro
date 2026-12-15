@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import FaqSection from '../../components/FaqSection.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { brandvegen } from '../../content/brandvegen';
 ---
@@ -17,16 +18,49 @@ import { brandvegen } from '../../content/brandvegen';
     status={brandvegen.hero.status}
   />
 
+  <section class="brand-intro" aria-labelledby="brandvegen-intro">
+    <div class="container">
+      <div class="brand-intro-grid grid-shell">
+        <div class="brand-intro-head" data-reveal>
+          <p class="brand-label">{brandvegen.intro.label}</p>
+          <h2 class="brand-heading" id="brandvegen-intro">{brandvegen.intro.heading}</h2>
+          {
+            brandvegen.intro.paragraphs.map((paragraph) => (
+              <p class="brand-text">{paragraph}</p>
+            ))
+          }
+        </div>
+        <div class="brand-facts" data-reveal style="--reveal-delay: 100ms">
+          <p class="brand-facts-label">{brandvegen.facts.label}</p>
+          <dl class="brand-facts-list">
+            {
+              brandvegen.facts.items.map((item) => (
+                <div class="brand-facts-row">
+                  <dt class="brand-facts-term">{item.label}</dt>
+                  <dd class="brand-facts-value">{item.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="stages" aria-labelledby="brandvegen-stages">
     <div class="container">
-      <div class="stages-head">
+      <div class="stages-head" data-reveal>
         <p class="stages-label">{brandvegen.stages.label}</p>
         <h2 class="stages-heading" id="brandvegen-stages">{brandvegen.stages.heading}</h2>
       </div>
       <ol class="stages-list grid-shell">
         {
-          brandvegen.stages.items.map((item) => (
-            <li class="stages-card">
+          brandvegen.stages.items.map((item, index) => (
+            <li
+              class="stages-card"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
               <p class="stages-index">{item.index}</p>
               <h3 class="stages-name">{item.name}</h3>
               <p class="stages-text">{item.text}</p>
@@ -37,6 +71,13 @@ import { brandvegen } from '../../content/brandvegen';
     </div>
   </section>
 
+  <FaqSection
+    id="brandvegen-faq"
+    label={brandvegen.faq.label}
+    heading={brandvegen.faq.heading}
+    items={brandvegen.faq.items}
+  />
+
   <CtaBand
     label={brandvegen.cta.label}
     heading={brandvegen.cta.heading}
@@ -46,6 +87,96 @@ import { brandvegen } from '../../content/brandvegen';
 </BaseLayout>
 
 <style>
+  .brand-intro {
+    background-color: var(--color-white);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .brand-intro-grid {
+    row-gap: 28px;
+    align-items: center;
+  }
+
+  .brand-intro-head,
+  .brand-facts {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .brand-label {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .brand-heading {
+    margin: 0 0 16px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h2);
+  }
+
+  .brand-text {
+    margin: 0 0 16px;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
+  .brand-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .brand-facts {
+    padding: clamp(24px, 4vw, 32px);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .brand-facts-label {
+    margin: 0 0 16px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .brand-facts-list {
+    margin: 0;
+  }
+
+  .brand-facts-row {
+    padding-block: 14px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .brand-facts-row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .brand-facts-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .brand-facts-term {
+    margin: 0 0 4px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-small);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .brand-facts-value {
+    margin: 0;
+    color: var(--color-charcoal);
+    line-height: 1.55;
+  }
+
   .stages {
     background-color: var(--color-bg-primary);
     padding-block: clamp(4rem, 8vw, 7rem);
@@ -85,14 +216,22 @@ import { brandvegen } from '../../content/brandvegen';
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background-color: var(--color-white);
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .stages-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-royal-purple);
   }
 
   .stages-index {
     margin: 0 0 12px;
     color: var(--color-ochre);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.4;
   }
 
   .stages-name {
@@ -109,6 +248,14 @@ import { brandvegen } from '../../content/brandvegen';
   }
 
   @media (min-width: 900px) {
+    .brand-intro-head {
+      grid-column: span 7;
+    }
+
+    .brand-facts {
+      grid-column: 9 / span 4;
+    }
+
     .stages-list {
       column-gap: 24px;
     }

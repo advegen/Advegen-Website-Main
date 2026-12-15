@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { work } from '../../content/work';
 ---
 
@@ -10,11 +12,11 @@ import { work } from '../../content/work';
   <section class="work-section work-white" aria-labelledby="work-featured">
     <div class="container">
       <div class="work-grid grid-shell">
-        <div class="work-head">
+        <div class="work-head" data-reveal>
           <p class="work-label">{work.featured.label}</p>
           <h2 class="work-heading" id="work-featured">{work.featured.heading}</h2>
         </div>
-        <div class="work-body">
+        <div class="work-body" data-reveal style="--reveal-delay: 100ms">
           <div class="work-panel">
             <p class="work-text">{work.featured.body}</p>
             <a class="work-link" href={work.featured.link.href}>
@@ -26,19 +28,51 @@ import { work } from '../../content/work';
     </div>
   </section>
 
+  <section class="work-section work-paper" aria-labelledby="work-principles">
+    <div class="container">
+      <div class="work-grid grid-shell">
+        <div class="work-head" data-reveal>
+          <p class="work-label">{work.principles.label}</p>
+          <h2 class="work-heading" id="work-principles">{work.principles.heading}</h2>
+        </div>
+        <div class="work-body" data-reveal style="--reveal-delay: 100ms">
+          {
+            work.principles.paragraphs.map((paragraph) => (
+              <p class="work-text">{paragraph}</p>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    id="work-faq"
+    label={work.faq.label}
+    heading={work.faq.heading}
+    items={work.faq.items}
+  />
+
   <section class="work-section work-soft" aria-labelledby="work-extra">
     <div class="container">
       <div class="work-grid grid-shell">
-        <div class="work-head">
+        <div class="work-head" data-reveal>
           <p class="work-label">{work.extra.label}</p>
           <h2 class="work-heading" id="work-extra">{work.extra.heading}</h2>
         </div>
-        <div class="work-body">
+        <div class="work-body" data-reveal style="--reveal-delay: 100ms">
           <p class="work-text">{work.extra.body}</p>
         </div>
       </div>
     </div>
   </section>
+
+  <CtaBand
+    label={work.cta.label}
+    heading={work.cta.heading}
+    body={work.cta.body}
+    action={work.cta.action}
+  />
 </BaseLayout>
 
 <style>
@@ -48,6 +82,10 @@ import { work } from '../../content/work';
 
   .work-white {
     background-color: var(--color-white);
+  }
+
+  .work-paper {
+    background-color: var(--color-bg-primary);
   }
 
   .work-soft {
@@ -75,6 +113,7 @@ import { work } from '../../content/work';
     text-transform: uppercase;
   }
 
+  .work-paper .work-label,
   .work-soft .work-label {
     color: var(--color-royal-purple);
   }
@@ -100,6 +139,10 @@ import { work } from '../../content/work';
     margin: 0 0 16px;
     color: var(--color-charcoal);
     line-height: 1.65;
+  }
+
+  .work-text:last-child {
+    margin-bottom: 0;
   }
 
   .work-link {

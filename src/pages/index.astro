@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
+import BurningQuestion from '../components/home/BurningQuestion.astro';
 import Problem from '../components/home/Problem.astro';
+import Marquee from '../components/home/Marquee.astro';
 import ServicesOverview from '../components/home/ServicesOverview.astro';
 import SelectedWork from '../components/home/SelectedWork.astro';
-import Process from '../components/home/Process.astro';
+import TeamStrip from '../components/home/TeamStrip.astro';
+import ProcessSection from '../components/ProcessSection.astro';
 import Faq from '../components/home/Faq.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import { home } from '../content/home';
@@ -16,10 +19,18 @@ import { home } from '../content/home';
   canonical={home.meta.canonical}
 >
   <Hero />
+  <BurningQuestion />
   <Problem />
+  <Marquee items={home.marquee.items} />
   <ServicesOverview />
   <SelectedWork />
-  <Process />
+  <TeamStrip />
+  <ProcessSection
+    label={home.process.label}
+    heading={home.process.heading}
+    intro={home.process.intro}
+    items={home.process.items}
+  />
   <Faq />
   <FinalCta />
 </BaseLayout>

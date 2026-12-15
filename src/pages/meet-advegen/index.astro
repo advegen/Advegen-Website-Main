@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { about } from '../../content/about';
 import { team } from '../../content/site';
 import { teamProfiles } from '../../content/teamProfiles';
+import { processSteps } from '../../content/process';
 import { teamProfilePageSchema } from '../../lib/schema';
 
 const profiles = team
@@ -23,11 +26,11 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
   <section class="about-section about-white" aria-labelledby="about-story">
     <div class="container">
       <div class="about-grid grid-shell">
-        <div class="about-head">
+        <div class="about-head" data-reveal>
           <p class="about-label">{about.story.label}</p>
           <h2 class="about-heading" id="about-story">{about.story.heading}</h2>
         </div>
-        <div class="about-body">
+        <div class="about-body" data-reveal style="--reveal-delay: 100ms">
           {
             about.story.paragraphs.map((paragraph) => (
               <p class="about-text">{paragraph}</p>
@@ -38,17 +41,56 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
     </div>
   </section>
 
+  <section class="about-section about-soft" aria-labelledby="about-doctrine">
+    <div class="container">
+      <div class="about-grid grid-shell">
+        <div class="about-head" data-reveal>
+          <p class="about-label">{about.doctrine.label}</p>
+          <h2 class="about-heading" id="about-doctrine">{about.doctrine.heading}</h2>
+        </div>
+        <div class="about-body" data-reveal style="--reveal-delay: 100ms">
+          {
+            about.doctrine.paragraphs.map((paragraph) => (
+              <p class="about-text">{paragraph}</p>
+            ))
+          }
+          <p class="doctrine-filter-label">{about.doctrine.filtersLabel}</p>
+          <ul class="doctrine-filters">
+            {
+              about.doctrine.filters.map((filter, index) => (
+                <li
+                  class="doctrine-chip"
+                  data-reveal
+                  style={`--reveal-delay: ${index * 60}ms`}
+                >
+                  <span class="doctrine-chip-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {filter}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="about-section about-paper" aria-labelledby="about-team">
     <div class="container">
-      <div class="about-head about-head-block">
+      <div class="about-head about-head-block" data-reveal>
         <p class="about-label">{about.team.label}</p>
         <h2 class="about-heading" id="about-team">{about.team.heading}</h2>
         <p class="about-intro">{about.team.intro}</p>
       </div>
       <ul class="team-list grid-shell">
         {
-          team.map((member) => (
-            <li class="team-card">
+          team.map((member, index) => (
+            <li
+              class="team-card"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
               <h3 class="team-name">{member.name}</h3>
               <p class="team-role">{member.role}</p>
               <a class="team-link" href={`/meet-advegen/${member.slug}/`}>
@@ -63,16 +105,27 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
     </div>
   </section>
 
+  <ProcessSection
+    label={about.process.label}
+    heading={about.process.heading}
+    intro={about.process.intro}
+    items={processSteps}
+  />
+
   <section class="about-section about-white" aria-labelledby="about-values">
     <div class="container">
-      <div class="about-head about-head-block">
+      <div class="about-head about-head-block" data-reveal>
         <p class="about-label">{about.values.label}</p>
         <h2 class="about-heading" id="about-values">{about.values.heading}</h2>
       </div>
       <ul class="values-list grid-shell">
         {
-          about.values.items.map((item) => (
-            <li class="value-card">
+          about.values.items.map((item, index) => (
+            <li
+              class="value-card"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
               <h3 class="value-name">{item.name}</h3>
               <p class="value-text">{item.text}</p>
             </li>
@@ -84,14 +137,18 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
 
   <section class="about-why" aria-labelledby="about-why">
     <div class="container">
-      <div class="about-why-head">
+      <div class="about-why-head" data-reveal>
         <p class="about-why-label">{about.why.label}</p>
         <h2 class="about-why-heading" id="about-why">{about.why.heading}</h2>
       </div>
       <ol class="why-list grid-shell">
         {
-          about.why.items.map((item) => (
-            <li class="why-card">
+          about.why.items.map((item, index) => (
+            <li
+              class="why-card"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
               <p class="why-index">{item.index}</p>
               <h3 class="why-name">{item.name}</h3>
               <p class="why-text">{item.text}</p>
@@ -101,6 +158,13 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
       </ol>
     </div>
   </section>
+
+  <CtaBand
+    label={about.cta.label}
+    heading={about.cta.heading}
+    body={about.cta.body}
+    action={about.cta.action}
+  />
 </BaseLayout>
 
 <style>
@@ -114,6 +178,10 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
 
   .about-paper {
     background-color: var(--color-bg-primary);
+  }
+
+  .about-soft {
+    background-color: var(--color-bg-secondary);
   }
 
   .about-grid {
@@ -141,7 +209,8 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
     text-transform: uppercase;
   }
 
-  .about-paper .about-label {
+  .about-paper .about-label,
+  .about-soft .about-label {
     color: var(--color-royal-purple);
   }
 
@@ -167,6 +236,45 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
     margin-bottom: 0;
   }
 
+  .doctrine-filter-label {
+    margin: 22px 0 10px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .doctrine-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .doctrine-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
+    color: var(--color-royal-purple);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .doctrine-chip-index {
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+
   .team-list {
     margin: 0;
     padding: 0;
@@ -183,6 +291,14 @@ const schema = [teamProfilePageSchema(about.meta.description, profiles)];
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background-color: var(--color-white);
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .team-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-royal-purple);
   }
 
   .team-name {

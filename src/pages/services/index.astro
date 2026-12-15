@@ -1,12 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { servicesOverview, serviceCards, onDemandLine } from '../../content/services';
+import ProcessSection from '../../components/ProcessSection.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { servicesOverview, serviceCards } from '../../content/services';
+import { processSteps } from '../../content/process';
 import { serviceSchema } from '../../lib/schema';
 
 const schema = serviceCards.map((item) =>
   serviceSchema({ name: item.name, description: item.summary, path: item.href }),
 );
+const { onDemand } = servicesOverview;
 ---
 
 <BaseLayout
@@ -23,7 +28,7 @@ const schema = serviceCards.map((item) =>
 
   <section class="services-page" aria-labelledby="services-list-heading">
     <div class="container">
-      <div class="services-page-head">
+      <div class="services-page-head" data-reveal>
         <p class="services-page-label">{servicesOverview.list.label}</p>
         <h2 class="services-page-heading" id="services-list-heading">
           {servicesOverview.list.heading}
@@ -32,22 +37,64 @@ const schema = serviceCards.map((item) =>
 
       <ul class="services-page-list grid-shell">
         {
-          serviceCards.map((item) => (
-            <li class="services-page-card">
+          serviceCards.map((item, index) => (
+            <li
+              class="services-page-card"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
               <p class="services-page-index">{item.index}</p>
               <h3 class="services-page-name">{item.name}</h3>
               <p class="services-page-summary">{item.summary}</p>
+              <ul class="services-page-points">
+                {item.points.map((point) => (
+                  <li class="services-page-point">{point}</li>
+                ))}
+              </ul>
               <a class="services-page-link" href={item.href}>
-                {item.linkLabel}<span aria-hidden="true"> →</span>
+                {item.linkLabel}
+                <span aria-hidden="true"> →</span>
               </a>
             </li>
           ))
         }
       </ul>
 
-      <p class="services-page-note">{onDemandLine}</p>
+      <div class="services-ondemand grid-shell" data-reveal>
+        <div class="services-ondemand-head">
+          <p class="services-page-label">{onDemand.label}</p>
+          <h2 class="services-page-heading services-ondemand-heading">{onDemand.heading}</h2>
+        </div>
+        <div class="services-ondemand-body">
+          <p class="services-ondemand-text">{onDemand.body}</p>
+          <ul class="services-ondemand-list">
+            {onDemand.items.map((item) => <li class="services-ondemand-chip">{item}</li>)}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
+
+  <ProcessSection
+    label={servicesOverview.process.label}
+    heading={servicesOverview.process.heading}
+    intro={servicesOverview.process.intro}
+    items={processSteps}
+  />
+
+  <FaqSection
+    id="services-faq"
+    label={servicesOverview.faq.label}
+    heading={servicesOverview.faq.heading}
+    items={servicesOverview.faq.items}
+  />
+
+  <CtaBand
+    label={servicesOverview.cta.label}
+    heading={servicesOverview.cta.heading}
+    body={servicesOverview.cta.body}
+    action={servicesOverview.cta.action}
+  />
 </BaseLayout>
 
 <style>
@@ -92,14 +139,22 @@ const schema = serviceCards.map((item) =>
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background-color: var(--color-white);
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .services-page-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-royal-purple);
   }
 
   .services-page-index {
     margin: 0 0 12px;
     color: var(--color-ochre);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.4;
   }
 
   .services-page-name {
@@ -110,10 +165,36 @@ const schema = serviceCards.map((item) =>
   }
 
   .services-page-summary {
-    margin: 0 0 20px;
+    margin: 0 0 18px;
     color: var(--color-charcoal);
     font-size: 1rem;
     line-height: 1.6;
+  }
+
+  .services-page-points {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .services-page-point {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--color-charcoal);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .services-page-point::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-saffron);
   }
 
   .services-page-link {
@@ -131,16 +212,64 @@ const schema = serviceCards.map((item) =>
     color: var(--color-velvet-violet);
   }
 
-  .services-page-note {
-    margin: 24px 0 0;
+  .services-ondemand {
+    row-gap: 20px;
+    align-items: center;
+    margin-top: 40px;
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-white);
+  }
+
+  .services-ondemand-head,
+  .services-ondemand-body {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .services-ondemand-heading {
+    font-size: var(--text-h3);
+  }
+
+  .services-ondemand-text {
+    margin: 0 0 14px;
     color: var(--color-charcoal);
     font-size: var(--text-small);
-    line-height: 1.6;
+    line-height: 1.65;
+  }
+
+  .services-ondemand-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .services-ondemand-chip {
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-royal-purple);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   @media (min-width: 900px) {
     .services-page-list {
       column-gap: 24px;
+    }
+
+    .services-ondemand-head {
+      grid-column: span 4;
+    }
+
+    .services-ondemand-body {
+      grid-column: 6 / span 7;
     }
   }
 </style>

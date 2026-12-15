@@ -7,11 +7,11 @@ const { faq } = home;
 <section class="faq" aria-labelledby="faq-heading">
   <div class="container">
     <div class="faq-grid grid-shell">
-      <div class="faq-head">
+      <div class="faq-head" data-reveal>
         <p class="faq-label">{faq.label}</p>
         <h2 class="faq-heading" id="faq-heading">{faq.heading}</h2>
       </div>
-      <div class="faq-list">
+      <div class="faq-list" data-reveal style="--reveal-delay: 100ms">
         {
           faq.items.map((item) => (
             <details class="faq-item">
@@ -84,6 +84,7 @@ const { faq } = home;
     line-height: 1.45;
     cursor: pointer;
     list-style: none;
+    transition: color 180ms ease;
   }
 
   .faq-question::-webkit-details-marker {
@@ -99,7 +100,7 @@ const { faq } = home;
     color: var(--color-royal-purple);
     font-size: 1.5rem;
     line-height: 1;
-    transition: transform 150ms ease;
+    transition: transform 180ms ease;
   }
 
   .faq-item[open] .faq-icon {

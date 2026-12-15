@@ -9,16 +9,16 @@ interface Props {
 const { profile } = Astro.props;
 ---
 
-<PageHero label={profile.role} heading={profile.name} lede={profile.heroLede} />
+<PageHero label={profile.role} heading={profile.heading} lede={profile.heroLede} />
 
 <section class="member-section member-white" aria-labelledby="member-about">
   <div class="container">
     <div class="member-grid grid-shell">
-      <div class="member-head">
+      <div class="member-head" data-reveal>
         <p class="member-label">About</p>
         <h2 class="member-heading" id="member-about">{profile.about.heading}</h2>
       </div>
-      <div class="member-body">
+      <div class="member-body" data-reveal style="--reveal-delay: 100ms">
         {
           profile.about.paragraphs.map((paragraph) => (
             <p class="member-text">{paragraph}</p>
@@ -31,32 +31,38 @@ const { profile } = Astro.props;
 
 <section class="member-section member-paper" aria-labelledby="member-bring">
   <div class="container">
-    <div class="member-grid grid-shell">
-      <div class="member-head">
-        <p class="member-label">Contribution</p>
-        <h2 class="member-heading" id="member-bring">{profile.bring.heading}</h2>
-      </div>
-      <div class="member-body">
-        <ul class="member-list">
-          {
-            profile.bring.items.map((item) => (
-              <li class="member-list-item">{item}</li>
-            ))
-          }
-        </ul>
-      </div>
+    <div class="member-head member-head-block" data-reveal>
+      <p class="member-label">Contribution</p>
+      <h2 class="member-heading" id="member-bring">{profile.bring.heading}</h2>
     </div>
+    <ul class="member-bring-list grid-shell">
+      {
+        profile.bring.items.map((item, index) => (
+          <li
+            class="member-bring-card"
+            data-reveal
+            style={`--reveal-delay: ${index * 90}ms`}
+          >
+            <p class="member-bring-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </p>
+            <h3 class="member-bring-title">{item.title}</h3>
+            <p class="member-bring-text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <section class="member-section member-white" aria-labelledby="member-work">
   <div class="container">
     <div class="member-grid grid-shell">
-      <div class="member-head">
+      <div class="member-head" data-reveal>
         <p class="member-label">Work</p>
         <h2 class="member-heading" id="member-work">{profile.work.heading}</h2>
       </div>
-      <div class="member-body">
+      <div class="member-body" data-reveal style="--reveal-delay: 100ms">
         <div class="member-panel">
           <p class="member-text">{profile.work.body}</p>
           <a class="member-link" href={profile.work.link.href}>
@@ -71,18 +77,21 @@ const { profile } = Astro.props;
 <section class="member-section member-paper" aria-labelledby="member-connect">
   <div class="container">
     <div class="member-grid grid-shell">
-      <div class="member-head">
+      <div class="member-head" data-reveal>
         <p class="member-label">Connect</p>
         <h2 class="member-heading" id="member-connect">{profile.connect.heading}</h2>
       </div>
-      <div class="member-body">
+      <div class="member-body" data-reveal style="--reveal-delay: 100ms">
         <p class="member-text">{profile.connect.body}</p>
         <ul class="member-connect-list">
           {
-            profile.connect.links.map((link) => (
+            profile.connect.links.map((link, index) => (
               <li>
                 <a
-                  class="member-connect-link"
+                  class:list={[
+                    'member-connect-link',
+                    { 'member-connect-primary': index === 0 },
+                  ]}
                   href={link.href}
                   rel={link.external ? 'noopener noreferrer' : undefined}
                   target={link.external ? '_blank' : undefined}
@@ -122,6 +131,10 @@ const { profile } = Astro.props;
     min-width: 0;
   }
 
+  .member-head-block {
+    margin-bottom: 32px;
+  }
+
   .member-label {
     margin: 0 0 12px;
     color: var(--color-ochre);
@@ -152,20 +165,41 @@ const { profile } = Astro.props;
     line-height: 1.65;
   }
 
-  .member-list {
+  .member-bring-list {
     margin: 0;
     padding: 0;
     list-style: none;
-    display: grid;
-    gap: 12px;
+    row-gap: 16px;
   }
 
-  .member-list-item {
-    padding: 16px 20px;
+  .member-bring-card {
+    grid-column: span 4;
+    min-width: 0;
+    padding: 24px;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background-color: var(--color-white);
+  }
+
+  .member-bring-index {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .member-bring-title {
+    margin: 0 0 10px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .member-bring-text {
+    margin: 0;
     color: var(--color-charcoal);
+    font-size: var(--text-small);
     line-height: 1.6;
   }
 
@@ -190,25 +224,47 @@ const { profile } = Astro.props;
   }
 
   .member-connect-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
   }
 
   .member-connect-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
     color: var(--color-royal-purple);
     font-weight: 600;
-    text-underline-offset: 4px;
+    line-height: 1.4;
+    text-decoration: none;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease;
   }
 
   .member-connect-link:hover {
-    color: var(--color-velvet-violet);
+    border-color: var(--color-royal-purple);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .member-connect-primary {
+    border-color: var(--color-saffron);
+    background-color: var(--color-saffron);
+    color: var(--color-charcoal);
+  }
+
+  .member-connect-primary:hover {
+    border-color: var(--color-saffron-hover);
+    background-color: var(--color-saffron-hover);
+    color: var(--color-charcoal);
   }
 
   @media (min-width: 900px) {
@@ -218,6 +274,10 @@ const { profile } = Astro.props;
 
     .member-body {
       grid-column: 7 / span 6;
+    }
+
+    .member-bring-list {
+      column-gap: 24px;
     }
   }
 </style>

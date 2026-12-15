@@ -30,9 +30,30 @@ export const contact = {
     action: '/api/contact',
     privacy: { label: 'Privacy policy', href: '/privacy/' },
   },
+  steps: {
+    label: 'What happens next',
+    heading: 'From message to scope.',
+    items: [
+      {
+        index: '01',
+        name: 'Send the details.',
+        text: 'Share the business, pain points, deliverables and a budget range. The website field is optional.',
+      },
+      {
+        index: '02',
+        name: 'Book a discovery call.',
+        text: 'We review the message and reply to arrange a discovery call. The call identifies pain points and deliverables first.',
+      },
+      {
+        index: '03',
+        name: 'Review the scope.',
+        text: 'We then quote a scope priced to your budget. Fixed packages are not published on the site.',
+      },
+    ],
+  },
   social: {
     label: 'Social',
-    heading: 'Direct lines.',
+    heading: 'Reach us directly.',
     intro: 'Reach Advegen by phone, WhatsApp or LinkedIn.',
     links: [
       { label: 'Call +92 316 2821983', href: 'tel:+923162821983', external: false },
@@ -57,6 +78,11 @@ export const contact = {
         question: 'What should I include in the form?',
         answer:
           'The business, the pain points you want to address, the deliverables you need and a budget range. The website field is optional.',
+      },
+      {
+        question: 'Do you publish packages?',
+        answer:
+          'Fixed packages and prices are not published on the site. A discovery call identifies pain points and deliverables first, then we quote a scope priced to your budget.',
       },
       {
         question: 'Where does Advegen work?',

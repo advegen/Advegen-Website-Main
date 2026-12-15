@@ -4,21 +4,21 @@ import { home } from '../../content/home';
 const { problem } = home;
 ---
 
-<section class="problem">
+<section class="problem" aria-labelledby="problem-heading">
   <div class="container">
     <div class="problem-grid grid-shell">
-      <div class="problem-head">
+      <div class="problem-head" data-reveal>
         <p class="problem-label">{problem.label}</p>
-        <h2 class="problem-heading">{problem.heading}</h2>
+        <h2 class="problem-heading" id="problem-heading">{problem.heading}</h2>
       </div>
-      <div class="problem-body">
+      <div class="problem-body" data-reveal style="--reveal-delay: 100ms">
         {
           problem.paragraphs.map((paragraph) => (
             <p class="problem-text">{paragraph}</p>
           ))
         }
         <p class="problem-accent">{problem.accent}</p>
-        <p class="problem-text">{problem.closing}</p>
+        <p class="problem-closing">{problem.closing}</p>
       </div>
     </div>
   </div>
@@ -32,6 +32,7 @@ const { problem } = home;
 
   .problem-grid {
     row-gap: 24px;
+    align-items: start;
   }
 
   .problem-head,
@@ -72,6 +73,15 @@ const { problem } = home;
     font-family: var(--font-cursive);
     font-size: 1.5rem;
     line-height: 1.35;
+  }
+
+  .problem-closing {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-charcoal);
+    font-weight: 600;
+    line-height: 1.65;
   }
 
   @media (min-width: 900px) {

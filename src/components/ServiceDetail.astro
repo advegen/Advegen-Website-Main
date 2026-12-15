@@ -1,6 +1,8 @@
 ---
 import PageHero from './PageHero.astro';
 import FaqSection from './FaqSection.astro';
+import ProcessSection from './ProcessSection.astro';
+import CtaBand from './CtaBand.astro';
 import { processSteps } from '../content/process';
 import type { ServiceDetailRecord } from '../content/services';
 
@@ -14,14 +16,34 @@ const { service, idPrefix } = Astro.props;
 
 <PageHero label={service.hero.label} heading={service.hero.heading} lede={service.hero.lede} />
 
+<section class="glance" aria-label={service.glance.label}>
+  <div class="container">
+    <p class="glance-label">{service.glance.label}</p>
+    <dl class="glance-list grid-shell">
+      {
+        service.glance.items.map((item, index) => (
+          <div
+            class="glance-item"
+            data-reveal
+            style={`--reveal-delay: ${index * 70}ms`}
+          >
+            <dt class="glance-term">{item.label}</dt>
+            <dd class="glance-value">{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
 <section class="svc-section svc-white" aria-labelledby={`${idPrefix}-problem`}>
   <div class="container">
     <div class="svc-grid grid-shell">
-      <div class="svc-head">
+      <div class="svc-head" data-reveal>
         <p class="svc-label">{service.problem.label}</p>
         <h2 class="svc-heading" id={`${idPrefix}-problem`}>{service.problem.heading}</h2>
       </div>
-      <div class="svc-body">
+      <div class="svc-body" data-reveal style="--reveal-delay: 100ms">
         {
           service.problem.paragraphs.map((paragraph) => (
             <p class="svc-text">{paragraph}</p>
@@ -35,16 +57,33 @@ const { service, idPrefix } = Astro.props;
 <section class="svc-section svc-paper" aria-labelledby={`${idPrefix}-approach`}>
   <div class="container">
     <div class="svc-grid grid-shell">
-      <div class="svc-head">
+      <div class="svc-head" data-reveal>
         <p class="svc-label">{service.approach.label}</p>
         <h2 class="svc-heading" id={`${idPrefix}-approach`}>{service.approach.heading}</h2>
       </div>
-      <div class="svc-body">
+      <div class="svc-body" data-reveal style="--reveal-delay: 100ms">
         {
           service.approach.paragraphs.map((paragraph) => (
             <p class="svc-text">{paragraph}</p>
           ))
         }
+        <p class="filter-label">{service.approach.filtersLabel}</p>
+        <ul class="filter-list">
+          {
+            service.approach.filters.map((filter, index) => (
+              <li
+                class="filter-chip"
+                data-reveal
+                style={`--reveal-delay: ${index * 60}ms`}
+              >
+                <span class="filter-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                {filter}
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </div>
@@ -52,50 +91,62 @@ const { service, idPrefix } = Astro.props;
 
 <section class="svc-section svc-white" aria-labelledby={`${idPrefix}-receives`}>
   <div class="container">
-    <div class="svc-grid grid-shell">
-      <div class="svc-head">
-        <p class="svc-label">{service.receives.label}</p>
-        <h2 class="svc-heading" id={`${idPrefix}-receives`}>{service.receives.heading}</h2>
-      </div>
-      <div class="svc-body">
-        {
-          service.receives.paragraphs.map((paragraph) => (
-            <p class="svc-text">{paragraph}</p>
-          ))
-        }
-      </div>
+    <div class="svc-head svc-head-block" data-reveal>
+      <p class="svc-label">{service.receives.label}</p>
+      <h2 class="svc-heading" id={`${idPrefix}-receives`}>{service.receives.heading}</h2>
+      <p class="svc-intro">{service.receives.intro}</p>
     </div>
-  </div>
-</section>
-
-<section class="svc-process" aria-labelledby={`${idPrefix}-process`}>
-  <div class="container">
-    <div class="svc-process-head">
-      <p class="svc-process-label">Process</p>
-      <h2 class="svc-process-heading" id={`${idPrefix}-process`}>Discovery to refinement.</h2>
-    </div>
-    <ol class="svc-process-list grid-shell">
+    <ul class="receive-grid grid-shell">
       {
-        processSteps.map((step) => (
-          <li class="svc-step">
-            <p class="svc-step-index">{step.index}</p>
-            <h3 class="svc-step-name">{step.name}</h3>
-            <p class="svc-step-text">{step.text}</p>
+        service.receives.items.map((item, index) => (
+          <li
+            class="receive-card"
+            data-reveal
+            style={`--reveal-delay: ${index * 90}ms`}
+          >
+            <p class="receive-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </p>
+            <h3 class="receive-title">{item.title}</h3>
+            <p class="receive-text">{item.text}</p>
           </li>
         ))
       }
-    </ol>
+    </ul>
+    {service.receives.notice && <p class="receive-notice">{service.receives.notice}</p>}
   </div>
 </section>
 
-<section class="svc-section svc-soft" aria-labelledby={`${idPrefix}-related`}>
+<section class="svc-section svc-soft" aria-labelledby={`${idPrefix}-lead`}>
+  <div class="container">
+    <div class="lead-panel grid-shell" data-reveal>
+      <div class="lead-copy">
+        <p class="svc-label">{service.lead.label}</p>
+        <h2 class="svc-heading" id={`${idPrefix}-lead`}>{service.lead.heading}</h2>
+        <p class="svc-text">{service.lead.body}</p>
+      </div>
+      <a class="lead-link" href={service.lead.link.href}>
+        {service.lead.link.label}<span aria-hidden="true"> →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<ProcessSection
+  label={service.process.label}
+  heading={service.process.heading}
+  intro={service.process.intro}
+  items={processSteps}
+/>
+
+<section class="svc-section svc-paper" aria-labelledby={`${idPrefix}-related`}>
   <div class="container">
     <div class="svc-grid grid-shell">
-      <div class="svc-head">
+      <div class="svc-head" data-reveal>
         <p class="svc-label">{service.related.label}</p>
         <h2 class="svc-heading" id={`${idPrefix}-related`}>{service.related.heading}</h2>
       </div>
-      <div class="svc-body">
+      <div class="svc-body" data-reveal style="--reveal-delay: 100ms">
         <div class="svc-panel">
           <p class="svc-text">{service.related.body}</p>
           <a class="svc-link" href="/work/">
@@ -114,7 +165,54 @@ const { service, idPrefix } = Astro.props;
   items={service.faq.items}
 />
 
+<CtaBand
+  label={service.cta.label}
+  heading={service.cta.heading}
+  body={service.cta.body}
+  action={service.cta.action}
+/>
+
 <style>
+  .glance {
+    background-color: var(--color-saffron);
+    padding-block: 28px;
+  }
+
+  .glance-label {
+    margin: 0 0 14px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .glance-list {
+    row-gap: 16px;
+    margin: 0;
+  }
+
+  .glance-item {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .glance-term {
+    margin: 0 0 4px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .glance-value {
+    margin: 0;
+    color: var(--color-charcoal);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
   .svc-section {
     padding-block: clamp(4rem, 8vw, 7rem);
   }
@@ -142,6 +240,11 @@ const { service, idPrefix } = Astro.props;
     min-width: 0;
   }
 
+  .svc-head-block {
+    max-width: 62ch;
+    margin-bottom: 32px;
+  }
+
   .svc-label {
     margin: 0 0 12px;
     color: var(--color-ochre);
@@ -163,6 +266,12 @@ const { service, idPrefix } = Astro.props;
     font-size: var(--text-h2);
   }
 
+  .svc-intro {
+    margin: 14px 0 0;
+    color: var(--color-charcoal);
+    line-height: 1.65;
+  }
+
   .svc-body {
     max-width: 64ch;
   }
@@ -175,6 +284,123 @@ const { service, idPrefix } = Astro.props;
 
   .svc-text:last-child {
     margin-bottom: 0;
+  }
+
+  .filter-label {
+    margin: 22px 0 10px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
+    color: var(--color-royal-purple);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .filter-index {
+    color: var(--color-ochre);
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+
+  .receive-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    row-gap: 16px;
+  }
+
+  .receive-card {
+    grid-column: span 4;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-primary);
+  }
+
+  .receive-index {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .receive-title {
+    margin: 0 0 10px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .receive-text {
+    margin: 0;
+    color: var(--color-charcoal);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  .receive-notice {
+    margin: 24px 0 0;
+    padding: 16px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-charcoal);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  .lead-panel {
+    row-gap: 24px;
+    align-items: center;
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-white);
+  }
+
+  .lead-copy {
+    grid-column: span 4;
+    min-width: 0;
+  }
+
+  .lead-link {
+    grid-column: span 4;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-royal-purple);
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+
+  .lead-link:hover {
+    color: var(--color-velvet-violet);
   }
 
   .svc-panel {
@@ -197,69 +423,11 @@ const { service, idPrefix } = Astro.props;
     color: var(--color-velvet-violet);
   }
 
-  .svc-process {
-    background-color: var(--color-bg-inverse);
-    padding-block: clamp(4rem, 8vw, 7rem);
-  }
-
-  .svc-process-head {
-    margin-bottom: 32px;
-  }
-
-  .svc-process-label {
-    margin: 0 0 12px;
-    color: var(--color-saffron);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .svc-process-heading {
-    margin: 0;
-    color: var(--color-white);
-    font-size: var(--text-h2);
-  }
-
-  .svc-process-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    row-gap: 16px;
-  }
-
-  .svc-step {
-    grid-column: span 4;
-    min-width: 0;
-    padding: 24px;
-    border-radius: var(--radius-lg);
-    background-color: var(--color-royal-purple);
-  }
-
-  .svc-step-index {
-    margin: 0 0 12px;
-    color: var(--color-saffron);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-
-  .svc-step-name {
-    margin: 0 0 10px;
-    color: var(--color-white);
-    font-size: var(--text-h3);
-    font-weight: 700;
-  }
-
-  .svc-step-text {
-    margin: 0;
-    color: var(--color-soft-lilac);
-    font-size: var(--text-small);
-    line-height: 1.6;
-  }
-
   @media (min-width: 900px) {
+    .glance-item {
+      grid-column: span 3;
+    }
+
     .svc-head {
       grid-column: span 5;
     }
@@ -268,12 +436,17 @@ const { service, idPrefix } = Astro.props;
       grid-column: 7 / span 6;
     }
 
-    .svc-process-list {
+    .receive-grid {
       column-gap: 24px;
     }
 
-    .svc-step {
-      grid-column: span 3;
+    .lead-copy {
+      grid-column: span 8;
+    }
+
+    .lead-link {
+      grid-column: 10 / span 3;
+      justify-self: end;
     }
   }
 </style>

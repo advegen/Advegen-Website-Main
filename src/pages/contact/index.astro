@@ -16,25 +16,50 @@ import { contact } from '../../content/contact';
   <section class="contact-section contact-white" aria-labelledby="contact-form-heading">
     <div class="container">
       <div class="contact-grid grid-shell">
-        <div class="contact-head">
+        <div class="contact-head" data-reveal>
           <p class="contact-label">{contact.form.label}</p>
           <h2 class="contact-heading" id="contact-form-heading">{contact.form.heading}</h2>
+          <p class="contact-intro">{contact.form.intro}</p>
         </div>
-        <div class="contact-body">
+        <div class="contact-body" data-reveal style="--reveal-delay: 100ms">
           <ContactForm />
         </div>
       </div>
     </div>
   </section>
 
+  <section class="contact-section contact-paper" aria-labelledby="contact-steps-heading">
+    <div class="container">
+      <div class="contact-steps-head" data-reveal>
+        <p class="contact-label">{contact.steps.label}</p>
+        <h2 class="contact-heading" id="contact-steps-heading">{contact.steps.heading}</h2>
+      </div>
+      <ol class="contact-steps-list grid-shell">
+        {
+          contact.steps.items.map((item, index) => (
+            <li
+              class="contact-step-card"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
+              <p class="contact-step-index">{item.index}</p>
+              <h3 class="contact-step-name">{item.name}</h3>
+              <p class="contact-step-text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
   <section class="contact-section contact-soft" aria-labelledby="contact-social-heading">
     <div class="container">
       <div class="contact-grid grid-shell">
-        <div class="contact-head">
+        <div class="contact-head" data-reveal>
           <p class="contact-label">{contact.social.label}</p>
           <h2 class="contact-heading" id="contact-social-heading">{contact.social.heading}</h2>
         </div>
-        <div class="contact-body">
+        <div class="contact-body" data-reveal style="--reveal-delay: 100ms">
           <p class="contact-text">{contact.social.intro}</p>
           <ul class="contact-social-list">
             {
@@ -74,6 +99,10 @@ import { contact } from '../../content/contact';
     background-color: var(--color-white);
   }
 
+  .contact-paper {
+    background-color: var(--color-bg-primary);
+  }
+
   .contact-soft {
     background-color: var(--color-bg-secondary);
   }
@@ -99,6 +128,7 @@ import { contact } from '../../content/contact';
     text-transform: uppercase;
   }
 
+  .contact-paper .contact-label,
   .contact-soft .contact-label {
     color: var(--color-royal-purple);
   }
@@ -109,10 +139,59 @@ import { contact } from '../../content/contact';
     font-size: var(--text-h2);
   }
 
+  .contact-intro {
+    margin: 14px 0 0;
+    color: var(--color-charcoal);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
   .contact-text {
     margin: 0 0 16px;
     color: var(--color-charcoal);
     line-height: 1.65;
+  }
+
+  .contact-steps-head {
+    margin-bottom: 32px;
+  }
+
+  .contact-steps-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    row-gap: 16px;
+  }
+
+  .contact-step-card {
+    grid-column: span 4;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+  }
+
+  .contact-step-index {
+    margin: 0 0 12px;
+    color: var(--color-ochre);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .contact-step-name {
+    margin: 0 0 10px;
+    color: var(--color-royal-purple);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .contact-step-text {
+    margin: 0;
+    color: var(--color-charcoal);
+    font-size: var(--text-small);
+    line-height: 1.6;
   }
 
   .contact-social-list {
@@ -144,6 +223,10 @@ import { contact } from '../../content/contact';
 
     .contact-body {
       grid-column: 6 / span 7;
+    }
+
+    .contact-steps-list {
+      column-gap: 24px;
     }
   }
 </style>
