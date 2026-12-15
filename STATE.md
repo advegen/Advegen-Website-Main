@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 7
-ACTIVE_STEP: 7.1
-STEPS_IN_SESSION: 7
+ACTIVE_STEP: 7.2
+STEPS_IN_SESSION: 8
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -182,8 +182,9 @@ Each step records its exact verification command and result under the step befor
     - Commands: audits returned `PROBLEMS: 0`; `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 pages plus sitemap, robots and the Vercel server function; `npm run check:brand` passed.
 
 ## PHASE 7: DOCUMENTATION UPGRADE (PASS 1 — TECHNICAL & VERCEL OPS)
-- [ ] **7.1 `.env.example` & `README.md`:** Document new project structure, setup commands, env keys and Vercel CLI deployment flow.
+- [x] **7.1 `.env.example` & `README.md`:** Document new project structure, setup commands, env keys and Vercel CLI deployment flow.
   - Verify: files exist with zero real secret values; commands match `package.json`.
+  - Result: Added root `.env.example` with blank `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` values and root `README.md` documenting project structure, Node.js 22 setup, exact package scripts (`dev`, `build`, `preview`, `check`, `check:brand`), environment variable behaviour including the 503 fallback when unset, Supabase not used, and the Vercel CLI login, link, env sync, preview deploy and gated production flow. Verified: both files exist; `.env.example` contains zero non-empty values, env keys match `src/lib/forms.ts`; `npm run` commands in `README.md` match the five `package.json` scripts exactly; copy scan found zero em dashes, exclamation marks or emojis; `npm run check:brand` passed; no real secrets present.
 - [ ] **7.2 `ARCHITECTURE.md`:** Document the new directory layout, `@theme` tokens, route tree, API contracts and `vercel.json` rules.
   - Verify: every path, route and env key matches the repo.
 - [ ] **7.3 Brand & Copy Documentation:** Document the active Final Brand Kit v2.0, Brand Personality v2.0, copy rails, fact base, content model, `[NEED]` register and approval history.
