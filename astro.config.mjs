@@ -11,6 +11,9 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   adapter: vercel(),
+  security: {
+    checkOrigin: false,
+  },
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

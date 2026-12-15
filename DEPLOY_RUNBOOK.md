@@ -4,11 +4,12 @@ Operational procedure for preview, production, DNS cutover and rollback. Governe
 
 ## 1. Current state and gates
 
-Current repository state at runbook creation:
+Current repository state at runbook update:
 
-- Vercel CLI is not installed in the build sandbox; `vercel whoami` could not run
-- `.vercel/project.json` is absent, so the project is not linked
-- No preview URL or production URL recorded in `CONTEXT.md`
+- Vercel CLI 69.2.0 is installed and authenticated as `advegen`
+- `.vercel/project.json` links the repo to `advegen/advegen-rebuild` (ignored by git)
+- Last Preview URL: `https://advegen-rebuild-247osf667-advegen.vercel.app` (deployment protection enabled)
+- Production URL: `https://advegen-rebuild.vercel.app` (Vercel auto-assigned the first `vercel deploy` to production; fixed preview not yet promoted; no production release approval, no tag, `advegen.com` unchanged)
 - Hosting is Vercel Hobby during build and pre-launch. Moving to Vercel Pro is a launch gate before any payment, booking or commercial launch; Hobby must not be used for commercial production.
 - No analytics, tracking, Search Console, Bing Webmaster Tools or third-party scripts are enabled without explicit current-turn approval and any required privacy review
 
@@ -52,10 +53,10 @@ Confirm the build output contains no `_legacy/` or `_design_refs/` files. If a c
 
 ## 3. Vercel project and environment sync
 
-Vercel CLI is not installed in the sandbox. Install and authenticate before Step 8.2:
+Vercel CLI 69.2.0 is installed and authenticated as `advegen`; project `advegen/advegen-rebuild` is linked. To repeat this on a fresh machine:
 
 ```bash
-npm install -g vercel
+npm install -g vercel@latest
 vercel login
 vercel link
 vercel whoami

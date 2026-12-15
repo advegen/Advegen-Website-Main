@@ -102,7 +102,7 @@ Rules:
 - Production deploy is not DNS cutover. DNS cutover is Step 8.4 with separate explicit current-turn approval, TTL lowering, legacy site still reachable, and full redirect and HTTPS verification.
 - Commercial launch requires Vercel Pro. Hobby is for build and pre-launch only.
 - Form provider remains open as `[NEED: form provider and endpoint]`. Do not invent a URL or commit a token.
-- Vercel CLI is absent in the build sandbox and `.vercel/project.json` is absent. Preview, production and DNS steps remain pending.
+- Vercel CLI 69.2.0 is installed and authenticated as `advegen`; `.vercel/` is linked to `advegen/advegen-rebuild`; preview smoke test passed. Production release, tag and DNS cutover remain pending explicit approval.
 
 ## 6. Post-launch rules
 

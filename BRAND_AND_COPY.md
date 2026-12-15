@@ -300,4 +300,4 @@ All entries dated 15 December 2026 unless stated otherwise.
 - Owner approved the supplied dark-surface raster `advegen-primary.jpg` as the header and footer mark on a Royal Purple tile with kit colour tokens and clear space for Step 3.2, pending vector artwork.
 - Legal and policy drafts created: `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`, `PACKAGE_PLAN.md`, `GOVERNANCE_POLICIES.md`. All drafts remain unpublished for legal review and placeholder clearance; site legal pages show draft-safe summaries with notice and `noindex`.
 - Step 5.1 confirmed `_legacy/` is isolated and ignored. Removal requires explicit current-turn approval and has not been given.
-- Vercel CLI is not installed in the build sandbox and `.vercel/project.json` is absent. Preview and production deployment remain gated for Phase 8.
+- Vercel CLI 69.2.0 is installed and authenticated as `advegen`; project `advegen/advegen-rebuild` is linked; preview smoke test passed. Production release and DNS remain gated for Phase 8.

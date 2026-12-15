@@ -98,6 +98,7 @@ Package scripts:
     │   ├── services/index.astro
     │   ├── services/seo.astro
     │   ├── admin.ts
+    │   ├── admin/[...path].ts
     │   ├── index.astro
     │   ├── 404.astro
     │   ├── 500.astro
@@ -194,7 +195,7 @@ Semantic variables in `:root` map these to `--color-bg-primary`, `--color-bg-sec
 | `/robots.txt` | `src/pages/robots.txt.ts` | Prerendered text; allows `/`, disallows `/waitlist/`, `/thanks/` and `/easter-egg/`, references `https://advegen.com/sitemap.xml` |
 | `POST /api/contact` | `src/pages/api/contact.ts` | Server route, `prerender = false` |
 | `POST /api/waitlist` | `src/pages/api/waitlist.ts` | Server route, `prerender = false` |
-| `/admin` and `/admin/*` | `src/pages/admin.ts` | Server route, `ALL` returns HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex` |
+| `/admin` and `/admin/*` | `src/pages/admin.ts`, `src/pages/admin/[...path].ts` | Server route, `ALL` returns HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex` |
 
 Built output contains 19 HTML routes plus `/sitemap.xml`, `/robots.txt` and the Vercel server function. Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, skip link, `SiteHeader`, `main#main` and `SiteFooter`. Structured data builders live in `src/lib/schema.ts`.
 
