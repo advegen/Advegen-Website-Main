@@ -24,6 +24,7 @@
 - `[CONFIRM: whether team detail pages are indexable or noindex; DESIGN_SPEC lists them in the 12, earlier note called member pages unlisted]`
 - `[CONFIRM: layout grid values, 1200px container and 12/4 column proposal in DESIGN_SPEC.md §1]`
 - `[NEED: form provider and endpoint]`
+- `[BLOCKED: publish full Terms and Privacy policies only after legal review and placeholder clearance; current `/terms/` and `/privacy/` are draft-safe summaries with notice and noindex]`
 
 ## 0.2 SEO PLAN CONDITIONS
 - `[CONFIRM: Google Business Profile eligibility]`
@@ -43,18 +44,18 @@
 - `_legacy/src/`, `_legacy/docs/`, `_legacy/scripts/`, `_legacy/eleventy.config.js`, `_legacy/.htmlvalidate.json`, `_legacy/package.json`, `_legacy/package-lock.json`, `_legacy/tsconfig.json`, `_legacy/README.md` (quarantined legacy v1, Step 0.2)
 - `assets/fonts/` (WOFF2 subsets + `source/`), `assets/logos/` (five raster files), `assets/ASSET_MANIFEST.md`
 - Root authority: `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `CONTEXT.md`, `STATE.md`, `GOVERNANCE_POLICIES.md`, `PACKAGE_PLAN.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`
-- New app tree: `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`, `src/components/home/Hero.astro`, `src/components/home/Problem.astro`, `src/components/home/ServicesOverview.astro`, `src/components/home/SelectedWork.astro`, `src/components/home/Process.astro`, `src/components/home/Faq.astro`, `src/components/home/FinalCta.astro`, `src/content/site.ts`, `src/content/home.ts`, `src/styles/global.css`, `public/assets/fonts/` (six WOFF2), `public/assets/logos/advegen-primary.jpg`, `scripts/check-brand.mjs`, `astro.config.mjs`, `vercel.json`, `tsconfig.json`
+- New app tree: `src/pages/` routes (`index.astro`, `meet-advegen/`, `work/`, `services/`, `contact/`, `brandvegen/`, `terms/`, `privacy/`, `waitlist/`, `thanks/`, `404.astro`, `500.astro`, `easter-egg/`), `src/layouts/BaseLayout.astro`, `src/components/` (`SiteHeader`, `SiteFooter`, `PageHero`, `FaqSection`, `CtaBand`, `ServiceDetail`, `MemberProfile`, `LegalDocument`, `ContactForm`, `MessagePage`, `home/*`), `src/content/` (`site`, `home`, `process`, `services`, `about`, `teamProfiles`, `work`, `contact`, `brandvegen`, `legal`, `system`), `src/styles/global.css`, `public/assets/fonts/` (six WOFF2), `public/assets/logos/advegen-primary.jpg`, `scripts/check-brand.mjs`, `astro.config.mjs`, `vercel.json`, `tsconfig.json`
 - `_design_refs/`: `final-brand-kit-2026.pdf`; `kit-page-01.png` to `kit-page-12.png` (1280x720 each; pages 1 cover, 2 strategic evolution, 3 logo suite, 4 logo integrity, 5 colour system, 6 supporting tokens, 7 contrast matrix, 8 hero architecture mockup, 9 stationery/social mockup, 10 chart order, 11 buttons and alerts, 12 back cover)
 - Design source limit: brand kit only; no separate website designer handoff PDF supplied, so the layout grid in `DESIGN_SPEC.md` is a proposal awaiting confirmation
 
 ## 3. INSTALLED PACKAGES
 - Root `package.json` (Step 2.1): Astro 5.18.2, `@astrojs/react` 4.4.2, `@astrojs/vercel` 9.0.5, Tailwind CSS 4.3.5, `@tailwindcss/vite` 4.3.5, React 19, `@astrojs/check` 0.9.12, TypeScript 5.7.2, `@types/react`, `@types/react-dom`. Node engine >=22; sandbox Node 22.23.2, npm 10.9.8.
 - Legacy v1 devDependencies recorded for reference: `@11ty/eleventy ^3.1.8`, `esbuild ^0.24.0`, `lightningcss ^1.28.0`, `typescript ^5.7.2`, `html-validate ^9.2.0` (Node engine >=20)
-- `npm run check` passes with 0 errors; `npm run build` builds 1 page; `npm run check:brand` passes.
+- `npm run check` passes with 0 errors; `npm run build` builds 19 pages; `npm run check:brand` passes.
 
 ## 4. ACTIVE ROUTES & LAYOUTS
 - Shared layout (Step 3.2): `BaseLayout.astro` wraps `SiteHeader`, `main`, `SiteFooter`. Header nav: Services `/services/`, Work `/work/`, Brandvegen `/brandvegen/`, Meet Advegen `/meet-advegen/`, Contact `/contact/`. Footer adds Privacy `/privacy/`, Terms `/terms/`, phone `+92 316 2821983`, WhatsApp and LinkedIn. Logo mark: supplied dark-surface raster `advegen-primary.jpg` on Royal Purple tile; vector artwork still `[NEED]`.
-- Routes built: `/` complete with hero, approach, services, selected work empty state, process, FAQ and final CTA (Steps 3.1, 3.3, 3.4). Social proof and testimonials omitted pending approved real material. Remaining 11 public routes pending Step 3.5.
+- Routes built (Step 3.5): 12 public routes plus unlisted utility pages. Public: `/` (hero, problem, services, selected work empty state, process, FAQ, final CTA), `/meet-advegen/` and `/meet-advegen/<member>/` (muhammad-ali, tooba-sheikh, abdul-hadi), `/work/`, `/services/` and `/services/<service>/` (branding, seo, content), `/contact/`, `/brandvegen/`. Unlisted: `/terms/`, `/privacy/`, `/waitlist/`, `/thanks/`, `/404`, `/500`, `/easter-egg/`. Social proof, testimonials, work items and outcomes omitted pending approved real material. Legal routes carry draft-safe summaries, visible notice and `noindex` until legal review and placeholders are cleared. Contact and waitlist forms post to pending `/api/contact` and `/api/waitlist` handlers (Step 4.2; provider still `[NEED]`). Unlisted pages are `noindex`.
 
 ## 5. ENVIRONMENT VARIABLE KEYS (NEVER STORE VALUES)
 - `(Conditional — add only if Step 4.1 approves Supabase or another provider)`

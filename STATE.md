@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 3
-ACTIVE_STEP: 3.5
-STEPS_IN_SESSION: 14
+ACTIVE_STEP: 3.6
+STEPS_IN_SESSION: 15
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -70,8 +70,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **3.4 Primary Landing (`/`) — Lower Sections & Proof/CTA:** Complete remaining `/` sections from `DESIGN_SPEC.md` + one section PNG slice; no invented proof, mockup stats or claims.
   - Verify: `npm run check` passes; brand guard passes; copy self-audit passes.
   - Result: added `SelectedWork.astro` (permission-pending empty state linking to `/work/`), `Process.astro` (Discovery, Strategy, Execution, Refinement), `Faq.astro` (native `details`/`summary`, no JavaScript, four answers from approved facts), `FinalCta.astro` (one Saffron-on-Deep-Plum action). Social proof and Testimonials omitted because no approved real material is cleared; project publication permissions remain pending. `src/content/home.ts` extended; meta unchanged (title 55 chars, description 147 chars). Copy self-audit: approved facts only, zero banned words, em dashes, exclamation marks or mockup content; one H1, heading order H1 > H2 > H3; FAQ opens without JavaScript. `npm run check` 0 errors, `npm run build` 1 page, `npm run check:brand` passed; Playwright at 320, 390, 768, 1440 shows no horizontal overflow.
-- [ ] **3.5 Secondary Routes & Dynamic Templates:** Build remaining routes/templates specified in `DESIGN_SPEC.md` (one route per sub-commit if multiple routes exist), including legal, contact, thanks, 404 and Brandvegen pages.
+- [x] **3.5 Secondary Routes & Dynamic Templates:** Build remaining routes/templates specified in `DESIGN_SPEC.md` (one route per sub-commit if multiple routes exist), including legal, contact, thanks, 404 and Brandvegen pages.
   - Verify: every route in the route map builds; no 404 on internal links.
+  - Result: Built all remaining routes in per-route sub-commits `630ef41` to `9a80d96`: `/meet-advegen/` with `muhammad-ali`, `tooba-sheikh`, `abdul-hadi`, `/work/`, `/services/` with `branding`, `seo`, `content`, `/contact/`, `/brandvegen/`, `/terms/`, `/privacy/`, `/waitlist/`, `/thanks/`, `/404`, `/500` and `/easter-egg/`. Shared templates `PageHero`, `FaqSection`, `CtaBand`, `ServiceDetail`, `MemberProfile`, `LegalDocument`, `ContactForm`, `MessagePage` and typed content files added. Legal routes publish draft-safe summaries with a visible notice and `noindex` pending legal review and placeholder clearance; work and related-work sections use permission-pending empty states; unlisted pages are `noindex`. Contact and waitlist forms post to `/api/contact` and `/api/waitlist`, whose handlers remain pending Step 4.2 and `[NEED: form provider and endpoint]`. Verification: `npm run check` 0 errors/0 warnings/0 hints (51 files); `npm run build` 19 pages; `npm run check:brand` passed; internal-link audit 161 links, zero broken; title 50-60 chars and description 140-160 chars on all 19 routes; one H1 per route; zero em dashes, exclamation marks or emojis; Playwright at 320 and 1440 shows no horizontal overflow; `/404.html` and `/500.html` load cleanly (local static server maps `/404` to its own 404 handler).
 - [ ] **3.6 Responsive & Visual Parity Audit:** Verify layout fidelity at widths 320, 360, 390, 414, 768, 844 landscape, 1024, 1280 and 1440, plus 200% root text at 320 to 767, against `DESIGN_SPEC.md`.
   - Verify: audit table recorded in `STATE.md`; no horizontal scroll, clipping or unclipped descendant outside the viewport.
 
