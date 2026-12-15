@@ -52,12 +52,85 @@ function markInvalidFields(form: HTMLFormElement, errors: FieldErrors): void {
   }
 }
 
+function draftKey(form: HTMLFormElement): string {
+  return `advegen:draft:${form.dataset.formKind ?? 'form'}`;
+}
+
+function draftControls(form: HTMLFormElement): (HTMLInputElement | HTMLTextAreaElement)[] {
+  return Array.from(
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name], textarea[name]'),
+  ).filter((control) => {
+    if (control.disabled) return false;
+    if (control.name === 'consent' || control.name === 'companyFax' || control.name === 'startedAt') {
+      return false;
+    }
+    if (control instanceof HTMLInputElement) {
+      return ['text', 'email', 'url', 'search', 'tel'].includes(control.type);
+    }
+    return control instanceof HTMLTextAreaElement;
+  });
+}
+
+function readDraft(form: HTMLFormElement): Record<string, string> {
+  try {
+    const raw = sessionStorage.getItem(draftKey(form));
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const draft: Record<string, string> = {};
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof value === 'string') draft[key] = value;
+    }
+    return draft;
+  } catch {
+    return {};
+  }
+}
+
+function saveDraft(form: HTMLFormElement): void {
+  try {
+    const draft: Record<string, string> = {};
+    for (const control of draftControls(form)) {
+      if (control.value.trim() !== '') draft[control.name] = control.value;
+    }
+    if (Object.keys(draft).length === 0) {
+      sessionStorage.removeItem(draftKey(form));
+    } else {
+      sessionStorage.setItem(draftKey(form), JSON.stringify(draft));
+    }
+  } catch {
+    return;
+  }
+}
+
+function restoreDraft(form: HTMLFormElement): void {
+  const draft = readDraft(form);
+  for (const control of draftControls(form)) {
+    if (
+      control.value === '' &&
+      Object.prototype.hasOwnProperty.call(draft, control.name)
+    ) {
+      control.value = draft[control.name];
+    }
+  }
+}
+
+function clearDraft(form: HTMLFormElement): void {
+  try {
+    sessionStorage.removeItem(draftKey(form));
+  } catch {
+    return;
+  }
+}
+
 function initForm(form: HTMLFormElement): void {
   if (form.dataset.enhanced === 'true') return;
   form.dataset.enhanced = 'true';
 
   const startedField = form.querySelector<HTMLInputElement>('[data-form-started]');
   if (startedField) startedField.value = String(Date.now());
+  restoreDraft(form);
+  form.addEventListener('input', () => saveDraft(form));
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -95,6 +168,7 @@ function initForm(form: HTMLFormElement): void {
 
       if (response.ok && body.ok === true) {
         const kind = form.dataset.formKind === 'waitlist' ? 'waitlist' : 'contact';
+        clearDraft(form);
         form.reset();
         if (startedField) startedField.value = String(Date.now());
         setFormStatus(form, {

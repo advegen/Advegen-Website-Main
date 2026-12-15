@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 5
-ACTIVE_STEP: 6.2
-STEPS_IN_SESSION: 5
+ACTIVE_STEP: 6.3
+STEPS_IN_SESSION: 6
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -171,8 +171,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **6.1 View Transitions & Prefetch:** Enable Astro `<ClientRouter />` and link prefetching for fast navigation with reduced-motion fallback.
   - Verify: `npm run build` passes; navigation works with reduced motion enabled.
   - Result: Added `<ClientRouter />` in `BaseLayout.astro`, configured `prefetch: { prefetchAll: true, defaultStrategy: 'hover' }` in `astro.config.mjs` and added a reduced-motion guard for the root view transition in `src/styles/global.css`. Playwright checks at normal and `reduce` motion confirmed the router script is present, hovering the Services nav link prefetches `/services/`, client-side navigation updates title, H1, canonical and JSON-LD, back navigation returns to `/services/`, and zero console or page errors occur. Added routing script is 4.54KB gzip; per-route JS stays below the 80KB budget. Commands: `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 pages plus sitemap, robots and the Vercel server function; `npm run check:brand` passed.
-- [ ] **6.2 Form Resilience, Reduced Motion & `404.astro`:** Add client draft persistence, `prefers-reduced-motion` fallbacks, and a custom `src/pages/404.astro` matching `DESIGN_SPEC.md`.
+- [x] **6.2 Form Resilience, Reduced Motion & `404.astro`:** Add client draft persistence, `prefers-reduced-motion` fallbacks, and a custom `src/pages/404.astro` matching `DESIGN_SPEC.md`.
   - Verify: `npm run build` passes; 404 route returns expected status and layout.
+  - Result: Added sessionStorage draft persistence in `src/scripts/enhance-form.ts` keyed as `advegen:draft:contact` and `advegen:draft:waitlist`. Drafts save text, email, URL and textarea values only, exclude consent, honeypot and timestamp fields, restore only empty fields on form init, survive ClientRouter navigation, and clear on successful submit; storage failures fall back silently. Custom `src/pages/404.astro` already matches `DESIGN_SPEC.md` with MessagePage layout, noindex and internal links. Reduced-motion fallback in `src/styles/global.css` disables animations, transitions, smooth scrolling and the root view transition. Playwright confirmed contact fields restored after reload with consent unchecked and honeypot empty, successful submit cleared the draft and reset fields, waitlist draft restored, and zero page errors. Dev check on `/does-not-exist` returned HTTP 404 with title "Page not found | Advegen | Branding built on strategy", `noindex` and the custom layout; built Vercel config keeps the catch-all 404 status mapping. Commands: `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 pages plus sitemap, robots and the Vercel server function; `npm run check:brand` passed.
 - [ ] **6.3 No-JS Fallback & Keyboard Pass:** Verify navigation, menus and forms work without JavaScript; complete full keyboard pass with visible focus and no traps.
   - Verify: no-JS and keyboard checklist recorded in `STATE.md`; zero blockers.
 
