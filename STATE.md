@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 7
-ACTIVE_STEP: 7.2
-STEPS_IN_SESSION: 8
+ACTIVE_STEP: 7.3
+STEPS_IN_SESSION: 9
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -185,8 +185,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **7.1 `.env.example` & `README.md`:** Document new project structure, setup commands, env keys and Vercel CLI deployment flow.
   - Verify: files exist with zero real secret values; commands match `package.json`.
   - Result: Added root `.env.example` with blank `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` values and root `README.md` documenting project structure, Node.js 22 setup, exact package scripts (`dev`, `build`, `preview`, `check`, `check:brand`), environment variable behaviour including the 503 fallback when unset, Supabase not used, and the Vercel CLI login, link, env sync, preview deploy and gated production flow. Verified: both files exist; `.env.example` contains zero non-empty values, env keys match `src/lib/forms.ts`; `npm run` commands in `README.md` match the five `package.json` scripts exactly; copy scan found zero em dashes, exclamation marks or emojis; `npm run check:brand` passed; no real secrets present.
-- [ ] **7.2 `ARCHITECTURE.md`:** Document the new directory layout, `@theme` tokens, route tree, API contracts and `vercel.json` rules.
+- [x] **7.2 `ARCHITECTURE.md`:** Document the new directory layout, `@theme` tokens, route tree, API contracts and `vercel.json` rules.
   - Verify: every path, route and env key matches the repo.
+  - Result: Added `ARCHITECTURE.md` covering the full source tree, `@theme` colour, radius, font and text tokens, all 19 HTML routes with their files, sitemap, robots, API and admin routes, shared form API request, validation, provider and response contracts, and every `vercel.json` redirect, rewrite, header and cache rule. Verified with a path, route, script, env and rule audit: 30 referenced file paths exist, all route table entries match files, five package scripts match `package.json`, `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` match `src/lib/forms.ts` and `.env.example`, all 16 redirects, two rewrites and header values match `vercel.json`, and zero em dashes, exclamation marks or emojis occur.
 - [ ] **7.3 Brand & Copy Documentation:** Document the active Final Brand Kit v2.0, Brand Personality v2.0, copy rails, fact base, content model, `[NEED]` register and approval history.
   - Verify: docs match `BRAND_AUTHORITY_v2.md` and `CONTEXT.md`; zero contradictions.
 - [ ] **7.4 Deploy & Rollback Runbook:** Write the runbook for preview gate, production gate, DNS cutover with TTL step, redirect verification and rollback to the last known good tag.
