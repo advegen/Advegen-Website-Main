@@ -1,31 +1,30 @@
 ---
 import { footer, footerLegal, primaryNav, site } from '../content/site';
+import { home } from '../content/home';
 
 const year = new Date().getFullYear();
+const { footer: landingFooter } = home.landing;
+const footerLinks = [...primaryNav, ...footerLegal];
 ---
 
 <footer class="minimal-footer">
   <div class="container">
-    <div class="minimal-top">
-      <div class="minimal-brand">
-        <a class="minimal-brand-link" href="/" aria-label="Advegen home">
-          <img
-            class="minimal-brand-mark"
-            src="/assets/logos/advegen-primary.jpg"
-            alt=""
-            width="40"
-            height="40"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <p class="minimal-tagline">{footer.tagline}</p>
-      </div>
-
-      <nav class="minimal-nav" aria-label="Footer">
+    <div class="minimal-main">
+      <a class="minimal-brand" href="/" aria-label="Advegen home">
+        <img
+          class="minimal-brand-mark"
+          src="/assets/logos/advegen-primary.jpg"
+          alt=""
+          width="36"
+          height="36"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <nav class="minimal-nav" aria-label={landingFooter.navLabel}>
         <ul class="minimal-nav-list">
           {
-            primaryNav.map((item) => (
+            footerLinks.map((item) => (
               <li>
                 <a class="minimal-link" href={item.href}>
                   {item.label}
@@ -39,83 +38,43 @@ const year = new Date().getFullYear();
 
     <div class="minimal-base">
       <p class="minimal-copy">© {year} {site.name}. All rights reserved.</p>
-      <ul class="minimal-legal-list">
-        {
-          footerLegal.map((item) => (
-            <li>
-              <a class="minimal-link minimal-link-small" href={item.href}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a
-            class="minimal-link minimal-link-small"
-            href={site.whatsapp}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {footer.whatsappLabel}
-          </a>
-        </li>
-        <li>
-          <a
-            class="minimal-link minimal-link-small"
-            href={site.linkedin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {footer.linkedinLabel}
-          </a>
-        </li>
-      </ul>
+      <p class="minimal-location">{footer.location}</p>
     </div>
   </div>
 </footer>
 
 <style>
   .minimal-footer {
-    background-color: var(--color-bg-inverse);
-    color: var(--color-soft-lilac);
-    padding-block: 40px 28px;
+    background-color: var(--landing-bg);
+    color: var(--landing-ink);
+    border-top: 1px solid var(--landing-line);
+    padding-block: 26px 22px;
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease;
   }
 
-  .minimal-top {
+  .minimal-main {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 32px;
+    gap: 8px 24px;
   }
 
   .minimal-brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-  }
-
-  .minimal-brand-link {
     display: inline-flex;
     flex: none;
-    padding: 4px;
-    border-radius: var(--radius-md);
+    padding: 2px;
+    border-radius: var(--radius-sm);
   }
 
   .minimal-brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--landing-line);
+    border-radius: var(--radius-sm);
     object-fit: cover;
-  }
-
-  .minimal-tagline {
-    margin: 0;
-    color: var(--color-saffron);
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    line-height: 1.25;
   }
 
   .minimal-nav {
@@ -125,7 +84,8 @@ const year = new Date().getFullYear();
   .minimal-nav-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    align-items: center;
+    gap: 0 18px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -135,18 +95,15 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--color-white);
+    color: var(--landing-heading);
     font-size: var(--text-small);
+    font-weight: 600;
     text-decoration: none;
-  }
-
-  .minimal-link-small {
-    font-size: var(--text-label);
-    color: var(--color-soft-lilac);
+    transition: color 180ms ease;
   }
 
   .minimal-link:hover {
-    color: var(--color-saffron);
+    color: var(--landing-muted);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -156,30 +113,22 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 24px;
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid var(--color-royal-purple);
+    gap: 4px 24px;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--landing-line);
   }
 
-  .minimal-copy {
+  .minimal-copy,
+  .minimal-location {
     margin: 0;
-    color: var(--color-soft-lilac);
+    color: var(--landing-muted);
     font-size: var(--text-label);
     line-height: 1.4;
   }
 
-  .minimal-legal-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
   .minimal-footer :focus-visible {
-    outline: 2px solid var(--color-saffron);
+    outline: 2px solid var(--landing-focus);
     outline-offset: 2px;
   }
 </style>

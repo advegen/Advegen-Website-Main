@@ -1,60 +1,131 @@
 ---
-import { footer } from '../content/site';
+import { home } from '../content/home';
+
+const { header } = home.landing;
 ---
 
 <header class="landing-header">
   <div class="container landing-header-inner">
-    <a class="landing-brand" href="/" aria-label="Advegen home">
-      <img
-        class="landing-brand-mark"
-        src="/assets/logos/advegen-primary.jpg"
-        alt=""
-        width="40"
-        height="40"
-      />
-    </a>
-    <p class="landing-location">{footer.location}</p>
+    <p class="landing-location">{header.location}</p>
+    <div class="theme-switch" role="group" aria-label={header.themeGroup}>
+      <button
+        type="button"
+        class="theme-option"
+        data-theme-set="light"
+        aria-pressed="true"
+      >
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.4M12 19.1v2.4M4.5 4.5l1.7 1.7M17.8 17.8l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.5 19.5l1.7-1.7M17.8 6.2l1.7-1.7"></path>
+        </svg>
+        <span>{header.light}</span>
+      </button>
+      <button
+        type="button"
+        class="theme-option"
+        data-theme-set="dark"
+        aria-pressed="false"
+      >
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.6A8.1 8.1 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"></path>
+        </svg>
+        <span>{header.dark}</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <style>
   .landing-header {
-    background-color: var(--color-bg-inverse);
-    border-bottom: 1px solid var(--color-royal-purple);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--landing-bg);
+    border-bottom: 1px solid var(--landing-line);
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease;
   }
 
   .landing-header-inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding-block: 14px;
-  }
-
-  .landing-brand {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    border-radius: var(--radius-md);
-  }
-
-  .landing-brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    object-fit: cover;
+    gap: 8px 16px;
+    min-height: 64px;
+    padding-block: 8px;
   }
 
   .landing-location {
     margin: 0;
-    color: var(--color-soft-lilac);
-    font-size: var(--text-small);
+    color: var(--landing-muted);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.04em;
     line-height: 1.4;
   }
 
-  .landing-brand:focus-visible {
-    outline: 2px solid var(--color-saffron);
-    outline-offset: 3px;
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--landing-line);
+    border-radius: var(--radius-pill);
+    background-color: var(--landing-surface);
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .theme-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--landing-muted);
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .theme-option:hover {
+    color: var(--landing-heading);
+  }
+
+  .theme-option[aria-pressed="true"] {
+    background-color: var(--landing-heading);
+    color: var(--landing-bg);
+  }
+
+  .theme-option[aria-pressed="true"]:hover {
+    color: var(--landing-bg);
+  }
+
+  .theme-icon {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .landing-header :focus-visible {
+    outline: 2px solid var(--landing-focus);
+    outline-offset: 2px;
   }
 </style>

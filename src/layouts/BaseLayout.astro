@@ -31,6 +31,22 @@ const schemaJson = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#240E33" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('advegen:theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          /* storage unavailable: default styling stays in place */
+        }
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -60,6 +76,17 @@ const schemaJson = JSON.stringify({
       type="font/woff2"
       crossorigin
     />
+    {
+      isLanding && (
+        <link
+          rel="preload"
+          href="/assets/logos/advegen-primary.jpg"
+          as="image"
+          type="image/jpeg"
+          fetchpriority="high"
+        />
+      )
+    }
   </head>
   <body class={isLanding ? 'is-landing' : 'has-sidenav'}>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -70,6 +97,7 @@ const schemaJson = JSON.stringify({
     {isLanding ? <MinimalFooter /> : <SiteFooter />}
     <script>
       import '../scripts/motion';
+      import '../scripts/theme';
     </script>
   </body>
 </html>

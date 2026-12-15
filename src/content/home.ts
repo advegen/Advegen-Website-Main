@@ -111,4 +111,89 @@ export const home = {
     body: 'A discovery call identifies pain points and deliverables first. We then quote a scope priced to your budget.',
     cta: { label: 'Start a conversation', href: '/contact/' },
   },
+  landing: {
+    header: {
+      location: 'Pakistan, remote',
+      themeGroup: 'Colour mode',
+      light: 'Light',
+      dark: 'Dark',
+    },
+    hero: {
+      kickerBrand: 'Advegen',
+      label: 'The Pillar Doctrine',
+      questionLead: 'What is the business',
+      questionAccent: 'actually',
+      questionTail: 'built on?',
+      lede: 'Most brands start with a message and hope the business catches up. We break the business down to its pillars, find what is true and durable in it, and rebuild the image around that.',
+      primaryCta: { label: 'Start a conversation', href: '/contact/' },
+      secondaryLink: { label: 'See the method', href: '#method' },
+    },
+    doctrine: {
+      label: 'Why strategy comes first',
+      heading: 'Strategy carries the claim.',
+      quote: 'The claim comes only when the work can carry it.',
+      paragraphs: [
+        'Most brands start with a message and hope the business catches up. We work the other way.',
+        'We break the business down to its pillars, find what is true and durable in it, and rebuild the image around that. Only then do we make the claim.',
+      ],
+      claimLabel: 'The claim',
+      pillarLabels: [
+        'Strategy',
+        'Memorability',
+        'Longevity',
+        'Future-oriented',
+        'Market-based',
+      ],
+    },
+    filters: {
+      label: 'The five filters',
+      heading: 'Every position must pass all five.',
+      intro:
+        'Strategy, memorability, longevity, future-oriented and market-based. Every position is tested against all five before it moves forward.',
+      items: [
+        {
+          index: '01',
+          name: 'Strategy',
+          text: 'Makes a trade-off. If nothing is given up, it is not strategy.',
+        },
+        {
+          index: '02',
+          name: 'Memorability',
+          text: 'Recalled without the logo, through distinctive assets and mental availability.',
+        },
+        {
+          index: '03',
+          name: 'Longevity',
+          text: 'Still true in five years, and still worth saying.',
+        },
+        {
+          index: '04',
+          name: 'Future-oriented',
+          text: 'Holds as the category moves and leaves room to grow.',
+        },
+        {
+          index: '05',
+          name: 'Market-based',
+          text: 'Confirmed by buyer behaviour, not by the brief.',
+        },
+      ],
+    },
+    process: {
+      label: 'The process',
+      heading: 'From discovery to refinement.',
+      intro:
+        'Discovery, Strategy, Execution and Refinement. Each stage builds on the one before it.',
+    },
+    finalCta: {
+      label: 'The next step',
+      note: 'Break the business down to its pillars first.',
+      heading: 'Tell us about the business.',
+      body: 'A discovery call identifies pain points and deliverables first. We then quote a scope priced to your budget.',
+      cta: { label: 'Start a conversation', href: '/contact/' },
+    },
+    footer: {
+      navLabel: 'Footer',
+      location: 'Pakistan, remote',
+    },
+  },
 } as const;

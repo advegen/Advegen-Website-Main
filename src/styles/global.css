@@ -233,6 +233,62 @@ body {
   }
 }
 
+/* Landing colour modes. Scoped to the landing body so inner pages keep
+   their approved light surfaces. Palette tokens only. */
+html:has(body.is-landing) {
+  background-color: #FAF8FC;
+}
+
+html[data-theme="dark"]:has(body.is-landing) {
+  background-color: #240E33;
+}
+
+body.is-landing {
+  --landing-bg: var(--color-lilac-paper);
+  --landing-bg-alt: var(--color-soft-lilac);
+  --landing-surface: var(--color-white);
+  --landing-heading: var(--color-deep-plum);
+  --landing-ink: var(--color-charcoal);
+  --landing-ink-soft: var(--color-royal-purple);
+  --landing-muted: var(--color-velvet-violet);
+  --landing-line: var(--color-hairline);
+  --landing-accent: var(--color-saffron);
+  --landing-on-accent: var(--color-charcoal);
+  --landing-band: var(--color-deep-plum);
+  --landing-band-panel: var(--color-royal-purple);
+  --landing-band-ink: var(--color-soft-lilac);
+  --landing-band-heading: var(--color-white);
+  --landing-band-line: var(--color-royal-purple);
+  --landing-focus: var(--color-royal-purple);
+  min-height: 100vh;
+  background-color: var(--landing-bg);
+  color: var(--landing-ink);
+  color-scheme: light;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+html[data-theme="dark"] body.is-landing {
+  --landing-bg: var(--color-deep-plum);
+  --landing-bg-alt: var(--color-charcoal);
+  --landing-surface: var(--color-royal-purple);
+  --landing-heading: var(--color-white);
+  --landing-ink: var(--color-soft-lilac);
+  --landing-ink-soft: var(--color-white);
+  --landing-muted: var(--color-saffron);
+  --landing-line: var(--color-velvet-violet);
+  --landing-accent: var(--color-saffron);
+  --landing-on-accent: var(--color-charcoal);
+  --landing-band: var(--color-royal-purple);
+  --landing-band-panel: var(--color-deep-plum);
+  --landing-band-ink: var(--color-soft-lilac);
+  --landing-band-heading: var(--color-white);
+  --landing-band-line: var(--color-royal-purple);
+  --landing-focus: var(--color-saffron);
+  color-scheme: dark;
+}
+
 h1,
 h2 {
   font-family: var(--font-display);
