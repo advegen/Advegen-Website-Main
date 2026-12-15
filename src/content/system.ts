@@ -57,7 +57,7 @@ export const notFound = {
   links: [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services/' },
-    { label: 'Work', href: '/work/' },
+    { label: 'Brands', href: '/brands-built-on-strategy/' },
     { label: 'Contact', href: '/contact/' },
   ],
 } as const;
@@ -87,6 +87,6 @@ export const easterEgg = {
   body: 'Nothing hidden here beyond a quiet corner. Return to the work, or start a conversation.',
   links: [
     { label: 'Home', href: '/' },
-    { label: 'Work', href: '/work/' },
+    { label: 'Brands', href: '/brands-built-on-strategy/' },
   ],
 } as const;

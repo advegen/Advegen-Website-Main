@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { whyWorkWithUs } from '../../content/pages';
+
+const page = whyWorkWithUs;
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+>
+  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
+
+  <section class="mac-section" aria-labelledby="reasons-heading">
+    <div class="container">
+      <div class="mac-head" data-reveal>
+        <p class="mac-label">{page.section.label}</p>
+        <h2 class="mac-heading" id="reasons-heading">{page.section.heading}</h2>
+      </div>
+      <ul class="mac-grid">
+        {
+          page.reasons.map((item, index) => (
+            <li class="mac-card" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+              <h3 class="mac-card-title">{item.title}</h3>
+              <p class="mac-card-text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    label={page.cta.label}
+    heading={page.cta.heading}
+    body={page.cta.body}
+    action={page.cta.action}
+  />
+</BaseLayout>

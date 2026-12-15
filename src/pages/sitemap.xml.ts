@@ -4,17 +4,20 @@ export const prerender = true;
 
 const publicRoutes = [
   '/',
-  '/meet-advegen/',
-  '/meet-advegen/muhammad-ali/',
-  '/meet-advegen/tooba-sheikh/',
-  '/meet-advegen/abdul-hadi/',
-  '/work/',
+  '/why-work-with-us/',
   '/services/',
-  '/services/branding/',
-  '/services/seo/',
-  '/services/content/',
-  '/contact/',
+  '/brands-built-on-strategy/',
+  '/team/',
+  '/team/muhammad-ali/',
+  '/team/tooba-sheikh/',
+  '/team/abdul-hadi/',
   '/brandvegen/',
+  '/process/',
+  '/who-we-work-with/',
+  '/partners/',
+  '/brand-analyzer/',
+  '/resources/',
+  '/contact/',
 ];
 
 export const GET: APIRoute = ({ site }) => {

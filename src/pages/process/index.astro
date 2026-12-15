@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { processPage } from '../../content/pages';
+
+const page = processPage;
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+>
+  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
+
+  <section class="mac-section" aria-labelledby="process-heading">
+    <div class="container">
+      <h2 class="sr-only" id="process-heading">Process stages</h2>
+      <ol class="mac-grid">
+        {
+          page.steps.map((step) => (
+            <li class="mac-card" data-reveal>
+              <p class="mac-card-index">{step.index}</p>
+              <h3 class="mac-card-title">{step.name}</h3>
+              <p class="mac-card-text">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    label={page.cta.label}
+    heading={page.cta.heading}
+    body={page.cta.body}
+    action={page.cta.action}
+  />
+</BaseLayout>

@@ -2,25 +2,14 @@
 import { home } from '../../content/home';
 
 const { hero } = home.landing;
-const words = [
-  ...hero.questionLead.split(' ').map((text) => ({ text, accent: false })),
-  { text: hero.questionAccent, accent: true },
-  ...hero.questionTail.split(' ').map((text) => ({ text, accent: false })),
-];
 ---
 
 <section class="landing-hero" aria-labelledby="hero-heading">
-  <div class="hero-pillars" aria-hidden="true">
-    {
-      [0, 1, 2, 3, 4].map((index) => (
-        <span class="hero-pillar" style={`--pillar-delay: ${index * 90}ms`} />
-      ))
-    }
-  </div>
+  <span class="hero-break hero-break-a" aria-hidden="true"></span>
+  <span class="hero-break hero-break-b" aria-hidden="true"></span>
 
   <div class="container hero-inner">
     <div class="hero-logo-stage">
-      <span class="hero-orbit" aria-hidden="true"></span>
       <img
         class="hero-logo"
         src="/assets/logos/advegen-primary.jpg"
@@ -32,36 +21,15 @@ const words = [
       />
     </div>
 
-    <p class="hero-kicker">
-      <span>{hero.kickerBrand}</span>
-      <span class="hero-kicker-sep" aria-hidden="true">/</span>
-      <span>{hero.label}</span>
-    </p>
+    <p class="hero-kicker">{hero.kicker}</p>
 
     <h1 class="hero-heading" id="hero-heading">
-      {
-        words.map((word, index) => (
-          <>
-            <span
-              class:list={['hero-word', { 'hero-word-accent': word.accent }]}
-              style={`--word-delay: ${index * 70}ms`}
-            >
-              {word.text}
-            </span>
-            {index < words.length - 1 ? ' ' : ''}
-          </>
-        ))
-      }
+      {hero.questionLead} <span class="hero-accent">{hero.questionAccent}</span>
     </h1>
-
-    <p class="hero-lede">{hero.lede}</p>
 
     <div class="hero-actions">
       <a class="hero-cta" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
-      <a class="hero-secondary" href={hero.secondaryLink.href}>
-        {hero.secondaryLink.label}
-        <span class="hero-secondary-arrow" aria-hidden="true">↓</span>
-      </a>
+      <a class="hero-secondary" href={hero.secondaryLink.href}>{hero.secondaryLink.label}</a>
     </div>
   </div>
 </section>
@@ -72,34 +40,31 @@ const words = [
     overflow: hidden;
     display: grid;
     align-items: center;
-    min-height: calc(100svh - 65px);
-    padding-block: clamp(3rem, 7vw, 5.5rem);
+    min-height: calc(100svh - 24px);
+    padding-block: clamp(2.5rem, 7vw, 5rem);
     background-color: var(--landing-bg);
     transition: background-color 220ms ease;
   }
 
-  .hero-pillars {
+  .hero-break {
     position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: space-between;
-    padding-inline: 8%;
     pointer-events: none;
   }
 
-  .hero-pillar {
-    display: block;
-    width: 1px;
-    height: 100%;
-    background-color: var(--landing-line);
-    transform-origin: bottom;
-    animation: hero-pillar-rise 1300ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--pillar-delay, 0ms);
+  .hero-break-a {
+    inset: 0 0 42% 0;
+    background-color: var(--landing-band);
+    transition: background-color 220ms ease;
   }
 
-  .hero-pillar:nth-child(3) {
+  .hero-break-b {
+    top: 0;
+    right: 12%;
+    width: 8px;
+    height: 42%;
     background-color: var(--landing-accent);
-    opacity: 0.55;
+    transform-origin: top;
+    animation: hero-break-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero-inner {
@@ -112,84 +77,49 @@ const words = [
   }
 
   .hero-logo-stage {
-    position: relative;
     display: grid;
     place-items: center;
-    width: clamp(150px, 26vw, 184px);
-    height: clamp(150px, 26vw, 184px);
-    margin-bottom: clamp(18px, 3vw, 26px);
-  }
-
-  .hero-orbit {
-    position: absolute;
-    inset: 0;
+    width: clamp(104px, 18vw, 132px);
+    height: clamp(104px, 18vw, 132px);
+    margin-bottom: 20px;
     border: 1px solid var(--landing-line);
-    border-top-color: var(--landing-accent);
-    border-radius: 50%;
-    animation: hero-spin 24s linear infinite;
+    border-radius: var(--radius-xl);
+    background-color: var(--landing-surface);
   }
 
   .hero-logo {
-    width: clamp(92px, 16vw, 118px);
-    height: clamp(92px, 16vw, 118px);
-    border: 1px solid var(--landing-line);
-    border-radius: var(--radius-xl);
+    width: clamp(76px, 13vw, 98px);
+    height: clamp(76px, 13vw, 98px);
+    border-radius: var(--radius-lg);
     object-fit: cover;
-    animation: hero-logo-in 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero-kicker {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin: 0 0 20px;
+    margin: 0 0 14px;
     color: var(--landing-muted);
     font-size: var(--text-label);
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     line-height: 1.4;
     text-transform: uppercase;
-    animation: hero-fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
-  }
-
-  .hero-kicker-sep {
-    opacity: 0.5;
   }
 
   .hero-heading {
-    max-width: 16ch;
-    margin: 0 0 22px;
+    max-width: 14ch;
+    margin: 0 0 26px;
     color: var(--landing-heading);
-    font-size: clamp(2.35rem, 6.4vw, 4.9rem);
+    font-size: clamp(2.5rem, 7vw, 5.25rem);
     line-height: 1.02;
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
-  .hero-word {
+  .hero-accent {
     display: inline-block;
-    opacity: 0;
-    transform: translateY(0.35em);
-    animation: hero-word-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(360ms + var(--word-delay, 0ms));
-  }
-
-  .hero-word-accent {
-    padding: 0 0.1em;
+    padding: 0 0.12em;
     border-radius: var(--radius-sm);
     background-color: var(--landing-accent);
     color: var(--landing-on-accent);
-  }
-
-  .hero-lede {
-    max-width: 58ch;
-    margin: 0 0 30px;
-    color: var(--landing-ink);
-    font-size: var(--text-body);
-    line-height: 1.65;
-    animation: hero-fade-up 680ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
   }
 
   .hero-actions {
@@ -197,8 +127,7 @@ const words = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 10px 26px;
-    animation: hero-fade-up 680ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both;
+    gap: 10px 24px;
   }
 
   .hero-cta {
@@ -233,7 +162,6 @@ const words = [
   .hero-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     min-height: 44px;
     color: var(--landing-heading);
     font-size: 1rem;
@@ -249,89 +177,34 @@ const words = [
     color: var(--landing-muted);
   }
 
-  .hero-secondary-arrow {
-    display: inline-block;
-    transition: transform 180ms ease;
-  }
-
-  .hero-secondary:hover .hero-secondary-arrow {
-    transform: translateY(3px);
-  }
-
   .landing-hero :focus-visible {
     outline: 2px solid var(--landing-focus);
     outline-offset: 3px;
   }
 
-  @keyframes hero-pillar-rise {
+  @keyframes hero-break-in {
     from {
       transform: scaleY(0);
-      opacity: 0;
     }
     to {
       transform: scaleY(1);
-      opacity: 0.65;
     }
   }
 
-  @keyframes hero-logo-in {
-    from {
-      opacity: 0;
-      transform: scale(0.86);
+  @media (min-width: 900px) {
+    .hero-break-a {
+      inset: 0 0 46% 0;
     }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
 
-  @keyframes hero-fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-word-rise {
-    from {
-      opacity: 0;
-      transform: translateY(0.35em);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-spin {
-    to {
-      transform: rotate(360deg);
+    .hero-break-b {
+      height: 46%;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-pillar,
-    .hero-orbit,
-    .hero-logo,
-    .hero-kicker,
-    .hero-word,
-    .hero-lede,
-    .hero-actions {
+    .hero-break-b {
       animation: none;
-      opacity: 1;
       transform: none;
-    }
-
-    .hero-pillar:nth-child(3) {
-      opacity: 0.55;
-    }
-
-    .hero-pillar {
-      opacity: 0.65;
     }
   }
 </style>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { teamPage } from '../../content/pages';
+import { teamProfiles } from '../../content/teamProfiles';
+import { teamProfilePageSchema } from '../../lib/schema';
+
+const page = teamPage;
+const profiles = page.members.map(
+  (member) => teamProfiles[member.slug as keyof typeof teamProfiles],
+);
+const schema = [teamProfilePageSchema(page.meta.description, profiles)];
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+  schema={schema}
+>
+  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
+
+  <section class="mac-section" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="mac-head" data-reveal>
+        <p class="mac-label">{page.section.label}</p>
+        <h2 class="mac-heading" id="team-heading">{page.section.heading}</h2>
+      </div>
+      <ul class="mac-grid">
+        {
+          page.members.map((member) => (
+            <li class="mac-card" data-reveal>
+              <p class="mac-card-index">{member.role}</p>
+              <h3 class="mac-card-title">{member.name}</h3>
+              <p class="mac-card-text">{teamProfiles[member.slug as keyof typeof teamProfiles].heroLede}</p>
+              <a class="team-link" href={`/team/${member.slug}/`}>
+                {page.section.profileLabel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mac-note">{page.section.note}</p>
+    </div>
+  </section>
+
+  <CtaBand
+    label={page.cta.label}
+    heading={page.cta.heading}
+    body={page.cta.body}
+    action={page.cta.action}
+  />
+</BaseLayout>
+
+<style>
+  .team-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--color-royal-purple);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -2,96 +2,42 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
-    {
-      "source": "/about/",
-      "destination": "/meet-advegen/",
-      "statusCode": 301
-    },
-    {
-      "source": "/about",
-      "destination": "/meet-advegen/",
-      "statusCode": 301
-    },
-    {
-      "source": "/team/",
-      "destination": "/meet-advegen/",
-      "statusCode": 301
-    },
-    {
-      "source": "/team",
-      "destination": "/meet-advegen/",
-      "statusCode": 301
-    },
-    {
-      "source": "/ali-nisar/",
-      "destination": "/meet-advegen/muhammad-ali/",
-      "statusCode": 301
-    },
-    {
-      "source": "/ali-nisar",
-      "destination": "/meet-advegen/muhammad-ali/",
-      "statusCode": 301
-    },
-    {
-      "source": "/abdul-hadi/",
-      "destination": "/meet-advegen/abdul-hadi/",
-      "statusCode": 301
-    },
-    {
-      "source": "/abdul-hadi",
-      "destination": "/meet-advegen/abdul-hadi/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/brand-breakdowns/",
-      "destination": "/work/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/brand-breakdowns",
-      "destination": "/work/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/advegen-website/",
-      "destination": "/work/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/advegen-website",
-      "destination": "/work/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/advegen-method/",
-      "destination": "/work/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/advegen-method",
-      "destination": "/work/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/extreme-commerce/",
-      "destination": "/work/",
-      "statusCode": 301
-    },
-    {
-      "source": "/work/extreme-commerce",
-      "destination": "/work/",
-      "statusCode": 301
-    }
+    { "source": "/about/", "destination": "/team/", "statusCode": 301 },
+    { "source": "/about", "destination": "/team/", "statusCode": 301 },
+    { "source": "/meet-advegen/", "destination": "/team/", "statusCode": 301 },
+    { "source": "/meet-advegen", "destination": "/team/", "statusCode": 301 },
+    { "source": "/meet-advegen/muhammad-ali/", "destination": "/team/muhammad-ali/", "statusCode": 301 },
+    { "source": "/meet-advegen/muhammad-ali", "destination": "/team/muhammad-ali/", "statusCode": 301 },
+    { "source": "/meet-advegen/tooba-sheikh/", "destination": "/team/tooba-sheikh/", "statusCode": 301 },
+    { "source": "/meet-advegen/tooba-sheikh", "destination": "/team/tooba-sheikh/", "statusCode": 301 },
+    { "source": "/meet-advegen/abdul-hadi/", "destination": "/team/abdul-hadi/", "statusCode": 301 },
+    { "source": "/meet-advegen/abdul-hadi", "destination": "/team/abdul-hadi/", "statusCode": 301 },
+    { "source": "/ali-nisar/", "destination": "/team/muhammad-ali/", "statusCode": 301 },
+    { "source": "/ali-nisar", "destination": "/team/muhammad-ali/", "statusCode": 301 },
+    { "source": "/abdul-hadi/", "destination": "/team/abdul-hadi/", "statusCode": 301 },
+    { "source": "/abdul-hadi", "destination": "/team/abdul-hadi/", "statusCode": 301 },
+    { "source": "/work/", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/brand-breakdowns/", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/brand-breakdowns", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/advegen-website/", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/advegen-website", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/advegen-method/", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/advegen-method", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/extreme-commerce/", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/work/extreme-commerce", "destination": "/brands-built-on-strategy/", "statusCode": 301 },
+    { "source": "/services/branding/", "destination": "/services/", "statusCode": 301 },
+    { "source": "/services/branding", "destination": "/services/", "statusCode": 301 },
+    { "source": "/services/seo/", "destination": "/services/", "statusCode": 301 },
+    { "source": "/services/seo", "destination": "/services/", "statusCode": 301 },
+    { "source": "/services/content/", "destination": "/services/", "statusCode": 301 },
+    { "source": "/services/content", "destination": "/services/", "statusCode": 301 },
+    { "source": "/what-we-do/", "destination": "/services/", "statusCode": 301 },
+    { "source": "/what-we-do", "destination": "/services/", "statusCode": 301 }
   ],
   "rewrites": [
-    {
-      "source": "/admin/",
-      "destination": "/admin"
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "/admin"
-    }
+    { "source": "/admin/", "destination": "/admin" },
+    { "source": "/admin/:path*", "destination": "/admin" }
   ],
   "headers": [
     {
@@ -105,31 +51,16 @@
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains; preload"
         },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     }
   ]

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { partnersPage } from '../../content/pages';
+
+const page = partnersPage;
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+>
+  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
+
+  <section class="mac-section" aria-labelledby="partners-heading">
+    <div class="container">
+      <div class="mac-head" data-reveal>
+        <p class="mac-label">{page.listLabel}</p>
+        <h2 class="mac-heading" id="partners-heading">{page.listHeading}</h2>
+      </div>
+      <ul class="mac-grid">
+        {
+          page.items.map((partner) => (
+            <li class="mac-card" data-reveal>
+              <h3 class="mac-card-title">{partner}</h3>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

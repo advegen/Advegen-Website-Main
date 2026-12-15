@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { resourcesPage } from '../../content/pages';
+
+const page = resourcesPage;
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+>
+  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
+
+  <section class="mac-section" aria-labelledby="resources-heading">
+    <div class="container">
+      <div class="mac-head" data-reveal>
+        <p class="mac-label">{page.section.label}</p>
+        <h2 class="mac-heading" id="resources-heading">{page.section.heading}</h2>
+      </div>
+      <ul class="mac-grid">
+        {
+          page.categories.map((category) => (
+            <li class="mac-card" data-reveal>
+              <h3 class="mac-card-title">{category.title}</h3>
+              <p class="mac-card-text">{category.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mac-note">{page.note}</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -10,7 +10,7 @@ function absoluteUrl(path: string): string {
 }
 
 export function organizationSchema(): SchemaNode {
-  const founderUrl = absoluteUrl('/meet-advegen/muhammad-ali/');
+  const founderUrl = absoluteUrl('/team/muhammad-ali/');
   return {
     '@type': 'Organization',
     '@id': organizationId,
@@ -40,9 +40,10 @@ export function serviceSchema(input: {
   path: string;
 }): SchemaNode {
   const url = absoluteUrl(input.path);
+  const slug = input.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return {
     '@type': 'Service',
-    '@id': `${url}#service`,
+    '@id': `${url}#${slug}`,
     name: input.name,
     serviceType: input.name,
     description: input.description,
@@ -94,12 +95,12 @@ export function teamProfilePageSchema(
   description: string,
   profiles: TeamProfile[],
 ): SchemaNode {
-  const url = absoluteUrl('/meet-advegen/');
+  const url = absoluteUrl('/team/');
   return {
     '@type': 'ProfilePage',
     '@id': `${url}#profilepage`,
     url,
-    name: 'Meet Advegen team',
+    name: 'Meet the Advegen team',
     description,
     mainEntity: profiles.map(personSchema),
   };

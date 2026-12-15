@@ -1,10 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandingHero from '../components/landing/LandingHero.astro';
-import DoctrineBand from '../components/landing/DoctrineBand.astro';
-import FiltersSection from '../components/landing/FiltersSection.astro';
-import MethodSteps from '../components/landing/MethodSteps.astro';
-import LandingCta from '../components/landing/LandingCta.astro';
 import { home } from '../content/home';
 ---
 
@@ -14,8 +10,4 @@ import { home } from '../content/home';
   canonical={home.meta.canonical}
 >
   <LandingHero />
-  <DoctrineBand />
-  <FiltersSection />
-  <MethodSteps />
-  <LandingCta />
 </BaseLayout>

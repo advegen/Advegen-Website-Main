@@ -5,9 +5,13 @@ export type TeamProfile = {
   heading: string;
   meta: { title: string; description: string; canonical: string };
   heroLede: string;
+  card: {
+    label: string;
+    facts: { label: string; value: string }[];
+    focus: string[];
+  };
   about: { heading: string; paragraphs: string[] };
   bring: { heading: string; items: { title: string; text: string }[] };
-  work: { heading: string; body: string; link: { label: string; href: string } };
   connect: {
     heading: string;
     body: string;
@@ -25,27 +29,36 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
       title: 'Muhammad Ali | Founder of Advegen | Branding agency',
       description:
         'Muhammad Ali is the Founder of Advegen, a creative marketing agency doing branding in Pakistan and working remotely. He leads the agency and its branding work.',
-      canonical: '/meet-advegen/muhammad-ali/',
+      canonical: '/team/muhammad-ali/',
     },
     heroLede:
       'Founder of Advegen, a creative marketing agency doing branding in Pakistan and working remotely. He leads the agency and its branding work.',
+    card: {
+      label: 'Team profile',
+      facts: [
+        { label: 'Role', value: 'Founder' },
+        { label: 'Focus', value: 'Branding' },
+        { label: 'Base', value: 'Pakistan, remote' },
+      ],
+      focus: ['Leads the agency', 'Leads branding work', 'Discovery-led scope'],
+    },
     about: {
       heading: 'About Muhammad Ali.',
       paragraphs: [
         'Muhammad Ali is the Founder of Advegen, a creative marketing agency doing branding in Pakistan and working remotely. He leads the agency and its branding work.',
-        'The work follows the Pillar Doctrine: break the business down to its pillars, find what is true and durable in it, and rebuild the image around that. The claim comes only when the work can carry it.',
+        'Branding engagements start with a discovery call to identify pain points and deliverables. A scope and quote follow that conversation.',
       ],
     },
     bring: {
       heading: 'What I bring to the table.',
       items: [
         {
-          title: 'Branding leadership at Advegen.',
+          title: 'Branding leadership.',
           text: 'Leads Advegen as Founder and leads its branding work. Discovery sets the pain points and deliverables before any scope is quoted.',
         },
         {
-          title: 'The Pillar Doctrine.',
-          text: 'Works from the Pillar Doctrine, testing every position against the five filters. The claim is made only when the work can carry it.',
+          title: 'Brand intelligence and audit.',
+          text: 'Branding work covers brand intelligence and audit, brand strategy development and complete brand transformation.',
         },
         {
           title: 'Scope set after discovery.',
@@ -53,17 +66,12 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
         },
       ],
     },
-    work: {
-      heading: 'Selected work, shown with permission.',
-      body: 'Selected work appears on the Work page once publication permission is confirmed. No client names, logos or results are shown before then.',
-      link: { label: 'View work', href: '/work/' },
-    },
     connect: {
       heading: 'Connect with me.',
-      body: 'Reach Advegen through the contact page or LinkedIn. The contact page sets out the discovery call and direct lines.',
+      body: 'Reach Advegen through the contact page, WhatsApp or LinkedIn.',
       links: [
         { label: 'Contact Advegen', href: '/contact/' },
-        { label: 'Explore branding', href: '/services/branding/' },
+        { label: 'What we do', href: '/services/' },
         {
           label: 'Advegen on LinkedIn',
           href: 'https://www.linkedin.com/company/advegen',
@@ -81,10 +89,19 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
       title: 'Tooba Sheikh | Team Manager and SEO lead at Advegen',
       description:
         'Tooba Sheikh is Team Manager at Advegen and leads SEO. Advegen is a creative marketing agency doing branding in Pakistan and working remotely.',
-      canonical: '/meet-advegen/tooba-sheikh/',
+      canonical: '/team/tooba-sheikh/',
     },
     heroLede:
       'Team Manager at Advegen and leads the SEO work. Advegen is a creative marketing agency doing branding in Pakistan and working remotely.',
+    card: {
+      label: 'Team profile',
+      facts: [
+        { label: 'Role', value: 'Team Manager' },
+        { label: 'Focus', value: 'SEO' },
+        { label: 'Base', value: 'Pakistan, remote' },
+      ],
+      focus: ['Leads SEO', 'Team management', 'Discovery-led scope'],
+    },
     about: {
       heading: 'About Tooba Sheikh.',
       paragraphs: [
@@ -96,11 +113,11 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
       heading: 'What I bring to the table.',
       items: [
         {
-          title: 'SEO leadership at Advegen.',
+          title: 'SEO leadership.',
           text: 'Leads the SEO service at Advegen. Scope is set on a discovery call around pain points and deliverables.',
         },
         {
-          title: 'Team management at Advegen.',
+          title: 'Team management.',
           text: 'Serves as Team Manager at Advegen. The agency core services are Branding, SEO and Content.',
         },
         {
@@ -109,17 +126,12 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
         },
       ],
     },
-    work: {
-      heading: 'Selected work, shown with permission.',
-      body: 'Selected work appears on the Work page once publication permission is confirmed. No client names, logos or results are shown before then.',
-      link: { label: 'View work', href: '/work/' },
-    },
     connect: {
       heading: 'Connect with me.',
-      body: 'Reach Advegen through the contact page or LinkedIn. The contact page sets out the discovery call and direct lines.',
+      body: 'Reach Advegen through the contact page, WhatsApp or LinkedIn.',
       links: [
         { label: 'Contact Advegen', href: '/contact/' },
-        { label: 'Explore SEO', href: '/services/seo/' },
+        { label: 'What we do', href: '/services/' },
         {
           label: 'Advegen on LinkedIn',
           href: 'https://www.linkedin.com/company/advegen',
@@ -137,26 +149,35 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
       title: 'Abdul Hadi | Content Strategist at Advegen on contract',
       description:
         'Abdul Hadi is Content Strategist at Advegen on contract and built the Brandvegen education programme with the Advegen team in Pakistan, working remotely.',
-      canonical: '/meet-advegen/abdul-hadi/',
+      canonical: '/team/abdul-hadi/',
     },
     heroLede:
       'Content Strategist at Advegen on contract and builder of Brandvegen. He built the education programme with the Advegen team.',
+    card: {
+      label: 'Team profile',
+      facts: [
+        { label: 'Role', value: 'Content Strategist, contract' },
+        { label: 'Focus', value: 'Content' },
+        { label: 'Programme', value: 'Brandvegen' },
+      ],
+      focus: ['Content strategy', 'Brandvegen programme', 'Discovery-led scope'],
+    },
     about: {
       heading: 'About Abdul Hadi.',
       paragraphs: [
         'Abdul Hadi is Content Strategist at Advegen on contract. He works on content within the agency core services of Branding, SEO and Content.',
-        'He built Brandvegen, the education programme, with the Advegen team. The programme is in preparation and is listed as Cohort in preparation.',
+        'He built Brandvegen, the education programme, with the Advegen team. The programme status is Cohort in preparation.',
       ],
     },
     bring: {
       heading: 'What I bring to the table.',
       items: [
         {
-          title: 'Content strategy at Advegen.',
+          title: 'Content strategy.',
           text: 'Works as Content Strategist at Advegen on contract. Content work is scoped on a discovery call around pain points and deliverables.',
         },
         {
-          title: 'The Brandvegen education programme.',
+          title: 'The Brandvegen programme.',
           text: 'Built the Brandvegen education programme with the Advegen team. The programme covers three stages, from study and application to launch and brand marketing.',
         },
         {
@@ -165,18 +186,13 @@ export const teamProfiles: Record<'muhammad-ali' | 'tooba-sheikh' | 'abdul-hadi'
         },
       ],
     },
-    work: {
-      heading: 'Selected work, shown with permission.',
-      body: 'Selected work appears on the Work page once publication permission is confirmed. No client names, logos or results are shown before then.',
-      link: { label: 'View work', href: '/work/' },
-    },
     connect: {
       heading: 'Connect with me.',
-      body: 'Reach Advegen through the contact page or LinkedIn. The contact page sets out the discovery call and direct lines.',
+      body: 'Reach Advegen through the contact page, WhatsApp or LinkedIn.',
       links: [
         { label: 'Contact Advegen', href: '/contact/' },
-        { label: 'Explore content', href: '/services/content/' },
-        { label: 'Explore Brandvegen', href: '/brandvegen/' },
+        { label: 'View Brandvegen', href: '/brandvegen/' },
+        { label: 'What we do', href: '/services/' },
         {
           label: 'Advegen on LinkedIn',
           href: 'https://www.linkedin.com/company/advegen',

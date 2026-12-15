@@ -210,22 +210,47 @@ body {
   overflow-wrap: break-word;
 }
 
+html:has(body.has-sidenav) {
+  background-color: var(--color-soft-lilac);
+}
+
+body.has-sidenav {
+  --side-nav-width: 268px;
+  background-color: var(--color-soft-lilac);
+}
+
+body.has-sidenav main {
+  min-height: calc(100vh - 24px);
+  margin: 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--landing-bg);
+  color: var(--landing-ink);
+  overflow: clip;
+}
+
 @media (min-width: 900px) {
   body.has-sidenav {
-    padding-right: 88px;
+    padding-right: var(--side-nav-width);
   }
 }
 
 @media (max-width: 899px) {
-  body.has-sidenav {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  body.has-sidenav main {
+    min-height: calc(100vh - 16px);
+    margin: 8px;
   }
 }
 
 @media print {
   body.has-sidenav {
     padding-right: 0;
-    padding-bottom: 0;
+  }
+
+  body.has-sidenav main {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
   }
 
   body.has-sidenav .side-nav {
@@ -243,7 +268,7 @@ html[data-theme="dark"]:has(body.is-landing) {
   background-color: #240E33;
 }
 
-body.is-landing {
+body.has-sidenav {
   --landing-bg: var(--color-lilac-paper);
   --landing-bg-alt: var(--color-soft-lilac);
   --landing-surface: var(--color-white);
@@ -261,9 +286,12 @@ body.is-landing {
   --landing-band-line: var(--color-royal-purple);
   --landing-focus: var(--color-royal-purple);
   min-height: 100vh;
-  background-color: var(--landing-bg);
   color: var(--landing-ink);
   color-scheme: light;
+}
+
+body.is-landing {
+  background-color: var(--landing-bg);
   transition:
     background-color 220ms ease,
     color 220ms ease;
@@ -456,6 +484,229 @@ html.motion-ready [data-reveal] {
 html.motion-ready [data-reveal].is-revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mac-section {
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+  background-color: var(--color-white);
+}
+
+.mac-section-paper {
+  background-color: var(--color-lilac-paper);
+}
+
+.mac-section-soft {
+  background-color: var(--color-soft-lilac);
+}
+
+.mac-label {
+  margin: 0 0 10px;
+  color: var(--color-royal-purple);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.mac-heading {
+  margin: 0;
+  color: var(--color-deep-plum);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.mac-intro {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  color: var(--color-charcoal);
+  font-size: var(--text-small);
+  line-height: 1.65;
+}
+
+.mac-head {
+  margin-bottom: 24px;
+}
+
+.mac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mac-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.mac-card:hover {
+  border-color: var(--color-royal-purple);
+  transform: translateY(-2px);
+}
+
+.mac-card-index {
+  margin: 0 0 10px;
+  color: var(--color-royal-purple);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.mac-card-title {
+  margin: 0 0 8px;
+  color: var(--color-deep-plum);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.mac-card-text {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.mac-card-points {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mac-card-point {
+  display: flex;
+  gap: 9px;
+  color: var(--color-charcoal);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.mac-card-point::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background-color: var(--color-saffron);
+}
+
+.mac-panel {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-soft-lilac);
+}
+
+.mac-panel-white {
+  background-color: var(--color-white);
+}
+
+.mac-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.mac-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.mac-row:first-child {
+  border-top: 0;
+}
+
+.mac-row-title {
+  margin: 0;
+  color: var(--color-deep-plum);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.mac-row-text {
+  margin: 4px 0 0;
+  color: var(--color-charcoal);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.mac-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-royal-purple);
+  color: var(--color-saffron);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mac-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mac-chip {
+  padding: 7px 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lilac-paper);
+  color: var(--color-royal-purple);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mac-note {
+  margin: 16px 0 0;
+  color: var(--color-charcoal);
+  font-size: var(--text-small);
+  line-height: 1.6;
 }
 
 @media (prefers-reduced-motion: reduce) {

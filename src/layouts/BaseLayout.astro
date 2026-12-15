@@ -2,9 +2,7 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../content/site';
-import LandingHeader from '../components/LandingHeader.astro';
 import SideNav from '../components/SideNav.astro';
-import MinimalFooter from '../components/MinimalFooter.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { organizationSchema, type SchemaNode } from '../lib/schema';
 
@@ -31,22 +29,8 @@ const schemaJson = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#240E33" />
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem('advegen:theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.dataset.theme = theme;
-        } catch (error) {
-          /* storage unavailable: default styling stays in place */
-        }
-      })();
-    </script>
+    <link rel="icon" href="/assets/logos/advegen-primary.jpg" type="image/jpeg" />
+    <script is:inline src="/scripts/theme-init.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -88,16 +72,30 @@ const schemaJson = JSON.stringify({
       )
     }
   </head>
-  <body class={isLanding ? 'is-landing' : 'has-sidenav'}>
+  <body class:list={['has-sidenav', { 'is-landing': isLanding }]}>
     <a class="skip-link" href="#main">Skip to content</a>
-    {isLanding ? <LandingHeader /> : <SideNav />}
+    <SideNav />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {isLanding ? <MinimalFooter /> : <SiteFooter />}
+    <SiteFooter />
     <script>
       import '../scripts/motion';
       import '../scripts/theme';
+      import { enhanceForms } from '../scripts/enhance-form';
+      import { initBrandAnalyzer } from '../scripts/brand-analyzer';
+
+      function initPage() {
+        enhanceForms();
+        initBrandAnalyzer();
+      }
+
+      document.addEventListener('astro:page-load', initPage);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPage, { once: true });
+      } else {
+        initPage();
+      }
     </script>
   </body>
 </html>

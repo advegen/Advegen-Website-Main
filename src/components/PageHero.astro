@@ -12,55 +12,24 @@ const { label, heading, lede, status } = Astro.props;
 <section class="page-hero">
   <div class="container">
     <p class="page-hero-label">{label}</p>
-    <h1 class="page-hero-heading">{heading}</h1>
+    <div class="page-hero-row">
+      <h1 class="page-hero-heading">{heading}</h1>
+      {status && <p class="page-hero-status">{status}</p>}
+    </div>
     {lede && <p class="page-hero-lede">{lede}</p>}
-    {status && <p class="page-hero-status">{status}</p>}
   </div>
 </section>
 
 <style>
   .page-hero {
-    position: relative;
-    overflow: hidden;
-    background-color: var(--color-bg-inverse);
-    padding-block: clamp(4rem, 8vw, 7rem);
-  }
-
-  .page-hero::before {
-    content: '';
-    position: absolute;
-    width: 480px;
-    height: 480px;
-    top: -220px;
-    right: -130px;
-    border: 1px solid var(--color-royal-purple);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: drift 10s ease-in-out infinite;
-  }
-
-  .page-hero::after {
-    content: '';
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    right: 18%;
-    bottom: 22%;
-    border-radius: 50%;
-    background-color: var(--color-saffron);
-    opacity: 0.85;
-    pointer-events: none;
-    animation: drift-reverse 8s ease-in-out infinite;
-  }
-
-  .container {
-    position: relative;
-    z-index: 1;
+    background-color: var(--color-soft-lilac);
+    border-bottom: 1px solid var(--color-hairline);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
   }
 
   .page-hero-label {
-    margin: 0 0 14px;
-    color: var(--color-saffron);
+    margin: 0 0 10px;
+    color: var(--color-royal-purple);
     font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -68,38 +37,39 @@ const { label, heading, lede, status } = Astro.props;
     text-transform: uppercase;
   }
 
+  .page-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
   .page-hero-heading {
     margin: 0;
-    max-width: 18ch;
-    color: var(--color-white);
-    font-size: clamp(2.4rem, 5.5vw, 4.25rem);
-    line-height: 1.02;
+    max-width: 20ch;
+    color: var(--color-deep-plum);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.04;
   }
 
   .page-hero-lede {
-    margin: 18px 0 0;
-    max-width: 58ch;
-    color: var(--color-soft-lilac);
+    margin: 14px 0 0;
+    max-width: 60ch;
+    color: var(--color-charcoal);
+    font-size: var(--text-body);
     line-height: 1.65;
   }
 
   .page-hero-status {
     display: inline-flex;
-    margin: 20px 0 0;
+    margin: 0;
     padding: 6px 12px;
     border-radius: var(--radius-pill);
-    background-color: var(--color-royal-purple);
-    color: var(--color-saffron);
+    background-color: var(--color-saffron);
+    color: var(--color-charcoal);
     font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.04em;
     line-height: 1.4;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .page-hero::before,
-    .page-hero::after {
-      animation: none;
-    }
   }
 </style>

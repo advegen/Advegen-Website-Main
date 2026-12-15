@@ -7,18 +7,57 @@ interface Props {
 }
 
 const { profile } = Astro.props;
+const initials = profile.name
+  .split(' ')
+  .map((part) => part[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
 ---
 
 <PageHero label={profile.role} heading={profile.heading} lede={profile.heroLede} />
 
-<section class="member-section member-white" aria-labelledby="member-about">
+<section class="player-section" aria-labelledby="player-card">
   <div class="container">
-    <div class="member-grid grid-shell">
-      <div class="member-head" data-reveal>
-        <p class="member-label">About</p>
-        <h2 class="member-heading" id="member-about">{profile.about.heading}</h2>
+    <div class="player-card">
+      <div class="player-card-top">
+        <p class="player-card-label">{profile.card.label}</p>
+        <span class="player-monogram" aria-hidden="true">{initials}</span>
       </div>
-      <div class="member-body" data-reveal style="--reveal-delay: 100ms">
+      <div class="player-card-main">
+        <p class="player-name">{profile.name}</p>
+        <p class="player-role">{profile.role}</p>
+        <dl class="player-facts">
+          {
+            profile.card.facts.map((fact) => (
+              <div class="player-fact">
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <ul class="mac-chips player-focus" aria-label="Focus">
+        {
+          profile.card.focus.map((item) => (
+            <li class="mac-chip player-chip">{item}</li>
+          ))
+        }
+      </ul>
+    </div>
+    <h2 class="sr-only" id="player-card">Profile facts</h2>
+  </div>
+</section>
+
+<section class="mac-section" aria-labelledby="member-about">
+  <div class="container">
+    <div class="member-grid">
+      <div class="member-head" data-reveal>
+        <p class="mac-label">About</p>
+        <h2 class="mac-heading" id="member-about">{profile.about.heading}</h2>
+      </div>
+      <div class="member-body" data-reveal>
         {
           profile.about.paragraphs.map((paragraph) => (
             <p class="member-text">{paragraph}</p>
@@ -29,25 +68,18 @@ const { profile } = Astro.props;
   </div>
 </section>
 
-<section class="member-section member-paper" aria-labelledby="member-bring">
+<section class="mac-section mac-section-soft" aria-labelledby="member-bring">
   <div class="container">
-    <div class="member-head member-head-block" data-reveal>
-      <p class="member-label">Contribution</p>
-      <h2 class="member-heading" id="member-bring">{profile.bring.heading}</h2>
+    <div class="mac-head" data-reveal>
+      <p class="mac-label">Contribution</p>
+      <h2 class="mac-heading" id="member-bring">{profile.bring.heading}</h2>
     </div>
-    <ul class="member-bring-list grid-shell">
+    <ul class="mac-grid">
       {
-        profile.bring.items.map((item, index) => (
-          <li
-            class="member-bring-card"
-            data-reveal
-            style={`--reveal-delay: ${index * 90}ms`}
-          >
-            <p class="member-bring-index" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </p>
-            <h3 class="member-bring-title">{item.title}</h3>
-            <p class="member-bring-text">{item.text}</p>
+        profile.bring.items.map((item) => (
+          <li class="mac-card">
+            <h3 class="mac-card-title">{item.title}</h3>
+            <p class="mac-card-text">{item.text}</p>
           </li>
         ))
       }
@@ -55,43 +87,21 @@ const { profile } = Astro.props;
   </div>
 </section>
 
-<section class="member-section member-white" aria-labelledby="member-work">
+<section class="mac-section" aria-labelledby="member-connect">
   <div class="container">
-    <div class="member-grid grid-shell">
+    <div class="member-grid">
       <div class="member-head" data-reveal>
-        <p class="member-label">Work</p>
-        <h2 class="member-heading" id="member-work">{profile.work.heading}</h2>
+        <p class="mac-label">Connect</p>
+        <h2 class="mac-heading" id="member-connect">{profile.connect.heading}</h2>
       </div>
-      <div class="member-body" data-reveal style="--reveal-delay: 100ms">
-        <div class="member-panel">
-          <p class="member-text">{profile.work.body}</p>
-          <a class="member-link" href={profile.work.link.href}>
-            {profile.work.link.label}<span aria-hidden="true"> →</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="member-section member-paper" aria-labelledby="member-connect">
-  <div class="container">
-    <div class="member-grid grid-shell">
-      <div class="member-head" data-reveal>
-        <p class="member-label">Connect</p>
-        <h2 class="member-heading" id="member-connect">{profile.connect.heading}</h2>
-      </div>
-      <div class="member-body" data-reveal style="--reveal-delay: 100ms">
+      <div class="member-body" data-reveal>
         <p class="member-text">{profile.connect.body}</p>
         <ul class="member-connect-list">
           {
             profile.connect.links.map((link, index) => (
               <li>
                 <a
-                  class:list={[
-                    'member-connect-link',
-                    { 'member-connect-primary': index === 0 },
-                  ]}
+                  class:list={['member-connect-link', { 'member-connect-primary': index === 0 }]}
                   href={link.href}
                   rel={link.external ? 'noopener noreferrer' : undefined}
                   target={link.external ? '_blank' : undefined}
@@ -108,51 +118,113 @@ const { profile } = Astro.props;
 </section>
 
 <style>
-  .member-section {
-    padding-block: clamp(4rem, 8vw, 7rem);
+  .player-section {
+    padding-block: 24px;
+    background-color: var(--color-lilac-paper);
   }
 
-  .member-white {
-    background-color: var(--color-white);
+  .player-card {
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-deep-plum);
+    color: var(--color-soft-lilac);
   }
 
-  .member-paper {
-    background-color: var(--color-bg-primary);
+  .player-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-royal-purple);
   }
 
-  .member-grid {
-    row-gap: 24px;
-    align-items: start;
-  }
-
-  .member-head,
-  .member-body {
-    grid-column: span 4;
-    min-width: 0;
-  }
-
-  .member-head-block {
-    margin-bottom: 32px;
-  }
-
-  .member-label {
-    margin: 0 0 12px;
-    color: var(--color-ochre);
+  .player-card-label {
+    margin: 0;
+    color: var(--color-saffron);
     font-size: var(--text-label);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .member-paper .member-label {
-    color: var(--color-royal-purple);
+  .player-monogram {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--color-saffron);
+    border-radius: var(--radius-md);
+    color: var(--color-saffron);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1;
   }
 
-  .member-heading {
+  .player-card-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-block: 18px;
+  }
+
+  .player-name {
     margin: 0;
-    color: var(--color-royal-purple);
-    font-size: var(--text-h2);
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 5vw, 3.25rem);
+    line-height: 1.02;
+  }
+
+  .player-role {
+    margin: 6px 0 0;
+    color: var(--color-soft-lilac);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .player-facts {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .player-fact {
+    padding-top: 10px;
+    border-top: 1px solid var(--color-royal-purple);
+  }
+
+  .player-fact dt {
+    color: var(--color-saffron);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .player-fact dd {
+    margin: 3px 0 0;
+    color: var(--color-white);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .player-focus {
+    padding-top: 14px;
+    border-top: 1px solid var(--color-royal-purple);
+  }
+
+  .player-chip {
+    border-color: var(--color-royal-purple);
+    background-color: var(--color-royal-purple);
+    color: var(--color-saffron);
+  }
+
+  .member-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
   }
 
   .member-body {
@@ -160,74 +232,20 @@ const { profile } = Astro.props;
   }
 
   .member-text {
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     color: var(--color-charcoal);
     line-height: 1.65;
   }
 
-  .member-bring-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    row-gap: 16px;
-  }
-
-  .member-bring-card {
-    grid-column: span 4;
-    min-width: 0;
-    padding: 24px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-white);
-  }
-
-  .member-bring-index {
-    margin: 0 0 12px;
-    color: var(--color-ochre);
-    font-family: var(--font-display);
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-
-  .member-bring-title {
-    margin: 0 0 10px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-h3);
-    font-weight: 700;
-  }
-
-  .member-bring-text {
-    margin: 0;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.6;
-  }
-
-  .member-panel {
-    padding: 28px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-bg-secondary);
-  }
-
-  .member-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--color-royal-purple);
-    font-weight: 600;
-    text-underline-offset: 4px;
-  }
-
-  .member-link:hover {
-    color: var(--color-velvet-violet);
+  .member-text:last-of-type {
+    margin-bottom: 0;
   }
 
   .member-connect-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin: 0;
+    gap: 10px;
+    margin: 18px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -237,7 +255,7 @@ const { profile } = Astro.props;
     align-items: center;
     min-height: 44px;
     padding: 10px 16px;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-hairline);
     border-radius: var(--radius-pill);
     background-color: var(--color-white);
     color: var(--color-royal-purple);
@@ -252,7 +270,7 @@ const { profile } = Astro.props;
 
   .member-connect-link:hover {
     border-color: var(--color-royal-purple);
-    background-color: var(--color-bg-secondary);
+    background-color: var(--color-soft-lilac);
   }
 
   .member-connect-primary {
@@ -267,17 +285,15 @@ const { profile } = Astro.props;
     color: var(--color-charcoal);
   }
 
-  @media (min-width: 900px) {
-    .member-head {
-      grid-column: span 5;
+  @media (min-width: 760px) {
+    .member-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 28px;
     }
 
-    .member-body {
-      grid-column: 7 / span 6;
-    }
-
-    .member-bring-list {
-      column-gap: 24px;
+    .player-card-main {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      align-items: end;
     }
   }
 </style>

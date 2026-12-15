@@ -1,34 +1,48 @@
 ---
-import { footer, footerLegal, primaryNav, site } from '../content/site';
+import { footer, footerItems, footerMain, site } from '../content/site';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid grid-shell">
+    <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-brand-link" href="/" aria-label="Advegen home">
           <img
             class="footer-mark"
             src="/assets/logos/advegen-primary.jpg"
             alt=""
-            width="48"
-            height="48"
+            width="40"
+            height="40"
             loading="lazy"
             decoding="async"
           />
+          <span class="footer-name">{site.name}</span>
         </a>
-        <p class="footer-tagline">{footer.tagline}</p>
-        <p class="footer-statement">{footer.statement}</p>
         <p class="footer-location">{footer.location}</p>
+        <ul class="footer-social">
+          <li>
+            <a class="footer-link" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+          </li>
+          <li>
+            <a class="footer-link" href={site.whatsapp} rel="noopener noreferrer" target="_blank">
+              {footer.whatsappLabel}
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href={site.linkedin} rel="noopener noreferrer" target="_blank">
+              {footer.linkedinLabel}
+            </a>
+          </li>
+        </ul>
       </div>
 
       <nav class="footer-col" aria-label="Footer">
         <p class="footer-label">{footer.exploreLabel}</p>
-        <ul class="footer-list">
+        <ul class="footer-list footer-list-two">
           {
-            primaryNav.map((item) => (
+            footerMain.map((item) => (
               <li>
                 <a class="footer-link" href={item.href}>
                   {item.label}
@@ -40,120 +54,87 @@ const year = new Date().getFullYear();
       </nav>
 
       <div class="footer-col">
-        <p class="footer-label">{footer.contactLabel}</p>
+        <p class="footer-label">{footer.moreLabel}</p>
         <ul class="footer-list">
-          <li>
-            <a class="footer-link" href={`tel:${site.phoneHref}`}>{site.phone}</a>
-          </li>
-        </ul>
-        <p class="footer-label footer-label-secondary">{footer.socialLabel}</p>
-        <ul class="footer-list">
-          <li>
-            <a
-              class="footer-link"
-              href={site.whatsapp}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {footer.whatsappLabel}
-            </a>
-          </li>
-          <li>
-            <a
-              class="footer-link"
-              href={site.linkedin}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {footer.linkedinLabel}
-            </a>
-          </li>
+          {
+            footerItems.map((item) => (
+              <li>
+                {item.href === '/brand-analyzer/' ? (
+                  <a class="footer-link footer-link-live" href={item.href}>
+                    {item.label}
+                    <span class="footer-live">{footer.liveLabel}</span>
+                  </a>
+                ) : (
+                  <a class="footer-link" href={item.href}>
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            ))
+          }
         </ul>
       </div>
     </div>
 
-    <div class="footer-legal">
-      <p class="footer-copy">© {year} {site.name}. All rights reserved.</p>
-      <ul class="footer-legal-list">
-        {
-          footerLegal.map((item) => (
-            <li>
-              <a class="footer-link" href={item.href}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <p class="footer-copy">© {year} {site.name}. All rights reserved.</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background-color: var(--color-bg-inverse);
-    color: var(--color-soft-lilac);
-    padding-block: 56px 32px;
+    margin: 0 12px 12px;
+    padding: 22px 0;
+    border: 1px solid var(--landing-line);
+    border-radius: var(--radius-lg);
+    background-color: var(--landing-surface);
+    color: var(--landing-ink);
   }
 
   .footer-grid {
-    row-gap: 32px;
-  }
-
-  .footer-brand,
-  .footer-col {
-    grid-column: span 4;
-    min-width: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .footer-brand-link {
     display: inline-flex;
-    padding: 10px;
-    border-radius: var(--radius-md);
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    text-decoration: none;
   }
 
   .footer-mark {
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
     border-radius: var(--radius-md);
     object-fit: cover;
   }
 
-  .footer-tagline {
-    margin: 16px 0 8px;
-    color: var(--color-saffron);
+  .footer-name {
+    color: var(--landing-heading);
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.25;
-  }
-
-  .footer-statement {
-    margin: 0 0 12px;
-    max-width: 34ch;
-    font-size: var(--text-small);
-    line-height: 1.6;
+    font-size: 0.95rem;
   }
 
   .footer-location {
-    margin: 0;
-    color: var(--color-soft-lilac);
-    font-size: var(--text-small);
+    margin: 4px 0 8px;
+    color: var(--landing-muted);
+    font-size: var(--text-label);
   }
 
   .footer-label {
-    margin: 0 0 8px;
-    color: var(--color-saffron);
-    font-size: var(--text-label);
+    margin: 0 0 4px;
+    color: var(--landing-muted);
+    font-size: 0.625rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
+    line-height: 1.4;
     text-transform: uppercase;
   }
 
-  .footer-label-secondary {
-    margin-top: 24px;
-  }
-
-  .footer-list {
+  .footer-list,
+  .footer-social {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -162,57 +143,62 @@ const year = new Date().getFullYear();
   .footer-link {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     min-width: 44px;
     min-height: 44px;
-    padding: 4px 0;
-    color: var(--color-white);
+    color: var(--landing-ink);
     font-size: var(--text-small);
     text-decoration: none;
   }
 
   .footer-link:hover {
-    color: var(--color-saffron);
+    color: var(--landing-heading);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .footer-legal {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 24px;
-    margin-top: 40px;
-    padding-top: 24px;
-    border-top: 1px solid var(--color-royal-purple);
+  .footer-link-live {
+    gap: 8px;
+  }
+
+  .footer-live {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-saffron);
+    color: var(--color-charcoal);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
 
   .footer-copy {
-    margin: 0;
+    margin: 18px 0 0;
+    color: var(--landing-muted);
     font-size: var(--text-label);
   }
 
-  .footer-legal-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
   .site-footer :focus-visible {
-    outline: 2px solid var(--color-saffron);
+    outline: 2px solid var(--landing-focus);
     outline-offset: 2px;
   }
 
-  @media (min-width: 900px) {
-    .footer-brand {
-      grid-column: span 6;
+  @media (min-width: 700px) {
+    .footer-grid {
+      grid-template-columns: 1.1fr 1.4fr 0.9fr;
+      gap: 28px;
     }
 
-    .footer-col {
-      grid-column: span 3;
+    .footer-list-two {
+      columns: 2;
+      column-gap: 20px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .site-footer {
+      margin: 0 8px 8px;
     }
   }
 </style>
