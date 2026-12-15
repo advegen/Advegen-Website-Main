@@ -1,8 +1,8 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
 LOCK_VERSION: v4.3
 ACTIVE_PHASE: 5
-ACTIVE_STEP: 5.6
-STEPS_IN_SESSION: 2
+ACTIVE_STEP: 5.7
+STEPS_IN_SESSION: 3
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
 BRAND_PERSONALITY: v2.0
@@ -126,8 +126,16 @@ Each step records its exact verification command and result under the step befor
     - JSON-LD: `src/lib/schema.ts` builds `Organization` sitewide in `BaseLayout.astro`. `/services/` emits three `Service` nodes; each service detail page emits `Service` and `BreadcrumbList`; `/meet-advegen/` emits `ProfilePage` with all three `Person` entries; each member page emits `Person`, `ProfilePage` and `BreadcrumbList`. All 19 built routes contain one valid JSON-LD block with `Organization`; Chromium confirmed CSP allows the data block.
     - Metadata: all 19 routes carry canonical, title, description, `og:title`, `og:description`, `og:url`, `og:type`, `twitter:title` and `twitter:description`. Canonicals match `https://advegen.com<route>`. Public page titles measure 50 to 57 characters and descriptions 142 to 159 characters; the seven unlisted routes carry `noindex`. All 304 internal anchors across the 19 built HTML routes resolve to existing built targets with zero broken links.
     - Commands: `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 static pages plus static sitemap and robots and the Vercel server function; `npm run check:brand` passed.
-- [ ] **5.6 Mobile Reflow & 200% Text Audit:** Test 320, 360, 390, 414, 768, 844 landscape, 1024, 1280, 1440 and 200% root text at 320 to 767 for horizontal scroll, clipping and unclipped descendants.
+- [x] **5.6 Mobile Reflow & 200% Text Audit:** Test 320, 360, 390, 414, 768, 844 landscape, 1024, 1280, 1440 and 200% root text at 320 to 767 for horizontal scroll, clipping and unclipped descendants.
   - Verify: audit table in `STATE.md`; zero defects.
+  - Result: Playwright audit across all 19 built routes passed with zero horizontal scroll, zero clipped elements and zero visible elements outside the viewport. Intentional off-screen honeypot fields in `ContactForm.astro` and `/waitlist/` were excluded as non-visible form controls. The 200% root-text pass covered 320, 360, 390, 414, 480, 600 and 767. Commands: reflow audit script returned 304 route/viewport checks and `failures: 0`; `npm run check` 0 errors, 0 warnings, 0 hints (60 files); `npm run build` built 19 static pages plus static sitemap and robots and the Vercel server function; `npm run check:brand` passed.
+
+| Viewport width | Root text | Routes checked | Horizontal scroll | Clipped | Outside viewport |
+| --- | --- | --- | --- | --- | --- |
+| 320, 360, 390, 414 | 100% | 19 | none | none | none |
+| 768, 844 landscape | 100% | 19 | none | none | none |
+| 1024, 1280, 1440 | 100% | 19 | none | none | none |
+| 320, 360, 390, 414, 480, 600, 767 | 200% | 19 | none | none | none |
 - [ ] **5.7 Performance Budget Audit:** Measure mobile Lighthouse (Performance >=90, Accessibility 100, Best Practices >=95, SEO 100), LCP <=2.0s, CLS <=0.1, INP <=200ms, JS <=80KB gzip per route, CSS <=40KB gzip, image formats/sizing and font strategy.
   - Verify: Lighthouse and budget report recorded in `STATE.md`; all budgets met.
 
