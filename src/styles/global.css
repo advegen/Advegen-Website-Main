@@ -207,6 +207,7 @@ body {
   margin: 0;
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -214,6 +215,12 @@ h2 {
   font-family: var(--font-display);
   font-weight: 400;
   font-synthesis: none;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
 }
 
 h3 {
