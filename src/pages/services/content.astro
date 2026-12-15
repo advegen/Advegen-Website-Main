@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { serviceDetails } from '../../content/services';
+
+const service = serviceDetails.content;
+---
+
+<BaseLayout
+  title={service.meta.title}
+  description={service.meta.description}
+  canonical={service.meta.canonical}
+>
+  <ServiceDetail service={service} idPrefix="content" />
+</BaseLayout>
