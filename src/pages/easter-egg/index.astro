@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MessagePage from '../../components/MessagePage.astro';
+import { easterEgg } from '../../content/system';
+---
+
+<BaseLayout
+  title={easterEgg.meta.title}
+  description={easterEgg.meta.description}
+  canonical={easterEgg.meta.canonical}
+  noindex
+>
+  <MessagePage
+    label={easterEgg.label}
+    heading={easterEgg.heading}
+    body={easterEgg.body}
+    links={easterEgg.links}
+  />
+</BaseLayout>
