@@ -16,10 +16,10 @@ export const home = {
     primaryCta: { label: 'Start a conversation', href: '/contact/' },
     secondaryLink: { label: 'See services', href: '/services/' },
     signals: ['Based in Pakistan', 'Working remotely', 'Three core services'],
-    panel: {
-      label: 'Five filters',
-      caption: 'Every position is tested against all five.',
-      items: fiveFilters,
+    hook: {
+      label: 'The Pillar Doctrine',
+      quote: 'The claim comes only when the work can carry it.',
+      note: 'Break the business down to its pillars first. Rebuild the image around what is true and durable.',
     },
   },
   marquee: {

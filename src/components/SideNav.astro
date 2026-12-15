@@ -1,0 +1,224 @@
+---
+import { sideNav } from '../content/site';
+import NavIcon from './NavIcon.astro';
+
+const pathname = Astro.url.pathname;
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href);
+}
+---
+
+<header class="side-nav">
+  <a class="side-brand" href="/" aria-label="Advegen home">
+    <img
+      class="side-brand-mark"
+      src="/assets/logos/advegen-primary.jpg"
+      alt=""
+      width="40"
+      height="40"
+    />
+  </a>
+  <nav class="side-menu" aria-label="Primary">
+    <ul class="side-list">
+      {
+        sideNav.map((item) => (
+          <li class="side-item">
+            <a
+              class="side-link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              <span class="side-icon">
+                <NavIcon name={item.icon} />
+              </span>
+              <span class="side-label">{item.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .side-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: var(--side-nav-width, 88px);
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px 8px;
+    overflow-y: auto;
+    background-color: var(--color-white);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .side-brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  .side-brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+
+  .side-menu {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .side-item {
+    min-width: 0;
+  }
+
+  .side-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 64px;
+    padding: 8px 4px;
+    border-radius: var(--radius-md);
+    color: var(--color-charcoal);
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .side-link:hover {
+    background-color: var(--color-soft-lilac);
+    color: var(--color-royal-purple);
+  }
+
+  .side-link[aria-current="page"] {
+    background-color: var(--color-royal-purple);
+    color: var(--color-white);
+  }
+
+  .side-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .side-link[aria-current="page"] .side-icon {
+    color: var(--color-saffron);
+  }
+
+  .side-label {
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .side-brand:focus-visible,
+  .side-link:focus-visible {
+    outline: 2px solid var(--color-royal-purple);
+    outline-offset: 2px;
+  }
+
+  .side-link[aria-current="page"]:focus-visible {
+    outline-color: var(--color-saffron);
+  }
+
+  @media (max-width: 899px) {
+    .side-nav {
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+      width: 100%;
+      height: auto;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      overflow: visible;
+      border-left: 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .side-brand {
+      flex: 0 0 46px;
+      min-height: 56px;
+      padding: 4px;
+    }
+
+    .side-brand-mark {
+      width: 32px;
+      height: 32px;
+    }
+
+    .side-menu {
+      flex: 1 1 auto;
+    }
+
+    .side-list {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 2px;
+    }
+
+    .side-item {
+      flex: 1 1 0;
+    }
+
+    .side-link {
+      height: 100%;
+      min-height: 56px;
+      padding: 6px 2px;
+      gap: 4px;
+    }
+
+    .side-label {
+      font-size: 0.5625rem;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+  }
+
+  @media (min-width: 900px) and (max-height: 640px) {
+    .side-nav {
+      gap: 8px;
+      padding-block: 10px;
+    }
+
+    .side-list {
+      gap: 4px;
+    }
+
+    .side-link {
+      min-height: 56px;
+    }
+  }
+</style>

@@ -210,6 +210,29 @@ body {
   overflow-wrap: break-word;
 }
 
+@media (min-width: 900px) {
+  body.has-sidenav {
+    padding-right: 88px;
+  }
+}
+
+@media (max-width: 899px) {
+  body.has-sidenav {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  body.has-sidenav {
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  body.has-sidenav .side-nav {
+    display: none;
+  }
+}
+
 h1,
 h2 {
   font-family: var(--font-display);

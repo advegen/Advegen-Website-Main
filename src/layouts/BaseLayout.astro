@@ -2,7 +2,9 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../content/site';
-import SiteHeader from '../components/SiteHeader.astro';
+import LandingHeader from '../components/LandingHeader.astro';
+import SideNav from '../components/SideNav.astro';
+import MinimalFooter from '../components/MinimalFooter.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { organizationSchema, type SchemaNode } from '../lib/schema';
 
@@ -15,6 +17,7 @@ interface Props {
 }
 
 const { title, description, canonical, noindex = false, schema = [] } = Astro.props;
+const isLanding = Astro.url.pathname === '/';
 const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
 const schemaJson = JSON.stringify({
   '@context': 'https://schema.org',
@@ -58,13 +61,13 @@ const schemaJson = JSON.stringify({
       crossorigin
     />
   </head>
-  <body>
+  <body class={isLanding ? 'is-landing' : 'has-sidenav'}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
+    {isLanding ? <LandingHeader /> : <SideNav />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+    {isLanding ? <MinimalFooter /> : <SiteFooter />}
     <script>
       import '../scripts/motion';
     </script>

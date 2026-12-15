@@ -1,0 +1,60 @@
+---
+import { footer } from '../content/site';
+---
+
+<header class="landing-header">
+  <div class="container landing-header-inner">
+    <a class="landing-brand" href="/" aria-label="Advegen home">
+      <img
+        class="landing-brand-mark"
+        src="/assets/logos/advegen-primary.jpg"
+        alt=""
+        width="40"
+        height="40"
+      />
+    </a>
+    <p class="landing-location">{footer.location}</p>
+  </div>
+</header>
+
+<style>
+  .landing-header {
+    background-color: var(--color-bg-inverse);
+    border-bottom: 1px solid var(--color-royal-purple);
+  }
+
+  .landing-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+  }
+
+  .landing-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  .landing-brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+
+  .landing-location {
+    margin: 0;
+    color: var(--color-soft-lilac);
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+
+  .landing-brand:focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 3px;
+  }
+</style>

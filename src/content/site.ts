@@ -31,6 +31,18 @@ export const primaryNav: NavItem[] = [
   { label: 'Contact', href: '/contact/' },
 ];
 
+export type SideNavIcon = 'services' | 'work' | 'brandvegen' | 'team' | 'contact';
+
+export type SideNavItem = NavItem & { icon: SideNavIcon };
+
+export const sideNav: SideNavItem[] = [
+  { label: 'Services', href: '/services/', icon: 'services' },
+  { label: 'Work', href: '/work/', icon: 'work' },
+  { label: 'Brandvegen', href: '/brandvegen/', icon: 'brandvegen' },
+  { label: 'Meet Advegen', href: '/meet-advegen/', icon: 'team' },
+  { label: 'Contact', href: '/contact/', icon: 'contact' },
+];
+
 export const footerLegal: NavItem[] = [
   { label: 'Privacy', href: '/privacy/' },
   { label: 'Terms', href: '/terms/' },
