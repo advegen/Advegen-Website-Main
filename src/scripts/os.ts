@@ -15,10 +15,6 @@ const FALLBACK: OsPayload = {
 };
 
 let cached: OsPayload | null = null;
-let tipIndex = 0;
-let balloon: HTMLDivElement | null = null;
-let activeTarget: HTMLElement | null = null;
-let hideTimer = 0;
 
 async function loadOsData(): Promise<OsPayload> {
   if (cached) return cached;
@@ -84,107 +80,6 @@ function startBoot(): void {
   });
 }
 
-function ensureBalloon(): HTMLDivElement {
-  if (balloon) return balloon;
-  balloon = document.createElement('div');
-  balloon.className = 'os-tooltip';
-  balloon.id = 'os-tooltip';
-  balloon.setAttribute('role', 'tooltip');
-  balloon.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(balloon);
-  return balloon;
-}
-
-function positionBalloon(target: HTMLElement, tip: HTMLElement): void {
-  const rect = target.getBoundingClientRect();
-  const width = tip.offsetWidth;
-  const height = tip.offsetHeight;
-  let top = rect.top - height - 10;
-  if (top < 8) top = rect.bottom + 10;
-  const left = Math.max(8, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 8));
-  tip.style.left = `${Math.round(left)}px`;
-  tip.style.top = `${Math.round(top)}px`;
-}
-
-function showBalloon(target: HTMLElement): void {
-  const text = target.dataset.balloon;
-  if (!text) return;
-  const tip = ensureBalloon();
-  if (activeTarget && activeTarget !== target) activeTarget.removeAttribute('aria-describedby');
-  activeTarget = target;
-  target.setAttribute('aria-describedby', 'os-tooltip');
-  tip.textContent = text;
-  tip.classList.add('is-visible');
-  tip.setAttribute('aria-hidden', 'false');
-  positionBalloon(target, tip);
-  window.clearTimeout(hideTimer);
-  if (window.matchMedia('(hover: none)').matches) {
-    hideTimer = window.setTimeout(hideBalloon, 2200);
-  }
-}
-
-function hideBalloon(): void {
-  window.clearTimeout(hideTimer);
-  if (activeTarget) activeTarget.removeAttribute('aria-describedby');
-  activeTarget = null;
-  if (!balloon) return;
-  balloon.classList.remove('is-visible');
-  balloon.setAttribute('aria-hidden', 'true');
-}
-
-function bindOsUi(): void {
-  const root = document.documentElement;
-  if (root.dataset.osUiBound === 'true') return;
-  root.dataset.osUiBound = 'true';
-
-  const targetFrom = (event: Event): HTMLElement | null => {
-    if (!(event.target instanceof Element)) return null;
-    return event.target.closest<HTMLElement>('[data-balloon]');
-  };
-
-  document.addEventListener('pointerover', (event) => {
-    if (event.pointerType === 'touch') return;
-    const target = targetFrom(event);
-    if (target) showBalloon(target);
-  });
-  document.addEventListener('pointerout', (event) => {
-    const target = targetFrom(event);
-    if (target && target === activeTarget) hideBalloon();
-  });
-  document.addEventListener('focusin', (event) => {
-    const target = targetFrom(event);
-    if (target) showBalloon(target);
-  });
-  document.addEventListener('focusout', (event) => {
-    const target = targetFrom(event);
-    if (target && target === activeTarget) hideBalloon();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') hideBalloon();
-  });
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    const next = event.target.closest<HTMLButtonElement>('[data-os-tip-next]');
-    if (!next) return;
-    const wrap = next.closest('[data-os-info]');
-    const textEl = wrap?.querySelector<HTMLElement>('[data-os-tip-text]');
-    const tips = cached?.tips?.length ? cached.tips : [...osConfig.tips];
-    tipIndex = (tipIndex + 1) % tips.length;
-    if (textEl) textEl.textContent = tips[tipIndex] ?? tips[0];
-  });
-  window.addEventListener('scroll', hideBalloon, { passive: true });
-  window.addEventListener('resize', hideBalloon);
-}
-
-function syncTip(): void {
-  const textEl = document.querySelector<HTMLElement>('[data-os-tip-text]');
-  if (!textEl) return;
-  const tips = cached?.tips?.length ? cached.tips : [...osConfig.tips];
-  textEl.textContent = tips[tipIndex] ?? tips[0];
-}
-
 export function initOs(): void {
-  bindOsUi();
   startBoot();
-  loadOsData().then(syncTip);
 }

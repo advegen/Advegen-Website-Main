@@ -1,7 +1,5 @@
 ---
 import { site, sideNavGroups } from '../content/site';
-import { analyzerPage } from '../content/pages';
-import { osConfig } from '../content/os';
 import NavIcon from './NavIcon.astro';
 
 const pathname = Astro.url.pathname;
@@ -11,13 +9,44 @@ function isCurrent(href: string): boolean {
   return pathname === href || pathname.startsWith(href);
 }
 
-const jumpLinks = sideNavGroups.flatMap((group) => group.items);
-const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + group.total, 0);
+const navItems = sideNavGroups.flatMap((group) => group.items);
 ---
 
 <aside class="side" id="side-nav" aria-label="Advegen OS">
   <div class="side-top">
-    <a class="brand" href="/" aria-label="Advegen home" data-balloon="Advegen OS home">
+    <div class="window-controls" role="group" aria-label="Window controls">
+      <button
+        class="win-btn win-close"
+        type="button"
+        data-win-action="minimize"
+        aria-label="Collapse sidebar"
+        aria-pressed="false"
+        hidden
+      >
+        <span class="win-dot" aria-hidden="true"></span>
+      </button>
+      <button
+        class="win-btn win-min"
+        type="button"
+        data-win-action="restore"
+        aria-label="Expand sidebar"
+        aria-pressed="true"
+        hidden
+      >
+        <span class="win-dot" aria-hidden="true"></span>
+      </button>
+      <button
+        class="win-btn win-max"
+        type="button"
+        data-win-action="maximize"
+        aria-label="Maximize window"
+        aria-pressed="false"
+        hidden
+      >
+        <span class="win-dot" aria-hidden="true"></span>
+      </button>
+    </div>
+    <a class="brand" href="/" aria-label="Advegen home">
       <img
         src="/assets/logos/advegen-primary-64.jpg"
         alt=""
@@ -30,156 +59,29 @@ const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + grou
         <small>OS</small>
       </span>
     </a>
-    <div class="window-controls" role="group" aria-label="Window controls">
-      <button
-        class="win-btn"
-        type="button"
-        data-win-action="minimize"
-        data-balloon="Minimize sidebar"
-        aria-label="Minimize sidebar"
-        aria-pressed="false"
-        hidden
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M6 12h12" />
-        </svg>
-      </button>
-      <button
-        class="win-btn"
-        type="button"
-        data-win-action="restore"
-        data-balloon="Restore window"
-        aria-label="Restore window"
-        aria-pressed="true"
-        hidden
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.9"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="6" y="6" width="12" height="12" rx="1.5" />
-        </svg>
-      </button>
-      <button
-        class="win-btn"
-        type="button"
-        data-win-action="maximize"
-        data-balloon="Maximize window"
-        aria-label="Maximize window"
-        aria-pressed="false"
-        hidden
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.9"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M8 4H4v4" />
-          <path d="M16 4h4v4" />
-          <path d="M20 16v4h-4" />
-          <path d="M4 16v4h4" />
-        </svg>
-      </button>
-    </div>
   </div>
-
-  <details class="jump" data-jump>
-    <summary aria-keyshortcuts="/" title="Press / to open the jump menu" data-balloon="Jump to a page">
-      <span>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="m16 16 4.5 4.5" />
-        </svg>
-        Jump to
-      </span>
-      <kbd>/</kbd>
-    </summary>
-    <div class="jump-menu">
-      {jumpLinks.map((item) => <a href={item.href}>{item.label}</a>)}
-    </div>
-  </details>
 
   <nav class="nav" aria-label="Primary">
-    {
-      sideNavGroups.map((group) => (
-        <div>
-          <p class="group-label">{group.label}</p>
-          <ul>
-            {group.items.map((item) => {
-              const current = isCurrent(item.href);
-              const label = item.cycle && current ? 'What we do' : item.label;
-              const badge =
-                item.href === '/brand-analyzer/' ? <span class="badge">{analyzerTotal}</span> : null;
-              return (
-                <li>
-                  <a
-                    class={current ? 'active' : undefined}
-                    href={item.href}
-                    aria-current={current ? 'page' : undefined}
-                  >
-                    <NavIcon name={item.icon} />
-                    <span>{label}</span>
-                    {badge}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))
-    }
+    <ul>
+      {
+        navItems.map((item) => {
+          const current = isCurrent(item.href);
+          return (
+            <li>
+              <a
+                class={current ? 'active' : undefined}
+                href={item.href}
+                aria-current={current ? 'page' : undefined}
+              >
+                <NavIcon name={item.icon} />
+                <span>{item.label}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
   </nav>
-
-  <div class="side-foot">
-    <div class="os-info-balloon" data-os-info>
-      <span class="mini-label">OS tip</span>
-      <p data-os-tip-text>{osConfig.tips[0]}</p>
-      <button
-        class="os-tip-next"
-        type="button"
-        data-os-tip-next
-        aria-label="Show next tip"
-        data-balloon="Next tip"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14" />
-          <path d="m13 6 6 6-6 6" />
-        </svg>
-      </button>
-    </div>
-  </div>
 </aside>
 
 <style>
@@ -189,18 +91,5 @@ const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + grou
 
   .nav-icon {
     color: inherit;
-  }
-
-  .jump:not([open]) .jump-menu {
-    display: none;
-  }
-
-  .jump summary {
-    min-height: 44px;
-  }
-
-  .jump-menu {
-    max-height: 320px;
-    overflow-y: auto;
   }
 </style>

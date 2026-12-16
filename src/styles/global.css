@@ -244,7 +244,7 @@ button {
   border: 0;
 }
 
-/* Advegen OS boot and information balloons */
+/* Advegen OS boot */
 
 .os-boot {
   position: fixed;
@@ -322,35 +322,6 @@ html[data-os-boot="show"] {
   text-transform: uppercase;
 }
 
-.os-tooltip {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 450;
-  width: max-content;
-  max-width: min(240px, calc(100vw - 16px));
-  padding: 6px 10px;
-  border: 1px solid var(--royal);
-  border-radius: var(--radius-pill);
-  background-color: var(--plum);
-  color: var(--white);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.35;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(4px) scale(0.96);
-  transition:
-    opacity 160ms ease,
-    transform 160ms ease;
-}
-
-.os-tooltip.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
 @keyframes os-boot-pulse {
   from {
     opacity: 0.72;
@@ -368,17 +339,6 @@ html[data-os-boot="show"] {
   }
   to {
     transform: scaleX(1);
-  }
-}
-
-@keyframes os-balloon-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -411,11 +371,11 @@ html[data-os-boot="show"] {
   top: clamp(8px, 0.85vw, 12px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   align-self: start;
   height: calc(100vh - clamp(16px, 1.7vw, 24px));
   min-height: 0;
-  padding: 16px 14px 14px;
+  padding: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -424,56 +384,66 @@ html[data-os-boot="show"] {
 
 .side-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
   min-width: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
 .window-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-left: auto;
+  gap: 2px;
+  min-width: 0;
 }
 
 .win-btn {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background-color: var(--white);
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
   color: var(--violet);
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+  transition: background-color 160ms ease;
+}
+
+.win-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: currentColor;
+  transition: transform 160ms ease;
+}
+
+.win-close {
+  color: var(--brick);
+}
+
+.win-min {
+  color: var(--saffron);
+}
+
+.win-max {
+  color: var(--teal);
 }
 
 .win-btn:hover {
-  border-color: var(--royal);
   background-color: var(--soft);
+}
+
+.win-btn:hover .win-dot {
+  transform: scale(1.12);
 }
 
 .win-btn:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.win-btn svg {
-  width: 13px;
-  height: 13px;
-}
-
-.win-btn[aria-pressed="true"] {
-  border-color: var(--royal);
-  background-color: var(--soft);
-  color: var(--royal);
+  opacity: 0.45;
 }
 
 .win-btn[hidden] {
@@ -485,7 +455,7 @@ html[data-os-boot="show"] {
   align-items: center;
   gap: 10px;
   min-width: 0;
-  padding: 1px 4px 4px;
+  padding: 0 2px;
 }
 
 .brand img {
@@ -514,101 +484,13 @@ html[data-os-boot="show"] {
   font-weight: 600;
 }
 
-.jump {
-  position: relative;
-}
-
-.jump summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 9px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background-color: var(--soft);
-  color: var(--violet);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-
-.jump summary::-webkit-details-marker {
-  display: none;
-}
-
-.jump summary span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-}
-
-.jump summary svg {
-  width: 13px;
-  height: 13px;
-  flex: none;
-}
-
-.jump kbd {
-  padding: 2px 5px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xs);
-  background-color: var(--white);
-  color: var(--plum);
-  font-family: var(--body);
-  font-size: 9px;
-  font-weight: 800;
-  min-width: 20px;
-  text-align: center;
-}
-
-.jump-menu {
-  position: absolute;
-  z-index: 80;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  display: grid;
-  gap: 2px;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background-color: var(--white);
-}
-
-.jump-menu a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 8px;
-  border-radius: var(--radius-sm);
-  color: var(--charcoal);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.jump-menu a:hover {
-  background-color: var(--soft);
-  color: var(--plum);
-}
-
 .nav {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 13px;
   min-height: 0;
-}
-
-.nav .group-label {
-  margin: 0 0 5px;
-  padding: 0 8px;
-  color: var(--violet);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .nav ul {
@@ -621,8 +503,8 @@ html[data-os-boot="show"] {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 32px;
-  padding: 6px 8px;
+  min-height: 36px;
+  padding: 7px 9px;
   border-radius: var(--radius-sm);
   color: var(--charcoal);
   font-size: 12px;
@@ -636,8 +518,8 @@ html[data-os-boot="show"] {
 }
 
 .nav a svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   flex: none;
   color: var(--violet);
 }
@@ -649,88 +531,6 @@ html[data-os-boot="show"] {
 
 .nav a.active svg {
   color: var(--saffron);
-}
-
-.nav .badge {
-  margin-left: auto;
-  padding: 1px 6px;
-  border-radius: var(--radius-pill);
-  background-color: var(--saffron);
-  color: var(--charcoal);
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.4;
-}
-
-.side-foot {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-.os-info-balloon {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 4px 8px;
-  padding: 11px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background-color: var(--soft);
-  animation: os-balloon-in 320ms ease both;
-}
-
-.os-info-balloon::before {
-  content: "";
-  position: absolute;
-  top: -6px;
-  right: 18px;
-  width: 10px;
-  height: 10px;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  background-color: var(--soft);
-  transform: rotate(45deg);
-}
-
-.os-info-balloon .mini-label {
-  grid-column: 1;
-  color: var(--violet);
-}
-
-.os-info-balloon p {
-  grid-column: 1;
-  margin: 0;
-  color: var(--plum);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.os-tip-next {
-  display: grid;
-  place-items: center;
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background-color: var(--white);
-  color: var(--royal);
-}
-
-.os-tip-next:hover {
-  border-color: var(--royal);
-  background-color: var(--white);
-}
-
-.os-tip-next svg {
-  width: 13px;
-  height: 13px;
 }
 
 /* ------------------------------------------------------------------
@@ -4430,15 +4230,27 @@ a.card:hover {
 
   html[data-side="collapsed"] .side {
     align-items: center;
-    gap: 12px;
-    padding: 12px 9px;
+    gap: 10px;
+    padding: 10px 8px;
   }
 
   html[data-side="collapsed"] .side-top {
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     width: 100%;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  html[data-side="collapsed"] .window-controls {
+    justify-content: center;
+    width: 100%;
+  }
+
+  html[data-side="collapsed"] .win-btn[data-win-action="minimize"],
+  html[data-side="collapsed"] .win-btn[data-win-action="maximize"] {
+    display: none;
   }
 
   html[data-side="collapsed"] .brand {
@@ -4459,32 +4271,8 @@ a.card:hover {
     border: 0;
   }
 
-  html[data-side="collapsed"] .jump,
-  html[data-side="collapsed"] .side-foot {
-    display: none;
-  }
-
-  html[data-side="collapsed"] .window-controls {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-  }
-
   html[data-side="collapsed"] .nav {
     width: 100%;
-    gap: 8px;
-  }
-
-  html[data-side="collapsed"] .nav .group-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
   }
 
   html[data-side="collapsed"] .nav ul {
@@ -4496,11 +4284,11 @@ a.card:hover {
     position: relative;
     justify-content: center;
     width: 100%;
-    min-height: 36px;
-    padding: 7px;
+    min-height: 40px;
+    padding: 8px;
   }
 
-  html[data-side="collapsed"] .nav a > span:not(.badge) {
+  html[data-side="collapsed"] .nav a > span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -4515,15 +4303,6 @@ a.card:hover {
   html[data-side="collapsed"] .nav a svg {
     width: 17px;
     height: 17px;
-  }
-
-  html[data-side="collapsed"] .nav .badge {
-    position: absolute;
-    top: 1px;
-    right: 2px;
-    margin: 0;
-    padding: 0 4px;
-    font-size: 8px;
   }
 }
 
@@ -4599,7 +4378,8 @@ a.card:hover {
   }
 
   .brand {
-    flex: none;
+    order: 1;
+    flex: 1;
     min-width: 44px;
     min-height: 44px;
     padding: 0;
@@ -4618,10 +4398,6 @@ a.card:hover {
     display: none;
   }
 
-  .jump {
-    display: none;
-  }
-
   .nav {
     flex: 1 1 100%;
     flex-direction: row;
@@ -4634,15 +4410,6 @@ a.card:hover {
   }
 
   .nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav > div {
-    display: flex;
-    align-items: center;
-  }
-
-  .nav .group-label {
     display: none;
   }
 
@@ -4661,18 +4428,30 @@ a.card:hover {
     background-color: var(--royal);
   }
 
-  .side-foot {
-    display: none;
-  }
-
   .side {
     top: 8px;
   }
 
   .side-top {
     flex: 1 1 100%;
+    flex-direction: row;
     flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
     width: 100%;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .window-controls {
+    order: 2;
+    margin-left: auto;
+    gap: 0;
+  }
+
+  .win-btn {
+    width: 44px;
+    height: 44px;
   }
 
   .hero,
