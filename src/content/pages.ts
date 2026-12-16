@@ -163,7 +163,7 @@ export const whoWeWorkWith = {
     },
     {
       title: 'Brands needing a core service.',
-      text: 'Engagements start with Branding, SEO or Content. On-demand work covers UI/UX, graphics and video editing.',
+      text: 'Engagements start with Branding, SEO or Content. On-demand work covers content creation, creative work, UI/UX, graphics and video editing.',
     },
     {
       title: 'Education and community partners.',

@@ -14,9 +14,9 @@ export const serviceCards = [
     index: '02',
     name: 'SEO',
     summary:
-      'SEO work led by Tooba Sheikh, Team Manager at Advegen. Scope is set on a discovery call and quoted to your budget.',
+      'SEO work led by the Advegen team. Scope is set on a discovery call and quoted to your budget.',
     points: [
-      'Led by Tooba Sheikh',
+      'Led by the Advegen team',
       'Scope set after discovery',
       'Quote priced to your budget',
     ],
@@ -25,9 +25,9 @@ export const serviceCards = [
     index: '03',
     name: 'Content',
     summary:
-      'Content work with Abdul Hadi, Content Strategist at Advegen on contract. Scope is set on a discovery call and quoted to your budget.',
+      'Content work led by the Advegen team. Scope is set on a discovery call and quoted to your budget.',
     points: [
-      'With Abdul Hadi, Content Strategist',
+      'Led by the Advegen team',
       'Scope set after discovery',
       'Quote priced to your budget',
     ],
@@ -36,16 +36,16 @@ export const serviceCards = [
 
 export const onDemand = {
   label: 'On demand',
-  heading: 'Extra skills when needed.',
-  body: 'UI/UX, graphics and video editing are available on demand. Content Creation is on demand and is not covered as a core service.',
-  items: ['UI/UX', 'Graphics', 'Video editing'],
+  heading: 'Content creation and creative work on demand.',
+  body: 'We also do content creation and creative work on demand, alongside UI/UX, graphics and video editing. Scope is set on a discovery call and quoted to your budget.',
+  items: ['Content creation', 'Creative work', 'UI/UX', 'Graphics', 'Video editing'],
 } as const;
 
 export const servicesPage = {
   meta: {
     title: 'Services | Branding, SEO and content | Advegen Pakistan',
     description:
-      'Advegen offers branding, SEO and content from Pakistan, working remotely. Branding, SEO and Content are core services. UI/UX, graphics and video are on demand.',
+      'Advegen offers branding, SEO and content remotely from Pakistan. Core services are Branding, SEO and Content, with content creation and creative work on demand.',
     canonical: '/services/',
   },
   hero: {

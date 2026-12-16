@@ -14,7 +14,7 @@ export const site = {
   name: 'Advegen',
   tagline: 'Branding built on strategy.',
   description:
-    'Advegen is a creative marketing agency doing branding in Pakistan, working remotely. Branding, SEO and Content, with UI/UX, graphics and video editing on demand.',
+    'Advegen is a creative marketing agency doing branding in Pakistan, working remotely. Branding, SEO and Content, with content creation, creative work, UI/UX, graphics and video editing on demand.',
   url: 'https://advegen.com',
   locale: 'en-GB',
   phone: '+92 316 2821983',
@@ -88,14 +88,11 @@ export const sideNavGroups: readonly SideNavGroup[] = [
 export const sideNav: readonly SideNavItem[] = sideNavGroups.flatMap((group) => group.items);
 
 export const footerMain: readonly NavItem[] = [
-  { label: 'Why us', href: '/why-work-with-us/' },
   { label: 'What we do', href: '/services/' },
   { label: 'Brands', href: '/brands-built-on-strategy/' },
   { label: 'Team', href: '/team/' },
   { label: 'Brandvegen', href: '/brandvegen/' },
-  { label: 'Process', href: '/process/' },
-  { label: "Who it's for", href: '/who-we-work-with/' },
-  { label: 'Partners', href: '/partners/' },
+  { label: 'Brand Analyzer', href: '/brand-analyzer/' },
   { label: 'Contact', href: '/contact/' },
 ];
 

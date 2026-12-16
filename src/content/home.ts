@@ -1,5 +1,15 @@
 import { processSteps } from './process';
 
+export const ongoingProjects = [
+  'Emplowise',
+  'Leapskills',
+  'Cortex AI',
+  'Alfaaz Art',
+  'D I S C R E E T',
+  'The Creative Nexus',
+  'Elite',
+] as const;
+
 export const home = {
   meta: {
     title: 'Advegen | Branding agency built on strategy in Pakistan',

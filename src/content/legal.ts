@@ -49,8 +49,8 @@ export const terms: LegalDocument = {
       heading: 'What Advegen does',
       paragraphs: ['The core services are Branding, SEO and Content.'],
       items: [
-        'On demand work covers UI/UX, graphics and video editing.',
-        'Content Creation is available on demand only and is not covered by the core services.',
+        'On demand work covers content creation, creative work, UI/UX, graphics and video editing.',
+        'Content creation is available on demand only and is not covered by the core services.',
         'The site does not list packages, prices or pricing sliders. All work is scoped after a discovery call.',
       ],
     },

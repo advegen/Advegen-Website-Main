@@ -1,8 +1,7 @@
 ---
-import { site, footerMain, footerItems } from '../content/site';
+import { site, footerMain, footerLegal } from '../content/site';
 
 const year = new Date().getFullYear();
-const links = [...footerMain, ...footerItems];
 ---
 
 <footer class="footer">
@@ -20,21 +19,14 @@ const links = [...footerMain, ...footerItems];
         <strong>{site.name}</strong>
       </a>
       <p class="footer-tag">{site.tagline}</p>
-      <p class="footer-small">
-        Creative marketing agency doing branding in Pakistan, working remotely.
-      </p>
     </div>
 
     <nav class="footer-nav" aria-label="Footer">
-      <p class="f-label">Menu</p>
       <ul class="footer-links">
         {
-          links.map((item) => (
+          footerMain.map((item) => (
             <li>
-              <a href={item.href}>
-                {item.label}
-                {item.href === '/brand-analyzer/' ? <span class="footer-live">Live</span> : null}
-              </a>
+              <a href={item.href}>{item.label}</a>
             </li>
           ))
         }
@@ -42,16 +34,16 @@ const links = [...footerMain, ...footerItems];
     </nav>
 
     <div class="footer-contact">
-      <p class="f-label">Contact</p>
-      <ul>
-        <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
-        <li><a href={site.whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
-        <li><a href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
-      </ul>
+      <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      <a href={site.whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp</a>
+      <a href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a>
     </div>
   </div>
   <div class="footer-fine">
     <span>© {year} {site.name}. All rights reserved.</span>
+    <span class="footer-legal">
+      {footerLegal.map((item) => <a href={item.href}>{item.label}</a>)}
+    </span>
     <a class="back-top" href="#top">
       Back to top
       <svg
@@ -67,6 +59,5 @@ const links = [...footerMain, ...footerItems];
         <path d="m6 11 6-6 6 6" />
       </svg>
     </a>
-    <span>Pakistan, remote</span>
   </div>
 </footer>

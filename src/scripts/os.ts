@@ -46,7 +46,7 @@ function finishBoot(): void {
   window.setTimeout(() => {
     root.removeAttribute('data-os-boot');
     overlay?.classList.remove('is-leaving');
-  }, 240);
+  }, 160);
 }
 
 function startBoot(): void {
@@ -59,7 +59,7 @@ function startBoot(): void {
     finished = true;
     finishBoot();
   };
-  window.setTimeout(done, 2400);
+  window.setTimeout(done, 900);
   loadOsData().then((data) => {
     const steps = data.boot?.length ? data.boot : FALLBACK.boot ?? [];
     const label = steps[0] ?? osConfig.boot[0];
@@ -68,14 +68,14 @@ function startBoot(): void {
     const timer = window.setInterval(() => {
       step += 1;
       if (statusEl && steps[step]) statusEl.textContent = steps[step];
-    }, 320);
+    }, 190);
     window.setTimeout(
       () => {
         window.clearInterval(timer);
         if (statusEl && steps.length > 0) statusEl.textContent = steps[steps.length - 1];
         done();
       },
-      Math.max(960, steps.length * 320),
+      Math.max(600, steps.length * 190),
     );
   });
 }

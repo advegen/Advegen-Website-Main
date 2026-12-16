@@ -11,7 +11,7 @@
       if (root.dataset.osBoot === 'show' || root.dataset.osBoot === 'done') {
         root.removeAttribute('data-os-boot');
       }
-    }, 3600);
+    }, 1300);
   } catch (error) {
     /* storage unavailable: skip the boot screen */
   }
