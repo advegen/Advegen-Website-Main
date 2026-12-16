@@ -98,7 +98,7 @@ Component: `src/components/SideNav.astro`, styled in `src/styles/global.css`, be
 - Accessible landmark: `<aside class="side" id="side-nav" aria-label="Advegen OS">`.
 - macOS title area: three circular traffic-light controls (brick collapse, saffron expand, teal maximize) sit above the brand block, with a hairline below.
 - Brand block: logo plus `Advegen` wordmark and small `OS` label, linked to `/`, with `aria-label="Advegen home"`.
-- Simple navigation: one flat 12-link list (Home, Why us, Services, Brands, Team, Brandvegen, Process, Who it's for, Partners, Brand Analyzer, Resources, Contact), each with its `NavIcon` only. No group labels, cycling label, analyzer badge, Jump to menu, OS tip card or balloon tooltips remain in the sidebar.
+- Simple navigation: one flat 7-link list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact), each with its `NavIcon` only, with no scrollbar. Why us, Process, Who it's for, Partners and Resources use the grouped More pages directory in the footer. No group labels, cycling label, analyzer badge, Jump to menu, OS tip card or balloon tooltips remain in the sidebar. `GET /api/nav` exposes the primary and secondary navigation data.
 - No studio status symbol, studio card or studio CSS remains in `src/`.
 
 ### 4.2 Window controls
@@ -318,7 +318,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `os.ts` | Boot progression and `/api/os` fetch with fallback |
 | `brand-analyzer.ts` | Local 12-check gap analysis for links, logo and brand kit; no network calls |
 | `enhance-form.ts` | Progressive form submission, inline states, draft persistence |
-| `motion.ts` | IntersectionObserver reveal with reduced-motion and no-JS fallbacks |
+| `motion.ts` | Load-time reveal animation with reduced-motion and no-JS fallbacks |
 | `public/scripts/sidebar-init.js` | Pre-paint restore of `advegen:sidebar` collapsed state |
 | `public/scripts/os-boot.js` | Pre-paint boot screen flag and sessionStorage guard |
 

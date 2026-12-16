@@ -115,7 +115,7 @@ The site scales between compact desktop and large screens without a fixed pixel 
 - `.side` is a sticky white panel 1px `--line` bordered, 18px radius, height `calc(100vh - gutters)`. It sits in the right grid column and stops at the viewport gutter on scroll.
 - Sidebar contents, top to bottom:
   1. `.side-top` as a macOS title area with three circular traffic-light controls (brick collapse, saffron expand, teal maximize) above the brand link (40px rounded logo tile, Advegen display name and "OS" micro-label). Controls are hidden in server HTML and revealed by JavaScript.
-  2. Primary `<nav class="nav" aria-label="Primary">` as one flat 12-link list with the 12 main `NavIcon` icons only: Home, Why us, Services, Brands, Team, Brandvegen, Process, Who it's for, Partners, Brand Analyzer, Resources and Contact. Active link is Royal Purple with Saffron icon and `aria-current="page"`.
+  2. Primary `<nav class="nav" aria-label="Primary">` as one flat 7-link list with the main `NavIcon` icons only: Home, Services, Brands, Team, Brandvegen, Brand Analyzer and Contact, with no scrollbar. Active link is Royal Purple with Saffron icon and `aria-current="page"`. Secondary routes (Why us, Process, Who it's for, Partners, Resources) live in the grouped More pages footer directory.
   3. No Jump to menu, OS tip card, group labels, analyzer badge, cycling label or balloon tooltips in the sidebar.
 
 ### Collapsible sidebar
@@ -198,7 +198,7 @@ Implemented in `src/scripts/brand-analyzer.ts`:
 
 ## 6. MOTION AND ASSET NOTES
 
-- Motion: `transform`, `opacity` and colour only. `src/scripts/motion.ts` uses IntersectionObserver reveal with reduced-motion and no-JS fallbacks. Chevrons rotate on open; no scroll-jacking, parallax, custom cursor or autoplay video.
+- Motion: `transform`, `opacity` and colour only. `src/scripts/motion.ts` applies a load-time reveal animation with reduced-motion and no-JS fallbacks and never leaves content hidden. Chevrons rotate on open; no scroll-jacking, parallax, custom cursor or autoplay video.
 - Focus: 2px visible outline; Royal Purple on light surfaces, Saffron on Deep Plum/Royal Purple surfaces, footer, result card and dark panels.
 - Logo: supplied raster derivatives only (`public/assets/logos/advegen-primary-256.jpg`, `-64.jpg`); no vector yet.
 - Fonts: self-hosted WOFF2 subsets; Boldonse and Plus Jakarta Sans preloaded.

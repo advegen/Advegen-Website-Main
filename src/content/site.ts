@@ -52,40 +52,35 @@ export const sideNavGroups: readonly SideNavGroup[] = [
     label: 'OS',
     items: [
       { label: 'Home', href: '/', icon: 'home' },
-      { label: 'Why us', href: '/why-work-with-us/', icon: 'why' },
-      {
-        label: 'Services',
-        href: '/services/',
-        icon: 'services',
-        cycle: ['Services', 'What we do'],
-      },
+      { label: 'Services', href: '/services/', icon: 'services' },
       { label: 'Brands', href: '/brands-built-on-strategy/', icon: 'brands' },
       { label: 'Team', href: '/team/', icon: 'team' },
       { label: 'Brandvegen', href: '/brandvegen/', icon: 'brandvegen' },
-    ],
-  },
-  {
-    label: 'Method',
-    items: [
-      { label: 'Process', href: '/process/', icon: 'process' },
-      { label: "Who it's for", href: '/who-we-work-with/', icon: 'who' },
-      { label: 'Partners', href: '/partners/', icon: 'partners' },
-    ],
-  },
-  {
-    label: 'Tools',
-    items: [
       { label: 'Brand Analyzer', href: '/brand-analyzer/', icon: 'analyzer' },
-      { label: 'Resources', href: '/resources/', icon: 'resources' },
+      { label: 'Contact', href: '/contact/', icon: 'contact' },
     ],
-  },
-  {
-    label: 'Contact',
-    items: [{ label: 'Contact', href: '/contact/', icon: 'contact' }],
   },
 ];
 
 export const sideNav: readonly SideNavItem[] = sideNavGroups.flatMap((group) => group.items);
+
+export const secondaryNavGroups: readonly SideNavGroup[] = [
+  {
+    label: 'Method',
+    items: [
+      { label: 'Why us', href: '/why-work-with-us/', icon: 'why' },
+      { label: 'Process', href: '/process/', icon: 'process' },
+      { label: "Who it's for", href: '/who-we-work-with/', icon: 'who' },
+    ],
+  },
+  {
+    label: 'Studio',
+    items: [
+      { label: 'Partners', href: '/partners/', icon: 'partners' },
+      { label: 'Resources', href: '/resources/', icon: 'resources' },
+    ],
+  },
+];
 
 export const footerMain: readonly NavItem[] = [
   { label: 'What we do', href: '/services/' },

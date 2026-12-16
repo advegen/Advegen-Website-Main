@@ -1,5 +1,5 @@
 ---
-import { site, footerMain, footerLegal } from '../content/site';
+import { site, footerMain, footerLegal, secondaryNavGroups } from '../content/site';
 
 const year = new Date().getFullYear();
 ---
@@ -31,6 +31,23 @@ const year = new Date().getFullYear();
           ))
         }
       </ul>
+      <div class="footer-more">
+        <span class="footer-more-label">More pages</span>
+        {
+          secondaryNavGroups.map((group) => (
+            <div class="footer-more-group">
+              <span class="footer-more-title">{group.label}</span>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
     </nav>
 
     <div class="footer-contact">

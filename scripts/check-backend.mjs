@@ -320,6 +320,31 @@ try {
     assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/os Allow header`);
   }
 
+  const navRes = await fetch(`${BASE}/api/nav`);
+  assert.equal(navRes.status, 200, 'GET /api/nav status');
+  assert.match(navRes.headers.get('content-type') ?? '', /application\/json/);
+  assert.equal(navRes.headers.get('cache-control'), 'no-store');
+  assert.equal(navRes.headers.get('x-robots-tag'), 'noindex');
+  const navBody = await navRes.json();
+  assert.equal(navBody.ok, true);
+  assert.equal(navBody.primary.length, 7, 'seven primary sidebar links returned');
+  assert.equal(navBody.secondary.length, 2, 'two secondary footer groups returned');
+  const secondaryHrefs = navBody.secondary.flatMap((group) => group.items.map((item) => item.href));
+  assert.deepEqual(
+    secondaryHrefs,
+    ['/why-work-with-us/', '/process/', '/who-we-work-with/', '/partners/', '/resources/'],
+    'secondary pages returned',
+  );
+  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) {
+    const methodRes = await fetch(`${BASE}/api/nav`, { method });
+    if (method === 'OPTIONS') {
+      assert.ok([204, 405].includes(methodRes.status), 'OPTIONS /api/nav returns 204 or 405');
+      continue;
+    }
+    assert.equal(methodRes.status, 405, `${method} /api/nav returns 405`);
+    assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/nav Allow header`);
+  }
+
   const securityTxt = await fetch(`${BASE}/.well-known/security.txt`);
   assert.equal(securityTxt.status, 200);
   const securityBody = await securityTxt.text();
@@ -333,7 +358,7 @@ try {
   assert.equal(devLogs.includes('ayesha@example.com'), false, 'no email in server logs');
   assert.equal(devLogs.includes('Khan Studio'), false, 'no business name in server logs');
 
-  console.log('Backend checks passed: forms, security, OS status and rate limits.');
+  console.log('Backend checks passed: forms, security, OS status, navigation and rate limits.');
 } catch (error) {
   console.error(error);
   console.error(devLogs.slice(-2000));

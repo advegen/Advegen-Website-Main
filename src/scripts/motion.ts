@@ -1,5 +1,3 @@
-let observer: IntersectionObserver | null = null;
-
 const REVEAL_TARGETS = [
   'main > section',
   'main > article',
@@ -21,43 +19,14 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function revealAll(elements: Iterable<Element>): void {
-  for (const element of elements) {
-    element.classList.add('is-revealed');
-  }
-}
-
 function initReveal(): void {
-  const elements = new Set<HTMLElement>();
-  for (const element of document.querySelectorAll<HTMLElement>(REVEAL_TARGETS)) {
-    if (!element.hasAttribute('data-reveal')) element.setAttribute('data-reveal', '');
-    elements.add(element);
-  }
-  if (elements.size === 0) return;
-
-  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-    revealAll(elements);
-    return;
-  }
-
-  document.documentElement.classList.add('motion-ready');
-  observer?.disconnect();
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-revealed');
-        observer?.unobserve(entry.target);
-      }
-    },
-    { rootMargin: '0px 0px -4% 0px', threshold: 0.05 },
-  );
+  const elements = document.querySelectorAll<HTMLElement>(REVEAL_TARGETS);
+  if (elements.length === 0 || prefersReducedMotion()) return;
 
   for (const element of elements) {
-    if (element.classList.contains('is-revealed')) continue;
-    observer.observe(element);
+    if (!element.hasAttribute('data-reveal')) element.setAttribute('data-reveal', '');
   }
+  document.documentElement.classList.add('motion-ready');
 }
 
 function initStageScroll(): void {

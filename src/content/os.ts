@@ -3,7 +3,7 @@ export const osConfig = {
   version: 'v2.0.0-advegen',
   boot: ['Starting Advegen OS', 'Loading local tools', 'Ready'],
   tips: [
-    'Press / to jump to any page.',
+    'Process, partners and resources live in the footer.',
     'The Brand Analyzer runs on this device.',
     'Window controls resize the sidebar.',
   ],

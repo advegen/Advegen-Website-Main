@@ -1,5 +1,5 @@
 ---
-import { site, sideNavGroups } from '../content/site';
+import { site, sideNav } from '../content/site';
 import NavIcon from './NavIcon.astro';
 
 const pathname = Astro.url.pathname;
@@ -9,7 +9,7 @@ function isCurrent(href: string): boolean {
   return pathname === href || pathname.startsWith(href);
 }
 
-const navItems = sideNavGroups.flatMap((group) => group.items);
+const navItems = sideNav;
 ---
 
 <aside class="side" id="side-nav" aria-label="Advegen OS">
