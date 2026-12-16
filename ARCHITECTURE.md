@@ -62,7 +62,8 @@ Package scripts:
 │   ├── assets/logos/advegen-primary-256.jpg
 │   ├── assets/logos/advegen-primary-64.jpg
 │   └── scripts/
-│       └── os-boot.js
+│       ├── os-boot.js
+│       └── theme-init.js
 ├── scripts/
 │   ├── backup-iteration.sh
 │   ├── check-backend.mjs
@@ -70,6 +71,7 @@ Package scripts:
 │   └── check-design.mjs
 └── src/
     ├── components/
+    │   ├── CommandPalette.astro
     │   ├── ContactForm.astro
     │   ├── LegalDocument.astro
     │   ├── MemberProfile.astro
@@ -77,9 +79,14 @@ Package scripts:
     │   ├── NavIcon.astro
     │   ├── OnDemandBlock.astro
     │   ├── ProcessRoadmap.astro
+    │   ├── QuickSearch.astro
+    │   ├── ReadingProgress.astro
     │   ├── ServiceList.astro
+    │   ├── ShareActions.astro
     │   ├── SideNav.astro
-    │   └── SiteFooter.astro
+    │   ├── SiteFooter.astro
+    │   ├── StatusPanel.astro
+    │   └── ThemeToggle.astro
     ├── content/
     │   ├── brandvegen.ts
     │   ├── contact.ts
@@ -91,10 +98,12 @@ Package scripts:
     │   ├── os.ts
     │   ├── pages.ts
     │   ├── process.ts
+    │   ├── search.ts
     │   ├── services.ts
     │   ├── site.ts
     │   ├── system.ts
-    │   └── teamProfiles.ts
+    │   ├── teamProfiles.ts
+    │   └── tools.ts
     ├── layouts/BaseLayout.astro
     ├── lib/
     │   ├── form-token.ts
@@ -134,10 +143,16 @@ Package scripts:
     │   ├── 404.astro
     │   └── 500.astro
     ├── scripts/
+    │   ├── appearance.ts
     │   ├── brand-analyzer.ts
+    │   ├── command.ts
     │   ├── enhance-form.ts
+    │   ├── filters.ts
     │   ├── motion.ts
     │   ├── os.ts
+    │   ├── reading.ts
+    │   ├── search.ts
+    │   ├── share.ts
     │   └── sidebar.ts
     └── styles/global.css
 ```
@@ -245,12 +260,21 @@ Built output contains 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well
 
 | Script | Role |
 | --- | --- |
-| `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit categories; live counts, gauge, progress, gap list, Copy gaps and reset; zero network requests |
-| `src/scripts/enhance-form.ts` | Fetch submission states, inline errors and draft persistence in sessionStorage |
+| `src/scripts/appearance.ts` | Light and dark appearance toggle for inner routes, persisted in localStorage `advegen:appearance` with system fallback and `aria-pressed` state |
+| `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit categories; live counts, gauge, progress, gap list, Copy gaps, text export and reset; zero network requests |
+| `src/scripts/command.ts` | Command palette for routes and actions on `Cmd/Ctrl+K`, with filtering, focus trap, Escape close and focus restore |
+| `src/scripts/enhance-form.ts` | Fetch submission states, inline errors, draft persistence in sessionStorage with autosave indicator and restore notice |
+| `src/scripts/filters.ts` | Proof project status filtering on Brands built on strategy with live result count |
 | `src/scripts/motion.ts` | Load-time reveal animation for sections with reduced-motion and no-JS fallbacks; never leaves content hidden |
 | `src/scripts/os.ts` | First-visit boot progression from `/api/os` with reduced-motion and error fallbacks |
+| `src/scripts/reading.ts` | Reading progress bar and active table of contents state on long pages using transform and opacity only |
+| `src/scripts/search.ts` | Sidebar service and resource quick search from typed local content |
+| `src/scripts/share.ts` | Native share with clipboard fallback and status feedback on resources and service pages |
 | `src/scripts/sidebar.ts` | Active nav centring and resize handling |
 | `public/scripts/os-boot.js` | Pre-paint first-visit boot flag with per-tab `sessionStorage` guard |
+| `public/scripts/theme-init.js` | Pre-paint appearance flag from localStorage or system preference under the strict CSP |
+
+Feature components: `QuickSearch.astro`, `CommandPalette.astro`, `ThemeToggle.astro`, `ShareActions.astro`, `ReadingProgress.astro` and `StatusPanel.astro`. `src/content/search.ts` holds the typed search index and command entries; `src/content/tools.ts` holds shared labels for search, share, reading, filters, status panels and appearance. Dark appearance uses locked palette tokens only (`--charcoal`, `--plum`, `--royal`, `--violet`, `--saffron`) inside `@media screen` so print stays light. No new dependencies were added.
 
 Brand Analyzer details: links 4 checks, logo 3 checks (presence, SVG viewBox or raster at least 512px short side, transparent background) and brand kit 5 category checks (guidelines, logo file, colour reference, font or typography, templates or social files) by file name and extension heuristics. Total 12 checks. Files are read on the device only and never uploaded, stored or sent. When gaps exist, Copy gaps copies the visible list to the clipboard through the browser API.
 

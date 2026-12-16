@@ -99,6 +99,8 @@ Component: `src/components/SideNav.astro`, styled in `src/styles/global.css`, be
 - Compact white sidebar: `clamp(192px, 14.5vw, 216px)` wide, with the brand block at the top above a hairline. No window controls or collapse state appear.
 - Brand block: logo plus `Advegen` wordmark and small `OS` label, linked to `/`, with `aria-label="Advegen home"`.
 - Simple navigation: one flat 7-link list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact), each with an icon and label, and no scrollbar. Why us, Process, Who it's for, Partners and Resources use the grouped More pages directory in the footer. No group labels, cycling label, analyzer badge, Jump to menu, OS tip card or balloon tooltips remain in the sidebar. `GET /api/nav` exposes the primary and secondary navigation data.
+- Sidebar tools on desktop: a service and resource quick search above the navigation (hidden at 1024px and below, where the mobile bar keeps the brand and nav), and a `ThemeToggle` button that switches inner routes between light and dark appearance. Appearance is stored in localStorage `advegen:appearance`, falls back to system preference and is applied pre-paint by `public/scripts/theme-init.js` under the strict CSP. Dark appearance uses only locked palette tokens and is wrapped in `@media screen` so print stays light and the sidebar is hidden when printing.
+- Command palette: `Cmd/Ctrl+K` opens `CommandPalette.astro` for route navigation and actions (copy link, print, toggle appearance), with filtering, focus trap, Escape close and focus restore. The palette is separate from the removed sidebar Jump to menu.
 - No studio status symbol, studio card or studio CSS remains in `src/`.
 
 ### 4.2 Navigation behaviour
@@ -130,7 +132,8 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 | `public/scripts/os-boot.js` | Pre-paint boot flag and sessionStorage guard |
 | `src/scripts/os.ts` | `initOs()`, boot progression and backend fetch with fallback |
 | `src/scripts/sidebar.ts` | `initSidebar()` and active nav centring |
-| `src/components/SideNav.astro` | Compact sidebar markup, brand and flat nav |
+| `public/scripts/theme-init.js` | Pre-paint appearance flag from localStorage or system preference |
+| `src/components/SideNav.astro` | Compact sidebar markup, brand, quick search, flat nav and appearance toggle |
 | `src/layouts/BaseLayout.astro` | Boot overlay markup, boot script tag, `initOs()` and `initSidebar()` calls |
 | `src/styles/global.css` | Shell, control, boot animation and responsive rules |
 | `scripts/check-backend.mjs` | Automated checks for `/api/os`, `/api/nav`, `/api/design` and other backend routes |
@@ -307,6 +310,8 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `os.ts` | Advegen OS config: name, version, boot steps, tips |
 | `design.json` | Canonical design identity: colours, fonts, radii, spacing, layout, motion, regions, controls, icons |
 | `design.ts` | Generates root CSS variables from `design.json` |
+| `search.ts` | Typed service and resource search index plus command palette entries |
+| `tools.ts` | Shared labels and messages for search, share, reading, filters, status panels and appearance |
 
 ### 9.2 Components (`src/components/`)
 
@@ -322,6 +327,12 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `OnDemandBlock.astro` | Dark on-demand panel with transparent quote |
 | `ProcessRoadmap.astro` | Connected roadmap with arrows, colour bleed and compact variant |
 | `ServiceList.astro` | Three flat service pillar rows with summary and bullet points |
+| `QuickSearch.astro` | Sidebar quick search for services and resources |
+| `CommandPalette.astro` | `Cmd/Ctrl+K` route and action palette |
+| `ThemeToggle.astro` | Light and dark appearance toggle for inner routes |
+| `ShareActions.astro` | Copy-link and native share actions |
+| `ReadingProgress.astro` | Reading progress bar and table of contents |
+| `StatusPanel.astro` | Static contact and waitlist status panel |
 
 ### 9.3 Client scripts (`src/scripts/` and `public/scripts/`)
 
@@ -332,7 +343,14 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `brand-analyzer.ts` | Local 12-check gap analysis for links, logo and brand kit; no network calls |
 | `enhance-form.ts` | Progressive form submission, inline states, draft persistence |
 | `motion.ts` | Load-time reveal animation with reduced-motion and no-JS fallbacks |
+| `appearance.ts` | Persisted light and dark appearance with system fallback |
+| `command.ts` | Command palette filtering, shortcuts, focus trap and restore |
+| `filters.ts` | Proof project status filter and count |
+| `reading.ts` | Reading progress and active table of contents |
+| `search.ts` | Sidebar quick search |
+| `share.ts` | Native share with clipboard fallback and status |
 | `public/scripts/os-boot.js` | Pre-paint boot screen flag and sessionStorage guard |
+| `public/scripts/theme-init.js` | Pre-paint appearance flag |
 
 ### 9.4 Layout
 
@@ -340,7 +358,8 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 - `<head>`: charset, viewport, title, description, canonical, Open Graph, Twitter, theme colour, favicon, font preloads, generated design root variables, boot script.
 - `<body>`: skip link, boot overlay, `.shell` containing `SideNav`, `<main id="main" tabindex="-1">` with page slot, and `SiteFooter`.
-- Client router (Astro `ClientRouter`) with hover prefetch runs client-side navigation; `astro:page-load` reinitializes sidebar, OS UI and motion bindings.
+- Client router (Astro `ClientRouter`) with hover prefetch runs client-side navigation; `astro:page-load` reinitializes sidebar, OS UI, search, command palette, appearance, reading, share, filters and motion bindings.
+- Print styles under `@media print` keep pages light, hide the sidebar and print long reference pages cleanly.
 - `initOs()` and `initSidebar()` are invoked on page load.
 
 ## 10. Responsive and accessibility system

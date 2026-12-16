@@ -4,7 +4,7 @@ Forward plan from the Decision Ledger build and the 16 December 2026 owner refin
 
 ## Current state
 
-- Local `main` holds the Decision Ledger port (`d27d922`), backend hardening, the 16 December 2026 owner refinements, the design identity pass (`6124866`), the macOS sidebar and navigation passes, the service list, quote, roadmap and texture pass (`06fd559`), and the refreshed documentation and media.
+- Local `main` holds the Decision Ledger port (`d27d922`), backend hardening, the 16 December 2026 owner refinements, the design identity pass (`6124866`), the macOS sidebar and navigation passes, the service list, quote, roadmap and texture pass (`06fd559`), the refreshed documentation and media, and the macOS review integrations pass (`5fb702c`): quick search, contextual service CTAs, share actions, reading progress and contents lists, proof filters, status panels, form autosave notices, command palette, dark appearance for inner routes, print stylesheet and Brand Analyzer export.
 - GitHub is synced: local `main` is pushed to `github/main` on `https://github.com/advegen/Advegen-Website-Main.git`; the diverged pre-rebuild remote main `0dff297` is preserved on `archive/pre-rebuild-main-20261216`; tag `v2.0.0-advegen` is pushed.
 - Production serves the macOS sidebar pass `4696376` at `https://advegen-rebuild-1hva4gdpr-advegen.vercel.app` via `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app`. It does not include the later local passes.
 - Preview alias `https://advegen-preview.vercel.app` also predates the later local passes.

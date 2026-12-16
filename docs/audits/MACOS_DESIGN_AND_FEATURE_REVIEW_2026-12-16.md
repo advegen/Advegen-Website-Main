@@ -57,3 +57,21 @@ These are proposals only. Each needs owner approval and must follow existing bra
 | Low | Dark appearance for inner routes | Matches macOS system appearance | Needs a new approved token set and brand review; not part of current scope. |
 | Low | Native print stylesheet for resources and legal drafts | Clean printing of long reference pages | CSS only, no new dependency. |
 | Low | Interactive Brand Analyzer export | Saves the 12-check gap list as a text or JSON file | Keep local-only and zero network behaviour. |
+
+## 4. Implementation status (16 December 2026)
+
+All 11 suggestions in section 3 are implemented in commit `5fb702c`, with no new dependencies and within the locked palette, motion and fact rails.
+
+| Suggestion | Status | Implementation |
+| --- | --- | --- |
+| Service and resource quick search | Implemented | `QuickSearch.astro`, `src/scripts/search.ts`, `src/content/search.ts`, `src/content/tools.ts`; sidebar dropdown from typed local content. |
+| Contextual enquiry CTA per service route | Implemented | `ServiceList.astro` and service pages link to `/contact/?service=<service>`; contact page shows service context and prefills deliverables. |
+| Copy link and share action | Implemented | `ShareActions.astro` and `src/scripts/share.ts` on resources and service pages with native share, clipboard fallback and status message. |
+| Reading progress and table of contents | Implemented | `ReadingProgress.astro`, `src/scripts/reading.ts` on long pages; transform progress bar and contents list with active state. |
+| Proof and project filtering | Implemented | `filters.ts` powering status filters and live count on Brands built on strategy using exact status terms. |
+| Waitlist and contact status panel | Implemented | `StatusPanel.astro` on `/contact/` and `/waitlist/` with static approved answers. |
+| Form autosave indicator and restore notice | Implemented | `enhance-form.ts` and `ContactForm.astro` show autosave state and restored draft notice over existing sessionStorage drafts. |
+| Command palette | Implemented | `CommandPalette.astro` and `src/scripts/command.ts` on `Cmd/Ctrl+K` for routes and actions, with filter, focus trap, Escape and focus restore. |
+| Dark appearance for inner routes | Implemented | `ThemeToggle.astro`, `src/scripts/appearance.ts`, `public/scripts/theme-init.js`; localStorage `advegen:appearance`, system fallback, locked palette tokens, screen-only dark CSS. |
+| Print stylesheet | Implemented | Print rules in `src/styles/global.css` keep pages light, hide the sidebar and avoid splitting key blocks. |
+| Brand Analyzer export | Implemented | `src/scripts/brand-analyzer.ts` downloads `advegen-brand-gap-check.txt` locally when the logo check is present with status feedback. |

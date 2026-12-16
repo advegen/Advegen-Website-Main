@@ -116,7 +116,8 @@ The site scales between compact desktop and large screens without a fixed pixel 
 - Sidebar contents, top to bottom:
   1. `.side-top` holds the brand link (40px rounded logo tile, Advegen display name and "OS" micro-label) above a hairline. No window controls appear.
   2. Primary `<nav class="nav" aria-label="Primary">` as one flat 7-link list with the main `NavIcon` icons only: Home, Services, Brands, Team, Brandvegen, Brand Analyzer and Contact, with no scrollbar. Active link is Royal Purple with Saffron icon and `aria-current="page"`. Secondary routes (Why us, Process, Who it's for, Partners, Resources) live in the grouped More pages footer directory.
-  3. No Jump to menu, OS tip card, group labels, analyzer badge, cycling label or balloon tooltips in the sidebar.
+  3. Desktop sidebar tools hold a service and resource quick search and a light/dark appearance toggle. No Jump to menu, OS tip card, group labels, analyzer badge, cycling label or balloon tooltips in the sidebar.
+  4. `Cmd/Ctrl+K` opens a command palette for routes and actions with keyboard focus handling.
 
 ### Sidebar behaviour
 
@@ -194,6 +195,14 @@ Implemented in `src/scripts/brand-analyzer.ts`:
 - **Brand kit (5)**: category coverage by file name and extension heuristics: guidelines document (PDF/DOC/DOCX/PPT/PPTX/MD/TXT or guideline/brand book/manual/style guide name); logo file (logo/wordmark/mark/icon name or AI/EPS/FIG/SKETCH); colour reference (colour/color/palette/swatch name); font or typography file (TTF/OTF/WOFF/WOFF2 or font/typeface/typography/specimen name); templates or social files (template/social/post/banner/story/stationery/deck/preset name).
 - Gaps are listed with a Saffron `.gap-tag` group label. Counts, progress bar, percentage, gauge total, per-group labels and gauge fills update live. Async logo inspection is guarded by a sequence counter so stale reads cannot overwrite newer selections. Reset clears fields, logo metadata, kit list and results.
 - The check is a practical baseline gap list, not a scored certification or a substitute for a human audit.
+
+## 5.1 SITE TOOLS (16 DEC 2026)
+
+- Quick search covers services and resources from typed local content; command palette covers routes and copy, print and appearance actions.
+- Service routes link to contact with the service context and prefilled deliverables; contact and waitlist show static status panels.
+- Resources and service pages carry copy-link and native share actions; long pages show reading progress and table of contents.
+- Brands built on strategy filters projects by exact status term; Brand Analyzer exports the gap list locally as a text file.
+- Inner routes support a persisted dark appearance using locked palette tokens only, with system preference fallback and print unaffected.
 
 ## 6. MOTION AND ASSET NOTES
 

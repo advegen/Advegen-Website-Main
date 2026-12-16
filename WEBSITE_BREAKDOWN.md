@@ -294,6 +294,7 @@ Copy changes happen in these files. Components read typed data and do not hold l
 
 | Component | Role |
 | :--- | :--- |
+| `CommandPalette.astro` | `Cmd/Ctrl+K` route and action palette |
 | `ContactForm.astro` | Contact form markup, fields, honeypot, signed token, consent, status region |
 | `LegalDocument.astro` | Shared layout for draft legal pages with notice |
 | `MemberProfile.astro` | Team member profile layout with facts and links |
@@ -301,7 +302,12 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `NavIcon.astro` | Inline icons for sidebar entries |
 | `OnDemandBlock.astro` | Dark on-demand panel with transparent Thoreau quote |
 | `ProcessRoadmap.astro` | Connected four-stage roadmap with arrows, colour bleed and compact variant |
+| `QuickSearch.astro` | Sidebar quick search for services and resources |
+| `ReadingProgress.astro` | Reading progress bar and table of contents on long pages |
 | `ServiceList.astro` | Three flat service pillar rows with summary and three bullet points each |
+| `ShareActions.astro` | Copy-link and native share actions on resources and service pages |
+| `StatusPanel.astro` | Static contact and waitlist status panel for common questions |
+| `ThemeToggle.astro` | Light and dark appearance toggle for inner routes |
 | `SideNav.astro` | Right sidebar brand, flat primary nav and mobile top bar |
 | `SiteFooter.astro` | Streamlined footer panel with brand, compact nav, More pages directory and contact details |
 
@@ -309,16 +315,23 @@ Copy changes happen in these files. Components read typed data and do not hold l
 
 | Script | Role |
 | :--- | :--- |
-| `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit; live count, gauge, progress, gap list and reset; zero network calls |
-| `src/scripts/enhance-form.ts` | Fetch submission states, inline errors, draft persistence in sessionStorage |
+| `src/scripts/appearance.ts` | Persisted dark appearance for inner routes with system fallback |
+| `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit; live count, gauge, progress, gap list, text export and reset; zero network calls |
+| `src/scripts/command.ts` | Command palette for routes and actions with `Cmd/Ctrl+K`, Esc and focus restore |
+| `src/scripts/enhance-form.ts` | Fetch submission states, inline errors, draft persistence in sessionStorage with autosave indicator and restore notice |
+| `src/scripts/filters.ts` | Status filters and live count on Brands built on strategy |
 | `src/scripts/motion.ts` | Load-time reveal animation with reduced-motion and no-JS fallbacks |
 | `src/scripts/os.ts` | Advegen OS boot progression and `/api/os` fetch with fallback |
+| `src/scripts/reading.ts` | Reading progress bar and active table of contents state |
+| `src/scripts/search.ts` | Sidebar quick search from typed local content |
+| `src/scripts/share.ts` | Native share with clipboard fallback and status feedback |
 | `src/scripts/sidebar.ts` | Active nav centring in the mobile horizontal strip on load and resize |
 | `public/scripts/os-boot.js` | External pre-paint boot flag and sessionStorage guard |
+| `public/scripts/theme-init.js` | Pre-paint appearance flag under strict CSP |
 
 ### 5.4 Brand Analyzer
 
-- Route: `/brand-analyzer/`.
+- Route: `/brand-analyzer/`. When a logo file is present the gap list can be exported locally as `advegen-brand-gap-check.txt` with a status confirmation.
 - 12 checks run entirely in the browser: links 4 (website link, valid https URL, one social link, all social links valid), logo 3 (file present, SVG viewBox or raster at least 512px short side, transparent background), brand kit 5 category checks by file name and extension heuristics (guidelines, logo file, colour reference, font or typography, templates or social files).
 - Count starts at 0 of 12 and updates live with the progress bar, percentage, hero gauge and per-group labels. Gaps are listed with a Saffron tag and reset clears fields, metadata, list and results.
 - Nothing is uploaded, stored, transmitted, or sent to a server. Zero API or network requests occur during the check.
@@ -330,6 +343,8 @@ Copy changes happen in these files. Components read typed data and do not hold l
 - Drafts exclude consent state, honeypot, and timing token fields.
 - Without JavaScript, native POST submissions work. Success redirects to `/thanks/` with HTTP 303. Failures render a noindex HTML error page with back and direct-contact links.
 - Client-side validation adds `aria-invalid` and error text while server validation remains authoritative.
+- A visible autosave indicator and restore notice report draft state without changing the sessionStorage keys; contact and waitlist pages show a static status panel of approved answers.
+- Service pages link to `/contact/?service=<service>` which prefills deliverables and shows the service context; brands projects can be filtered by exact status term.
 
 ---
 

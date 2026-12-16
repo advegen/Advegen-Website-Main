@@ -152,7 +152,7 @@ Operational rules from lock v4.3 section 14, section 14A and `SEO_PLAN_v1.md`:
 
 ## 8. Handoff status
 
-- Steps 0.0 to 8.3 are complete with evidence in `STATE.md`, including production release, Decision Ledger port and subsequent owner refinements.
+- Steps 0.0 to 8.3 are complete with evidence in `STATE.md`, including production release, Decision Ledger port and subsequent owner refinements. The 16 December 2026 macOS review integrations pass (`5fb702c`) adds quick search, contextual service enquiries, share actions, reading progress and contents lists, proof filters, status panels, autosave notices, command palette, inner-route dark appearance, print styles and Brand Analyzer export; the executive report is `docs/audits/EXECUTIVE_WEBSITE_REPORT_2026-12-16.md`.
 - Step 8.4 DNS cutover and Step 8.5 post-launch watch remain pending explicit approval.
 - Phase 9 post-launch SEO remains pending launch and the recorded approval gates.
 - Open items remain listed in `BRAND_AND_COPY.md` section 7, `CONTEXT.md` section 0.1 and `docs/NEXT_STEPS.md`. No blocker has been bypassed or silently resolved.
