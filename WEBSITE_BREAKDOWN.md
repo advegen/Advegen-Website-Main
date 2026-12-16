@@ -3,6 +3,7 @@
 Status: Current production release v2.0.0-advegen plus backend hardening on local `main`  
 Date: 16 December 2026  
 Site: https://advegen.vercel.app  
+Production deployment: https://advegen-rebuild-k8c1zdpla-advegen.vercel.app (16 Dec 2026)  
 Repository: https://github.com/advegen/Advegen-Website-Main  
 Primary domain target: https://advegen.com (DNS unchanged pending approval)
 
@@ -20,6 +21,7 @@ Current state at a glance:
 | :--- | :--- |
 | Framework | Astro 5.18.2, strict TypeScript 5.7.2, Tailwind CSS 4.3.5 |
 | Hosting | Vercel project `advegen/advegen-rebuild` |
+| Production deployment | `https://advegen-rebuild-k8c1zdpla-advegen.vercel.app` |
 | Production aliases | `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` |
 | Preview alias | `https://advegen-preview.vercel.app` |
 | Public routes | 15 |
@@ -427,6 +429,7 @@ Additional verification performed in audits:
 ### 10.1 Vercel Setup
 
 - Project: `advegen/advegen-rebuild`.
+- Current production deployment: `https://advegen-rebuild-k8c1zdpla-advegen.vercel.app`, aliased to `https://advegen.vercel.app` on 16 December 2026.
 - Production aliases: `https://advegen.vercel.app` and `https://advegen-rebuild.vercel.app`.
 - Preview alias: `https://advegen-preview.vercel.app`.
 - Custom domain `advegen.com` remains on the legacy target until DNS cutover is approved.

@@ -47,10 +47,11 @@
 
 ### Current Build Sync (16 Dec 2026)
 
-- **Build**: local `main` adds the 16 Dec 2026 backend hardening pass on top of production build `20f69da`.
-- **Production**: [advegen.vercel.app](https://advegen.vercel.app/) and [advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/) follow deployment `https://advegen-rebuild-huvhk0ii3-advegen.vercel.app`.
+- **Build**: local `main` includes the 16 Dec 2026 backend hardening pass and the full website breakdown document `WEBSITE_BREAKDOWN.md`.
+- **Production**: [advegen.vercel.app](https://advegen.vercel.app/) and [advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/) follow deployment `https://advegen-rebuild-k8c1zdpla-advegen.vercel.app` with signed form tokens, rate limits, `security.txt` and server-rendered contact and waitlist forms.
 - **Preview**: [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) follows deployment `https://advegen-rebuild-g672uiuvm-advegen.vercel.app` with signed form tokens, rate limits, `security.txt` and server-rendered contact and waitlist forms.
-- **Verified**: all 15 public routes, `sitemap.xml` and `robots.txt` return HTTP 200; unsupported API methods return 405; `/_astro` CSS returns immutable cache headers; `/admin/` returns 410; the retired logo path returns 404.
+- **Verified**: all 15 public routes, utility pages, `sitemap.xml`, `robots.txt` and `/.well-known/security.txt` return HTTP 200; unsupported API methods return 405; `/contact/` and `/waitlist/` return `cache-control: no-store` and signed timing tokens; cross-origin POST returns 403; wrong content type returns 415; `/admin/` returns 410; legacy redirects return 301; the retired logo path returns 404.
+- **Website breakdown**: see [`WEBSITE_BREAKDOWN.md`](WEBSITE_BREAKDOWN.md) for the full platform document and phased plan.
 - **GitHub sync**: repository links remain `advegen/Advegen-Website-Main`; push of local `main` is pending GitHub credentials in this environment.
 
 ---
