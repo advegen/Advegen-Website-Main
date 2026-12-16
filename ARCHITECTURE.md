@@ -62,8 +62,7 @@ Package scripts:
 │   ├── assets/logos/advegen-primary-256.jpg
 │   ├── assets/logos/advegen-primary-64.jpg
 │   └── scripts/
-│       ├── os-boot.js
-│       └── sidebar-init.js
+│       └── os-boot.js
 ├── scripts/
 │   ├── backup-iteration.sh
 │   ├── check-backend.mjs
@@ -174,20 +173,19 @@ Package scripts:
 - `@font-face` definitions load self-hosted WOFF2 subsets from `/assets/fonts/` with `font-display: swap` and explicit Unicode ranges.
 - `--display`: Boldonse, weight 400. `--body`: Plus Jakarta Sans, variable weight 200 to 800. Playwrite US Trad files and `--hand` were removed from the site on 16 Dec 2026.
 - Surfaces use flat colour fills; no gradients, shadows, blur or texture patterns are used.
-- Fluid scaling: `.shell` has `max-width: 1680px`, centred with fluid padding and gap `clamp(8px, 0.85vw, 12px)`. Desktop grid columns are `minmax(0, 1fr) clamp(228px, 17vw, 260px)` with the sidebar on the right. Headings, hero padding, section padding and footer spacing use `clamp()` with compaction at 1220px, 1024px, 820px and 620px.
+- Fluid scaling: `.shell` has `max-width: 1680px`, centred with fluid padding and gap `clamp(8px, 0.85vw, 12px)`. Desktop grid columns are `minmax(0, 1fr) clamp(192px, 14.5vw, 216px)` with the sidebar on the right. Headings, hero padding, section padding and footer spacing use `clamp()` with compaction at 1220px, 1024px, 820px and 620px.
 - Motion: `transform`, `opacity` and colour only; `prefers-reduced-motion` disables transitions, animations, smooth scrolling and root view transitions.
 - Surface rules: flat editorial layout with no gradients, shadows, glow, blur, glass, 3D or bevels.
 
 ### Shared shell and sidebar
 
-`BaseLayout.astro` renders the skip link, `<script is:inline src="/scripts/sidebar-init.js">`, `.shell#top` with `main.main#main` (page slot plus `SiteFooter`) and the right-hand `SideNav`. There is no top header. Every page uses the same shell.
+`BaseLayout.astro` renders the skip link, `.shell#top` with `main.main#main` (page slot plus `SiteFooter`) and the right-hand `SideNav`. There is no top header. Every page uses the same shell.
 
-- `public/scripts/sidebar-init.js` reads localStorage key `advegen:sidebar` and sets `html[data-side='collapsed']` before first paint, without inline JavaScript.
-- `src/scripts/sidebar.ts` exports `initSidebar()`, called on load and on `astro:page-load`. It wires the macOS-style collapse, expand and fullscreen controls, persists collapse state, and syncs ARIA pressed states and control labels.
-- Desktop collapsed rail is 64px wide: the expand dot, brand logo and nav icons remain as keyboard-operable links with visually hidden text.
-- Sidebar navigation is one flat seven-link list: Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact, with no sidebar scrollbar. Secondary routes sit in the footer More pages directory.
+- `src/scripts/sidebar.ts` exports `initSidebar()`, called on load and on `astro:page-load`. It centres the active nav item in the mobile horizontal strip on load and resize.
+- Sidebar navigation is one flat seven-link list with 6px gaps: Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact, with no sidebar scrollbar. Secondary routes sit in the footer More pages directory.
+- The sidebar has no window controls or collapse state; the top area shows the brand link only.
 - `public/scripts/os-boot.js` and `src/scripts/os.ts` run the first-visit boot overlay from `/api/os` once per tab session, skipped for reduced motion and no JavaScript.
-- Mobile at 1024px and below: `SideNav` becomes a sticky top bar with brand, 44x44 controls and a horizontally scrolling nav strip; collapsed hides the nav.
+- Mobile at 1024px and below: `SideNav` becomes a sticky top bar with brand and a horizontally scrolling nav strip.
 - Page components: `ServiceList.astro` renders three service rows with a summary, "Three pillars" label and three bullets; `OnDemandBlock.astro` pairs the dark on-demand block with a transparent quote; `ProcessRoadmap.astro` renders the connected four-stage roadmap with arrow connectors, colour bleed blobs and a compact variant; `BaseLayout.astro` injects the design root variables from `src/content/design.ts`.
 - `SiteFooter.astro` renders `.footer-main` with three columns: brand and tagline, one combined footer nav of `footerMain` plus `footerItems` (13 links, Brand Analyzer tagged Live), and contact details. `.footer-fine` holds copyright, a "Back to top" link to `#top`, and "Pakistan, remote".
 
@@ -251,8 +249,7 @@ Built output contains 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well
 | `src/scripts/enhance-form.ts` | Fetch submission states, inline errors and draft persistence in sessionStorage |
 | `src/scripts/motion.ts` | Load-time reveal animation for sections with reduced-motion and no-JS fallbacks; never leaves content hidden |
 | `src/scripts/os.ts` | First-visit boot progression from `/api/os` with reduced-motion and error fallbacks |
-| `src/scripts/sidebar.ts` | macOS window controls, collapse persistence, maximize fullscreen and active nav handling |
-| `public/scripts/sidebar-init.js` | Pre-paint collapsed state applied from localStorage to satisfy CSP `script-src 'self'` |
+| `src/scripts/sidebar.ts` | Active nav centring and resize handling |
 | `public/scripts/os-boot.js` | Pre-paint first-visit boot flag with per-tab `sessionStorage` guard |
 
 Brand Analyzer details: links 4 checks, logo 3 checks (presence, SVG viewBox or raster at least 512px short side, transparent background) and brand kit 5 category checks (guidelines, logo file, colour reference, font or typography, templates or social files) by file name and extension heuristics. Total 12 checks. Files are read on the device only and never uploaded, stored or sent. When gaps exist, Copy gaps copies the visible list to the clipboard through the browser API.
@@ -358,6 +355,6 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 - `npm run check:brand` validates locked brand tokens, fonts and banned effects.
 - `npm run check:design` validates design identity tokens, fonts, motion, controls, regions, imports, libraries and assets.
 - `npm run test:backend` starts a mock provider and dev server and verifies methods, HEAD handling, validation, origin, signed single-use tokens and rotation, payload limits, duplicate-field and Unicode control rejection, provider retry, redirect and acknowledgement checks, native redirect, rate limit ordering, security headers, security.txt and log privacy.
-- `public/.well-known/security.txt` and `public/scripts/sidebar-init.js` are copied to the static output. The sidebar boot script is external so CSP `script-src 'self'` allows it.
+- `public/.well-known/security.txt` and `public/scripts/os-boot.js` are copied to the static output. The boot script is external so CSP `script-src 'self'` allows it.
 - `.env.example` contains blank placeholders for `FORM_PROVIDER_URL`, `FORM_PROVIDER_TOKEN` and `FORM_SIGNING_SECRET` only. Supabase is not used (Step 4.1 N/A).
 - Release and verification evidence lives in `STATE.md`; deployment state lives in `CONTEXT.md` section 6; the forward plan lives in `docs/NEXT_STEPS.md`.

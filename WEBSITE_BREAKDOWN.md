@@ -165,7 +165,7 @@ Destination language is en-GB. Copy avoids em dashes, en dashes, exclamation mar
 | `src/lib/form-token.ts` | Signed HMAC timing token creation and verification |
 | `src/lib/rate-limit.ts` | In-memory per-IP and per-form rate limiter |
 | `src/lib/schema.ts` | JSON-LD builders for Organization, Service, Person, ProfilePage, BreadcrumbList |
-| `src/scripts/` | Browser modules for Brand Analyzer, forms, motion, OS boot and collapsible sidebar |
+| `src/scripts/` | Browser modules for Brand Analyzer, forms, motion, OS boot and active nav centring |
 | `src/styles/global.css` | Design tokens, typography, layout, motion, fluid scaling, responsive rules |
 | `public/` | Static assets, fonts, logos, sidebar and OS boot scripts, security.txt |
 | `scripts/` | Brand guard, design identity guard, backend checks, iteration backup script |
@@ -281,10 +281,10 @@ Copy changes happen in these files. Components read typed data and do not hold l
 
 ### 5.1 Shared Shell
 
-- `src/layouts/BaseLayout.astro` provides the document shell, metadata, JSON-LD, skip link, `SideNav`, `SiteFooter`, `<ClientRouter />`, the OS boot overlay, external `/scripts/os-boot.js` and `/scripts/sidebar-init.js`, and global scripts.
-- Desktop layout uses the Decision Ledger `.shell`: max width 1680px with fluid padding and gap, `main.main#main` on the left and a sticky right-hand `SideNav` column sized `clamp(228px, 17vw, 260px)`. Fluid `clamp()` scaling covers headings, hero, section padding, CTA bands and footer.
-- Sidebar (`aria-label="Advegen OS"`): macOS-style title area with three circular window controls (brick collapse, saffron expand, teal maximize) above the brand block, followed by a flat 7-link primary navigation list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact) with icon and label, and no scrollbar. Why us, Process, Who it's for, Partners and Resources use the grouped More pages directory in the footer. `GET /api/nav` returns the primary and secondary navigation data.
-- The sidebar is collapsible. `src/scripts/sidebar.ts` toggles `html[data-side='collapsed']`, persists it in localStorage key `advegen:sidebar`, syncs `aria-expanded` and button labels, and runs on load and `astro:page-load`. `public/scripts/sidebar-init.js` applies the stored state before first paint. On desktop the collapsed rail is 64px with the expand dot, brand logo and nav icons. Maximize uses the Fullscreen API with graceful fallback. On mobile at 1024px and below, the sidebar becomes a sticky top bar with 44x44 controls and a horizontal nav.
+- `src/layouts/BaseLayout.astro` provides the document shell, metadata, JSON-LD, skip link, `SideNav`, `SiteFooter`, `<ClientRouter />`, the OS boot overlay, external `/scripts/os-boot.js`, and global scripts.
+- Desktop layout uses the Decision Ledger `.shell`: max width 1680px with fluid padding and gap, `main.main#main` on the left and a sticky right-hand `SideNav` column sized `clamp(192px, 14.5vw, 216px)`. Fluid `clamp()` scaling covers headings, hero, section padding, CTA bands and footer.
+- Sidebar (`aria-label="Advegen OS"`): brand block at the top, followed by a flat 7-link primary navigation list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact) with icon, label, 6px spacing and no scrollbar, and no window controls. Why us, Process, Who it's for, Partners and Resources use the grouped More pages directory in the footer. `GET /api/nav` returns the primary and secondary navigation data.
+- The sidebar is fixed and always visible. `src/scripts/sidebar.ts` centres the active nav item in the mobile horizontal strip on load and resize and runs on load and `astro:page-load`. The previous macOS window controls, collapse state and pre-paint script were removed on 16 December 2026. On mobile at 1024px and below, the sidebar becomes a sticky top bar with brand and a horizontal nav.
 - The OS boot overlay shows once per tab session via `public/scripts/os-boot.js`, `src/scripts/os.ts` and `/api/os`, with reduced-motion and no-JavaScript guards. No studio status card, Jump to menu, OS tip card or balloon tooltips remain.
 - At 1024px and below, the shell becomes a single column and `SideNav` becomes a sticky top bar with brand, controls and a horizontally scrolling nav strip.
 - The footer is a streamlined `.footer-main` panel: brand and tagline, a compact six-link nav, a grouped More pages directory for secondary routes, inline contact links, plus `.footer-fine` with copyright, legal links and back to top.
@@ -302,7 +302,7 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `OnDemandBlock.astro` | Dark on-demand panel with transparent Thoreau quote |
 | `ProcessRoadmap.astro` | Connected four-stage roadmap with arrows, colour bleed and compact variant |
 | `ServiceList.astro` | Three flat service pillar rows with summary and three bullet points each |
-| `SideNav.astro` | Right sidebar navigation, macOS window controls, flat primary nav and mobile top bar |
+| `SideNav.astro` | Right sidebar brand, flat primary nav and mobile top bar |
 | `SiteFooter.astro` | Streamlined footer panel with brand, compact nav, More pages directory and contact details |
 
 ### 5.3 Client Scripts
@@ -313,8 +313,7 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `src/scripts/enhance-form.ts` | Fetch submission states, inline errors, draft persistence in sessionStorage |
 | `src/scripts/motion.ts` | Load-time reveal animation with reduced-motion and no-JS fallbacks |
 | `src/scripts/os.ts` | Advegen OS boot progression and `/api/os` fetch with fallback |
-| `src/scripts/sidebar.ts` | macOS window controls, collapse and fullscreen state, active nav reveal and persistence |
-| `public/scripts/sidebar-init.js` | External pre-paint sidebar state bootstrap to satisfy CSP `script-src 'self'` |
+| `src/scripts/sidebar.ts` | Active nav centring in the mobile horizontal strip on load and resize |
 | `public/scripts/os-boot.js` | External pre-paint boot flag and sessionStorage guard |
 
 ### 5.4 Brand Analyzer
@@ -403,7 +402,7 @@ Values are never stored in the repository. Names only:
 ## 8. Accessibility and Performance
 
 - WCAG 2.2 AA checks were completed on the earlier 19-route build, with findings fixed: Ochre labels moved to Royal Purple on tinted surfaces, consent links underlined, touch target sizes increased, focus rings verified, landmarks and heading order verified.
-- Current verification: Playwright checks the 15 public routes at widths 320, 390, 768, 1024, 1440 and 1920 with exactly one H1 and zero horizontal overflow, sidebar collapse persistence across navigation and reload, macOS window controls, keyboard and copy flow in the Brand Analyzer with zero API requests and zero console errors. The 16 December 2026 service list, quote, roadmap and texture pass was checked at 320, 390, 768, 1024 and 1440 across `/`, `/services/` and `/process/` with zero overflow or console errors, three service rows with three pillars each, one transparent quote block, three or six roadmap arrows, single-line stage names and no removed scroll classes.
+- Current verification: Playwright checks the 15 public routes at widths 320, 390, 768, 1024, 1440 and 1920 with exactly one H1 and zero horizontal overflow, compact sidebar width and spacing, keyboard and copy flow in the Brand Analyzer with zero API requests and zero console errors. The 16 December 2026 service list, quote, roadmap and texture pass was checked at 320, 390, 768, 1024 and 1440 across `/`, `/services/` and `/process/` with zero overflow or console errors, three service rows with three pillars each, one transparent quote block, three or six roadmap arrows, single-line stage names and no removed scroll classes.
 - A Lighthouse and 200% text re-audit on the current Decision Ledger build is tracked in `docs/NEXT_STEPS.md`. The last recorded Lighthouse audit on the earlier build returned Performance 100, Accessibility 100, Best Practices 96 and SEO 100 on public routes, with CLS 0.00 and LCP around 0.90s to 1.11s.
 - Performance budgets: LCP 2.0s or less, CLS 0.1 or less, JS 80KB gzip or less, CSS 40KB gzip or less.
 - JS on static routes covers the shell, boot, sidebar and reveal scripts within the 80KB budget; contact and waitlist also include the form enhancement module. Fonts are self-hosted WOFF2 subsets.
@@ -496,7 +495,7 @@ The plan below sequences work from immediate release operations through launch a
 
 Actions:
 
-1. Deploy local `main` with the Decision Ledger owner refinements and later 16 December 2026 passes to Vercel production after explicit current-turn approval. Verify all routes, headers, forms, redirects, `security.txt`, `no-store` behaviour, sidebar persistence, window controls, boot screen, footer and analyzer flow live.
+1. Deploy local `main` with the backend hardening and later 16 December 2026 passes to Vercel production after explicit current-turn approval. Verify all routes, headers, forms, redirects, `security.txt`, `no-store` behaviour, compact sidebar, boot screen, footer and analyzer flow live.
 2. GitHub sync is complete: local `main`, archive branch `archive/pre-rebuild-main-20261216` and tag `v2.0.0-advegen` are on `advegen/Advegen-Website-Main`.
 3. Configure rclone Google Drive remote and upload existing iteration backups to folder `17C6dMD40HMuCplEeCMBsgMVhI8EvbYMI`.
 4. Keep README, CONTEXT, STATE and `docs/NEXT_STEPS.md` aligned with the live deployment URL and verified checks.

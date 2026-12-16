@@ -1,6 +1,6 @@
 # DESIGN_SPEC.md — Decision Ledger Design Specification v2.0
 
-*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the seven-link Advegen OS sidebar with macOS window controls, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, single-source design identity, service pillar list rows, transparent on-demand quote, connected process roadmap with colour bleed, flat surfaces and motion with reduced-motion fallback.*
+*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the seven-link Advegen OS sidebar, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, single-source design identity, service pillar list rows, transparent on-demand quote, connected process roadmap with colour bleed, flat surfaces and motion with reduced-motion fallback. A later 16 December pass removed the sidebar window controls, narrowed the sidebar and increased navigation spacing.*
 
 ## 0. LOCKED BRAND BASELINE
 
@@ -47,7 +47,7 @@
 The site scales between compact desktop and large screens without a fixed pixel ceiling on content density:
 
 - `.shell` has `max-width: 1680px`, centres with `margin: 0 auto`, and uses fluid padding `clamp(8px, 0.85vw, 12px)` and gap `clamp(8px, 0.85vw, 12px)`.
-- Desktop grid columns: `minmax(0, 1fr) clamp(228px, 17vw, 260px)`, with the sidebar on the right.
+- Desktop grid columns: `minmax(0, 1fr) clamp(192px, 14.5vw, 216px)`, with the sidebar on the right.
 - Hero and section padding use `clamp()` between 24px and 52px horizontal and 32px and 52px vertical, capped by breakpoints at 1024px (32px sides) and 620px (16px sides).
 - Type scale: `h1` `clamp(42px, 4.3vw, 68px)`, `h1.xl` `clamp(46px, 5.15vw, 78px)`, `h1.lg` `clamp(42px, 4.6vw, 70px)`, `h1.md` `clamp(38px, 3.75vw, 58px)`, section and CTA headings `clamp(26px, 2.3vw, 37px)`, ledes `clamp(16px, 1.25vw, 19px)`.
 - Breakpoints: 1220px (two-column grids collapse), 1024px (sidebar becomes top bar), 820px (heading and grid compaction), 620px (mobile single column, 16px section padding).
@@ -114,16 +114,15 @@ The site scales between compact desktop and large screens without a fixed pixel 
 - Page ground: `--soft`. `.main` is a `--paper` panel with a 1px `--line` border, 18px radius and hidden overflow.
 - `.side` is a sticky white panel 1px `--line` bordered, 18px radius, height `calc(100vh - gutters)`. It sits in the right grid column and stops at the viewport gutter on scroll.
 - Sidebar contents, top to bottom:
-  1. `.side-top` as a macOS title area with three circular traffic-light controls (brick collapse, saffron expand, teal maximize) above the brand link (40px rounded logo tile, Advegen display name and "OS" micro-label). Controls are hidden in server HTML and revealed by JavaScript.
+  1. `.side-top` holds the brand link (40px rounded logo tile, Advegen display name and "OS" micro-label) above a hairline. No window controls appear.
   2. Primary `<nav class="nav" aria-label="Primary">` as one flat 7-link list with the main `NavIcon` icons only: Home, Services, Brands, Team, Brandvegen, Brand Analyzer and Contact, with no scrollbar. Active link is Royal Purple with Saffron icon and `aria-current="page"`. Secondary routes (Why us, Process, Who it's for, Partners, Resources) live in the grouped More pages footer directory.
   3. No Jump to menu, OS tip card, group labels, analyzer badge, cycling label or balloon tooltips in the sidebar.
 
-### Collapsible sidebar
+### Sidebar behaviour
 
-- `public/scripts/sidebar-init.js` runs in the document head (external file so CSP `script-src 'self'` allows it) and applies `document.documentElement.dataset.side = 'collapsed'` from localStorage key `advegen:sidebar` before first paint.
-- `src/scripts/sidebar.ts` exports `initSidebar()`, called on initial load and on `astro:page-load` so state persists across ClientRouter navigation. It unhides the toggle button (hidden in server HTML so no-JS users do not see a dead control), syncs `aria-expanded` and the label "Collapse sidebar" / "Expand sidebar", toggles `html[data-side]`, and persists the choice.
-- Desktop (1025px and up), collapsed: the shell sidebar column becomes 64px; the sidebar centres the expand dot, brand logo and nav icons; the collapse and maximize dots hide; brand text, nav labels and link text become visually hidden while icons remain as 17px targets with accessible link names. The rail remains keyboard operable.
-- Mobile (1024px and below), collapsed: the sticky top bar keeps the brand and 44x44 controls, and the horizontal nav is hidden. Expanded, the nav scrolls horizontally as before with icons and labels; links remain reachable through the horizontal nav.
+- The sidebar is fixed and always visible. The earlier window controls, collapse state, 64px rail and `public/scripts/sidebar-init.js` pre-paint script were removed on 16 December 2026.
+- Desktop navigation rows are 36px tall with 6px vertical gaps. Mobile navigation rows are 44px tall with 6px horizontal gaps in a scrolling strip.
+- `src/scripts/sidebar.ts` exports `initSidebar()`, called on initial load and on `astro:page-load`, to centre the active nav item in the mobile horizontal strip on load and resize.
 
 ### Streamlined footer
 
@@ -137,7 +136,7 @@ A `.footer-fine` row below shows copyright, Privacy policy and Terms of service 
 
 ### Mobile shell
 
-At 1024px and below the shell switches to a single column; `SideNav` moves to a sticky top bar (order -1) with brand, 44x44 traffic-light controls and a horizontally scrolling nav strip with icons, labels and hidden scrollbar. Links remain 44px tall. At 620px the brand name text hides, shell padding drops to 6px and main panel radius becomes 11px.
+At 1024px and below the shell switches to a single column; `SideNav` moves to a sticky top bar (order -1) with brand and a horizontally scrolling nav strip with icons, labels and hidden scrollbar. Links remain 44px tall. At 620px the brand name text hides, shell padding drops to 6px and main panel radius becomes 11px.
 
 ## 4. PAGE INVENTORY
 

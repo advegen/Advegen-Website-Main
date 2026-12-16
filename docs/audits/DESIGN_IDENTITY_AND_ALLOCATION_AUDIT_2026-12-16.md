@@ -21,7 +21,7 @@ Colour tokens follow Final Brand Kit 2026 v2.0: `#3d1a54`, `#240e33`, `#f5b82e`,
 ## 3. Buttons and controls
 
 - Base button class `btn` with variants `btn-saff`, `btn-plum` and `btn-purple`, all declared in `design.json` controls.
-- Icon-only controls: `win-btn` (sidebar window controls), `reset-btn` and `copy-btn` (Brand Analyzer). `play-btn` was removed from the method player in the later service list and roadmap pass on 16 December 2026.
+- Icon-only controls: `reset-btn` and `copy-btn` (Brand Analyzer). `play-btn` was removed from the method player in the later service list and roadmap pass, and `win-btn` was removed with the sidebar window controls on 16 December 2026.
 - Unused `.btn-outline` rule was removed from `src/styles/global.css`.
 - `npm run check:design` checks class usage, control types, links and forms so a control cannot point at a missing handler or element.
 
@@ -34,7 +34,7 @@ Colour tokens follow Final Brand Kit 2026 v2.0: `#3d1a54`, `#240e33`, `#f5b82e`,
 ## 5. Layout regions and icons
 
 - Regions: `.shell`, `.main`, `.side`, `.nav`, `.footer`.
-- Shell max width `1680px`, fluid padding and gap, sidebar width `clamp(228px, 17vw, 260px)`, collapsed rail `64px`.
+- Shell max width `1680px`, fluid padding and gap, sidebar width `clamp(192px, 14.5vw, 216px)`; the collapsed rail was removed on 16 December 2026.
 - Icon set declared in `design.json` covers the seven primary sidebar links and the secondary footer routes; `NavIcon` renders them and the guard confirms each declared icon is used.
 
 ## 6. Backend and API allocation

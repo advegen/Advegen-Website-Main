@@ -44,7 +44,7 @@ Expected results:
 - `npm run check` reports zero errors, warnings and hints
 - `npm run check:brand` reports `Brand guard passed.`
 - `npm run test:backend` passes all assertions
-- `npm run build` exits 0 and emits 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/scripts/sidebar-init.js` and the Vercel server function in `.vercel/output/`
+- `npm run build` exits 0 and emits 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/scripts/os-boot.js` and the Vercel server function in `.vercel/output/`
 - `git status --short` is clean
 
 For a clean compile, use the exact ledger command:

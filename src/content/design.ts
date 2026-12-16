@@ -7,7 +7,6 @@ const layoutVars: ReadonlyArray<readonly [keyof typeof design.layout, string]> =
   ['shellPad', '--shell-pad'],
   ['shellGap', '--shell-gap'],
   ['sidebarWidth', '--side-w'],
-  ['sidebarCollapsed', '--side-collapsed'],
   ['sidebarTop', '--side-top'],
   ['sidebarHeight', '--side-h'],
 ];

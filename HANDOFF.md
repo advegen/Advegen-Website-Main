@@ -24,8 +24,8 @@ Release tag `v2.0.0-advegen` exists on `main`. Production has been redeployed si
 - Unlisted routes: `/terms/`, `/privacy/`, `/waitlist/`, `/thanks/`, `/404`, `/500`, `/easter-egg/`. All carry `noindex`.
 - Server routes: `POST /api/contact`, `POST /api/waitlist`, `GET /api/os`, `GET /api/nav`, `GET /api/design`, and `/admin` returning HTTP 410.
 - Generated endpoints: `/sitemap.xml` lists the 15 public URLs; `/robots.txt` allows `/` and disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`.
-- Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, generated design root variables, skip link, the external `/scripts/os-boot.js` and `/scripts/sidebar-init.js` scripts, boot overlay, `SideNav`, `main#main` and `SiteFooter`.
-- Shell: Decision Ledger `.shell` with right-hand collapsible `SideNav` on desktop and sticky top bar at 1024px and below. The sidebar has macOS-style window controls (collapse, expand, maximize), a flat 7-link primary navigation list, and no studio status card. An OS boot overlay shows once per tab session with reduced-motion and no-JavaScript guards.
+- Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, generated design root variables, skip link, the external `/scripts/os-boot.js` script, boot overlay, `SideNav`, `main#main` and `SiteFooter`.
+- Shell: Decision Ledger `.shell` with right-hand compact `SideNav` on desktop and sticky top bar at 1024px and below. The sidebar has a brand link, a flat 7-link primary navigation list with 6px spacing, no window controls and no studio status card. An OS boot overlay shows once per tab session with reduced-motion and no-JavaScript guards.
 - Footer: streamlined `.footer-main` with brand tagline, compact six-link nav, grouped More pages directory for secondary routes and inline contact links, plus `.footer-fine` with copyright, legal links and back to top.
 - Fluid scaling: `.shell` max width 1680px, fluid padding and gap, fluid heading scale and compaction at 1220px, 1024px, 820px and 620px.
 - Typed content files under `src/content/` hold page copy, metadata and the canonical design identity in `design.json` / `design.ts`. `src/lib/schema.ts` builds page structured data.
@@ -34,7 +34,7 @@ Release tag `v2.0.0-advegen` exists on `main`. Production has been redeployed si
 - Legacy redirect map matches `vercel.json`: 16 legacy paths in trailing-slash and non-slash forms return HTTP 301, with `/admin` rewrites returning HTTP 410.
 - Brand Analyzer is local-only: links 4 checks, logo 3 checks, brand kit 5 checks, 12 total; no uploads, storage, server calls or network requests.
 - `vercel.json` sets clean URLs, redirects, rewrites, CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and immutable `/assets/*` and `/_astro/*` caching.
-- Verified: responsive checks at widths 320, 390, 768, 1024, 1440 and 1920 show one H1 and zero horizontal overflow; sidebar collapse persistence and macOS window controls work; analyzer 12/12 flow produces zero `/api/` requests; `npm run check`, `npm run check:brand`, `npm run check:design`, `npm run test:backend` and `npm run build` pass. Evidence is recorded in `STATE.md`.
+- Verified: responsive checks at widths 320, 390, 768, 1024, 1440 and 1920 show one H1 and zero horizontal overflow; the compact sidebar renders seven links with no window controls; analyzer 12/12 flow produces zero `/api/` requests; `npm run check`, `npm run check:brand`, `npm run check:design`, `npm run test:backend` and `npm run build` pass. Evidence is recorded in `STATE.md`.
 
 ## 3. Final Brand Kit v2.0 compliance
 

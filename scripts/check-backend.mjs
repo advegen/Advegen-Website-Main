@@ -467,7 +467,7 @@ try {
   assert.equal(designBody.variables['--display'], '"Boldonse", "Plus Jakarta Sans", sans-serif');
   assert.equal(designBody.variables['--body'], '"Plus Jakarta Sans", system-ui, sans-serif');
   assert.equal(designBody.variables['--shell-max'], '1680px');
-  assert.equal(designBody.variables['--side-w'], 'clamp(228px, 17vw, 260px)');
+  assert.equal(designBody.variables['--side-w'], 'clamp(192px, 14.5vw, 216px)');
   assert.equal(designBody.variables['--radius-lg'], '18px');
   assert.ok(designBody.variables['--motion-reveal'].includes('360ms'), 'reveal motion token exposed');
   const designHead = await fetch(`${BASE}/api/design`, { method: 'HEAD' });

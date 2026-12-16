@@ -45,7 +45,6 @@ function expectedVars() {
   vars['--shell-pad'] = design.layout.shellPad;
   vars['--shell-gap'] = design.layout.shellGap;
   vars['--side-w'] = design.layout.sidebarWidth;
-  vars['--side-collapsed'] = design.layout.sidebarCollapsed;
   vars['--side-top'] = design.layout.sidebarTop;
   vars['--side-h'] = design.layout.sidebarHeight;
   vars['--motion-reveal'] = `${design.motion.reveal.duration} ${design.motion.reveal.easing}`;

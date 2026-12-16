@@ -21,7 +21,7 @@ Exit check: backup archive and bundle present in Google Drive; blockers cleared 
 ## P1. Deploy the current build (approval required)
 
 1. Run pre-flight: `npm run check`, `npm run check:brand`, `npm run check:design`, `npm run test:backend`, `npm run build`.
-2. With explicit approval, deploy a preview with `vercel deploy` and alias it to `advegen-preview.vercel.app`; verify 22 HTML routes plus sitemap, robots, `security.txt`, `/scripts/sidebar-init.js`, `/scripts/os-boot.js`, `/api/os`, `/api/nav`, `/api/design`, 410 on `/admin/`, 301 on legacy paths, 404 on unknown paths, `no-store` on contact and waitlist, and form fallback behaviour.
+2. With explicit approval, deploy a preview with `vercel deploy` and alias it to `advegen-preview.vercel.app`; verify 22 HTML routes plus sitemap, robots, `security.txt`, `/scripts/os-boot.js`, `/api/os`, `/api/nav`, `/api/design`, 410 on `/admin/`, 301 on legacy paths, 404 on unknown paths, `no-store` on contact and waitlist, and form fallback behaviour.
 3. With explicit current-turn `deploy-prod` approval, run `vercel --prod --yes`, verify production with plain `curl`, and record deployment URLs and checks in `CONTEXT.md` and `STATE.md`.
 
 Exit check: production serves the current build; live checks match local verification; rollback target recorded.
@@ -39,7 +39,7 @@ Exit check: live forms deliver to an approved inbox; legal pages approved; open 
 ## P3. Audits on the current Decision Ledger build
 
 1. Rerun Lighthouse mobile audits on all 15 public routes and record Performance, Accessibility, Best Practices, SEO, LCP, CLS and asset budgets in `STATE.md`.
-2. Repeat the 200% text reflow audit from 320px to 767px, contrast and axe checks, full keyboard pass, no-JavaScript pass and reduced-motion pass on the Decision Ledger layout, macOS sidebar and window controls, boot screen, footer, Brand Analyzer, service pillar list, transparent quote and process roadmap.
+2. Repeat the 200% text reflow audit from 320px to 767px, contrast and axe checks, full keyboard pass, no-JavaScript pass and reduced-motion pass on the Decision Ledger layout, compact sidebar, boot screen, footer, Brand Analyzer, service pillar list, transparent quote and process roadmap.
 3. Confirm footer link order and touch targets at 320px to 1920px, and check the analyzer result card at 320px with long filenames and invalid inputs.
 4. Review `docs/media/` screenshots after the next production deploy.
 

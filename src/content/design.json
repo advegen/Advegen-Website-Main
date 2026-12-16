@@ -82,8 +82,7 @@
     "shellMax": "1680px",
     "shellPad": "clamp(8px, 0.85vw, 12px)",
     "shellGap": "clamp(8px, 0.85vw, 12px)",
-    "sidebarWidth": "clamp(228px, 17vw, 260px)",
-    "sidebarCollapsed": "64px",
+    "sidebarWidth": "clamp(192px, 14.5vw, 216px)",
     "sidebarTop": "clamp(8px, 0.85vw, 12px)",
     "sidebarHeight": "calc(100vh - clamp(16px, 1.7vw, 24px))"
   },
@@ -126,7 +125,6 @@
       "btn-purple"
     ],
     "iconOnly": [
-      "win-btn",
       "reset-btn",
       "copy-btn"
     ]

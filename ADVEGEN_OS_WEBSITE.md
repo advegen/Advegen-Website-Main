@@ -4,7 +4,7 @@ Last updated: 16 December 2026
 Release: `v2.0.0-advegen`
 Repository: `/data/outputs/advegen-rebuild` (local `main` branch)
 
-This document is the single reference for the current website: its purpose, brand rules, Advegen OS shell, routes, content model, backend endpoints, security, SEO, accessibility, performance, tooling, verification, deployment state and open approvals. It records the repository as it exists after the 16 December 2026 design identity pass `6124866`, macOS sidebar and navigation passes, service list, quote and roadmap pass `06fd559`, GitHub sync and documentation refresh on `main`.
+This document is the single reference for the current website: its purpose, brand rules, Advegen OS shell, routes, content model, backend endpoints, security, SEO, accessibility, performance, tooling, verification, deployment state and open approvals. It records the repository as it exists after the 16 December 2026 backend hardening pass `767bc47`, the simplified compact sidebar pass and later documentation on `main`.
 
 ## 1. What the website is
 
@@ -96,24 +96,16 @@ The previous "Workspace" sidebar concept was converted into an operating-system-
 Component: `src/components/SideNav.astro`, styled in `src/styles/global.css`, behaviour in `src/scripts/sidebar.ts`, `src/scripts/os.ts` and `public/scripts/os-boot.js`.
 
 - Accessible landmark: `<aside class="side" id="side-nav" aria-label="Advegen OS">`.
-- macOS title area: three circular traffic-light controls (brick collapse, saffron expand, teal maximize) sit above the brand block, with a hairline below.
+- Compact white sidebar: `clamp(192px, 14.5vw, 216px)` wide, with the brand block at the top above a hairline. No window controls or collapse state appear.
 - Brand block: logo plus `Advegen` wordmark and small `OS` label, linked to `/`, with `aria-label="Advegen home"`.
 - Simple navigation: one flat 7-link list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact), each with an icon and label, and no scrollbar. Why us, Process, Who it's for, Partners and Resources use the grouped More pages directory in the footer. No group labels, cycling label, analyzer badge, Jump to menu, OS tip card or balloon tooltips remain in the sidebar. `GET /api/nav` exposes the primary and secondary navigation data.
 - No studio status symbol, studio card or studio CSS remains in `src/`.
 
-### 4.2 Window controls
+### 4.2 Navigation behaviour
 
-Three macOS-style circular dots in a `Window controls` group at the top of the sidebar, 28x28 on desktop and 44x44 at 1024px and below. They are rendered with the `hidden` attribute by default and revealed by JavaScript so they do not appear as dead controls without JavaScript. Each button has an `aria-label` and `aria-pressed`; collapse and expand disable when already in that state.
+The earlier minimize, maximize and close window controls, their `win-btn` styles, collapse state, 64px rail and `public/scripts/sidebar-init.js` pre-paint script were removed on 16 December 2026. The sidebar is now a fixed navigation panel with a 6px gap between the seven desktop rows and a 6px gap in the mobile horizontal strip.
 
-| Control | Action | Behaviour |
-| --- | --- | --- |
-| Collapse (brick dot) | `data-win-action="minimize"` | Sets `html[data-side="collapsed"]` and stores `localStorage["advegen:sidebar"] = "collapsed"` |
-| Expand (saffron dot) | `data-win-action="restore"` | Clears collapsed state, removes the stored key and returns to the expanded layout |
-| Maximize (teal dot) | `data-win-action="maximize"` | Toggles the Fullscreen API on `document.documentElement`; updates label to "Exit full screen" and `aria-pressed`; if unsupported the button is disabled with label "Full screen unavailable"; if denied it keeps the current view |
-
-Desktop: collapsing leaves a 64px rail showing only the expand dot, brand logo and nav icons. At 1024px and below the sidebar is a sticky two-row header: brand and window controls on the first row, horizontally scrollable nav with icons and labels on the second. Collapse hides the nav row on mobile; expand brings it back. Anchor targets (`.hero`, `.section`, `.cta-band`, `.contact-hero`) use `scroll-margin-top: 140px` on mobile to clear the taller sticky header. Active nav items are centred automatically on load, expand and resize.
-
-State persists across pages and reloads through `localStorage` key `advegen:sidebar`, initialized before paint by `public/scripts/sidebar-init.js` to avoid layout flicker.
+At 1024px and below the sidebar is a sticky two-row header: brand on the first row and horizontally scrollable nav with icons and labels on the second. Anchor targets (`.hero`, `.section`, `.cta-band`, `.contact-hero`) use `scroll-margin-top: 140px` on mobile to clear the sticky header. Active nav items are centred automatically on load and resize through `src/scripts/sidebar.ts`.
 
 ### 4.3 Boot screen
 
@@ -137,8 +129,8 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 | `src/pages/api/design.ts` | Read-only design identity and generated variables endpoint |
 | `public/scripts/os-boot.js` | Pre-paint boot flag and sessionStorage guard |
 | `src/scripts/os.ts` | `initOs()`, boot progression and backend fetch with fallback |
-| `src/scripts/sidebar.ts` | `initSidebar()`, macOS window controls, persistence, nav reveal |
-| `src/components/SideNav.astro` | macOS sidebar markup, window controls, flat nav |
+| `src/scripts/sidebar.ts` | `initSidebar()` and active nav centring |
+| `src/components/SideNav.astro` | Compact sidebar markup, brand and flat nav |
 | `src/layouts/BaseLayout.astro` | Boot overlay markup, boot script tag, `initOs()` and `initSidebar()` calls |
 | `src/styles/global.css` | Shell, control, boot animation and responsive rules |
 | `scripts/check-backend.mjs` | Automated checks for `/api/os`, `/api/nav`, `/api/design` and other backend routes |
@@ -320,7 +312,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 | Component | Role |
 | --- | --- |
-| `SideNav.astro` | macOS sidebar: traffic-light controls, brand, flat navigation |
+| `SideNav.astro` | Compact sidebar: brand and flat navigation |
 | `NavIcon.astro` | Inline SVG icon set for navigation |
 | `SiteFooter.astro` | Streamlined footer: brand tagline, six links, inline contact, legal links and Back to top |
 | `MemberProfile.astro` | Team member profile layout |
@@ -335,12 +327,11 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 | Script | Role |
 | --- | --- |
-| `sidebar.ts` | Window controls, collapse/expand persistence, maximize fullscreen, nav active reveal |
+| `sidebar.ts` | Active nav centring on load and resize |
 | `os.ts` | Boot progression and `/api/os` fetch with fallback |
 | `brand-analyzer.ts` | Local 12-check gap analysis for links, logo and brand kit; no network calls |
 | `enhance-form.ts` | Progressive form submission, inline states, draft persistence |
 | `motion.ts` | Load-time reveal animation with reduced-motion and no-JS fallbacks |
-| `public/scripts/sidebar-init.js` | Pre-paint restore of `advegen:sidebar` collapsed state |
 | `public/scripts/os-boot.js` | Pre-paint boot screen flag and sessionStorage guard |
 
 ### 9.4 Layout
@@ -356,12 +347,12 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 - Shell max width 1680px with fluid padding and gap. Every route uses the same Decision Ledger shell, right-hand sidebar on desktop and sticky top nav at 1024px and below.
 - Breakpoints include 1024px for layout switch and further narrow-width rules down to 320px.
-- Touch targets are at least 44x44 CSS px for navigation links, window controls, form controls, FAQ summaries, footer links, analyzer buttons, contact lines and reset buttons. Inline links inside consent sentences are the documented WCAG 2.2 AA 2.5.8 exception.
+- Touch targets are at least 44x44 CSS px for navigation links, form controls, FAQ summaries, footer links, analyzer buttons, contact lines and reset buttons. Inline links inside consent sentences are the documented WCAG 2.2 AA 2.5.8 exception.
 - Form inputs use 16px font at 1024px and below to prevent mobile zoom.
 - Skip link to `#main` is the first tab stop; focus outlines are 2px (Royal Purple on light, Saffron on Deep Plum).
-- One H1 per route, ordered headings, landmarks (`main`, `aside` nav, footer), `aria-label` on sidebar brand link, `aria-current="page"` on active nav and `aria-pressed` on window controls.
+- One H1 per route, ordered headings, landmarks (`main`, `aside` nav, footer), `aria-label` on sidebar brand link and `aria-current="page"` on active nav.
 - `prefers-reduced-motion` disables animations, transitions, smooth scrolling, boot screen and root view transitions.
-- No-JS behaviour: boot overlay and window controls stay hidden; sidebar navigation and forms work natively; FAQ uses native `details`/`summary`.
+- No-JS behaviour: boot overlay stays hidden; sidebar navigation and forms work natively; FAQ uses native `details`/`summary`.
 - Audits recorded before the mobile fixes found zero overflow at 320 to 1440 and at 200% root text. The mobile audit fixes added auto-scroll of active nav, 44px targets and label contrast; the OS and later UI passes were rechecked at 320, 390, 768, 1024 and 1440 with zero horizontal overflow, 44px controls, anchor offset 140px and no console errors. The 16 December 2026 service list, quote, roadmap and texture pass confirmed three service rows with three pillars each, one transparent quote block, three or six roadmap arrows and single-line stage names across `/`, `/services/` and `/process/`.
 
 ## 11. Performance
@@ -380,7 +371,7 @@ Recorded Lighthouse mobile audit (before the mobile fixes and OS pass, on the bu
   scripts/                  check-brand.mjs, check-design.mjs, check-backend.mjs, backup-iteration.sh
   public/
     .well-known/security.txt
-    scripts/                os-boot.js, sidebar-init.js
+    scripts/                os-boot.js
     assets/fonts/           Four WOFF2 subsets
     assets/logos/           advegen-primary-64.jpg, advegen-primary-256.jpg
   src/
@@ -426,9 +417,9 @@ Latest checks after the 16 December 2026 UI passes:
 - Playwright on Chromium against the local dev server:
   - At 320, 390, 768, 1024 and 1440 across `/`, `/services/` and `/process/`: zero horizontal overflow, zero console errors, three service rows with three pillars each, one transparent quote block, three or six roadmap arrows, single-line stage names and no removed scroll classes.
   - First visit shows the boot overlay with "Starting Advegen OS", then removes it. Reload in the same tab and client-side navigation to `/services/` skip it. Reduced motion shows no overlay. No-JS shows no overlay and all seven primary nav links remain usable.
-  - Three window controls render at 44x44 and are hidden without JavaScript. Minimize sets `data-side="collapsed"`, persists across reload, restore clears it. Maximize enters fullscreen, updates label to "Exit full screen", and exits back to "Maximize window".
+  - No window controls, collapse state or `sidebar-init.js` script remain. The compact sidebar is about 209px wide at 1440px with seven links and a 6px gap.
   - At 320, 390, 768 and 1024: no horizontal overflow, sticky header height about 114 to 116px, controls 44x44, anchor target top lands at 140px below the header, zero console or page errors.
-- Prior mobile audit pass (`969e898`) verified 320, 390, 768, 1024 with no overflow, 44px targets, 16px inputs, gauge overlap resolved and active nav visible. Prior OS pass checks covered boot, window controls, sidebar persistence and `/api/os`.
+- Prior mobile audit pass (`969e898`) verified 320, 390, 768, 1024 with no overflow, 44px targets, 16px inputs, gauge overlap resolved and active nav visible. The current pass verified the compact sidebar, 6px spacing and absence of window controls at 1440 and 390.
 
 ## 15. Environment variables
 
@@ -458,7 +449,7 @@ Never store values in the repository.
 
 - `[NEED: vector logo artwork]` and `[NEED: logo colour source of truth]` (raster logos sample `#411F5B` and `#FF9900` versus kit tokens `#3D1A54` and `#F5B82E`).
 - `[CONFIRM: use of supplied monochrome logo PNG variants]`.
-- `[CONFIRM: owner sign-off on the implemented Decision Ledger shell, 1680px max width, fluid scaling, collapsible sidebar, Advegen OS window controls, boot screen, flat seven-link navigation and footer More pages directory]`.
+- `[CONFIRM: owner sign-off on the implemented Decision Ledger shell, 1680px max width, fluid scaling, compact seven-link sidebar, boot screen and footer More pages directory]`.
 - `[NEED: form provider and endpoint]`; set `FORM_PROVIDER_URL` and optional `FORM_PROVIDER_TOKEN` before launch.
 - `[BLOCKED: full Terms and Privacy policies pending legal review]`; current pages are draft-safe summaries with notice and `noindex`.
 - Brandvegen enrolment status, dates and price are not confirmed and must not be published.
@@ -467,6 +458,7 @@ Never store values in the repository.
 
 ## 18. Recent change history
 
+- 16 Dec 2026: Compact sidebar pass: removed the minimize, maximize and close window controls, collapse state and `sidebar-init.js`; narrowed the sidebar to `clamp(192px, 14.5vw, 216px)`; added 6px spacing between navigation links; added `docs/audits/MACOS_DESIGN_AND_FEATURE_REVIEW_2026-12-16.md` with the macOS review and feature suggestions.
 - 16 Dec 2026: Service list, quote, roadmap and texture pass (`06fd559`): replaced service card grids and scroll-snap panels with `ServiceList.astro`, added `OnDemandBlock.astro` with transparent quote, added `ProcessRoadmap.astro` with arrows and colour bleed, added SVG data-URI textures, widened step-block columns, verified and backed up locally.
 - 16 Dec 2026: Design identity and backend allocation pass (`6124866`): added `src/content/design.json` and `design.ts`, `/api/design`, `scripts/check-design.mjs` and audit report; Playwright and backend tests passed.
 - 16 Dec 2026: Landing scroll, footer and motion pass (`59b8b29`) and macOS sidebar, secondary navigation and reveal fix passes: flat seven-link sidebar, footer More pages directory, load-time reveal motion, boot delay cap, Playwrite retired from the site; verified locally.
