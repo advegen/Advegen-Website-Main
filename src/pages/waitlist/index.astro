@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { waitlist } from '../../content/system';
 import { formMessages } from '../../content/forms';
 import { createFormTimestampToken } from '../../lib/form-token';
+import StatusPanel from '../../components/StatusPanel.astro';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
@@ -103,6 +104,7 @@ const timestampToken = await createFormTimestampToken('waitlist');
               required
             />
           </div>
+          <p class="form-draft-status" data-form-draft role="status" aria-live="polite"></p>
         </div>
 
         <label class="consent" for="waitlist-consent">
@@ -130,6 +132,14 @@ const timestampToken = await createFormTimestampToken('waitlist');
       </form>
 
       <p class="soft-note mt-14">{waitlist.note}</p>
+    </div>
+    <div class="waitlist-status">
+      <StatusPanel
+        id="waitlist-status"
+        label={waitlist.statusPanel.label}
+        heading={waitlist.statusPanel.heading}
+        items={waitlist.statusPanel.items}
+      />
     </div>
   </section>
 </BaseLayout>

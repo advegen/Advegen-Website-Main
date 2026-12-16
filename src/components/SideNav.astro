@@ -1,6 +1,9 @@
 ---
 import { site, sideNav } from '../content/site';
 import NavIcon from './NavIcon.astro';
+import QuickSearch from './QuickSearch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { commandUi } from '../content/tools';
 
 const pathname = Astro.url.pathname;
 
@@ -50,6 +53,15 @@ const navItems = sideNav;
       }
     </ul>
   </nav>
+
+  <QuickSearch />
+
+  <div class="side-tools">
+    <ThemeToggle />
+    <button class="side-tool cmd-trigger" type="button" data-command-open aria-label={commandUi.open}>
+      <span>{commandUi.commands}</span>
+    </button>
+  </div>
 </aside>
 
 <style>

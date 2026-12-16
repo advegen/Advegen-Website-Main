@@ -7,7 +7,7 @@ const accents = ['purple', 'teal', 'saff'];
 <div class="svc-list">
   {
     serviceCards.map((service, index) => (
-      <article class={`svc-row ${accents[index]}`}>
+      <article class={`svc-row ${accents[index]}`} id={`service-${service.slug}`}>
         <div class="svc-row-head">
           <span class="mini-label">Core service</span>
           <span class="svc-row-index">{service.index}</span>
@@ -21,6 +21,12 @@ const accents = ['purple', 'teal', 'saff'];
               {service.points.map((point) => <li>{point}</li>)}
             </ul>
           </div>
+          <a
+            class="inline-link svc-cta"
+            href={`/contact/?service=${encodeURIComponent(service.name)}#contact-form-heading`}
+          >
+            Enquire about {service.name}
+          </a>
         </div>
       </article>
     ))

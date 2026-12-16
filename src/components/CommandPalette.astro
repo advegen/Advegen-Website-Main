@@ -1,0 +1,79 @@
+---
+import { commandUi } from '../content/tools';
+import { commandPages, serviceResourceIndex } from '../content/search';
+
+const inputId = 'command-palette-input';
+const pageEntries = commandPages;
+const resourceEntries = serviceResourceIndex;
+---
+
+<div class="cmd-layer" data-command-layer hidden>
+  <div
+    class="cmd-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="command-palette-title"
+  >
+    <h2 class="sr-only" id="command-palette-title">{commandUi.label}</h2>
+    <div class="cmd-head">
+      <label class="sr-only" for={inputId}>{commandUi.placeholder}</label>
+      <input
+        class="search-input cmd-input"
+        id={inputId}
+        type="search"
+        placeholder={commandUi.placeholder}
+        autocomplete="off"
+        spellcheck="false"
+        data-command-input
+      />
+      <button class="reset-btn cmd-close" type="button" data-command-close>
+        {commandUi.close}
+      </button>
+    </div>
+    <div class="cmd-body">
+      <p class="cmd-group-label" data-command-group>{commandUi.pages}</p>
+      <ul class="cmd-list" data-command-list>
+        {
+          pageEntries.map((entry) => (
+            <li class="cmd-item" data-command-item data-command-type="page" data-command-text={`${entry.title} ${entry.keywords}`}>
+              <a href={entry.href}>
+                <span>{entry.title}</span>
+                <span class="cmd-meta">Page</span>
+              </a>
+            </li>
+          ))
+        }
+        {
+          resourceEntries.map((entry) => (
+            <li class="cmd-item" data-command-item data-command-type="resource" data-command-text={`${entry.title} ${entry.keywords}`}>
+              <a href={entry.href}>
+                <span>{entry.title}</span>
+                <span class="cmd-meta">{entry.type}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li class="cmd-item cmd-action" data-command-item data-command-type="action" data-command-text={`${commandUi.copy} copy link share`}>
+          <button type="button" data-command-action="copy">
+            <span>{commandUi.copy}</span>
+            <span class="cmd-meta">Action</span>
+          </button>
+        </li>
+        <li class="cmd-item cmd-action" data-command-item data-command-type="action" data-command-text={`${commandUi.print} print page`}>
+          <button type="button" data-command-action="print">
+            <span>{commandUi.print}</span>
+            <span class="cmd-meta">Action</span>
+          </button>
+        </li>
+        <li class="cmd-item cmd-action" data-command-item data-command-type="action" data-command-text={`${commandUi.theme} appearance dark light`}>
+          <button type="button" data-command-action="theme">
+            <span>{commandUi.theme}</span>
+            <span class="cmd-meta">Action</span>
+          </button>
+        </li>
+      </ul>
+      <p class="cmd-empty" data-command-empty hidden>{commandUi.empty}</p>
+      <p class="cmd-status" data-command-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>

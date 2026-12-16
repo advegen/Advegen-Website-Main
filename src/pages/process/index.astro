@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { processPage } from '../../content/pages';
 import { processSteps, processOutputs } from '../../content/process';
 import ProcessRoadmap from '../../components/ProcessRoadmap.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
 
 const page = processPage;
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
@@ -34,6 +35,13 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       </div>
     </div>
   </section>
+
+  <ReadingProgress
+    toc={[
+      { href: '#player', label: 'Process overview' },
+      { href: '#stages', label: 'Four stages' },
+    ]}
+  />
 
   <section class="section section-white" id="player">
     <div class="section-head">

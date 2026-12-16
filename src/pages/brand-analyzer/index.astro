@@ -204,6 +204,17 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.total, 0);
           >
             {page.tool.copyLabel}
           </button>
+          <button
+            class="reset-btn"
+            type="button"
+            data-analyzer-export
+            data-export-title={page.tool.exportTitle}
+            data-export-done={page.tool.exportDone}
+            data-export-fail={page.tool.exportFail}
+            hidden
+          >
+            {page.tool.exportLabel}
+          </button>
           <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
         </div>
         <p class="copy-status" data-analyzer-copy-status role="status" aria-live="polite"></p>

@@ -1,0 +1,33 @@
+---
+import { readingUi } from '../content/tools';
+
+interface TocItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  toc?: readonly TocItem[];
+  label?: string;
+}
+
+const { toc = [], label = readingUi.tocNavLabel } = Astro.props;
+---
+
+<div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>
+{
+  toc.length > 0 && (
+    <div class="toc-wrap">
+      <nav class="toc" aria-label={label}>
+        <span class="mini-label">{readingUi.tocLabel}</span>
+        <ul class="toc-list">
+          {toc.map((item) => (
+            <li>
+              <a class="inline-link" href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  )
+}

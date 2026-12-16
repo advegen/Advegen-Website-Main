@@ -1,11 +1,16 @@
 ---
 import type { LegalDocument } from '../content/legal';
+import ReadingProgress from './ReadingProgress.astro';
 
 interface Props {
   doc: LegalDocument;
 }
 
 const { doc } = Astro.props;
+const toc = doc.sections.map((section, index) => ({
+  href: `#legal-section-${index}`,
+  label: section.heading,
+}));
 ---
 
 <section class="hero hero-soft">
@@ -23,6 +28,8 @@ const { doc } = Astro.props;
     </div>
   </div>
 </section>
+
+<ReadingProgress toc={toc} />
 
 <section class="section section-white">
   <div class="two-col wide-left">

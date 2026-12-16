@@ -1,6 +1,7 @@
 export const serviceCards = [
   {
     index: '01',
+    slug: 'branding',
     name: 'Branding',
     summary:
       'Brand intelligence and audit, brand strategy development, and complete brand transformation.',
@@ -12,6 +13,7 @@ export const serviceCards = [
   },
   {
     index: '02',
+    slug: 'seo',
     name: 'SEO',
     summary:
       'SEO work led by the Advegen team. Scope is set on a discovery call and quoted to your budget.',
@@ -23,6 +25,7 @@ export const serviceCards = [
   },
   {
     index: '03',
+    slug: 'content',
     name: 'Content',
     summary:
       'Content work led by the Advegen team. Scope is set on a discovery call and quoted to your budget.',

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { contact } from '../../content/contact';
+import StatusPanel from '../../components/StatusPanel.astro';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
@@ -74,6 +75,12 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         </div>
       </div>
       <div class="stack">
+        <StatusPanel
+          id="contact-status"
+          label={contact.statusPanel.label}
+          heading={contact.statusPanel.heading}
+          items={contact.statusPanel.items}
+        />
         <div class="card card-pad">
           <span class="mini-label" style="color:var(--ochre)">{contact.social.label}</span>
           <h3 style="margin-top:6px">{contact.social.heading}</h3>
@@ -81,14 +88,12 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           <div class="contact-lines" style="margin-top:14px">
             <a
               class="contact-line on-light"
-              style="border-color:var(--line);background:var(--paper);color:var(--plum)"
               href="tel:+923162821983"
             >
               <span>Call</span>+92 316 2821983
             </a>
             <a
               class="contact-line on-light"
-              style="border-color:var(--line);background:var(--paper);color:var(--plum)"
               href="https://wa.me/923162821983"
               rel="noopener noreferrer"
               target="_blank"
@@ -97,7 +102,6 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             </a>
             <a
               class="contact-line on-light"
-              style="border-color:var(--line);background:var(--paper);color:var(--plum)"
               href="https://www.linkedin.com/company/advegen"
               rel="noopener noreferrer"
               target="_blank"
@@ -126,7 +130,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     </div>
     <div class="cta-actions">
       <a class="btn btn-saff" href="/brand-analyzer/">Check your brand <Fragment set:html={arrow} /></a>
-      <a class="link-underline" href="https://wa.me/923162821983" style="color:var(--soft)">Message on WhatsApp</a>
+      <a class="link-underline" href="https://wa.me/923162821983">Message on WhatsApp</a>
     </div>
   </section>
 </BaseLayout>

@@ -1,4 +1,6 @@
 import { formMessages } from '../content/forms';
+import { draftUi } from '../content/tools';
+import { serviceCards } from '../content/services';
 
 type FieldErrors = Record<string, string>;
 
@@ -103,15 +105,43 @@ function saveDraft(form: HTMLFormElement): void {
   }
 }
 
-function restoreDraft(form: HTMLFormElement): void {
+function restoreDraft(form: HTMLFormElement): boolean {
   const draft = readDraft(form);
+  let restored = false;
   for (const control of draftControls(form)) {
     if (
       control.value === '' &&
       Object.prototype.hasOwnProperty.call(draft, control.name)
     ) {
       control.value = draft[control.name];
+      restored = true;
     }
+  }
+  return restored;
+}
+
+function setDraftStatus(form: HTMLFormElement, message: string): void {
+  const status = form.querySelector<HTMLElement>('[data-form-draft]');
+  if (status) status.textContent = message;
+}
+
+function prefillServiceContext(form: HTMLFormElement): void {
+  if (form.dataset.formKind !== 'contact') return;
+  const requested = new URLSearchParams(window.location.search).get('service');
+  if (!requested) return;
+  const allowed = [...serviceCards.map((service) => service.name), 'On demand'];
+  const match = allowed.find((name) => name.toLowerCase() === requested.trim().toLowerCase());
+  if (!match) return;
+  const context = form.querySelector<HTMLElement>('[data-form-context]');
+  if (context) {
+    const template = context.dataset.serviceLabel ?? 'Enquiry about {service}.';
+    context.textContent = template.replace('{service}', match);
+    context.hidden = false;
+  }
+  const deliverables = form.elements.namedItem('deliverables');
+  if (deliverables instanceof HTMLTextAreaElement && deliverables.value.trim() === '') {
+    deliverables.value = match;
+    form.dispatchEvent(new Event('input', { bubbles: true }));
   }
 }
 
@@ -127,8 +157,14 @@ function initForm(form: HTMLFormElement): void {
   if (form.dataset.enhanced === 'true') return;
   form.dataset.enhanced = 'true';
 
-  restoreDraft(form);
-  form.addEventListener('input', () => saveDraft(form));
+  prefillServiceContext(form);
+  if (restoreDraft(form)) setDraftStatus(form, draftUi.restored);
+  let statusTimer = 0;
+  form.addEventListener('input', () => {
+    saveDraft(form);
+    window.clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(() => setDraftStatus(form, draftUi.saved), 450);
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -168,6 +204,7 @@ function initForm(form: HTMLFormElement): void {
       if (response.ok && body.ok === true) {
         const kind = form.dataset.formKind === 'waitlist' ? 'waitlist' : 'contact';
         clearDraft(form);
+        setDraftStatus(form, draftUi.cleared);
         form.reset();
         const tokenInput = form.querySelector<HTMLInputElement>('input[name="startedAt"]');
         if (tokenInput && typeof body.token === 'string' && body.token.length > 0) {

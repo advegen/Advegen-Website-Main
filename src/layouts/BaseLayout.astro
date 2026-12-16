@@ -6,6 +6,7 @@ import SideNav from '../components/SideNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { organizationSchema, type SchemaNode } from '../lib/schema';
 import { designRootCss } from '../content/design';
+import CommandPalette from '../components/CommandPalette.astro';
 
 interface Props {
   title: string;
@@ -45,6 +46,7 @@ const schemaJson = JSON.stringify({
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={schemaJson} />
+    <script is:inline src="/scripts/theme-init.js"></script>
     <script is:inline src="/scripts/os-boot.js"></script>
     <ClientRouter />
     <link
@@ -85,18 +87,31 @@ const schemaJson = JSON.stringify({
       </main>
       <SideNav />
     </div>
+    <CommandPalette />
     <script>
       import '../scripts/motion';
       import { enhanceForms } from '../scripts/enhance-form';
       import { initBrandAnalyzer } from '../scripts/brand-analyzer';
       import { initSidebar } from '../scripts/sidebar';
       import { initOs } from '../scripts/os';
+      import { initSearch } from '../scripts/search';
+      import { initShareActions } from '../scripts/share';
+      import { initReading } from '../scripts/reading';
+      import { initFilters } from '../scripts/filters';
+      import { initAppearance } from '../scripts/appearance';
+      import { initCommand } from '../scripts/command';
 
       function initPage() {
         initSidebar();
         initOs();
         enhanceForms();
         initBrandAnalyzer();
+        initSearch();
+        initShareActions();
+        initReading();
+        initFilters();
+        initAppearance();
+        initCommand();
       }
 
       document.addEventListener('astro:page-load', initPage);

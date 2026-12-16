@@ -7,7 +7,7 @@ const { form } = contact;
 const timestampToken = await createFormTimestampToken('contact');
 ---
 
-<div class="form-card">
+<div class="form-card" id="contact-form">
   <div class="form-head">
     <div>
       <h2 id="contact-form-heading">{form.heading}</h2>
@@ -30,6 +30,13 @@ const timestampToken = await createFormTimestampToken('contact');
     <input type="hidden" name="startedAt" value={timestampToken} />
 
     <div class="form-grid">
+      <p
+        class="form-context"
+        data-form-context
+        data-service-label={form.serviceContext}
+        role="status"
+        hidden
+      ></p>
       <div
         class="form-status"
         data-form-status
@@ -129,6 +136,7 @@ const timestampToken = await createFormTimestampToken('contact');
         <label for="contact-budget">{form.fields.budget} <em>*</em></label>
         <input class="input" id="contact-budget" name="budget" type="text" required />
       </div>
+      <p class="form-draft-status" data-form-draft role="status" aria-live="polite"></p>
     </div>
 
     <label class="consent" for="contact-consent">

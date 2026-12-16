@@ -2,7 +2,7 @@
 import { onDemand } from '../content/services';
 ---
 
-<div class="demand-wrap">
+<div class="demand-wrap" id="service-on-demand">
   <div class="ondemand">
     <div>
       <span class="mini-label">{onDemand.label}</span>
@@ -12,6 +12,12 @@ import { onDemand } from '../content/services';
       {onDemand.items.map((item) => <span class="chip chip-dark">{item}</span>)}
     </div>
     <p>{onDemand.body}</p>
+    <a
+      class="inline-link on-dark-link"
+      href="/contact/?service=On%20demand#contact-form-heading"
+    >
+      Enquire about on-demand work
+    </a>
   </div>
   <blockquote class="demand-quote">
     <span class="quote-mark" aria-hidden="true">&ldquo;</span>

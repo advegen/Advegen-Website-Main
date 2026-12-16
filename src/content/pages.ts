@@ -82,6 +82,11 @@ export const brandsPage = {
       href: undefined,
     },
   ],
+  filter: {
+    label: 'Filter projects by status',
+    all: 'All',
+    statusTemplate: 'Showing {shown} of {total} projects.',
+  },
   note: 'No client names, logos or results are shown before publication permission is confirmed.',
   cta: {
     label: 'Next step',
@@ -210,18 +215,22 @@ export const resourcesPage = {
   section: { label: 'Library', heading: 'What lives here.' },
   categories: [
     {
+      slug: 'playbooks',
       title: 'Playbooks',
       text: 'Step-by-step guides for branding, SEO and content work.',
     },
     {
+      slug: 'documents',
       title: 'Internal documents',
       text: 'Working documents shared for clients, other agencies and other people.',
     },
     {
+      slug: 'tools',
       title: 'Tools',
       text: 'Practical tools built to make brand and marketing decisions easier.',
     },
     {
+      slug: 'frameworks',
       title: 'Frameworks',
       text: 'Structured thinking that supports the way Advegen approaches brand work.',
     },
@@ -257,6 +266,10 @@ export const analyzerPage = {
     countTemplate: '{covered} of {total} checks covered.',
     resetLabel: 'Clear materials',
     copyLabel: 'Copy gaps',
+    exportLabel: 'Download gaps',
+    exportTitle: 'Brand gap check',
+    exportDone: 'Gap list downloaded.',
+    exportFail: 'Could not download the list.',
     copyTitle: 'Brand gap check',
     copyDone: 'Gaps copied.',
     copyFail: 'Could not copy. Select the gap list and copy it manually.',

@@ -1,0 +1,16 @@
+---
+import { themeUi } from '../content/tools';
+---
+
+<button
+  class="side-tool theme-toggle"
+  type="button"
+  data-theme-toggle
+  data-label-dark={themeUi.toDark}
+  data-label-light={themeUi.toLight}
+  aria-label={themeUi.toDark}
+  aria-pressed="false"
+>
+  <span class="theme-icon" aria-hidden="true"></span>
+  <span>{themeUi.label}</span>
+</button>

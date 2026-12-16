@@ -1,0 +1,34 @@
+---
+interface StatusItem {
+  label: string;
+  text: string;
+  chip?: string;
+}
+
+interface Props {
+  label: string;
+  heading: string;
+  items: readonly StatusItem[];
+  id: string;
+}
+
+const { label, heading, items, id } = Astro.props;
+---
+
+<aside class="card card-pad status-panel" aria-labelledby={`${id}-heading`}>
+  <span class="mini-label status-panel-label">{label}</span>
+  <h3 id={`${id}-heading`}>{heading}</h3>
+  <div class="status-panel-list">
+    {
+      items.map((item) => (
+        <div class="status-panel-row">
+          <div class="status-panel-head">
+            <span class="status-panel-label">{item.label}</span>
+            {item.chip && <span class="chip chip-open">{item.chip}</span>}
+          </div>
+          <p>{item.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</aside>

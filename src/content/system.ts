@@ -25,6 +25,24 @@ export const waitlist = {
     privacy: { label: 'Privacy policy', href: '/privacy/' },
     terms: { label: 'Terms of service', href: '/terms/' },
   },
+  statusPanel: {
+    label: 'Waitlist status',
+    heading: 'Before you join.',
+    items: [
+      {
+        label: 'Offer',
+        text: 'A free landing page offered through the waitlist only.',
+      },
+      {
+        label: 'Cost',
+        text: 'The waitlist is free to join.',
+      },
+      {
+        label: 'Numbers',
+        text: 'No numbers or fixed frequency are published.',
+      },
+    ],
+  },
   note: 'The waitlist is free to join. No numbers or fixed frequency are published.',
 } as const;
 

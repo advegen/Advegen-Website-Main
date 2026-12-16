@@ -76,10 +76,33 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         <p class="sub">Each entry carries the exact status recorded for it.</p>
       </div>
     </div>
-    <div class="row-list">
+    <div
+      class="filter-root"
+      data-filter-root
+      data-status-template={page.filter.statusTemplate}
+    >
+      <div class="filter-bar" role="group" aria-label={page.filter.label}>
+        <button class="filter-control" type="button" data-filter="all" aria-pressed="true">
+          {page.filter.all}
+        </button>
+        {
+          page.projects.map((project) => (
+            <button
+              class="filter-control"
+              type="button"
+              data-filter={project.status}
+              aria-pressed="false"
+            >
+              {project.status}
+            </button>
+          ))
+        }
+      </div>
+      <p class="filter-status" data-filter-status role="status" aria-live="polite"></p>
+      <div class="row-list">
       {
         page.projects.map((project, index) => (
-          <div class="list-row">
+          <div class="list-row" data-project-status={project.status}>
             <span class="num">{String(index + 1).padStart(2, '0')}</span>
             <h3>{project.name}</h3>
             <p>
@@ -94,6 +117,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           </div>
         ))
       }
+      </div>
     </div>
   </section>
 

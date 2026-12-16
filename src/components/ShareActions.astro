@@ -1,0 +1,26 @@
+---
+import { shareUi } from '../content/tools';
+---
+
+<div class="share-actions" data-share-actions>
+  <button
+    class="action-control"
+    type="button"
+    data-copy-link
+    data-copied={shareUi.copied}
+    data-copy-fail={shareUi.copyFail}
+  >
+    {shareUi.copyLabel}
+  </button>
+  <button
+    class="action-control"
+    type="button"
+    data-share-page
+    data-share-title={shareUi.shareTitle}
+    data-copied={shareUi.copied}
+    data-copy-fail={shareUi.copyFail}
+  >
+    {shareUi.shareLabel}
+  </button>
+  <span class="action-status" data-action-status role="status" aria-live="polite"></span>
+</div>

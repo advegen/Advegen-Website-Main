@@ -268,6 +268,7 @@ export function initBrandAnalyzer(): void {
   const logoMeta = form.querySelector<HTMLElement>('[data-analyzer-logo-meta]');
   const kitList = form.querySelector<HTMLElement>('[data-analyzer-kit-list]');
   const copyButton = form.querySelector<HTMLButtonElement>('[data-analyzer-copy]');
+  const exportButton = form.querySelector<HTMLButtonElement>('[data-analyzer-export]');
   const copyStatus = form.querySelector<HTMLElement>('[data-analyzer-copy-status]');
   if (!websiteInput || !socialsInput || !logoInput || !kitInput) return;
 
@@ -277,6 +278,7 @@ export function initBrandAnalyzer(): void {
   let kitFiles: File[] = [];
   let inspectSeq = 0;
   let lastGapText = '';
+  let lastExportText = '';
   let copyStatusTimer = 0;
 
   function clearChildren(element: HTMLElement): void {
@@ -357,8 +359,14 @@ export function initBrandAnalyzer(): void {
 
     const gaps = [...groups.links.gaps, ...groups.logo.gaps, ...groups.kit.gaps];
     lastGapText = gaps.map((gap) => `- ${gap.group}: ${gap.text}`).join('\n');
+    const exportTitle = exportButton?.dataset.exportTitle ?? 'Brand gap check';
+    const exportBody = gaps.length > 0
+      ? `Gaps:\n${lastGapText}`
+      : 'No gaps found in the supplied materials.';
+    lastExportText = `${exportTitle}\nCovered: ${covered} of ${total} checks covered.\n\n${exportBody}\n`;
     clearCopyStatus();
     if (copyButton) copyButton.hidden = !hasInput || gaps.length === 0;
+    if (exportButton) exportButton.hidden = !hasInput;
     clearChildren(result!);
     if (!hasInput) {
       result!.hidden = true;
@@ -424,6 +432,24 @@ export function initBrandAnalyzer(): void {
       kitFiles = [];
       render();
     }, 0);
+  });
+
+  exportButton?.addEventListener('click', () => {
+    if (!lastExportText) return;
+    try {
+      const blob = new Blob([lastExportText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'advegen-brand-gap-check.txt';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setCopyStatus(exportButton.dataset.exportDone ?? 'Gap list downloaded.');
+    } catch {
+      setCopyStatus(exportButton.dataset.exportFail ?? 'Could not download the list.');
+    }
   });
 
   copyButton?.addEventListener('click', async () => {

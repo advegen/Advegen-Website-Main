@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resourcesPage } from '../../content/pages';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import ShareActions from '../../components/ShareActions.astro';
 
 const page = resourcesPage;
 const accents = ['plum', 'white', 'saff', 'white'];
@@ -23,6 +25,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           <a class="btn btn-purple" href="/brand-analyzer/">Use the Brand Analyzer <Fragment set:html={arrow} /></a>
           <a class="link-underline" href="/contact/">Start a conversation</a>
         </div>
+        <ShareActions />
       </div>
       <div class="hero-visual">
         <div class="stack-visual">
@@ -38,7 +41,15 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     </div>
   </section>
 
-  <section class="section section-white" aria-labelledby="resources-heading">
+  <ReadingProgress
+    toc={[
+      { href: '#resources-library', label: 'Library' },
+      { href: '#resources-rule', label: 'Publication rule' },
+      { href: '#resources-start', label: 'Start here' },
+    ]}
+  />
+
+  <section class="section section-white" id="resources-library" aria-labelledby="resources-heading">
     <div class="section-head">
       <div>
         <div class="eyebrow">{page.section.label}</div>
@@ -48,7 +59,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       <span class="note-chip">Cleared files only</span>
     </div>
     <div class="shelf-grid">
-      <article class={`shelf-card ${accents[0]}`}>
+      <article class={`shelf-card ${accents[0]}`} id={`resource-${page.categories[0].slug}`}>
         <span class="num">01</span>
         <div style="display:flex;flex-direction:column;flex:1">
           <h3>{page.categories[0].title}.</h3>
@@ -63,7 +74,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       <div class="col">
         {
           page.categories.slice(1).map((category, index) => (
-            <article class={`shelf-card${accents[index + 1] === 'saff' ? ' saff' : ''}`}>
+            <article class={`shelf-card${accents[index + 1] === 'saff' ? ' saff' : ''}`} id={`resource-${category.slug}`}>
               <span class="num">{String(index + 2).padStart(2, '0')}</span>
               <h3>{category.title}.</h3>
               <p>{category.text}</p>
@@ -74,7 +85,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     </div>
   </section>
 
-  <section class="section section-soft">
+  <section class="section section-soft" id="resources-rule">
     <div class="two-col">
       <div class="rule-card">
         <span class="mini-label">Publication rule</span>
@@ -104,7 +115,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band" id="resources-start">
     <div>
       <div class="eyebrow">Start here</div>
       <h2>Start with the checklist.</h2>

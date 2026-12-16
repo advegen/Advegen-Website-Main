@@ -1,0 +1,29 @@
+---
+import { searchUi } from '../content/tools';
+
+const inputId = 'quick-search-input';
+const resultsId = 'quick-search-results';
+---
+
+<div class="side-search" role="search" data-quick-search>
+  <label class="sr-only" for={inputId}>{searchUi.label}</label>
+  <input
+    class="search-input"
+    id={inputId}
+    type="search"
+    placeholder={searchUi.placeholder}
+    autocomplete="off"
+    spellcheck="false"
+    aria-controls={resultsId}
+    aria-expanded="false"
+    data-search-input
+  />
+  <ul
+    class="search-results"
+    id={resultsId}
+    aria-label={searchUi.resultsLabel}
+    data-search-results
+    hidden
+  ></ul>
+  <p class="search-status" data-search-status role="status" aria-live="polite"></p>
+</div>

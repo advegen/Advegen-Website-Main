@@ -29,6 +29,26 @@ export const contact = {
     submitLabel: 'Send message',
     action: '/api/contact',
     privacy: { label: 'Privacy policy', href: '/privacy/' },
+    serviceContext: 'Enquiry about {service}.',
+  },
+  statusPanel: {
+    label: 'Contact status',
+    heading: 'Before you send.',
+    items: [
+      {
+        label: 'Project slot',
+        chip: 'Open',
+        text: 'The next project slot is open for a discovery call.',
+      },
+      {
+        label: 'Location',
+        text: 'Advegen is based in Pakistan and works remotely.',
+      },
+      {
+        label: 'After you write',
+        text: 'We review the message and reply to arrange a discovery call.',
+      },
+    ],
   },
   steps: {
     label: 'What happens next',
