@@ -100,6 +100,14 @@
   --radius-lg: 18px;
   --radius-xl: 29px;
   --radius-pill: 9999px;
+  --gutter: clamp(20px, 3.2vw, 44px);
+  --section-y: clamp(56px, 5.5vw + 48px, 136px);
+  --hero-y: clamp(44px, 4.2vw + 26px, 88px);
+  --cta-y: clamp(48px, 5vw + 24px, 96px);
+  --footer-y: clamp(44px, 4vw + 20px, 72px);
+  --grid-gap: clamp(16px, 1.8vw + 8px, 32px);
+  --head-gap: clamp(28px, 3vw + 12px, 64px);
+  --card-pad: clamp(16px, 1.4vw, 20px);
 }
 
 *,
@@ -1054,7 +1062,7 @@ h1.md {
 
 .hero {
   position: relative;
-  padding: clamp(34px, 3.2vw, 52px) clamp(24px, 3.3vw, 52px);
+  padding: var(--hero-y) var(--gutter);
   overflow: hidden;
   scroll-margin-top: 100px;
 }
@@ -1161,7 +1169,7 @@ h1.md {
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(26px, 2.9vw, 44px);
+  gap: var(--grid-gap);
   align-items: center;
 }
 
@@ -1424,7 +1432,7 @@ h1.md {
 
 .section {
   position: relative;
-  padding: clamp(32px, 2.9vw, 46px) clamp(24px, 3.3vw, 52px);
+  padding: var(--section-y) var(--gutter);
   border-top: 1px solid var(--line);
   scroll-margin-top: 100px;
 }
@@ -1472,8 +1480,8 @@ h1.md {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 28px;
-  margin-bottom: 24px;
+  gap: clamp(20px, 1.6vw + 10px, 32px);
+  margin-bottom: var(--head-gap);
 }
 
 .section-head h2 {
@@ -1554,14 +1562,14 @@ h1.md {
 .reason-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .reason {
   display: flex;
   flex-direction: column;
   min-height: 188px;
-  padding: 22px 24px;
+  padding: var(--card-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background-color: var(--white);
@@ -1646,13 +1654,14 @@ h1.md {
 .svc-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .svc-card {
   display: flex;
   flex-direction: column;
-  min-height: 270px;
+  aspect-ratio: 7 / 6;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -1679,14 +1688,14 @@ h1.md {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 20px 20px 18px;
+  padding: var(--card-pad);
 }
 
 .svc-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .svc-index {
@@ -1696,7 +1705,7 @@ h1.md {
 }
 
 .svc-card h3 {
-  margin: 0 0 9px;
+  margin: 0 0 6px;
   color: var(--plum);
   font-family: var(--display);
   font-size: 27px;
@@ -1714,7 +1723,8 @@ h1.md {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 10px;
 }
 
 .point-list li {
@@ -2095,7 +2105,7 @@ h1.md {
 .status-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--grid-gap);
 }
 
 .status-tile {
@@ -2103,7 +2113,7 @@ h1.md {
   flex-direction: column;
   gap: 9px;
   min-height: 128px;
-  padding: 18px 20px;
+  padding: var(--card-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background-color: var(--white);
@@ -2145,8 +2155,8 @@ h1.md {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  padding: clamp(28px, 2.4vw, 40px) clamp(24px, 3.3vw, 52px);
+  gap: clamp(20px, 1.6vw + 10px, 32px);
+  padding: var(--cta-y) var(--gutter);
   border-top: 1px solid var(--saffron);
   background-color: var(--saffron);
   color: var(--charcoal);
@@ -2198,7 +2208,7 @@ h1.md {
 /* Footer */
 
 .footer {
-  padding: clamp(26px, 2.4vw, 36px) clamp(24px, 3.3vw, 52px) 20px;
+  padding: var(--footer-y) var(--gutter) 20px;
   background-color: var(--plum);
   color: var(--soft);
 }
@@ -2206,7 +2216,7 @@ h1.md {
 .footer-main {
   display: grid;
   grid-template-columns: minmax(200px, 1.05fr) minmax(0, 1.85fr) minmax(150px, 0.65fr);
-  gap: clamp(20px, 2.4vw, 36px);
+  gap: var(--grid-gap);
   align-items: start;
 }
 
@@ -2358,7 +2368,7 @@ h1.md {
 }
 
 .card-pad {
-  padding: 20px 22px;
+  padding: var(--card-pad);
 }
 
 a.card {
@@ -2393,19 +2403,19 @@ a.card:hover {
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .row-list {
@@ -2518,7 +2528,7 @@ a.card:hover {
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .team-card {
@@ -2799,7 +2809,7 @@ a.card:hover {
 .fact-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--grid-gap);
 }
 
 .fact {
@@ -2864,7 +2874,7 @@ a.card:hover {
 }
 
 .bring-card {
-  padding: 20px;
+  padding: var(--card-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background-color: var(--white);
@@ -2947,7 +2957,7 @@ a.card:hover {
 .stage-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .stage-card {
@@ -3219,14 +3229,14 @@ a.card:hover {
 .fit-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .fit-card {
   display: flex;
   flex-direction: column;
   min-height: 158px;
-  padding: 22px;
+  padding: var(--card-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background-color: var(--white);
@@ -3393,19 +3403,19 @@ a.card:hover {
 .shelf-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .shelf-grid .col {
   display: grid;
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .shelf-card {
   display: flex;
   flex-direction: column;
   min-height: 150px;
-  padding: 22px;
+  padding: var(--card-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background-color: var(--white);
@@ -3562,7 +3572,7 @@ a.card:hover {
 }
 
 .tool-card {
-  padding: 22px 24px;
+  padding: var(--card-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background-color: var(--white);
@@ -3643,7 +3653,7 @@ a.card:hover {
 .result-card {
   position: sticky;
   top: 16px;
-  padding: 22px 24px;
+  padding: var(--card-pad);
   border-radius: var(--radius-lg);
   background-color: var(--plum);
   color: var(--soft);
@@ -3848,7 +3858,7 @@ a.card:hover {
 /* Contact */
 
 .contact-hero {
-  padding: clamp(28px, 2.8vw, 44px) clamp(24px, 3.3vw, 52px) clamp(32px, 3vw, 48px);
+  padding: var(--hero-y) var(--gutter);
   background-color: var(--soft);
 }
 
@@ -4260,11 +4270,11 @@ a.card:hover {
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .step-card {
-  padding: 18px 20px;
+  padding: var(--card-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background-color: var(--white);
@@ -4315,7 +4325,7 @@ a.card:hover {
 .two-col {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 28px;
+  gap: var(--grid-gap);
   align-items: start;
 }
 
@@ -4655,15 +4665,6 @@ a.card:hover {
     display: none;
   }
 
-  .hero,
-  .section,
-  .cta-band,
-  .footer,
-  .contact-hero {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-
   .side {
     top: 8px;
   }
@@ -4836,26 +4837,6 @@ a.card:hover {
     display: none;
   }
 
-  .hero,
-  .section,
-  .cta-band,
-  .footer,
-  .contact-hero {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .hero {
-    padding-top: 30px;
-    padding-bottom: 30px;
-  }
-
-  .section,
-  .cta-band {
-    padding-top: 30px;
-    padding-bottom: 30px;
-  }
-
   h1 {
     margin: 12px 0 14px;
     font-size: 36px;
@@ -5015,10 +4996,6 @@ a.card:hover {
     display: none;
   }
 
-  .footer {
-    padding-top: 26px;
-  }
-
   .footer-main {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
@@ -5137,5 +5114,58 @@ a.card:hover {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none !important;
+  }
+}
+
+
+/* Service card grid: fixed-ratio cards with bottom-aligned metadata */
+
+@media (max-width: 1399px) {
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-card {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 900px) {
+  .svc-card {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (max-width: 799px) {
+  .svc-card {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .svc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc-card {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 430px) {
+  .svc-card {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 340px) {
+  .svc-card {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 300px) {
+  .svc-card {
+    aspect-ratio: 2 / 3;
   }
 }
