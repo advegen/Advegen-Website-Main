@@ -1,17 +1,19 @@
 # Advegen Architecture
 
-Technical reference for the rebuilt Advegen site. This document matches the repository at release `v2.0.0-advegen` and is governed by `ADVEGEN_REBUILD_LOCK_v4.3.md`, `BRAND_AUTHORITY_v2.md` and `DESIGN_SPEC.md`.
+Technical reference for the rebuilt Advegen site. This document matches the repository at release `v2.0.0-advegen` plus the 16 December 2026 Decision Ledger refinements and is governed by `ADVEGEN_REBUILD_LOCK_v4.3.md`, `BRAND_AUTHORITY_v2.md` and `DESIGN_SPEC.md` v2.0.
 
 ## Stack and entry points
 
 - Astro 5.18.2 with `output: 'static'` and `@astrojs/vercel` 9.0.5
-- React 19 islands through `@astrojs/react` 4.4.2
-- Tailwind CSS v4.3.5 through `@tailwindcss/vite` 4.3.5
+- Tailwind CSS 4.3.5 through `@tailwindcss/vite` 4.3.5 for reset and utility layers; Decision Ledger palette, type and radii are CSS custom properties in `src/styles/global.css`
+- Zod 3.25.76 for server form validation
 - TypeScript 5.7.2 strict mode
 - Node.js 22 or later
+- No React integration or React packages. All interaction is vanilla TypeScript.
 - Site origin configured in `astro.config.mjs`: `https://advegen.com`
 - Client router enabled through `<ClientRouter />` in `src/layouts/BaseLayout.astro`
 - Prefetch enabled through `prefetch: { prefetchAll: true, defaultStrategy: 'hover' }` in `astro.config.mjs`
+- `assetsInlineLimit: 0` keeps Astro scripts external so CSP `script-src 'self'` allows them
 
 Package scripts:
 
@@ -37,147 +39,167 @@ Package scripts:
 ├── STATE.md
 ├── CONTEXT.md
 ├── DESIGN_SPEC.md
+├── ARCHITECTURE.md
+├── BRAND_AND_COPY.md
+├── DEPLOY_RUNBOOK.md
+├── HANDOFF.md
+├── WEBSITE_BREAKDOWN.md
+├── GOVERNANCE_POLICIES.md
 ├── BRAND_AUTHORITY_v2.md
 ├── TYPOGRAPHY_SPEC.md
 ├── SEO_PLAN_v1.md
-├── GOVERNANCE_POLICIES.md
-├── public/assets/fonts/
-│   ├── boldonse-latin.woff2
-│   ├── boldonse-latin-ext.woff2
-│   ├── plus-jakarta-sans-latin.woff2
-│   ├── plus-jakarta-sans-latin-ext.woff2
-│   ├── playwrite-us-trad-latin.woff2
-│   └── playwrite-us-trad-latin-ext.woff2
-├── public/assets/logos/advegen-primary-256.jpg
-├── public/assets/logos/advegen-primary-64.jpg
-├── scripts/check-brand.mjs
+├── docs/
+│   ├── NEXT_STEPS.md
+│   ├── audits/
+│   └── media/
+├── public/
+│   ├── .well-known/security.txt
+│   ├── assets/fonts/
+│   │   ├── boldonse-latin.woff2
+│   │   ├── boldonse-latin-ext.woff2
+│   │   ├── plus-jakarta-sans-latin.woff2
+│   │   ├── plus-jakarta-sans-latin-ext.woff2
+│   │   ├── playwrite-us-trad-latin.woff2
+│   │   └── playwrite-us-trad-latin-ext.woff2
+│   ├── assets/logos/advegen-primary-256.jpg
+│   ├── assets/logos/advegen-primary-64.jpg
+│   └── scripts/sidebar-init.js
+├── scripts/
+│   ├── backup-iteration.sh
+│   ├── check-backend.mjs
+│   └── check-brand.mjs
 └── src/
     ├── components/
-    │   ├── home/
-    │   │   ├── Faq.astro
-    │   │   ├── FinalCta.astro
-    │   │   ├── Hero.astro
-    │   │   ├── Problem.astro
-    │   │   ├── Process.astro
-    │   │   ├── SelectedWork.astro
-    │   │   └── ServicesOverview.astro
     │   ├── ContactForm.astro
-    │   ├── CtaBand.astro
-    │   ├── FaqSection.astro
     │   ├── LegalDocument.astro
     │   ├── MemberProfile.astro
     │   ├── MessagePage.astro
-    │   ├── PageHero.astro
-    │   ├── ServiceDetail.astro
-    │   ├── SiteFooter.astro
-    │   └── SiteHeader.astro
+    │   ├── NavIcon.astro
+    │   ├── SideNav.astro
+    │   └── SiteFooter.astro
     ├── content/
-    │   ├── about.ts
     │   ├── brandvegen.ts
     │   ├── contact.ts
     │   ├── forms.ts
     │   ├── home.ts
     │   ├── legal.ts
+    │   ├── pages.ts
     │   ├── process.ts
     │   ├── services.ts
     │   ├── site.ts
     │   ├── system.ts
-    │   ├── teamProfiles.ts
-    │   └── work.ts
+    │   └── teamProfiles.ts
     ├── layouts/BaseLayout.astro
     ├── lib/
+    │   ├── form-token.ts
     │   ├── forms.ts
+    │   ├── rate-limit.ts
     │   └── schema.ts
     ├── pages/
-    │   ├── api/contact.ts
-    │   ├── api/waitlist.ts
-    │   ├── meet-advegen/abdul-hadi.astro
-    │   ├── meet-advegen/index.astro
-    │   ├── meet-advegen/muhammad-ali.astro
-    │   ├── meet-advegen/tooba-sheikh.astro
-    │   ├── services/branding.astro
-    │   ├── services/content.astro
-    │   ├── services/index.astro
-    │   ├── services/seo.astro
     │   ├── admin.ts
     │   ├── admin/[...path].ts
-    │   ├── index.astro
-    │   ├── 404.astro
-    │   ├── 500.astro
+    │   ├── api/contact.ts
+    │   ├── api/waitlist.ts
+    │   ├── brand-analyzer/index.astro
+    │   ├── brands-built-on-strategy/index.astro
     │   ├── brandvegen/index.astro
     │   ├── contact/index.astro
     │   ├── easter-egg/index.astro
+    │   ├── index.astro
+    │   ├── partners/index.astro
     │   ├── privacy/index.astro
+    │   ├── process/index.astro
+    │   ├── resources/index.astro
     │   ├── robots.txt.ts
+    │   ├── services/index.astro
     │   ├── sitemap.xml.ts
+    │   ├── team/abdul-hadi.astro
+    │   ├── team/index.astro
+    │   ├── team/muhammad-ali.astro
+    │   ├── team/tooba-sheikh.astro
     │   ├── terms/index.astro
     │   ├── thanks/index.astro
     │   ├── waitlist/index.astro
-    │   └── work/index.astro
-    ├── scripts/enhance-form.ts
+    │   ├── who-we-work-with/index.astro
+    │   ├── why-work-with-us/index.astro
+    │   ├── 404.astro
+    │   └── 500.astro
+    ├── scripts/
+    │   ├── brand-analyzer.ts
+    │   ├── enhance-form.ts
+    │   ├── motion.ts
+    │   └── sidebar.ts
     └── styles/global.css
 ```
 
-`_legacy/` was removed on 16 Dec 2026 after the rebuild passed verification and the pre-rebuild backup and `legacy-v1` branch were confirmed. `_design_refs/` (brand reference PDF and PNG slices) remains excluded from git and deployment. `dist/`, `.astro/` and `.vercel/` are ignored build output. Audit reports live in `docs/audits/`.
+`_legacy/` was removed on 16 Dec 2026 after the rebuild passed verification and the pre-rebuild backup and `legacy-v1` branch were confirmed. `_design_refs/` (brand reference PDF and PNG slices) remains excluded from git and deployment. `dist/`, `.astro/` and `.vercel/` are ignored build output. Audit reports live in `docs/audits/`. The forward plan lives in `docs/NEXT_STEPS.md`.
 
-## `@theme` tokens and typography
+## Design tokens, typography and shell
 
-`src/styles/global.css` is the single source for palette, radius, type and font tokens. The brand guard `scripts/check-brand.mjs` fails if locked values drift.
+`src/styles/global.css` is the single source for palette, radius, type and layout tokens. The brand guard `scripts/check-brand.mjs` fails if locked values drift. Token details are recorded in `DESIGN_SPEC.md` section 1.
 
-### Colour tokens in `@theme`
+### Colour tokens
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--color-royal-purple` | `#3D1A54` | Primary brand colour, links, focus rings on light |
-| `--color-deep-plum` | `#240E33` | Inverse surfaces, footer, hero |
-| `--color-saffron` | `#F5B82E` | Accent, primary CTA fill with Charcoal text |
-| `--color-ochre` | `#9A6B00` | Accessible small-text twin on light |
-| `--color-charcoal` | `#1A1622` | Body text on light, text on Saffron |
-| `--color-soft-lilac` | `#F4EFF8` | Quiet surfaces and cards |
-| `--color-lilac-paper` | `#FAF8FC` | Page background |
-| `--color-velvet-violet` | `#5A2B7A` | Secondary token where contrast passes |
-| `--color-deep-teal` | `#1E6B6B` | Charts and success states only |
-| `--color-brick-red` | `#B83A3A` | Error states only |
-| `--color-white` | `#FFFFFF` | Primary light surface |
-| `--color-hairline` | `#E4E2E7` | 1px neutral divider |
+| `--royal` | `#3D1A54` | Primary brand, links, active states, focus rings on light |
+| `--plum` | `#240E33` | Dark surfaces, hero, footer, result card |
+| `--saffron` | `#F5B82E` | Accent, fills, primary CTA fill with Charcoal text |
+| `--ochre` | `#9A6B00` | Accessible small text on light |
+| `--charcoal` | `#1A1622` | Body text on light, text on Saffron |
+| `--soft` | `#F4EFF8` | Quiet surfaces and page ground |
+| `--paper` | `#FAF8FC` | Panel and card ground |
+| `--violet` | `#5A2B7A` | Secondary text and borders where contrast passes |
+| `--teal` | `#1E6B6B` | Charts and success states only |
+| `--brick` | `#B83A3A` | Error states only |
+| `--white` | `#FFFFFF` | Cards, panels, sidebar |
+| `--line` | `#E4E2E7` | 1px hairline borders |
+| `--saffron-hover` | `#DDA629` | Saffron button hover step |
+| `--saffron-pressed` | `#C49325` | Saffron button pressed step |
 
-Semantic variables in `:root` map these to `--color-bg-primary`, `--color-bg-secondary`, `--color-bg-inverse`, `--color-text-primary`, `--color-text-muted`, `--color-accent`, `--color-border`, `--color-error` and `--color-success`. Derived CTA luminance steps `--color-saffron-hover` (`#DDA629`) and `--color-saffron-pressed` (`#C49325`) follow Brand Authority v2.0 section 4.
+### Radii, fonts and scaling
 
-### Radius tokens
-
-`--radius-xs: 4px`, `--radius-sm: 7px`, `--radius-md: 11px`, `--radius-lg: 18px`, `--radius-xl: 29px`, `--radius-pill: 9999px`. No other radius values are permitted.
-
-### Font and text tokens
-
+- `--radius-xs: 4px`, `--radius-sm: 7px`, `--radius-md: 11px`, `--radius-lg: 18px`, `--radius-xl: 29px`, `--radius-pill: 9999px`.
 - `@font-face` definitions load self-hosted WOFF2 subsets from `/assets/fonts/` with `font-display: swap` and explicit Unicode ranges.
-- `--font-display`: Boldonse, weight 400.
-- `--font-body` and `--font-label`: Plus Jakarta Sans, variable weight 200 to 800.
-- `--font-cursive`: Playwrite US Trad, variable weight 100 to 400.
-- Text scale: `--text-display`, `--text-h1`, `--text-h2`, `--text-h3`, `--text-body`, `--text-small`, `--text-label`, each with a paired line-height token.
-- Layout shell: `.container` max width 1200px, `.grid-shell` 4 columns below 900px and 12 columns at 900px and above.
+- `--display`: Boldonse, weight 400. `--body`: Plus Jakarta Sans, variable weight 200 to 800. `--hand`: Playwrite US Trad, variable weight 100 to 400.
+- Fluid scaling: `.shell` has `max-width: 1680px`, centred with fluid padding and gap `clamp(8px, 0.85vw, 12px)`. Desktop grid columns are `minmax(0, 1fr) clamp(228px, 17vw, 260px)` with the sidebar on the right. Headings, hero padding, section padding and footer spacing use `clamp()` with compaction at 1220px, 1024px, 820px and 620px.
 - Motion: `transform`, `opacity` and colour only; `prefers-reduced-motion` disables transitions, animations, smooth scrolling and root view transitions.
 - Surface rules: flat editorial layout with no gradients, shadows, glow, blur, glass, 3D or bevels.
 
+### Shared shell and sidebar
+
+`BaseLayout.astro` renders the skip link, `<script is:inline src="/scripts/sidebar-init.js">`, `.shell` with `main.main#main` (page slot plus `SiteFooter`) and the right-hand `SideNav`. There is no top header. Every page uses the same shell.
+
+- `public/scripts/sidebar-init.js` reads localStorage key `advegen:sidebar` and sets `html[data-side='collapsed']` before first paint, without inline JavaScript.
+- `src/scripts/sidebar.ts` exports `initSidebar()`, called on load and on `astro:page-load`. It toggles the collapsed state, persists the choice, unhides `[data-side-toggle]`, and syncs `aria-expanded` and the label "Collapse sidebar" / "Expand sidebar".
+- Desktop collapsed rail is 64px wide: nav icons remain as keyboard-operable links with visually hidden text, Jump to and studio status hide, and the toggle arrow rotates.
+- Mobile at 1024px and below: `SideNav` becomes a sticky top bar with brand, toggle and horizontally scrolling nav strip; collapsed hides the nav.
+- Studio status is a native `<details class="studio-card">` summary "Studio status" with an Open chip and chevron, body "Next project" and "Pakistan, remote", closed by default.
+- `SiteFooter.astro` renders `.footer-main` with three columns: brand and tagline, one combined footer nav of `footerMain` plus `footerItems` (13 links, Brand Analyzer tagged Live), and contact details. `.footer-fine` holds copyright and "Pakistan, remote".
+
 ## Route tree
 
-### Public routes, indexable
+### Public routes, indexable (15)
 
 | Route | File |
 | --- | --- |
 | `/` | `src/pages/index.astro` |
-| `/meet-advegen/` | `src/pages/meet-advegen/index.astro` |
-| `/meet-advegen/muhammad-ali/` | `src/pages/meet-advegen/muhammad-ali.astro` |
-| `/meet-advegen/tooba-sheikh/` | `src/pages/meet-advegen/tooba-sheikh.astro` |
-| `/meet-advegen/abdul-hadi/` | `src/pages/meet-advegen/abdul-hadi.astro` |
-| `/work/` | `src/pages/work/index.astro` |
+| `/why-work-with-us/` | `src/pages/why-work-with-us/index.astro` |
 | `/services/` | `src/pages/services/index.astro` |
-| `/services/branding/` | `src/pages/services/branding.astro` |
-| `/services/seo/` | `src/pages/services/seo.astro` |
-| `/services/content/` | `src/pages/services/content.astro` |
-| `/contact/` | `src/pages/contact/index.astro` |
+| `/brands-built-on-strategy/` | `src/pages/brands-built-on-strategy/index.astro` |
+| `/team/` | `src/pages/team/index.astro` |
+| `/team/muhammad-ali/` | `src/pages/team/muhammad-ali.astro` |
+| `/team/tooba-sheikh/` | `src/pages/team/tooba-sheikh.astro` |
+| `/team/abdul-hadi/` | `src/pages/team/abdul-hadi.astro` |
 | `/brandvegen/` | `src/pages/brandvegen/index.astro` |
+| `/process/` | `src/pages/process/index.astro` |
+| `/who-we-work-with/` | `src/pages/who-we-work-with/index.astro` |
+| `/partners/` | `src/pages/partners/index.astro` |
+| `/brand-analyzer/` | `src/pages/brand-analyzer/index.astro` |
+| `/resources/` | `src/pages/resources/index.astro` |
+| `/contact/` | `src/pages/contact/index.astro` |
 
-### Unlisted utility routes, noindex
+### Unlisted utility routes, noindex (7)
 
 | Route | File |
 | --- | --- |
@@ -193,7 +215,7 @@ Semantic variables in `:root` map these to `--color-bg-primary`, `--color-bg-sec
 
 | Endpoint | File | Behaviour |
 | --- | --- | --- |
-| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Prerendered XML listing the 12 public routes |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Prerendered XML listing the 15 public routes |
 | `/robots.txt` | `src/pages/robots.txt.ts` | Prerendered text; allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, references `https://advegen.com/sitemap.xml` |
 | `/.well-known/security.txt` | `public/.well-known/security.txt` | Static security contact file with canonical URL, English language and 2027-12-16 expiry |
 | `/contact/` | `src/pages/contact/index.astro` | Server-rendered page, `prerender = false`, `Cache-Control: no-store`, signed form token |
@@ -202,7 +224,19 @@ Semantic variables in `:root` map these to `--color-bg-primary`, `--color-bg-sec
 | `POST /api/waitlist` | `src/pages/api/waitlist.ts` | Server route, `prerender = false` |
 | `/admin` and `/admin/*` | `src/pages/admin.ts`, `src/pages/admin/[...path].ts` | Server route, `ALL` returns HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex` |
 
-Built output contains 19 HTML routes plus `/sitemap.xml`, `/robots.txt` and the Vercel server function. Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, skip link, `SiteHeader`, `main#main` and `SiteFooter`. Structured data builders live in `src/lib/schema.ts`.
+Built output contains 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt` and the Vercel server function. Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, skip link, `SideNav`, `main#main` and `SiteFooter`. Structured data builders live in `src/lib/schema.ts`.
+
+## Client scripts
+
+| Script | Role |
+| --- | --- |
+| `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit categories; live counts, gauge, progress, gap list and reset; zero network requests |
+| `src/scripts/enhance-form.ts` | Fetch submission states, inline errors and draft persistence in sessionStorage |
+| `src/scripts/motion.ts` | IntersectionObserver reveal for sections with reduced-motion and no-JS fallbacks |
+| `src/scripts/sidebar.ts` | Collapsible sidebar toggle, ARIA sync and localStorage persistence |
+| `public/scripts/sidebar-init.js` | Pre-paint collapsed state applied from localStorage to satisfy CSP `script-src 'self'` |
+
+Brand Analyzer details: links 4 checks, logo 3 checks (presence, SVG viewBox or raster at least 512px short side, transparent background) and brand kit 5 category checks (guidelines, logo file, colour reference, font or typography, templates or social files) by file name and extension heuristics. Total 12 checks. Files are read on the device only and never uploaded, stored or sent.
 
 ## API contracts
 
@@ -274,12 +308,16 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 ## `vercel.json` rules
 
 - `cleanUrls: true`
-- Legacy redirects, each with a 301 status code, for both trailing-slash and non-slash sources:
-  - `/about/` and `/about` to `/meet-advegen/`
-  - `/team/` and `/team` to `/meet-advegen/`
-  - `/ali-nisar/` and `/ali-nisar` to `/meet-advegen/muhammad-ali/`
-  - `/abdul-hadi/` and `/abdul-hadi` to `/meet-advegen/abdul-hadi/`
-  - `/work/brand-breakdowns/`, `/work/advegen-website/`, `/work/advegen-method/` and `/work/extreme-commerce/`, plus their non-slash forms, to `/work/`
+- Legacy redirects, each with a 301 status code, for both trailing-slash and non-slash sources (16 legacy paths, 32 rules):
+  - `/about/` and `/about` to `/team/`
+  - `/meet-advegen/` and `/meet-advegen` to `/team/`
+  - `/meet-advegen/muhammad-ali/` and its non-slash form to `/team/muhammad-ali/`
+  - `/meet-advegen/tooba-sheikh/` and its non-slash form to `/team/tooba-sheikh/`
+  - `/meet-advegen/abdul-hadi/` and its non-slash form to `/team/abdul-hadi/`
+  - `/ali-nisar/` and `/ali-nisar` to `/team/muhammad-ali/`
+  - `/abdul-hadi/` and `/abdul-hadi` to `/team/abdul-hadi/`
+  - `/work/`, `/work/brand-breakdowns/`, `/work/advegen-website/`, `/work/advegen-method/`, `/work/extreme-commerce/` and their non-slash forms to `/brands-built-on-strategy/`
+  - `/services/branding/`, `/services/seo/`, `/services/content/`, `/what-we-do/` and their non-slash forms to `/services/`
 - Rewrites: `/admin/` and `/admin/:path*` to `/admin`
 - Headers on `/(.*)`:
   - `Content-Security-Policy`: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'`
@@ -288,15 +326,15 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
   - `X-Frame-Options`: `DENY`
   - `Referrer-Policy`: `strict-origin-when-cross-origin`
   - `Permissions-Policy`: `camera=(), microphone=(), geolocation=(), payment=(), usb=()`
-- Headers on `/assets/(.*)`:
+- Headers on `/assets/(.*)` and `/_astro/(.*)`:
   - `Cache-Control`: `public, max-age=31536000, immutable`
 
 ## Operational notes
 
-- `npm run build` emits `dist/` and `.vercel/output/`; static routes are pre-rendered and `/contact/`, `/waitlist/`, the API routes and the admin routes are bundled into the Vercel server function.
+- `npm run build` emits `dist/` and `.vercel/output/`; 22 HTML routes are pre-rendered and `/contact/`, `/waitlist/`, the API routes and the admin routes are bundled into the Vercel server function.
 - `npm run check` runs Astro and TypeScript checks with zero errors, warnings and hints.
 - `npm run check:brand` validates locked brand tokens and fonts.
 - `npm run test:backend` starts a mock provider and dev server and verifies methods, validation, origin, token signing, payload limits, spam checks, provider forwarding, native redirect, rate limit, security.txt and log privacy.
-- `public/.well-known/security.txt` is copied to the static output and served from `/.well-known/security.txt`.
+- `public/.well-known/security.txt` and `public/scripts/sidebar-init.js` are copied to the static output. The sidebar boot script is external so CSP `script-src 'self'` allows it.
 - `.env.example` contains blank placeholders for `FORM_PROVIDER_URL`, `FORM_PROVIDER_TOKEN` and `FORM_SIGNING_SECRET` only. Supabase is not used (Step 4.1 N/A).
-- Legacy routes, schema, sitemap and metadata were audited in Step 5.5; see `STATE.md` for recorded results.
+- Release and verification evidence lives in `STATE.md`; deployment state lives in `CONTEXT.md` section 6; the forward plan lives in `docs/NEXT_STEPS.md`.

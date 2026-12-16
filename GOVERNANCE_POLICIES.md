@@ -30,7 +30,7 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 1. **Source of truth.** `BRAND_AUTHORITY_v2.md` is the working text of Final Brand Kit 2026 v2.0 and Brand Personality v2.0. Nothing in the site, social, ads or proposals may contradict it.
 2. **Category and voice.** Advegen is a creative marketing agency doing branding. Tagline: "Branding built on strategy." Philosophy: The Pillar Doctrine. Retired: "strategy-first branding company", "studio, not agency", "Understand before creating."
 3. **Palette.** Only the v2.0 tokens: Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron Yellow `#F5B82E`, Ochre Gold `#9A6B00`, Charcoal Ink `#1A1622`, Soft Lilac Tint `#F4EFF8`, Lilac Paper Ground `#FAF8FC`, Velvet Violet `#5A2B7A`, Deep Teal `#1E6B6B` (charts and success only), Brick Red `#B83A3A` (error only), White `#FFFFFF`. No v1 hex values.
-4. **Surface.** Flat and editorial. No gradients, shadows, glow, blur, glass, 3D or bevels. Rounded containers per v2.0. Radius scale and hairline token remain `[NEED]`.
+4. **Surface.** Flat and editorial. No gradients, shadows, glow, blur, glass, 3D or bevels. Rounded containers use the locked radius scale `4 / 7 / 11 / 18 / 29px` plus pill; the hairline token is `#E4E2E7`.
 5. **Logo.** Official artwork only, three official lockups, 50 per cent inner delta clear space, 16 px digital or 6 mm print minimum. Never redraw, retype, recolour, stretch, skew, outline or rotate.
 6. **Motion.** Animates only `transform`, `opacity` and colour, with a reduced-motion fallback. No custom cursor, no scroll-jacking.
 7. **Amendment rule.** Any change to palette, logo, philosophy or tagline needs explicit current-turn owner approval, then a recorded entry in the approvals log in `CONTEXT.md`. No silent edits.
@@ -51,11 +51,11 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 4. **Expert tips.** Do not attribute tips to named real experts without their consent. Use original in-house notes.
 5. **Stats.** Never publish invented live stats, including team scorecards. Only manually maintained, true facts approved by the owner.
 6. **Brandvegen.** Do not publish enrolment claims, dates, prices or outcomes until Abdul Hadi confirms them. Stage descriptions as agreed on 15 December 2026 are approved; delivery claims are not.
-7. **Team pages.** Individual member pages are unlisted paths under `/meet-advegen/<name>/`. Only approved facts from the brand authority may appear.
+7. **Team pages.** Individual member pages are paths under `/team/<name>/`. Only approved facts from the brand authority may appear.
 
 ## GV-04 Website, code and release governance
 
-1. **Stack.** Astro, TypeScript strict, Tailwind with design tokens, React islands only where interaction needs them. Any stack or dependency change requires explicit approval (LOCK section 17).
+1. **Stack.** Astro, TypeScript strict, Tailwind with Decision Ledger design tokens and vanilla TypeScript modules. Any stack or dependency change requires explicit approval (LOCK section 17).
 2. **Hosting.** Vercel. The site runs on Hobby (`$0`) during build and pre-launch. Moving to Vercel Pro is a launch gate: before any payment, consult booking or commercial launch, the project must be on Pro (`±$20 per month plus seats`). Hobby must not be used for commercial production.
 3. **Routes and SEO.** Adding, deleting or renaming a route, or approving the sitemap, page list or keyword map, requires approval. Follow `SEO_PLAN_v1.md` sequencing. Every old live route gets a 301.
 4. **Previews and production.** Core routes return HTTP 200 on a preview before production. Production deploy and DNS cutover each require explicit approval in the current turn. Keep the legacy site reachable until cutover.

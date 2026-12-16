@@ -5,8 +5,7 @@ import { analyzerPage } from '../../content/pages';
 const page = analyzerPage;
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 const lock = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`;
-const check = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>`;
-const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 0);
+const total = page.tool.groups.reduce((sum, group) => sum + group.total, 0);
 ---
 
 <BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
@@ -16,24 +15,22 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="kicker"><span class="sq"></span>13 / Brand Analyzer / Local tool</div>
-        <h1 class="lg">Brand health <span class="text-purple">check.</span></h1>
-        <p class="lede">
-          A logo and marketing checklist built on the logic and framework of Advegen. Mark what
-          you have and see what is missing.
-        </p>
+        <h1 class="lg">Brand gap <span class="text-purple">check.</span></h1>
+        <p class="lede">{page.hero.lede}</p>
         <div class="hero-actions">
-          <a class="btn btn-purple" href="#checklist">Start the checklist <Fragment set:html={arrow} /></a>
+          <a class="btn btn-purple" href="#analyzer">Start the check <Fragment set:html={arrow} /></a>
           <span class="note-chip">Nothing uploaded or stored</span>
         </div>
         <div class="hero-meta">
-          <span>Logo check / 4 items</span><span>Marketing check / 6 items</span><span>Runs on your device</span>
+          {page.tool.groups.map((group) => <span>{`${group.title} / ${group.total} items`}</span>)}
+          <span>Runs on your device</span>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-gauge">
           <div class="gauge-top">
             <div>
-              <span class="mini-label" style="color:var(--ochre)">Your checklist</span>
+              <span class="mini-label" style="color:var(--ochre)">Your check</span>
               <strong data-analyzer-gauge-total>{`0/${total}`}</strong>
             </div>
             <span class="chip chip-outline">Checks covered</span>
@@ -44,7 +41,7 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 
                 <div class="gauge-bar">
                   <div class="lbl">
                     <span>{group.title}</span>
-                    <span data-analyzer-gauge-group={group.id}>{`0 of ${group.items.length}`}</span>
+                    <span data-analyzer-gauge-group={group.id}>{`0 of ${group.total}`}</span>
                   </div>
                   <div class="track">
                     <div
@@ -65,11 +62,11 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 
     </div>
   </section>
 
-  <section class="section section-white" id="checklist">
+  <section class="section section-white" id="analyzer">
     <div class="section-head">
       <div>
-        <div class="eyebrow">The checklist</div>
-        <h2>Ten checks. One clear view.</h2>
+        <div class="eyebrow">The analyzer</div>
+        <h2>Links, logo and brand kit.</h2>
         <p class="sub">{page.tool.intro}</p>
       </div>
       <span class="note-chip">Runs on your device</span>
@@ -79,8 +76,8 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 
       <div class="tool-card">
         <div class="tool-head">
           <div>
-            <h3>Your brand checklist.</h3>
-            <p class="tool-sub">Mark what you have. The result updates as you go.</p>
+            <h3>Add your brand materials.</h3>
+            <p class="tool-sub">The gaps update as you add or clear each item.</p>
           </div>
           <div
             class="tool-count"
@@ -95,42 +92,106 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 
           <div class="progress-track"><div class="progress-fill" data-analyzer-progress style="width:0%"></div></div>
           <span class="progress-pct" data-analyzer-pct>0%</span>
         </div>
-        {
-          page.tool.groups.map((group) => (
-            <div class="check-group" role="group" aria-labelledby={`group-${group.id}`}>
-              <div class="check-group-head">
-                <h4 id={`group-${group.id}`}>{group.title}</h4>
-                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count={group.id}>
-                  {`0 of ${group.items.length}`}
-                </span>
-              </div>
-              {group.items.map((item, index) => {
-                const id = `${group.id}-${index + 1}`;
-                return (
-                  <label class="check-item" for={id}>
-                    <input
-                      class="analyzer-check"
-                      id={id}
-                      type="checkbox"
-                      name={group.id}
-                      value={item}
-                    />
-                    <span class="box" aria-hidden="true"><Fragment set:html={check} /></span>
-                    <span>{item}</span>
-                  </label>
-                );
-              })}
-            </div>
-          ))
-        }
+
+        <div class="check-group" role="group" aria-labelledby="group-links">
+          <div class="check-group-head">
+            <h4 id="group-links">Links</h4>
+            <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="links">
+              {`0 of ${page.tool.groups[0].total}`}
+            </span>
+          </div>
+          <div class="field">
+            <label for="analyzer-website">Website link</label>
+            <input
+              class="input analyzer-input"
+              id="analyzer-website"
+              name="website"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://"
+              data-analyzer-link="website"
+            />
+          </div>
+          <div class="field">
+            <label for="analyzer-socials">Social profile links (one per line)</label>
+            <textarea
+              class="textarea analyzer-input"
+              id="analyzer-socials"
+              name="socials"
+              rows="3"
+              placeholder="https://"
+              data-analyzer-link="socials"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="check-group" role="group" aria-labelledby="group-logo">
+          <div class="check-group-head">
+            <h4 id="group-logo">Logo</h4>
+            <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="logo">
+              {`0 of ${page.tool.groups[1].total}`}
+            </span>
+          </div>
+          <div class="field">
+            <label for="analyzer-logo">Logo file (SVG, PNG, JPG or WebP)</label>
+            <input
+              class="input analyzer-file"
+              id="analyzer-logo"
+              name="logo"
+              type="file"
+              accept=".svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp"
+              data-analyzer-logo
+            />
+            <span class="field-hint">Read on this device only.</span>
+          </div>
+          <p class="analyzer-file-meta" data-analyzer-logo-meta hidden></p>
+        </div>
+
+        <div class="check-group" role="group" aria-labelledby="group-kit">
+          <div class="check-group-head">
+            <h4 id="group-kit">Brand kit</h4>
+            <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="kit">
+              {`0 of ${page.tool.groups[2].total}`}
+            </span>
+          </div>
+          <div class="field">
+            <label for="analyzer-kit">
+              Brand kit files (guidelines, logo, fonts, colour or templates)
+            </label>
+            <input
+              class="input analyzer-file"
+              id="analyzer-kit"
+              name="kit"
+              type="file"
+              multiple
+              accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.svg,.png,.jpg,.jpeg,.webp,.ai,.eps,.fig,.sketch,.zip,.ttf,.otf,.woff,.woff2"
+              data-analyzer-kit
+            />
+            <span class="field-hint">File names and formats are read on this device only.</span>
+          </div>
+          <ul class="analyzer-file-list" data-analyzer-kit-list aria-live="polite"></ul>
+        </div>
+
+        <div class="analyzer-actions">
+          <button class="btn btn-purple" type="submit">Check for gaps <Fragment set:html={arrow} /></button>
+          <p class="field-hint">{page.tool.limitNote}</p>
+        </div>
       </div>
 
       <div class="result-card">
         <span class="mini-label">{page.tool.resultLabel}</span>
         <h3>{page.tool.resultHeading}</h3>
-        <p class="result-intro" data-analyzer-intro>{page.tool.resultIntro}</p>
-        <ul class="missing-list" data-analyzer-result aria-live="polite"></ul>
-        <p class="analyzer-result-empty" data-analyzer-empty hidden>{page.tool.resultEmpty}</p>
+        <p class="result-intro" data-analyzer-intro hidden>{page.tool.resultIntro}</p>
+        <p
+          class="analyzer-result-empty"
+          data-analyzer-empty
+          data-start={page.tool.resultStart}
+          data-empty={page.tool.resultEmpty}
+        >
+          {page.tool.resultStart}
+        </p>
+        <ul class="missing-list" data-analyzer-result aria-live="polite" hidden></ul>
         <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
         <div class="privacy-note" style="margin-top:14px">
           <Fragment set:html={lock} /> {page.tool.privacyNote}
@@ -138,7 +199,7 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 
       </div>
     </form>
     <div class="soft-note mt-14">
-      The checklist updates on your device and can be cleared. Sample states are not stored or sent.
+      The check runs on this device and can be cleared. Nothing is uploaded, stored or sent.
     </div>
   </section>
 
@@ -147,19 +208,19 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 
       <div>
         <div class="eyebrow">How it works</div>
         <h2>Three steps on your device.</h2>
-        <p class="sub">The checklist builds on your device and is not sent anywhere.</p>
+        <p class="sub">The check reads your materials locally and is not sent anywhere.</p>
       </div>
     </div>
     <div class="steps-grid">
       <article class="step-card">
         <span class="n">01</span>
-        <h3>Tick what you have.</h3>
-        <p>Work through the four logo checks and six marketing checks.</p>
+        <h3>Add your materials.</h3>
+        <p>Add links, a logo file and brand kit files such as guidelines, fonts or templates.</p>
       </article>
       <article class="step-card">
         <span class="n">02</span>
-        <h3>See what is missing.</h3>
-        <p>The checklist shows the items still to cover and the count covered.</p>
+        <h3>See the gaps.</h3>
+        <p>The result lists what is missing from the supplied links, logo and brand kit.</p>
       </article>
       <article class="step-card">
         <span class="n">03</span>

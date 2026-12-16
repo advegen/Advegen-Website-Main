@@ -1,5 +1,6 @@
 ---
 import { site, sideNavGroups } from '../content/site';
+import { analyzerPage } from '../content/pages';
 import NavIcon from './NavIcon.astro';
 
 const pathname = Astro.url.pathname;
@@ -10,22 +11,48 @@ function isCurrent(href: string): boolean {
 }
 
 const jumpLinks = sideNavGroups.flatMap((group) => group.items);
+const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + group.total, 0);
 ---
 
-<aside class="side" aria-label="Advegen workspace">
-  <a class="brand" href="/">
-    <img
-      src="/assets/logos/advegen-primary-64.jpg"
-      alt=""
-      width="40"
-      height="40"
-      decoding="async"
-    />
-    <span>
-      <strong>{site.name}</strong>
-      <small>Workspace</small>
-    </span>
-  </a>
+<aside class="side" id="side-nav" aria-label="Advegen workspace">
+  <div class="side-top">
+    <a class="brand" href="/">
+      <img
+        src="/assets/logos/advegen-primary-64.jpg"
+        alt=""
+        width="40"
+        height="40"
+        decoding="async"
+      />
+      <span>
+        <strong>{site.name}</strong>
+        <small>Workspace</small>
+      </span>
+    </a>
+    <button
+      class="side-toggle"
+      type="button"
+      data-side-toggle
+      aria-controls="side-nav"
+      aria-expanded="true"
+      aria-label="Collapse sidebar"
+      hidden
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+        <path d="M15 4.5v15" />
+        <path d="m11.5 9.5-2.5 2.5 2.5 2.5" />
+      </svg>
+    </button>
+  </div>
 
   <details class="jump">
     <summary>
@@ -60,10 +87,15 @@ const jumpLinks = sideNavGroups.flatMap((group) => group.items);
             {group.items.map((item) => {
               const current = isCurrent(item.href);
               const label = item.cycle && current ? 'What we do' : item.label;
-              const badge = item.href === '/brand-analyzer/' ? <span class="badge">10</span> : null;
+              const badge =
+                item.href === '/brand-analyzer/' ? <span class="badge">{analyzerTotal}</span> : null;
               return (
                 <li>
-                  <a class={current ? 'active' : undefined} href={item.href} aria-current={current ? 'page' : undefined}>
+                  <a
+                    class={current ? 'active' : undefined}
+                    href={item.href}
+                    aria-current={current ? 'page' : undefined}
+                  >
                     <NavIcon name={item.icon} />
                     <span>{label}</span>
                     {badge}
@@ -78,11 +110,30 @@ const jumpLinks = sideNavGroups.flatMap((group) => group.items);
   </nav>
 
   <div class="side-foot">
-    <div class="studio-card">
-      <span class="mini-label">Studio status</span>
-      <div class="studio-row">Next project <span class="chip chip-open">Open</span></div>
-      <p>Pakistan, remote</p>
-    </div>
+    <details class="studio-card">
+      <summary>
+        <span class="mini-label">Studio status</span>
+        <span class="studio-summary">
+          <span class="chip chip-open">Open</span>
+          <svg
+            class="studio-chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </summary>
+      <div class="studio-body">
+        <div class="studio-row">Next project</div>
+        <p>Pakistan, remote</p>
+      </div>
+    </details>
   </div>
 </aside>
 
@@ -106,5 +157,9 @@ const jumpLinks = sideNavGroups.flatMap((group) => group.items);
   .jump-menu {
     max-height: 320px;
     overflow-y: auto;
+  }
+
+  .studio-card:not([open]) .studio-body {
+    display: none;
   }
 </style>

@@ -1,28 +1,13 @@
 ---
-import { site } from '../content/site';
+import { site, footerMain, footerItems } from '../content/site';
 
 const year = new Date().getFullYear();
-const explore = [
-  { label: 'Why us', href: '/why-work-with-us/' },
-  { label: 'What we do', href: '/services/' },
-  { label: 'Brands', href: '/brands-built-on-strategy/' },
-  { label: 'Team', href: '/team/' },
-  { label: 'Brandvegen', href: '/brandvegen/' },
-  { label: 'Process', href: '/process/' },
-];
-const more = [
-  { label: "Who it's for", href: '/who-we-work-with/' },
-  { label: 'Partners', href: '/partners/' },
-  { label: 'Brand Analyzer', href: '/brand-analyzer/' },
-  { label: 'Resources', href: '/resources/' },
-  { label: 'Privacy policy', href: '/privacy/' },
-  { label: 'Terms of service', href: '/terms/' },
-];
+const links = [...footerMain, ...footerItems];
 ---
 
 <footer class="footer">
-  <div class="footer-grid">
-    <div>
+  <div class="footer-main">
+    <div class="footer-brand">
       <a class="footer-logo" href="/">
         <img
           src="/assets/logos/advegen-primary-64.jpg"
@@ -39,32 +24,24 @@ const more = [
         Creative marketing agency doing branding in Pakistan, working remotely.
       </p>
     </div>
-    <div>
-      <p class="f-label">Explore</p>
-      <ul>
-        {explore.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </div>
-    <div>
-      <p class="f-label">More</p>
-      <ul>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <p class="f-label">Menu</p>
+      <ul class="footer-links">
         {
-          more.map((item) =>
-            item.href === '/brand-analyzer/' ? (
-              <li>
-                <a href={item.href}>
-                  {item.label}
-                  <span class="footer-live">Live</span>
-                </a>
-              </li>
-            ) : (
-              <li><a href={item.href}>{item.label}</a></li>
-            ),
-          )
+          links.map((item) => (
+            <li>
+              <a href={item.href}>
+                {item.label}
+                {item.href === '/brand-analyzer/' ? <span class="footer-live">Live</span> : null}
+              </a>
+            </li>
+          ))
         }
       </ul>
-    </div>
-    <div>
+    </nav>
+
+    <div class="footer-contact">
       <p class="f-label">Contact</p>
       <ul>
         <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>

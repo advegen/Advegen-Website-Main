@@ -65,7 +65,7 @@ Protection rules:
 - Never apply the retired v1 navy palette, shadows or rotation
 - The logo tile may keep the rounded shape shown in the kit
 
-Current implementation: the owner approved use of the supplied dark-surface raster `public/assets/logos/advegen-primary.jpg` as the header and footer mark on a Royal Purple tile with kit colour tokens and clear space (Step 3.2). Vector artwork remains open packaging work.
+Current implementation: the supplied dark-surface raster derivatives `public/assets/logos/advegen-primary-256.jpg` and `public/assets/logos/advegen-primary-64.jpg` are used in the sidebar brand and footer mark on a rounded tile with kit colour tokens and clear space. Vector artwork remains open packaging work.
 
 Source file caveat: the supplied raster logos sample `#411F5B` and `#FF9900`, which differ from kit tokens `#3D1A54` and `#F5B82E`. Kit tokens are canonical until the owner confirms the logo colour source of truth, and the raster files are not used as UI colour samples.
 
@@ -149,7 +149,7 @@ Do not publish or treat as facts, services, claims or approved copy:
 - Headlines 3 to 8 words on web
 - Paragraphs 2 to 4 sentences, one idea per paragraph
 - Sentence case for headings; uppercase only for labels
-- Exact status terms only: In progress, Cohort in preparation, Completed, Open
+- Exact status terms only: In progress, Cohort in preparation, Completed community project, Open
 - Missing fact: `[NEED: ...]`. Missing evidence: `[NEED: evidence]`. Never fill a gap
 - Never invent proof, discounts, scarcity, customer results, quotes, awards, metrics, clients, guarantees or deadlines
 - Trust content such as case studies, testimonials, reviews and results only from genuine approved material
@@ -216,8 +216,8 @@ Proof and publication restrictions:
 
 - Proof-of-concept brands recorded in `CONTEXT.md`: Yuka Coffee, Crumble, Emplowise, Alfaaz, D I S C R E E T, Cortex AI
 - Publication permission is pending per brand. Publish none of the brand names, marks, work samples or outcomes until cleared.
-- Extra shots on `/work/` publish only with cleared rights.
-- Social proof, testimonials, selected work and outcomes render only from approved real material. Empty states are used at present.
+- Extra shots on `/brands-built-on-strategy/` publish only with cleared rights.
+- Social proof, testimonials, selected work and outcomes render only from approved real material. Empty or status-led states are used at present.
 - Legal pages `/terms/` and `/privacy/` are draft-safe summaries with a visible notice and `noindex` until legal review and placeholder clearance.
 
 ## 6. Content model
@@ -227,14 +227,13 @@ All page copy lives in typed content files under `src/content/`. Components cons
 | Content file | Covers |
 | --- | --- |
 | `src/content/site.ts` | Site identity, tagline, description, URL, locale, phone, social links, navigation, footer, team directory |
-| `src/content/home.ts` | Home metadata, hero, problem, services overview, selected work empty state, process, FAQ, final CTA |
+| `src/content/home.ts` | Home metadata, hero, proof card, services strip, process, brands ledger preview, analyzer prompt, FAQ, final CTA |
 | `src/content/process.ts` | Four process steps |
-| `src/content/services.ts` | Service cards, on-demand line, services overview metadata, three service detail records |
-| `src/content/about.ts` | Meet Advegen metadata, story, values, team and team note |
-| `src/content/teamProfiles.ts` | Three team profile records and metadata |
-| `src/content/work.ts` | Work metadata and permission-pending work content |
-| `src/content/contact.ts` | Contact metadata, form copy and social links |
-| `src/content/brandvegen.ts` | Brandvegen metadata, hero status, three stages and CTA |
+| `src/content/services.ts` | Service cards, on-demand line, services overview metadata, engagement copy and FAQ |
+| `src/content/pages.ts` | Why us, Brands, Who we work with, Partners, Resources and Brand Analyzer metadata, copy and labels |
+| `src/content/teamProfiles.ts` | Three team profile records, honourable mentions and metadata |
+| `src/content/contact.ts` | Contact metadata, form copy, steps, direct contact data and FAQ |
+| `src/content/brandvegen.ts` | Brandvegen metadata, hero status, facts, three stages, FAQ and CTA |
 | `src/content/legal.ts` | Terms and Privacy draft-safe documents and metadata |
 | `src/content/system.ts` | Waitlist, thanks, 404, 500 and easter egg content and metadata |
 | `src/content/forms.ts` | Form labels, errors, success messages, fallback links and native HTML error copy |
@@ -255,8 +254,8 @@ Metadata contract:
 - `[NEED: vector logo artwork]`
 - `[NEED: logo colour source of truth: raster logos sample #411F5B and #FF9900 vs kit tokens #3D1A54 and #F5B82E]`
 - `[CONFIRM: use of supplied monochrome logo PNG variants]`
-- `[CONFIRM: layout grid values, 1200px container and 12/4 column proposal]`
-- `[CONFIRM: whether team detail pages are indexable or noindex; current sitemap lists them in the 12 public pages]`
+- `[CONFIRM: owner sign-off on the implemented Decision Ledger shell, 1680px max width and fluid scaling]`
+- `[CONFIRM: whether team detail pages are indexable or noindex; current sitemap lists them in the 15 public pages]`
 
 ### Contacts and forms
 
@@ -301,3 +300,5 @@ All entries dated 15 December 2026 unless stated otherwise.
 - Legal and policy drafts created: `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`, `PACKAGE_PLAN.md`, `GOVERNANCE_POLICIES.md`. All drafts remain unpublished for legal review and placeholder clearance; site legal pages show draft-safe summaries with notice and `noindex`.
 - Step 5.1 confirmed `_legacy/` is isolated and ignored. Removal requires explicit current-turn approval and has not been given.
 - Vercel CLI 69.2.0 is installed and authenticated as `advegen`; project `advegen/advegen-rebuild` is linked; preview smoke test passed. Production release and DNS remain gated for Phase 8.
+- 16 December 2026: Owner directed the Decision Ledger redesign port across all public routes and components, preserving routes, approved facts, SEO and form security. The port was committed as `d27d922` and deployed to production `https://advegen-rebuild-p43kr561z-advegen.vercel.app` aliased to `https://advegen.vercel.app`. No copy facts, team data, status terms or claim boundaries changed.
+- 16 December 2026: Owner directed the collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling and Brand Analyzer gap-check redesign (links, logo and brand kit with 12 checks, local only). Implemented and verified locally; production deploy pending explicit approval. `DESIGN_SPEC.md` updated to v2.0.

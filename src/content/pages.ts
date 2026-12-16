@@ -231,50 +231,34 @@ export const resourcesPage = {
 
 export const analyzerPage = {
   meta: {
-    title: 'Brand Analyzer | Brand health checklist by Advegen',
+    title: 'Advegen Brand Analyzer | Logo, link and brand kit gaps',
     description:
-      'Check your logo and marketing with the Advegen Brand Analyzer. Mark what you have and see what your brand is missing. Nothing is uploaded or stored.',
+      'Add your links, logo and brand kit files to the Advegen Brand Analyzer and see the gaps on your device. Nothing is uploaded, stored or sent.',
     canonical: '/brand-analyzer/',
   },
   hero: {
     label: 'Brand Analyzer',
-    heading: 'Brand health check.',
-    lede: 'A logo and marketing checklist built on the logic and framework of Advegen. Mark what you have and see what is missing.',
+    heading: 'Brand gap check.',
+    lede: 'Add your links, logo and brand kit files. The check looks for gaps against a practical brand baseline, on your device.',
   },
   tool: {
-    intro: 'Tick each item your brand already covers. The checklist builds on your device and is not sent anywhere.',
+    intro: 'Add links, a logo file and brand kit files. The check reads them on this device.',
     groups: [
-      {
-        id: 'logo',
-        title: 'Logo check',
-        items: [
-          'The logo stays clear at small sizes.',
-          'The logo works in a single colour.',
-          'The logo keeps clear space around it.',
-          'The logo fits the business and its market.',
-        ],
-      },
-      {
-        id: 'marketing',
-        title: 'Marketing check',
-        items: [
-          'The offer can be explained in one sentence.',
-          'The audience is specific and known.',
-          'The brand has one clear position.',
-          'The message stays consistent across channels.',
-          'There is a clear next step for a customer.',
-          'Results are checked against a goal.',
-        ],
-      },
+      { id: 'links', title: 'Link check', total: 4 },
+      { id: 'logo', title: 'Logo check', total: 3 },
+      { id: 'kit', title: 'Brand kit check', total: 5 },
     ],
-    itemLabel: 'We have this',
-    resultLabel: 'Your checklist',
+    resultLabel: 'Your gaps',
     resultHeading: 'What is missing.',
-    resultEmpty: 'All checks are covered. Keep reviewing where the brand can still improve.',
-    resultIntro: 'Items still to cover:',
+    resultEmpty:
+      'No gaps found in the supplied materials. Review the details with care before the next step.',
+    resultStart: 'Add links, a logo or brand kit files to see gaps.',
+    resultIntro: 'Gaps found in the supplied materials:',
     countTemplate: '{covered} of {total} checks covered.',
-    resetLabel: 'Clear checklist',
-    privacyNote: 'Nothing is uploaded, stored or sent.',
+    resetLabel: 'Clear materials',
+    privacyNote: 'Files and links stay on this device.',
+    limitNote:
+      'Links are checked for format and presence. Linked pages are not opened. Files are read on your device only.',
   },
   cta: {
     label: 'Next step',

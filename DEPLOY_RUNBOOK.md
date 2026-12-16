@@ -4,23 +4,25 @@ Operational procedure for preview, production, DNS cutover and rollback. Governe
 
 ## 1. Current state and gates
 
-Current repository state at runbook update:
+Current repository and hosting state at runbook update:
 
 - Vercel CLI 69.2.0 is installed and authenticated as `advegen`
 - `.vercel/project.json` links the repo to `advegen/advegen-rebuild` (ignored by git)
-- Last Preview URL: `https://advegen-rebuild-247osf667-advegen.vercel.app` (deployment protection enabled)
-- Production URL: `https://advegen-rebuild.vercel.app` (Vercel auto-assigned the first `vercel deploy` to production; fixed preview not yet promoted; no production release approval, no tag, `advegen.com` unchanged)
-- Hosting is Vercel Hobby during build and pre-launch. Moving to Vercel Pro is a launch gate before any payment, booking or commercial launch; Hobby must not be used for commercial production.
+- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-fxzpj1wcq-advegen.vercel.app`, Decision Ledger redesign pass)
+- Production URL: `https://advegen.vercel.app` and `https://advegen-rebuild.vercel.app` (alias of `https://advegen-rebuild-p43kr561z-advegen.vercel.app`)
+- Local `main` also holds the 16 December 2026 owner refinements (collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling, Brand Analyzer gap check). These are committed locally and not yet deployed to production; a production deploy needs explicit current-turn approval
+- Hosting is Vercel Hobby during build and pre-launch. Moving to Vercel Pro is a launch gate before any payment, booking or commercial launch; Hobby must not be used for commercial production
+- Environment: `FORM_SIGNING_SECRET` is set as a hidden Secret in Vercel for Production and Preview; `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` are unset
 - No analytics, tracking, Search Console, Bing Webmaster Tools or third-party scripts are enabled without explicit current-turn approval and any required privacy review
 
 Required gates from `ADVEGEN_REBUILD_LOCK_v4.3.md` section 14 and `STATE.md`:
 
 | Gate | Requirement |
 | --- | --- |
-| Preview | Clean build, provider environment configured, deploy preview, and core routes return HTTP 200 |
-| Production | Phases 0 to 8.2 are `[x]`, preview passes, and the user explicitly approves `deploy-prod` in the current turn |
+| Preview | Clean build, project linked, deploy preview, and core routes return HTTP 200 |
+| Production | Preview passes, checks pass, and the user explicitly approves `deploy-prod` in the current turn |
 | DNS cutover | Separate Step 8.4 after production passes, with explicit current-turn approval. Keep the legacy site reachable until cutover and lower DNS TTL before the switch. |
-| Tag | Create `v2.0.0-advegen` after production verification |
+| Tag | Release tag `v2.0.0-advegen` exists; create a new tag only for an approved release change |
 | Watch | Monitor core routes for 24 hours after cutover |
 
 Never store environment values in the repo, docs or client bundle. Environment keys are documented in `CONTEXT.md`; values exist only in Vercel. Stage exact files in commits; never use `git add -A` when secrets, `_legacy/`, `_design_refs/`, `.vercel/` or build output may be present.
@@ -33,6 +35,7 @@ Run from the repository root before any preview or production deploy:
 git status --short
 npm run check
 npm run check:brand
+npm run test:backend
 npm run build
 ```
 
@@ -40,10 +43,11 @@ Expected results:
 
 - `npm run check` reports zero errors, warnings and hints
 - `npm run check:brand` reports `Brand guard passed.`
-- `npm run build` exits 0 and emits 19 HTML routes plus `/sitemap.xml`, `/robots.txt` and the Vercel server function in `.vercel/output/`
+- `npm run test:backend` passes all assertions
+- `npm run build` exits 0 and emits 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/scripts/sidebar-init.js` and the Vercel server function in `.vercel/output/`
 - `git status --short` is clean
 
-For the Step 8.1 clean compile, use the exact ledger command:
+For a clean compile, use the exact ledger command:
 
 ```bash
 rm -rf dist .astro && npm run check && npm run build
@@ -70,6 +74,7 @@ Environment keys:
 | --- | --- | --- |
 | `FORM_PROVIDER_URL` | Yes for live form delivery | `/api/contact` and `/api/waitlist` return HTTP 503 with a direct-contact fallback |
 | `FORM_PROVIDER_TOKEN` | Optional | Omit unless the approved provider requires bearer authentication |
+| `FORM_SIGNING_SECRET` | Recommended | Timing tokens fall back to unsigned numeric timestamps without it; already set for Production and Preview |
 
 Add values for Development, Preview and Production as needed:
 
@@ -95,25 +100,34 @@ Run the preview deploy only after pre-flight checks pass:
 vercel deploy
 ```
 
-The command returns a preview URL. Record that URL as the Last Preview URL in `CONTEXT.md` section 6. Smoke test every route on the preview URL.
+The command returns a preview URL. Assign the preview alias and record the deployment URL as the Last Preview URL in `CONTEXT.md` section 6:
+
+```bash
+vercel alias set <deployment-url> advegen-preview.vercel.app
+```
+
+Smoke test every route on the preview URL.
 
 ### Route checks
 
-Confirm HTTP 200 on the 12 public routes:
+Confirm HTTP 200 on the 15 public routes:
 
 ```text
 /
-/meet-advegen/
-/meet-advegen/muhammad-ali/
-/meet-advegen/tooba-sheikh/
-/meet-advegen/abdul-hadi/
-/work/
+/why-work-with-us/
 /services/
-/services/branding/
-/services/seo/
-/services/content/
-/contact/
+/brands-built-on-strategy/
+/team/
+/team/muhammad-ali/
+/team/tooba-sheikh/
+/team/abdul-hadi/
 /brandvegen/
+/process/
+/who-we-work-with/
+/partners/
+/brand-analyzer/
+/resources/
+/contact/
 ```
 
 Confirm HTTP 200 on the unlisted utility routes:
@@ -123,6 +137,8 @@ Confirm HTTP 200 on the unlisted utility routes:
 /privacy/
 /waitlist/
 /thanks/
+/404
+/500
 /easter-egg/
 ```
 
@@ -131,6 +147,7 @@ Confirm HTTP 200 on the generated static endpoints:
 ```text
 /sitemap.xml
 /robots.txt
+/.well-known/security.txt
 ```
 
 Status expectations for special routes:
@@ -140,16 +157,15 @@ Status expectations for special routes:
 - `/500` serves the custom server error page
 - `/admin`, `/admin/` and `/admin/anything` return HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex`
 
-Confirm the JSON-LD, canonical URLs and titles load on public routes, and that `/sitemap.xml` lists exactly the 12 public URLs. Confirm `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/` and `/easter-egg/`, and references `https://advegen.com/sitemap.xml`. Confirm the form endpoints return the fallback error state when `FORM_PROVIDER_URL` is unset, or deliver to the provider when configured.
+Confirm the JSON-LD, canonical URLs and titles load on public routes, and that `/sitemap.xml` lists exactly the 15 public URLs. Confirm `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`. Confirm `/contact/` and `/waitlist/` return `Cache-Control: no-store` with signed `v1` timing tokens, and the form endpoints return the fallback error state when `FORM_PROVIDER_URL` is unset, or deliver to the provider when configured.
 
-Record preview status checks in `STATE.md` under Step 8.2 and record the preview URL in `CONTEXT.md` section 6. Do not run production deployment until Phase 8.2 is marked `[x]` and production approval is given in the current turn.
+Record preview status checks in `STATE.md` under Step 8.2 and record the preview URL in `CONTEXT.md` section 6. Do not run production deployment until the preview passes and production approval is given in the current turn.
 
 ## 5. Production gate (Step 8.3)
 
 Before running any production command, confirm all of the following in writing:
 
-- Phases 0 through 8.2 are marked `[x]` in `STATE.md`
-- Preview URL returned HTTP 200 on every public and utility route, and special route statuses matched section 4
+- Pre-flight checks passed and the preview passed every route and status check in section 4
 - Form provider decision is recorded. If the provider is still pending, note that live form submissions will return the fallback error state.
 - Vercel Pro requirement is addressed if the launch is commercial; Hobby is not used for commercial production
 - The user has explicitly approved `deploy-prod` in the current turn
@@ -157,12 +173,12 @@ Before running any production command, confirm all of the following in writing:
 Run:
 
 ```bash
-vercel --prod
+vercel --prod --yes
 ```
 
 After deployment:
 
-- Record the production URL in `CONTEXT.md` section 6
+- Record the production deployment URL in `CONTEXT.md` section 6 and reassign `advegen.vercel.app` if Vercel has not done so automatically
 - Run the route, header, redirect, schema, sitemap and robots checks from section 4 against the production URL
 - Verify security headers match `vercel.json`:
   - `Content-Security-Policy`: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'`
@@ -171,31 +187,27 @@ After deployment:
   - `X-Frame-Options`: `DENY`
   - `Referrer-Policy`: `strict-origin-when-cross-origin`
   - `Permissions-Policy`: `camera=(), microphone=(), geolocation=(), payment=(), usb=()`
-- Verify `/assets/*` returns `Cache-Control: public, max-age=31536000, immutable`
+- Verify `/assets/*` and `/_astro/*` return `Cache-Control: public, max-age=31536000, immutable`
 - Verify the legacy redirect map in section 6 on the production URL
-- Create the release tag after verification:
-  ```bash
-  git tag v2.0.0-advegen
-  git tag --list v2.0.0-advegen
-  ```
-- Record the production URL, verification result and tag in `STATE.md` under Step 8.3
+- Record the production URL and verification result in `STATE.md` under Step 8.3
 
 `vercel --prod` is not a DNS switch. Do not change DNS in this step.
 
 ## 6. Redirect and route verification matrix
 
-The full legacy redirect map from `vercel.json` must return HTTP 301 to the destination for both trailing-slash and non-slash source forms:
+The full legacy redirect map from `vercel.json` must return HTTP 301 to the destination for both trailing-slash and non-slash source forms (16 legacy paths, 32 rules):
 
 | Legacy source | Destination |
 | --- | --- |
-| `/about/` and `/about` | `/meet-advegen/` |
-| `/team/` and `/team` | `/meet-advegen/` |
-| `/ali-nisar/` and `/ali-nisar` | `/meet-advegen/muhammad-ali/` |
-| `/abdul-hadi/` and `/abdul-hadi` | `/meet-advegen/abdul-hadi/` |
-| `/work/brand-breakdowns/` and `/work/brand-breakdowns` | `/work/` |
-| `/work/advegen-website/` and `/work/advegen-website` | `/work/` |
-| `/work/advegen-method/` and `/work/advegen-method` | `/work/` |
-| `/work/extreme-commerce/` and `/work/extreme-commerce` | `/work/` |
+| `/about/` and `/about` | `/team/` |
+| `/meet-advegen/` and `/meet-advegen` | `/team/` |
+| `/meet-advegen/muhammad-ali/` and its non-slash form | `/team/muhammad-ali/` |
+| `/meet-advegen/tooba-sheikh/` and its non-slash form | `/team/tooba-sheikh/` |
+| `/meet-advegen/abdul-hadi/` and its non-slash form | `/team/abdul-hadi/` |
+| `/ali-nisar/` and `/ali-nisar` | `/team/muhammad-ali/` |
+| `/abdul-hadi/` and `/abdul-hadi` | `/team/abdul-hadi/` |
+| `/work/`, `/work/brand-breakdowns/`, `/work/advegen-website/`, `/work/advegen-method/`, `/work/extreme-commerce/` and their non-slash forms | `/brands-built-on-strategy/` |
+| `/services/branding/`, `/services/seo/`, `/services/content/`, `/what-we-do/` and their non-slash forms | `/services/` |
 
 Admin rewrite checks:
 
@@ -239,9 +251,9 @@ Post-cutover verification:
 - `https://advegen.com` returns HTTP 200 on all public and utility routes
 - `https://www.advegen.com` redirects to `https://advegen.com` with the correct path
 - HTTPS certificate is valid on apex and `www`
-- All 16 redirect entries in section 6 return HTTP 301 with the expected destination on the live domain
+- All 32 redirect rules in section 6 return HTTP 301 with the expected destination on the live domain
 - `/admin`, `/admin/` and `/admin/anything` return HTTP 410
-- Security headers and `/assets/*` cache headers match `vercel.json`
+- Security headers and `/assets/*` and `/_astro/*` cache headers match `vercel.json`
 - `/sitemap.xml` and `/robots.txt` return HTTP 200 with the expected content
 - Form endpoints return success with a configured provider or the expected fallback state without one
 - No analytics, tracking or third-party scripts appear unless approved
@@ -250,7 +262,7 @@ Record DNS, HTTPS, canonical redirect and full redirect map results in `CONTEXT.
 
 ## 8. Post-launch watch (Step 8.5)
 
-Monitor core routes for a 24-hour post-launch window after cutover. Core routes are the 12 public routes plus `/sitemap.xml` and `/robots.txt`. Check status codes, TLS validity and the critical headers at regular intervals. Record the watch start time, checks and result in `STATE.md`.
+Monitor core routes for a 24-hour post-launch window after cutover. Core routes are the 15 public routes plus `/sitemap.xml` and `/robots.txt`. Check status codes, TLS validity and the critical headers at regular intervals. Record the watch start time, checks and result in `STATE.md`.
 
 Rollback trigger:
 

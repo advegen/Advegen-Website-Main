@@ -43,6 +43,7 @@ const schemaJson = JSON.stringify({
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={schemaJson} />
+    <script is:inline src="/scripts/sidebar-init.js"></script>
     <ClientRouter />
     <link
       rel="preload"
@@ -72,8 +73,10 @@ const schemaJson = JSON.stringify({
       import '../scripts/motion';
       import { enhanceForms } from '../scripts/enhance-form';
       import { initBrandAnalyzer } from '../scripts/brand-analyzer';
+      import { initSidebar } from '../scripts/sidebar';
 
       function initPage() {
+        initSidebar();
         enhanceForms();
         initBrandAnalyzer();
       }
