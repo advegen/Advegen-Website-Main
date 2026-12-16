@@ -13,10 +13,16 @@
 
 <p align="center">
   <a href="https://advegen.vercel.app/">
-    <img src="https://img.shields.io/badge/Advegen%20Vercel-Live-3D1A54?style=flat-square" alt="Advegen Vercel Live">
+    <img src="https://img.shields.io/badge/Advegen%20Vercel-Live-3D1A54?style=flat-square&logo=vercel&logoColor=white" alt="Advegen Vercel Live">
   </a>
   <a href="https://advegen-preview.vercel.app/">
-    <img src="https://img.shields.io/badge/Advegen%20Preview-Live-5A2B7A?style=flat-square" alt="Advegen Preview Live">
+    <img src="docs/media/badge-building.svg" alt="Current version: in progress" height="28">
+  </a>
+  <a href="https://github.com/advegen/Advegen-Website-Main">
+    <img src="https://img.shields.io/badge/GitHub-Repository-1A1622?style=flat-square&logo=github&logoColor=white" alt="GitHub Repository">
+  </a>
+  <a href="https://advegen.github.io/advegen-main/">
+    <img src="https://img.shields.io/badge/GitHub%20Pages-Legacy%20site-5A2B7A?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages Legacy site">
   </a>
   <a href="https://github.com/advegen/Advegen-Website-Main/releases">
     <img src="https://img.shields.io/badge/Release-v2.0.0%20advegen-9A6B00?style=flat-square" alt="Release v2.0.0-advegen">
@@ -30,10 +36,11 @@
 
 ## Live Deployments & Repositories
 
-| Project | Role | Live URL (Vercel) | GitHub Repository |
+| Project | Role | Live URL | GitHub Repository |
 | :--- | :--- | :--- | :--- |
 | **Advegen Website (Main)** | Public site: 15 routes, workspace sidebar shell, Brand Analyzer, contact and waitlist forms | [advegen.vercel.app](https://advegen.vercel.app/) ([advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/)) | [`advegen/Advegen-Website-Main`](https://github.com/advegen/Advegen-Website-Main) |
-| **Advegen Preview** | Pre-production alias for the next release | [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) | Same repository |
+| **Advegen Current Version** | Pre-production build in progress, available for review | [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) | Same repository |
+| **Advegen GitHub Pages (Legacy)** | Earlier static site hosted on GitHub Pages | [advegen.github.io/advegen-main](https://advegen.github.io/advegen-main/) | [`advegen/advegen-main`](https://github.com/advegen/advegen-main) |
 | **Advegen Documentation Mirror** | Public documentation mirror | N/A | [`advegen/advegen-documentation`](https://github.com/advegen/advegen-documentation) |
 | **Primary Backup** | Private backup of site history | N/A | [`advegen/advegen-main-backup`](https://github.com/advegen/advegen-main-backup) *(private)* |
 | **Shadow Mirror** | Private secondary mirror of the site repository | N/A | [`advegen/advegen-main-shadow`](https://github.com/advegen/advegen-main-shadow) *(private)* |
@@ -113,7 +120,7 @@ flowchart TD
 - **Interaction & Motion**: vanilla TypeScript modules (`brand-analyzer.ts`, `enhance-form.ts`, `motion.ts`, `theme.ts`), Astro `<ClientRouter />` and hover prefetch; reduced-motion and no-JS fallbacks
 - **Forms & Validation**: Zod schemas in `src/lib/forms.ts`, server routes at `/api/contact` and `/api/waitlist`, provider forwarding with `FORM_PROVIDER_URL` and optional bearer `FORM_PROVIDER_TOKEN`
 - **Brand & Quality Tooling**: `scripts/check-brand.mjs`, `astro check`, `astro build`, `vercel` CLI, static SEO helpers in `src/lib/schema.ts`, `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts`
-- **Hosting Targets**: Vercel project `advegen/advegen-rebuild`; production aliases `advegen.vercel.app` and `advegen-rebuild.vercel.app`; preview alias `advegen-preview.vercel.app`
+- **Hosting Targets**: Vercel project `advegen/advegen-rebuild`; production aliases `advegen.vercel.app` and `advegen-rebuild.vercel.app`; preview alias `advegen-preview.vercel.app`; legacy GitHub Pages site at `advegen.github.io/advegen-main`
 
 ---
 

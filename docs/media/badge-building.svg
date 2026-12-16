@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="28" viewBox="0 0 276 28" role="img" aria-label="Current version: in progress">
+  <title>Current version: in progress</title>
+  <rect width="276" height="28" rx="4" fill="#F5B82E"/>
+  <path d="M0 4a4 4 0 0 1 4-4h156v28H4a4 4 0 0 1-4-4z" fill="#3D1A54"/>
+  <g transform="translate(10 5)">
+    <path d="M2.5 12.5a7.5 7.5 0 0 1 15 0v1.2h-15z" fill="#F5B82E"/>
+    <path d="M5.5 12.5a4.5 4.5 0 0 1 9 0" fill="none" stroke="#3D1A54" stroke-width="1.1"/>
+    <rect x="0.5" y="13.5" width="19" height="2.2" rx="1.1" fill="#F5B82E"/>
+  </g>
+  <text x="38" y="18" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#FFFFFF">CURRENT VERSION</text>
+  <text x="218" y="18" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1A1622">In progress</text>
+</svg>
