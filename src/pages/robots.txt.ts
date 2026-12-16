@@ -10,6 +10,7 @@ export const GET: APIRoute = ({ site }) => {
     'Disallow: /waitlist/',
     'Disallow: /thanks/',
     'Disallow: /easter-egg/',
+    'Disallow: /api/',
     '',
     `Sitemap: ${new URL('/sitemap.xml', base).toString()}`,
     '',

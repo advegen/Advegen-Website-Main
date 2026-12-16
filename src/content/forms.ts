@@ -13,7 +13,9 @@ export const formMessages = {
     invalidRequest: 'The form could not be read. Reload the page and try again.',
     origin: 'The form could not be verified. Reload the page and try again.',
     spam: 'Your message could not be sent. Try again, or contact Advegen directly.',
+    rateLimit: 'Too many attempts. Wait a minute and try again, or contact Advegen directly.',
     provider: 'The form could not send your message right now. Contact Advegen directly instead.',
+    server: 'The form could not send your message. Try again, or contact Advegen directly.',
   },
   success: {
     contact:

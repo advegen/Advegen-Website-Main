@@ -4,6 +4,9 @@ import PageHero from '../../components/PageHero.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { contact } from '../../content/contact';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
 <BaseLayout

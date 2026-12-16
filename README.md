@@ -80,7 +80,7 @@
 - **Discovery-first commercial copy**: no fixed packages or prices are published. Every engagement starts with a discovery call that identifies pain points and deliverables, followed by a scope priced to the client's budget.
 - **Motion limited by rule**: `src/scripts/motion.ts` adds IntersectionObserver reveal and transform, opacity and colour transitions only, with reduced-motion and no-JS fallbacks. Astro `<ClientRouter />` adds client navigation with hover prefetch.
 - **Accessible by default**: one H1 per page, skip link, 2px visible focus rings, 44px touch targets, no horizontal scroll from 320 to 1440 and at 200% text. Contrast is checked against the Final Brand Kit 2026 matrix.
-- **Forms with validation and fallback**: `POST /api/contact` and `POST /api/waitlist` use Zod validation, same-origin checks, a honeypot, a minimum fill time and a 32KB payload cap. Draft text persists in session storage. When `FORM_PROVIDER_URL` is unset, both endpoints return HTTP 503 with direct-contact fallback.
+- **Forms with validation and fallback**: `POST /api/contact` and `POST /api/waitlist` use Zod validation, strict same-origin checks, a signed server-rendered timing token, a five-per-minute IP rate limit, a honeypot, a streaming 32KB payload cap and content checks. Draft text persists in session storage. When `FORM_PROVIDER_URL` is unset, both endpoints return HTTP 503 with direct-contact fallback. `/.well-known/security.txt` and `robots.txt` rules are included.
 - **Brand guard and release checks**: `npm run check:brand` fails on retired colours, retired fonts or banned effects. `astro check` and `astro build` pass with zero errors and zero warnings.
 - **Structured metadata**: canonical, Open Graph, Twitter cards and JSON-LD (`Organization`, `Service`, `Person`, `ProfilePage`, `BreadcrumbList`). The sitemap lists the 15 public URLs; `robots.txt` disallows the utility pages; 301 redirects cover the legacy routes.
 - **Performance budget**: LCP 2.0s or less, CLS 0.1 or less, JS 80KB gzip or less. The last recorded audit returned Lighthouse Performance 100 and Accessibility 100 across all audited routes, with CLS 0.00.
@@ -126,8 +126,8 @@ flowchart TD
 - **Styling System**: Tailwind CSS v4 through `@tailwindcss/vite` plus `@theme` tokens in `src/styles/global.css`; self-hosted WOFF2 subsets for Boldonse, Plus Jakarta Sans and Playwrite US Trad
 - **Content Model**: typed `src/content/*.ts` files for site, home, pages, services, process, teamProfiles, contact, brandvegen, legal, forms, system and the landing page
 - **Interaction & Motion**: vanilla TypeScript modules (`brand-analyzer.ts`, `enhance-form.ts`, `motion.ts`, `theme.ts`), Astro `<ClientRouter />` and hover prefetch; reduced-motion and no-JS fallbacks
-- **Forms & Validation**: Zod schemas in `src/lib/forms.ts`, server routes at `/api/contact` and `/api/waitlist`, provider forwarding with `FORM_PROVIDER_URL` and optional bearer `FORM_PROVIDER_TOKEN`
-- **Brand & Quality Tooling**: `scripts/check-brand.mjs`, `astro check`, `astro build`, `vercel` CLI, static SEO helpers in `src/lib/schema.ts`, `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts`
+- **Forms & Validation**: Zod schemas in `src/lib/forms.ts`, signed timing tokens in `src/lib/form-token.ts`, in-memory rate limits in `src/lib/rate-limit.ts`, server routes at `/api/contact` and `/api/waitlist`, provider forwarding with `FORM_PROVIDER_URL` and optional bearer `FORM_PROVIDER_TOKEN`, and HMAC signing with `FORM_SIGNING_SECRET`
+- **Brand & Quality Tooling**: `scripts/check-brand.mjs`, `scripts/check-backend.mjs`, `astro check`, `astro build`, `vercel` CLI, static SEO helpers in `src/lib/schema.ts`, `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts`
 - **Hosting Targets**: Vercel project `advegen/advegen-rebuild`; production aliases `advegen.vercel.app` and `advegen-rebuild.vercel.app`; preview alias `advegen-preview.vercel.app`; legacy GitHub Pages site at `advegen.github.io/advegen-main`
 
 ---
@@ -137,7 +137,7 @@ flowchart TD
 - **Visual port and copy freeze**: the 15-page Decision Ledger design direction and copy deck are locked for the next build pass, pending the audit fixes and owner approval.
 - **Proof permissions**: confirm publication permission for remaining proof-of-concept brands before any further name, logo or result is added; the Brands page keeps the exact status terms.
 - **Brandvegen enrolment details**: publish dates, enrolment and price only after owner confirmation; status remains `Cohort in preparation`.
-- **Forms and legal clearance**: set `FORM_PROVIDER_URL` and any required `FORM_PROVIDER_TOKEN`, clear legal placeholders, and publish reviewed Terms and Privacy summaries.
+- **Forms and legal clearance**: set `FORM_PROVIDER_URL`, any required `FORM_PROVIDER_TOKEN` and `FORM_SIGNING_SECRET`, clear legal placeholders, and publish reviewed Terms and Privacy summaries. Select a provider and destination inbox before live delivery.
 - **Logo and partner artwork**: replace the supplied raster logo with vector artwork when provided; add partner logos only with approval.
 - **SEO programme**: complete the keyword map and sitemap approval, Google Business Profile eligibility check, local SEO focus, content plan, and Search Console, Bing Webmaster and analytics approvals before tracking goes live.
 - **Custom domain cutover**: move `advegen.com` DNS only after production passes and the TTL has been lowered.
@@ -152,7 +152,7 @@ flowchart TD
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Source tree, `@theme` tokens, route table, API contracts and `vercel.json` rules |
 | [`HANDOFF.md`](HANDOFF.md) | Release `v2.0.0-advegen` lock, Vercel environment sync and post-launch rules |
 | [`DEPLOY_RUNBOOK.md`](DEPLOY_RUNBOOK.md) | Preview gate, production gate, DNS cutover and rollback |
-| [`docs/audits/`](docs/audits/) | Security, UI/UX, speed, agency and stack review, stress test, bug bounty and backend plan (16 Dec 2026) |
+| [`docs/audits/`](docs/audits/) | Security, UI/UX, speed, agency and stack review, stress test, bug bounty, backend plan and backend roadmap (16 Dec 2026) |
 | [`DESIGN_SPEC.md`](DESIGN_SPEC.md) | Route tree, section inventory, motion and SEO plan from the Final Brand Kit 2026 |
 | [`BRAND_AUTHORITY_v2.md`](BRAND_AUTHORITY_v2.md) | Brand Personality v2.0, Final Brand Kit 2026 tokens and voice |
 | [`BRAND_AND_COPY.md`](BRAND_AND_COPY.md) | Copy rails, fact base, content model and open `[NEED]` register |
@@ -182,6 +182,7 @@ Checks and builds:
 npm run check
 npm run check:brand
 npm run build
+npm run test:backend
 ```
 
 Deployment flow:
@@ -209,6 +210,8 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 ## Known Limitations
 
 - **Form provider not configured**: `FORM_PROVIDER_URL` is unset in Vercel, so both form endpoints return HTTP 503 with direct-contact fallback (phone, WhatsApp, LinkedIn).
+- **Signing secret not set**: `FORM_SIGNING_SECRET` is unset in Vercel, so timing tokens use the unsigned fallback until it is configured. Set a long random value in Vercel preview and production.
+- **Rate limit scope**: the 5 per minute IP limit runs in memory per serverless function isolate. Add Vercel firewall rules or provider-side limits for a strict global quota.
 - **Legal pages are draft-safe**: `/terms/` and `/privacy/` carry `noindex` and a notice pending legal review and placeholder clearance.
 - **Raster logo only**: the supplied source logo is a 1000 x 1000 JPEG; the site serves 256 px and 64 px JPEG derivatives. Vector artwork and approved partner logos are still pending.
 - **No analytics or tracking**: Google Analytics, Google Search Console, Bing Webmaster Tools and conversion tracking are not approved or installed.

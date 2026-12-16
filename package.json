@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:brand": "node scripts/check-brand.mjs"
+    "check:brand": "node scripts/check-brand.mjs",
+    "test:backend": "node scripts/check-backend.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",

@@ -127,8 +127,6 @@ function initForm(form: HTMLFormElement): void {
   if (form.dataset.enhanced === 'true') return;
   form.dataset.enhanced = 'true';
 
-  const startedField = form.querySelector<HTMLInputElement>('[data-form-started]');
-  if (startedField) startedField.value = String(Date.now());
   restoreDraft(form);
   form.addEventListener('input', () => saveDraft(form));
 
@@ -170,7 +168,6 @@ function initForm(form: HTMLFormElement): void {
         const kind = form.dataset.formKind === 'waitlist' ? 'waitlist' : 'contact';
         clearDraft(form);
         form.reset();
-        if (startedField) startedField.value = String(Date.now());
         setFormStatus(form, {
           state: 'success',
           message: body.message ?? formMessages.success[kind],

@@ -22,6 +22,7 @@ Package scripts:
 | `preview` | `astro preview` |
 | `check` | `astro check` |
 | `check:brand` | `node scripts/check-brand.mjs` |
+| `test:backend` | `node scripts/check-backend.mjs` |
 
 ## Directory layout
 
@@ -193,7 +194,10 @@ Semantic variables in `:root` map these to `--color-bg-primary`, `--color-bg-sec
 | Endpoint | File | Behaviour |
 | --- | --- | --- |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Prerendered XML listing the 12 public routes |
-| `/robots.txt` | `src/pages/robots.txt.ts` | Prerendered text; allows `/`, disallows `/waitlist/`, `/thanks/` and `/easter-egg/`, references `https://advegen.com/sitemap.xml` |
+| `/robots.txt` | `src/pages/robots.txt.ts` | Prerendered text; allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, references `https://advegen.com/sitemap.xml` |
+| `/.well-known/security.txt` | `public/.well-known/security.txt` | Static security contact file with canonical URL, English language and 2027-12-16 expiry |
+| `/contact/` | `src/pages/contact/index.astro` | Server-rendered page, `prerender = false`, `Cache-Control: no-store`, signed form token |
+| `/waitlist/` | `src/pages/waitlist/index.astro` | Server-rendered page, `prerender = false`, `Cache-Control: no-store`, signed form token |
 | `POST /api/contact` | `src/pages/api/contact.ts` | Server route, `prerender = false` |
 | `POST /api/waitlist` | `src/pages/api/waitlist.ts` | Server route, `prerender = false` |
 | `/admin` and `/admin/*` | `src/pages/admin.ts`, `src/pages/admin/[...path].ts` | Server route, `ALL` returns HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex` |
@@ -206,10 +210,12 @@ Built output contains 19 HTML routes plus `/sitemap.xml`, `/robots.txt` and the 
 
 ### Request format
 
-- Accepted content types: `application/x-www-form-urlencoded` and `multipart/form-data`. Other types return HTTP 415.
-- Maximum declared `content-length`: 32,000 bytes. Larger values return HTTP 413.
-- Same-origin check: when an `Origin` header is present, its host must match `X-Forwarded-Host` or the request host. A mismatch returns HTTP 403.
-- Spam protection: a non-empty `companyFax` honeypot returns HTTP 400; a `startedAt` timestamp less than 1200ms old or non-numeric returns HTTP 400. Both fields are removed before validation.
+- `/contact/` and `/waitlist/` render on demand with `Cache-Control: no-store` and embed a server-signed `startedAt` token bound to the form kind. Signing uses HMAC-SHA256 through Web Crypto with `FORM_SIGNING_SECRET`; without the secret a numeric timestamp fallback is rendered.
+- Accepted media types are exactly `application/x-www-form-urlencoded` and `multipart/form-data`, parsed before parameters. Other types return HTTP 415.
+- Maximum body size is 32,000 bytes, enforced by a streaming read after the declared `Content-Length` check. Larger values return HTTP 413. Uploaded files and payloads over 32 fields are rejected.
+- Rate limit: 5 POST requests per 60 seconds per hashed client IP and form kind. Excess requests return HTTP 429 with `Retry-After`. Limits are held in memory per serverless isolate.
+- Same-origin check: `Origin` or `Referer` must be present and its host must match `X-Forwarded-Host` or the request host. `Sec-Fetch-Site` values `cross-site` and `same-site` return HTTP 403.
+- Spam protection: a non-empty `companyFax` honeypot returns HTTP 400; `startedAt` must verify against the signing secret, match the form kind and be between 1.2 seconds and 24 hours old. Control characters, CR or LF in single-line fields, and more than 5 links in text fields return HTTP 400. Hidden fields are removed before validation.
 - Validation: Zod schemas are defined in each endpoint. Field lengths are trimmed before checking.
 
 Contact schema:
@@ -242,8 +248,9 @@ Environment keys are server-only and read from `process.env` first, then `import
 
 | Key | Required | Use |
 | --- | --- | --- |
-| `FORM_PROVIDER_URL` | Yes for live delivery | Provider or webhook endpoint. Missing returns HTTP 503 with fallback. |
+| `FORM_PROVIDER_URL` | Yes for live delivery | Provider or webhook endpoint. Missing or invalid returns HTTP 503 with fallback. |
 | `FORM_PROVIDER_TOKEN` | Optional | Sent as `Authorization: Bearer <token>` when present. |
+| `FORM_SIGNING_SECRET` | Recommended | Signs form timing tokens with HMAC-SHA256. Without it, timing tokens fall back to unsigned numeric timestamps. |
 
 The endpoint sends `POST` with `Content-Type: application/json` and body:
 
@@ -259,9 +266,10 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 
 ### Responses
 
-- JSON clients (request `Accept` includes `application/json`): success returns HTTP 200 with `{ "ok": true, "message": "..." }`; failure returns `{ "ok": false, "error": "<validation|origin|spam|provider>", "message": "...", "errors": { ... } }`. Error responses use `Cache-Control: no-store`.
-- Native form submissions: success returns HTTP 303 with `Location: /thanks/`. Failures return an HTML error page with the matching status, `Cache-Control: no-store` and a `noindex` meta tag.
-- Client enhancement in `src/scripts/enhance-form.ts` sends fetch requests, shows inline status, persists draft fields in `sessionStorage` under `advegen:draft:contact` and `advegen:draft:waitlist`, excludes consent and honeypot fields, restores empty fields on load and clears drafts on success. Without JavaScript, forms submit natively.
+- JSON clients (request `Accept` includes `application/json`): success returns HTTP 200 with `{ "ok": true, "message": "..." }`; failure returns `{ "ok": false, "error": "<validation|origin|spam|rate_limit|provider|server>", "message": "...", "errors": { ... } }`. Error responses use `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`. Unknown failures return a generic HTTP 500 without details.
+- Native form submissions: success returns HTTP 303 with relative `Location: /thanks/`. Failures return an escaped HTML error page with the matching status, `Cache-Control: no-store`, a restrictive CSP and a `noindex` meta tag.
+- Structured logs emit only event name, form kind, status and error code. Field values, raw IP addresses and user agents are not logged.
+- Client enhancement in `src/scripts/enhance-form.ts` sends fetch requests, shows inline status, persists draft fields in `sessionStorage` under `advegen:draft:contact` and `advegen:draft:waitlist`, excludes consent, honeypot and token fields, restores empty fields on load and clears drafts on success. It leaves the server-rendered token intact. Without JavaScript, forms submit natively.
 
 ## `vercel.json` rules
 
@@ -285,8 +293,10 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 
 ## Operational notes
 
-- `npm run build` emits `dist/` and `.vercel/output/`; the static HTML routes and static endpoints are pre-rendered and the API and admin routes are bundled into the Vercel server function.
+- `npm run build` emits `dist/` and `.vercel/output/`; static routes are pre-rendered and `/contact/`, `/waitlist/`, the API routes and the admin routes are bundled into the Vercel server function.
 - `npm run check` runs Astro and TypeScript checks with zero errors, warnings and hints.
 - `npm run check:brand` validates locked brand tokens and fonts.
-- `.env.example` contains blank placeholders for `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` only. Supabase is not used (Step 4.1 N/A).
+- `npm run test:backend` starts a mock provider and dev server and verifies methods, validation, origin, token signing, payload limits, spam checks, provider forwarding, native redirect, rate limit, security.txt and log privacy.
+- `public/.well-known/security.txt` is copied to the static output and served from `/.well-known/security.txt`.
+- `.env.example` contains blank placeholders for `FORM_PROVIDER_URL`, `FORM_PROVIDER_TOKEN` and `FORM_SIGNING_SECRET` only. Supabase is not used (Step 4.1 N/A).
 - Legacy routes, schema, sitemap and metadata were audited in Step 5.5; see `STATE.md` for recorded results.

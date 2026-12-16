@@ -3,8 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { waitlist } from '../../content/system';
 import { formMessages } from '../../content/forms';
+import { createFormTimestampToken } from '../../lib/form-token';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
 
 const { form } = waitlist;
+const timestampToken = await createFormTimestampToken('waitlist');
 ---
 
 <BaseLayout
@@ -33,7 +38,7 @@ const { form } = waitlist;
             <label for="waitlist-fax">Fax</label>
             <input id="waitlist-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
           </div>
-          <input type="hidden" name="startedAt" value="" data-form-started />
+          <input type="hidden" name="startedAt" value={timestampToken} />
           <div
             class="form-status"
             data-form-status

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { formMessages } from '../content/forms';
-
-export type FormKind = 'contact' | 'waitlist';
+import { verifyFormTimestampToken, type FormKind } from './form-token';
+import { checkRateLimit, clientRateLimitKey } from './rate-limit';
 
 export type FormHandlerOptions = {
   kind: FormKind;
@@ -13,14 +13,55 @@ export type FormHandlerOptions = {
 type FieldErrors = Record<string, string>;
 
 const MAX_BODY_BYTES = 32_000;
+const MAX_FIELDS = 32;
+const MAX_TEXT_LINKS = 5;
 const PROVIDER_TIMEOUT_MS = 8_000;
 
-function jsonResponse(body: Record<string, unknown>, status: number): Response {
+const ALLOWED_CONTENT_TYPES = new Set([
+  'application/x-www-form-urlencoded',
+  'multipart/form-data',
+]);
+
+const SINGLE_LINE_FIELDS = new Set([
+  'name',
+  'email',
+  'business',
+  'website',
+  'budget',
+  'consent',
+]);
+
+const TEXT_FIELDS = new Set(['name', 'business', 'painPoints', 'deliverables']);
+
+const DISALLOWED_CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+
+const BASE_HEADERS: Record<string, string> = {
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+  'x-robots-tag': 'noindex',
+  'referrer-policy': 'no-referrer',
+};
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function jsonResponse(
+  body: Record<string, unknown>,
+  status: number,
+  extraHeaders: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
+      ...BASE_HEADERS,
       'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
+      ...extraHeaders,
     },
   });
 }
@@ -35,17 +76,37 @@ function readEnv(name: string): string | undefined {
   return buildEnv[name];
 }
 
-function isSameOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin');
-  if (!origin) return true;
+function mediaType(contentType: string): string {
+  return (contentType.split(';', 1)[0] ?? '').trim().toLowerCase();
+}
+
+function requestHost(request: Request): string {
+  const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
+  const host = forwardedHost || new URL(request.url).host;
+  return host.toLowerCase();
+}
+
+function matchesHost(value: string, host: string): boolean {
   try {
-    const originHost = new URL(origin).host;
-    const forwardedHost = request.headers.get('x-forwarded-host');
-    const requestHost = forwardedHost ?? new URL(request.url).host;
-    return originHost === requestHost;
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    return parsed.host.toLowerCase() === host;
   } catch {
     return false;
   }
+}
+
+function isSameOrigin(request: Request): boolean {
+  const fetchSite = request.headers.get('sec-fetch-site');
+  if (fetchSite === 'cross-site' || fetchSite === 'same-site') return false;
+
+  const host = requestHost(request);
+  const origin = request.headers.get('origin');
+  const referer = request.headers.get('referer');
+
+  if (origin) return matchesHost(origin, host);
+  if (referer) return matchesHost(referer, host);
+  return false;
 }
 
 function mapZodErrors(issues: z.ZodIssue[]): FieldErrors {
@@ -57,9 +118,33 @@ function mapZodErrors(issues: z.ZodIssue[]): FieldErrors {
   return errors;
 }
 
-function htmlErrorResponse(status: number, message: string, options: FormHandlerOptions): Response {
+function hasUnsafeContent(values: Record<string, string>): boolean {
+  let linkCount = 0;
+
+  for (const [key, value] of Object.entries(values)) {
+    if (DISALLOWED_CONTROL_CHARS.test(value)) return true;
+    if (SINGLE_LINE_FIELDS.has(key) && /[\r\n]/.test(value)) return true;
+    if (TEXT_FIELDS.has(key)) {
+      const matches = value.match(/https?:\/\//gi);
+      if (matches) linkCount += matches.length;
+    }
+  }
+
+  return linkCount > MAX_TEXT_LINKS;
+}
+
+function logFormEvent(kind: FormKind, status: number, code: string): void {
+  console.warn(JSON.stringify({ event: 'form_request', form: kind, status, code }));
+}
+
+function htmlErrorResponse(
+  status: number,
+  message: string,
+  options: FormHandlerOptions,
+  extraHeaders: Record<string, string> = {},
+): Response {
   const links = formMessages.fallback.links
-    .map((link) => `<li><a href="${link.href}">${link.label}</a></li>`)
+    .map((link) => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`)
     .join('');
   const backLabel =
     options.kind === 'contact' ? formMessages.htmlError.backContact : formMessages.htmlError.backWaitlist;
@@ -69,21 +154,27 @@ function htmlErrorResponse(status: number, message: string, options: FormHandler
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${formMessages.htmlError.title} | Advegen</title>
+<title>${escapeHtml(formMessages.htmlError.title)} | Advegen</title>
 </head>
 <body>
 <main>
-<h1>${formMessages.htmlError.heading}</h1>
-<p>${message}</p>
-<p><a href="${options.backHref}">${backLabel}</a></p>
-<h2>${formMessages.fallback.intro}</h2>
+<h1>${escapeHtml(formMessages.htmlError.heading)}</h1>
+<p>${escapeHtml(message)}</p>
+<p><a href="${escapeHtml(options.backHref)}">${escapeHtml(backLabel)}</a></p>
+<h2>${escapeHtml(formMessages.fallback.intro)}</h2>
 <ul>${links}</ul>
 </main>
 </body>
 </html>`;
   return new Response(html, {
     status,
-    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    headers: {
+      ...BASE_HEADERS,
+      'content-type': 'text/html; charset=utf-8',
+      'content-security-policy':
+        "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      ...extraHeaders,
+    },
   });
 }
 
@@ -93,15 +184,58 @@ export function methodNotAllowed(): Response {
     {
       status: 405,
       headers: {
+        ...BASE_HEADERS,
         'content-type': 'application/json; charset=utf-8',
-        'cache-control': 'no-store',
         allow: 'POST',
       },
     },
   );
 }
 
-export async function handleFormRequest(
+async function readLimitedFormData(
+  request: Request,
+  contentType: string,
+): Promise<{ ok: true; formData: FormData } | { ok: false; tooLarge: boolean }> {
+  if (!request.body) return { ok: false, tooLarge: false };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        return { ok: false, tooLarge: true };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { ok: false, tooLarge: false };
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    const formData = await new Response(bytes, {
+      headers: { 'content-type': contentType },
+    }).formData();
+    return { ok: true, formData };
+  } catch {
+    return { ok: false, tooLarge: false };
+  }
+}
+
+async function processFormRequest(
   request: Request,
   options: FormHandlerOptions,
 ): Promise<Response> {
@@ -113,8 +247,10 @@ export async function handleFormRequest(
     error: string,
     message: string,
     errors?: FieldErrors,
+    extraHeaders: Record<string, string> = {},
   ): Response => {
-    if (!acceptsJson) return htmlErrorResponse(status, message, options);
+    logFormEvent(options.kind, status, error);
+    if (!acceptsJson) return htmlErrorResponse(status, message, options, extraHeaders);
     const hasFieldErrors = errors ? Object.keys(errors).length > 0 : false;
     return jsonResponse(
       {
@@ -124,18 +260,18 @@ export async function handleFormRequest(
         errors,
       },
       status,
+      extraHeaders,
     );
   };
 
-  const contentLength = Number(request.headers.get('content-length') ?? '0');
-  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-    return fail(413, 'validation', formMessages.errors.tooLarge);
+  const limit = checkRateLimit(clientRateLimitKey(request, options.kind));
+  if (!limit.allowed) {
+    return fail(429, 'rate_limit', formMessages.errors.rateLimit, undefined, {
+      'retry-after': String(limit.retryAfterSeconds),
+    });
   }
 
-  if (
-    !contentType.includes('application/x-www-form-urlencoded') &&
-    !contentType.includes('multipart/form-data')
-  ) {
+  if (!ALLOWED_CONTENT_TYPES.has(mediaType(contentType))) {
     return fail(415, 'validation', formMessages.errors.invalidRequest);
   }
 
@@ -143,27 +279,44 @@ export async function handleFormRequest(
     return fail(403, 'origin', formMessages.errors.origin);
   }
 
-  let formData: FormData;
-  try {
-    formData = await request.formData();
-  } catch {
-    return fail(400, 'validation', formMessages.errors.invalidRequest);
+  const contentLength = Number(request.headers.get('content-length') ?? '0');
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return fail(413, 'validation', formMessages.errors.tooLarge);
+  }
+
+  const body = await readLimitedFormData(request, contentType);
+  if (!body.ok) {
+    return fail(
+      body.tooLarge ? 413 : 400,
+      'validation',
+      body.tooLarge ? formMessages.errors.tooLarge : formMessages.errors.invalidRequest,
+    );
   }
 
   const values: Record<string, string> = {};
-  for (const [key, value] of formData.entries()) {
-    if (typeof value === 'string') values[key] = value;
+  let fieldCount = 0;
+  for (const [key, value] of body.formData.entries()) {
+    if (typeof value !== 'string') {
+      return fail(400, 'validation', formMessages.errors.invalidRequest);
+    }
+    fieldCount += 1;
+    if (fieldCount > MAX_FIELDS) {
+      return fail(400, 'spam', formMessages.errors.spam);
+    }
+    values[key] = value;
   }
 
   if (values.companyFax?.trim()) {
     return fail(400, 'spam', formMessages.errors.spam);
   }
 
-  if (values.startedAt) {
-    const startedAt = Number(values.startedAt);
-    if (!Number.isFinite(startedAt) || Date.now() - startedAt < 1200) {
-      return fail(400, 'spam', formMessages.errors.spam);
-    }
+  const timestampCheck = await verifyFormTimestampToken(values.startedAt, options.kind);
+  if (!timestampCheck.ok) {
+    return fail(400, 'spam', formMessages.errors.spam);
+  }
+
+  if (hasUnsafeContent(values)) {
+    return fail(400, 'spam', formMessages.errors.spam);
   }
 
   delete values.companyFax;
@@ -181,12 +334,22 @@ export async function handleFormRequest(
     return fail(503, 'provider', formMessages.errors.provider);
   }
 
+  let providerEndpoint: URL;
+  try {
+    providerEndpoint = new URL(providerUrl);
+    if (providerEndpoint.protocol !== 'https:' && providerEndpoint.protocol !== 'http:') {
+      return fail(503, 'provider', formMessages.errors.provider);
+    }
+  } catch {
+    return fail(503, 'provider', formMessages.errors.provider);
+  }
+
   const providerToken = readEnv('FORM_PROVIDER_TOKEN');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), PROVIDER_TIMEOUT_MS);
 
   try {
-    const providerResponse = await fetch(providerUrl, {
+    const providerResponse = await fetch(providerEndpoint, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
@@ -216,6 +379,28 @@ export async function handleFormRequest(
 
   return new Response(null, {
     status: 303,
-    headers: { Location: new URL(options.successRedirect, request.url).toString() },
+    headers: {
+      ...BASE_HEADERS,
+      location: options.successRedirect,
+    },
   });
+}
+
+export async function handleFormRequest(
+  request: Request,
+  options: FormHandlerOptions,
+): Promise<Response> {
+  try {
+    return await processFormRequest(request, options);
+  } catch {
+    logFormEvent(options.kind, 500, 'server');
+    const acceptsJson = (request.headers.get('accept') ?? '').includes('application/json');
+    if (acceptsJson) {
+      return jsonResponse(
+        { ok: false, error: 'server', message: formMessages.errors.server },
+        500,
+      );
+    }
+    return htmlErrorResponse(500, formMessages.errors.server, options);
+  }
 }
