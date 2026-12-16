@@ -15,7 +15,7 @@
   <a href="https://advegen.vercel.app/">
     <img src="https://img.shields.io/badge/Advegen%20Vercel-Live-3D1A54?style=flat-square&logo=vercel&logoColor=white" alt="Advegen Vercel Live">
   </a>
-  <a href="https://advegen-preview.vercel.app/">
+  <a href="https://advegen-rebuild-9akwcfae7-advegen.vercel.app/">
     <img src="docs/media/badge-building.svg" alt="Current version: in progress" height="28">
   </a>
   <a href="https://github.com/advegen/Advegen-Website-Main">
@@ -39,7 +39,7 @@
 | Project | Role | Live URL | GitHub Repository |
 | :--- | :--- | :--- | :--- |
 | **Advegen Website (Main)** | Public site: 15 routes, workspace sidebar shell, Brand Analyzer, contact and waitlist forms | [advegen.vercel.app](https://advegen.vercel.app/) ([advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/)) | [`advegen/Advegen-Website-Main`](https://github.com/advegen/Advegen-Website-Main) |
-| **Advegen Current Version** | Pre-production build in progress, available for review | [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) | Same repository |
+| **Advegen Current Version** | Pre-production build in progress, available for review | [advegen-rebuild-9akwcfae7-advegen.vercel.app](https://advegen-rebuild-9akwcfae7-advegen.vercel.app/) (alias [advegen-preview.vercel.app](https://advegen-preview.vercel.app/)) | Same repository |
 | **Advegen GitHub Pages (Legacy)** | Earlier static site hosted on GitHub Pages | [advegen.github.io/advegen-main](https://advegen.github.io/advegen-main/) | [`advegen/advegen-main`](https://github.com/advegen/advegen-main) |
 | **Advegen Documentation Mirror** | Public documentation mirror | N/A | [`advegen/advegen-documentation`](https://github.com/advegen/advegen-documentation) |
 | **Primary Backup** | Private backup of site history | N/A | [`advegen/advegen-main-backup`](https://github.com/advegen/advegen-main-backup) *(private)* |
