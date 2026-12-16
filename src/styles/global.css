@@ -411,7 +411,7 @@ button {
 .jump-menu a {
   display: flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   padding: 6px 8px;
   border-radius: var(--radius-sm);
   color: var(--charcoal);
@@ -511,7 +511,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 28px;
+  min-height: 44px;
   cursor: pointer;
   list-style: none;
 }
@@ -770,6 +770,7 @@ h1.md {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 44px;
   font-size: 12px;
   font-weight: 800;
   text-decoration: underline;
@@ -2130,7 +2131,8 @@ h1.md {
 .footer a {
   display: inline-flex;
   align-items: center;
-  min-height: 30px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .footer a:hover {
@@ -2167,7 +2169,8 @@ h1.md {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 30px;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--saffron);
   font-size: 10px;
   font-weight: 800;
@@ -2880,7 +2883,9 @@ a.card:hover {
 .faq-row summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
   gap: 20px;
+  min-height: 44px;
   cursor: pointer;
   list-style: none;
 }
@@ -3564,6 +3569,9 @@ a.card:hover {
 
 .reset-btn {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   margin-top: 14px;
   padding: 9px 13px;
   border: 1px solid var(--line);
@@ -3627,7 +3635,13 @@ a.card:hover {
   gap: 14px;
 }
 
+.gauge-top > div {
+  min-width: 0;
+}
+
 .gauge-top strong {
+  display: block;
+  margin-top: 6px;
   color: var(--plum);
   font-family: var(--display);
   font-size: 42px;
@@ -3725,6 +3739,7 @@ a.card:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 44px;
   padding: 11px 13px;
   border: 1px solid var(--royal);
   border-radius: var(--radius-md);
@@ -3744,6 +3759,10 @@ a.card:hover {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.contact-line.on-light span {
+  color: var(--royal);
 }
 
 .contact-panel .loc {
@@ -3832,7 +3851,7 @@ a.card:hover {
 }
 
 .field .input {
-  min-height: 38px;
+  min-height: 44px;
   padding: 7px 10px;
 }
 
@@ -3994,6 +4013,9 @@ a.card:hover {
 }
 
 .form-actions .privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--violet);
   font-size: 10px;
   font-weight: 600;
@@ -4408,6 +4430,8 @@ a.card:hover {
 
   .brand {
     flex: none;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0;
   }
 
@@ -4457,7 +4481,7 @@ a.card:hover {
   }
 
   .nav a {
-    min-height: 38px;
+    min-height: 44px;
     padding: 6px 10px;
     white-space: nowrap;
   }
@@ -4488,8 +4512,13 @@ a.card:hover {
   }
 
   .side-toggle {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .field .input,
+  .field .textarea {
+    font-size: 16px;
   }
 
   html[data-side="collapsed"] .nav {
