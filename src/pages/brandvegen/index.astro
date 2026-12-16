@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import FaqSection from '../../components/FaqSection.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { brandvegen } from '../../content/brandvegen';
+
+const stageAccents = ['saff', 'purple', 'plum'];
+const stageNames = ['Study and apply', 'Launch a studio or brand', 'Join Advegen'];
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
 <BaseLayout
@@ -11,253 +12,130 @@ import { brandvegen } from '../../content/brandvegen';
   description={brandvegen.meta.description}
   canonical={brandvegen.meta.canonical}
 >
-  <PageHero
-    label={brandvegen.hero.label}
-    heading={brandvegen.hero.heading}
-    lede={brandvegen.hero.lede}
-    status={brandvegen.hero.status}
-  />
+  <section class="hero hero-saffron">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>09 / Education programme</div>
+        <h1 class="md">The Brandvegen <span class="text-plum">education</span> programme.</h1>
+        <p class="lede">
+          An education programme built by Abdul Hadi with the Advegen team. It moves through three
+          stages, from study to launch.
+        </p>
+        <div class="band-inline mt-18">
+          <span class="chip chip-open">{brandvegen.hero.status}</span>
+          <span class="chip chip-outline">Three stages</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-plum" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="#stages">Read the stages</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="vb-steps">
+          <div class="vb-step s1"><span class="n">01</span><span class="nm">{stageNames[0]}</span></div>
+          <div class="vb-step s2"><span class="n">02</span><span class="nm">{stageNames[1]}</span></div>
+          <div class="vb-step s3"><span class="n">03</span><span class="nm">{stageNames[2]}</span></div>
+        </div>
+        <div class="hero-caption" style="padding:0">
+          <span class="hand">built with the Advegen team.</span>
+          <span class="caption-label">Three stages / one path</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section class="brand-intro" aria-labelledby="brandvegen-intro">
-    <div class="container">
-      <div class="brand-intro-grid grid-shell">
-        <div class="brand-intro-head" data-reveal>
-          <p class="brand-label">{brandvegen.intro.label}</p>
-          <h2 class="brand-heading" id="brandvegen-intro">{brandvegen.intro.heading}</h2>
+  <section class="section section-white">
+    <div class="two-col">
+      <div class="intro-copy">
+        <div class="eyebrow">{brandvegen.intro.label}</div>
+        <h2 class="plain-h2">{brandvegen.intro.heading}</h2>
+        <div class="mt-18">
+          {brandvegen.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <div class="rule-card">
+        <span class="mini-label">{brandvegen.facts.label}</span>
+        <h3>Programme facts.</h3>
+        <div class="status-terms" style="margin-top:14px">
           {
-            brandvegen.intro.paragraphs.map((paragraph) => (
-              <p class="brand-text">{paragraph}</p>
+            brandvegen.facts.items.map((fact, index) => (
+              <div class="status-term" style={index === brandvegen.facts.items.length - 1 ? 'border-bottom:0;padding-bottom:0' : undefined}>
+                <p>{fact.label}</p>
+                {index === 0 ? (
+                  <span class="chip chip-prep">{fact.value}</span>
+                ) : (
+                  <strong style="font-size:11px;color:var(--white)">{fact.value}</strong>
+                )}
+              </div>
             ))
           }
         </div>
-        <div class="brand-facts" data-reveal style="--reveal-delay: 100ms">
-          <p class="brand-facts-label">{brandvegen.facts.label}</p>
-          <dl class="brand-facts-list">
-            {
-              brandvegen.facts.items.map((item) => (
-                <div class="brand-facts-row">
-                  <dt class="brand-facts-term">{item.label}</dt>
-                  <dd class="brand-facts-value">{item.value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="stages" aria-labelledby="brandvegen-stages">
-    <div class="container">
-      <div class="stages-head" data-reveal>
-        <p class="stages-label">{brandvegen.stages.label}</p>
-        <h2 class="stages-heading" id="brandvegen-stages">{brandvegen.stages.heading}</h2>
+  <section class="section section-soft" id="stages">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{brandvegen.stages.label}</div>
+        <h2>{brandvegen.stages.heading}</h2>
+        <p class="sub">From mentor-led study to launch and brand marketing. Each stage builds on the one before it.</p>
       </div>
-      <ol class="stages-list grid-shell">
-        {
-          brandvegen.stages.items.map((item, index) => (
-            <li
-              class="stages-card"
-              data-reveal
-              style={`--reveal-delay: ${index * 90}ms`}
-            >
-              <p class="stages-index">{item.index}</p>
-              <h3 class="stages-name">{item.name}</h3>
-              <p class="stages-text">{item.text}</p>
-            </li>
-          ))
-        }
-      </ol>
+    </div>
+    <div class="stage-grid">
+      {
+        brandvegen.stages.items.map((stage, index) => (
+          <article class="stage-card">
+            <div class={`stage-top ${stageAccents[index]}`}>
+              <span class="tag">Stage {stage.index}</span>
+              <span class="n">{stage.index}</span>
+            </div>
+            <div class="stage-body">
+              <h3>{stage.name}</h3>
+              <p>{stage.text}</p>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
 
-  <FaqSection
-    id="brandvegen-faq"
-    label={brandvegen.faq.label}
-    heading={brandvegen.faq.heading}
-    items={brandvegen.faq.items}
-  />
+  <section class="section section-white" aria-labelledby="brandvegen-faq">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{brandvegen.faq.label}</div>
+        <h2 id="brandvegen-faq">{brandvegen.faq.heading}</h2>
+      </div>
+    </div>
+    <div class="faq">
+      {
+        brandvegen.faq.items.map((item, index) => (
+          <div class="faq-row">
+            <details open={index === 0}>
+              <summary>
+                <h3>{item.question}</h3>
+                <span class="plus" aria-hidden="true">+</span>
+              </summary>
+              <p>{item.answer}</p>
+            </details>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 
-  <CtaBand
-    label={brandvegen.cta.label}
-    heading={brandvegen.cta.heading}
-    body={brandvegen.cta.body}
-    action={brandvegen.cta.action}
-  />
+  <section class="cta-band plum">
+    <div>
+      <div class="eyebrow">{brandvegen.cta.label}</div>
+      <h2>{brandvegen.cta.heading}</h2>
+      <p>{brandvegen.cta.body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-saff" href={brandvegen.cta.action.href}>
+        {brandvegen.cta.action.label} <Fragment set:html={arrow} />
+      </a>
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  .brand-intro {
-    background-color: var(--color-white);
-    padding-block: clamp(4rem, 8vw, 7rem);
-  }
-
-  .brand-intro-grid {
-    row-gap: 28px;
-    align-items: center;
-  }
-
-  .brand-intro-head,
-  .brand-facts {
-    grid-column: span 4;
-    min-width: 0;
-  }
-
-  .brand-label {
-    margin: 0 0 12px;
-    color: var(--color-ochre);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .brand-heading {
-    margin: 0 0 16px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-h2);
-  }
-
-  .brand-text {
-    margin: 0 0 16px;
-    color: var(--color-charcoal);
-    line-height: 1.65;
-  }
-
-  .brand-text:last-child {
-    margin-bottom: 0;
-  }
-
-  .brand-facts {
-    padding: clamp(24px, 4vw, 32px);
-    border-radius: var(--radius-xl);
-    background-color: var(--color-bg-secondary);
-  }
-
-  .brand-facts-label {
-    margin: 0 0 16px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .brand-facts-list {
-    margin: 0;
-  }
-
-  .brand-facts-row {
-    padding-block: 14px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .brand-facts-row:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .brand-facts-row:last-child {
-    padding-bottom: 0;
-  }
-
-  .brand-facts-term {
-    margin: 0 0 4px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-small);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .brand-facts-value {
-    margin: 0;
-    color: var(--color-charcoal);
-    line-height: 1.55;
-  }
-
-  .stages {
-    background-color: var(--color-bg-primary);
-    padding-block: clamp(4rem, 8vw, 7rem);
-  }
-
-  .stages-head {
-    margin-bottom: 32px;
-  }
-
-  .stages-label {
-    margin: 0 0 12px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .stages-heading {
-    margin: 0;
-    color: var(--color-royal-purple);
-    font-size: var(--text-h2);
-  }
-
-  .stages-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    row-gap: 16px;
-  }
-
-  .stages-card {
-    grid-column: span 4;
-    min-width: 0;
-    padding: 28px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-white);
-    transition:
-      transform 200ms ease,
-      border-color 200ms ease;
-  }
-
-  .stages-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--color-royal-purple);
-  }
-
-  .stages-index {
-    margin: 0 0 12px;
-    color: var(--color-ochre);
-    font-family: var(--font-display);
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-
-  .stages-name {
-    margin: 0 0 10px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-h3);
-    font-weight: 700;
-  }
-
-  .stages-text {
-    margin: 0;
-    color: var(--color-charcoal);
-    line-height: 1.6;
-  }
-
-  @media (min-width: 900px) {
-    .brand-intro-head {
-      grid-column: span 7;
-    }
-
-    .brand-facts {
-      grid-column: 9 / span 4;
-    }
-
-    .stages-list {
-      column-gap: 24px;
-    }
-  }
-</style>

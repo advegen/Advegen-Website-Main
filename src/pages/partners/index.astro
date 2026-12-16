@@ -1,33 +1,143 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
 import { partnersPage } from '../../content/pages';
 
 const page = partnersPage;
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
->
-  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
-
-  <section class="mac-section" aria-labelledby="partners-heading">
-    <div class="container">
-      <div class="mac-head" data-reveal>
-        <p class="mac-label">{page.listLabel}</p>
-        <h2 class="mac-heading" id="partners-heading">{page.listHeading}</h2>
+<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
+  <section class="hero hero-purple">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>12 / Partners</div>
+        <h1 class="lg">Names we work <span class="text-saff">alongside.</span></h1>
+        <p class="lede">
+          The partners listed with Advegen are Arch Design, Ark Media, Abdul Hadi Lakhpatwala and
+          Alfaaz Art. These are the names the agency works alongside.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="/who-we-work-with/">Who it's for</a>
+        </div>
+        <div class="partner-ticker">
+          {page.items.map((name) => <span>{name}</span>)}
+        </div>
       </div>
-      <ul class="mac-grid">
-        {
-          page.items.map((partner) => (
-            <li class="mac-card" data-reveal>
-              <h3 class="mac-card-title">{partner}</h3>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="hero-visual">
+        <div class="proof-stack">
+          <div class="proof-card dark">
+            <div class="proof-head">
+              <span class="mini-label">Partner list / 04 names</span>
+              <span class="chip chip-outline">Current partners</span>
+            </div>
+            <div class="status-mini">
+              {
+                page.items.map((name) => (
+                  <div class="status-mini-row">
+                    <strong>{name}</strong>
+                    <span class="mini-label">Listed</span>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="proof-foot">
+              <div class="mini-step"><span>04</span> Names on record</div>
+              <img
+                class="proof-logo"
+                src="/assets/logos/advegen-primary-64.jpg"
+                alt=""
+                width="36"
+                height="36"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span class="hand">names, nothing invented.</span>
+          <span class="caption-label">Only recorded partner names are listed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" aria-labelledby="partners-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{page.listLabel}</div>
+        <h2 id="partners-heading">{page.listHeading}</h2>
+        <p class="sub">
+          The four partners recorded with Advegen. No descriptions, logos or outcomes are attached
+          without approval.
+        </p>
+      </div>
+    </div>
+    <div class="row-list">
+      {
+        page.items.map((name, index) => (
+          <div
+            class={`partner-row${index === 0 ? ' hot' : ''}`}
+            style="grid-template-columns:64px minmax(0,1fr) auto"
+          >
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{name}</h3>
+            <span class="chip chip-outline">Listed partner</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="two-col">
+      <div class="rule-card">
+        <span class="mini-label">Publication rule</span>
+        <h3>What is listed here.</h3>
+        <p>The four names recorded as partners. Anything beyond a name waits for clearance.</p>
+        <ul class="rule-list">
+          <li>Names are shown as recorded.</li>
+          <li>Partner logos are not shown.</li>
+          <li>No outcomes or testimonials are attached.</li>
+          <li>No services are attributed to partners here.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="card card-pad">
+          <span class="mini-label" style="color:var(--ochre)">Community and education</span>
+          <h3 style="margin-top:6px">Where the names connect.</h3>
+          <p>
+            Community work includes AWS Community Day Karachi 2026. Brandvegen is the education
+            programme built by Abdul Hadi with the Advegen team.
+          </p>
+        </div>
+        <div class="card card-pad">
+          <span class="mini-label" style="color:var(--ochre)">Work with Advegen</span>
+          <h3 style="margin-top:6px">Start with a conversation.</h3>
+          <p>
+            A discovery call identifies pain points and deliverables first. The scope and quote
+            follow that conversation.
+          </p>
+          <a class="inline-link" href="/contact/" style="display:inline-block;margin-top:8px">Contact Advegen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band plum">
+    <div>
+      <div class="eyebrow">Next step</div>
+      <h2>Tell us about the business.</h2>
+      <p>
+        A discovery call identifies pain points and deliverables first. We then quote a scope
+        priced to your budget.
+      </p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
     </div>
   </section>
 </BaseLayout>

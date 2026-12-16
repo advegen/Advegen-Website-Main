@@ -1,5 +1,4 @@
 ---
-import PageHero from './PageHero.astro';
 import type { TeamProfile } from '../content/teamProfiles';
 
 interface Props {
@@ -7,293 +6,139 @@ interface Props {
 }
 
 const { profile } = Astro.props;
+const accents: Record<string, string> = {
+  'muhammad-ali': 'purple',
+  'tooba-sheikh': 'teal',
+  'abdul-hadi': 'saff',
+};
+const numbers: Record<string, string> = {
+  'muhammad-ali': '06',
+  'tooba-sheikh': '07',
+  'abdul-hadi': '08',
+};
+const monoRoles: Record<string, string> = {
+  'muhammad-ali': 'Founder / Branding',
+  'tooba-sheikh': 'Team Manager / SEO',
+  'abdul-hadi': 'Content Strategist / Brandvegen',
+};
 const initials = profile.name
   .split(' ')
   .map((part) => part[0])
   .join('')
-  .slice(0, 2)
-  .toUpperCase();
+  .slice(0, 2);
+const accent = accents[profile.slug] ?? 'purple';
+const linkLabels = (href: string, external?: boolean) => {
+  if (external) return 'Social';
+  if (href.startsWith('/contact/')) return 'Contact';
+  if (href.startsWith('/services/')) return 'Services';
+  if (href.startsWith('/brandvegen/')) return 'Programme';
+  return 'Link';
+};
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrowUp = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
 ---
 
-<PageHero label={profile.role} heading={profile.heading} lede={profile.heroLede} />
-
-<section class="player-section" aria-labelledby="player-card">
-  <div class="container">
-    <div class="player-card">
-      <div class="player-card-top">
-        <p class="player-card-label">{profile.card.label}</p>
-        <span class="player-monogram" aria-hidden="true">{initials}</span>
+<section class="hero hero-soft">
+  <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+  <div class="orbit small"></div>
+  <div class="profile-hero">
+    <div class="hero-copy">
+      <div class="kicker"><span class="sq"></span>{numbers[profile.slug]} / Team / {profile.name}</div>
+      <h1 class="md">{profile.heading}</h1>
+      <p class="lede">{profile.heroLede}</p>
+      <div class="hero-actions">
+        <a class="btn btn-purple" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+        <a class="link-underline" href="/team/">Back to team</a>
       </div>
-      <div class="player-card-main">
-        <p class="player-name">{profile.name}</p>
-        <p class="player-role">{profile.role}</p>
-        <dl class="player-facts">
-          {
-            profile.card.facts.map((fact) => (
-              <div class="player-fact">
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-      <ul class="mac-chips player-focus" aria-label="Focus">
-        {
-          profile.card.focus.map((item) => (
-            <li class="mac-chip player-chip">{item}</li>
-          ))
-        }
-      </ul>
     </div>
-    <h2 class="sr-only" id="player-card">Profile facts</h2>
-  </div>
-</section>
-
-<section class="mac-section" aria-labelledby="member-about">
-  <div class="container">
-    <div class="member-grid">
-      <div class="member-head" data-reveal>
-        <p class="mac-label">About</p>
-        <h2 class="mac-heading" id="member-about">{profile.about.heading}</h2>
-      </div>
-      <div class="member-body" data-reveal>
-        {
-          profile.about.paragraphs.map((paragraph) => (
-            <p class="member-text">{paragraph}</p>
-          ))
-        }
+    <div class="hero-visual">
+      <div class={`profile-mono ${accent}`}>
+        <span class="ring"></span><span class="ring two"></span>
+        <div class="mono-role">{monoRoles[profile.slug]}</div>
+        <div class="initials">{initials}</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="mac-section mac-section-soft" aria-labelledby="member-bring">
-  <div class="container">
-    <div class="mac-head" data-reveal>
-      <p class="mac-label">Contribution</p>
-      <h2 class="mac-heading" id="member-bring">{profile.bring.heading}</h2>
+<section class="section section-paper">
+  <div class="fact-strip">
+    {
+      profile.card.facts.map((fact, index) => (
+        <div class={`fact${index === 1 ? ' dark' : ''}`}>
+          <span class="mini-label">{fact.label}</span>
+          <strong>{fact.value}</strong>
+        </div>
+      ))
+    }
+  </div>
+  <div class="about-grid mt-26">
+    <div>
+      <div class="eyebrow">Profile</div>
+      <h2>{profile.about.heading}</h2>
     </div>
-    <ul class="mac-grid">
+    <div>
+      {profile.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Focus</div>
+      <h2>{profile.bring.heading}</h2>
+    </div>
+  </div>
+  <div class="grid-3">
+    {
+      profile.bring.items.map((item, index) => (
+        <article class="bring-card">
+          <span class="num">{`0${index + 1}`}</span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">Connect</div>
+      <h2 class="plain-h2">{profile.connect.heading}</h2>
+      <p class="lede" style="font-size:15px;max-width:430px;margin-top:12px">{profile.connect.body}</p>
+    </div>
+    <div class="stack">
       {
-        profile.bring.items.map((item) => (
-          <li class="mac-card">
-            <h3 class="mac-card-title">{item.title}</h3>
-            <p class="mac-card-text">{item.text}</p>
-          </li>
+        profile.connect.links.map((link) => (
+          <a
+            class="card card-pad"
+            href={link.href}
+            style="display:block"
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            target={link.external ? '_blank' : undefined}
+          >
+            <span class="mini-label" style="color:var(--ochre)">{linkLabels(link.href, link.external)}</span>
+            <h3 style="margin-top:6px;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1">
+              {link.label} <Fragment set:html={link.external ? arrowUp : arrow} />
+            </h3>
+          </a>
         ))
       }
-    </ul>
-  </div>
-</section>
-
-<section class="mac-section" aria-labelledby="member-connect">
-  <div class="container">
-    <div class="member-grid">
-      <div class="member-head" data-reveal>
-        <p class="mac-label">Connect</p>
-        <h2 class="mac-heading" id="member-connect">{profile.connect.heading}</h2>
-      </div>
-      <div class="member-body" data-reveal>
-        <p class="member-text">{profile.connect.body}</p>
-        <ul class="member-connect-list">
-          {
-            profile.connect.links.map((link, index) => (
-              <li>
-                <a
-                  class:list={['member-connect-link', { 'member-connect-primary': index === 0 }]}
-                  href={link.href}
-                  rel={link.external ? 'noopener noreferrer' : undefined}
-                  target={link.external ? '_blank' : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .player-section {
-    padding-block: 24px;
-    background-color: var(--color-lilac-paper);
-  }
-
-  .player-card {
-    padding: clamp(20px, 3vw, 28px);
-    border-radius: var(--radius-xl);
-    background-color: var(--color-deep-plum);
-    color: var(--color-soft-lilac);
-  }
-
-  .player-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--color-royal-purple);
-  }
-
-  .player-card-label {
-    margin: 0;
-    color: var(--color-saffron);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .player-monogram {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border: 1px solid var(--color-saffron);
-    border-radius: var(--radius-md);
-    color: var(--color-saffron);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    line-height: 1;
-  }
-
-  .player-card-main {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-block: 18px;
-  }
-
-  .player-name {
-    margin: 0;
-    color: var(--color-white);
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 5vw, 3.25rem);
-    line-height: 1.02;
-  }
-
-  .player-role {
-    margin: 6px 0 0;
-    color: var(--color-soft-lilac);
-    font-size: var(--text-small);
-    font-weight: 600;
-  }
-
-  .player-facts {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-  }
-
-  .player-fact {
-    padding-top: 10px;
-    border-top: 1px solid var(--color-royal-purple);
-  }
-
-  .player-fact dt {
-    color: var(--color-saffron);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .player-fact dd {
-    margin: 3px 0 0;
-    color: var(--color-white);
-    font-size: var(--text-small);
-    font-weight: 600;
-  }
-
-  .player-focus {
-    padding-top: 14px;
-    border-top: 1px solid var(--color-royal-purple);
-  }
-
-  .player-chip {
-    border-color: var(--color-royal-purple);
-    background-color: var(--color-royal-purple);
-    color: var(--color-saffron);
-  }
-
-  .member-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-    align-items: start;
-  }
-
-  .member-body {
-    max-width: 64ch;
-  }
-
-  .member-text {
-    margin: 0 0 14px;
-    color: var(--color-charcoal);
+  .about-grid > div:last-child p {
+    color: var(--violet);
+    font-size: 13px;
     line-height: 1.65;
   }
 
-  .member-text:last-of-type {
-    margin-bottom: 0;
-  }
-
-  .member-connect-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .member-connect-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 10px 16px;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-white);
-    color: var(--color-royal-purple);
-    font-weight: 600;
-    line-height: 1.4;
-    text-decoration: none;
-    transition:
-      border-color 180ms ease,
-      background-color 180ms ease,
-      color 180ms ease;
-  }
-
-  .member-connect-link:hover {
-    border-color: var(--color-royal-purple);
-    background-color: var(--color-soft-lilac);
-  }
-
-  .member-connect-primary {
-    border-color: var(--color-saffron);
-    background-color: var(--color-saffron);
-    color: var(--color-charcoal);
-  }
-
-  .member-connect-primary:hover {
-    border-color: var(--color-saffron-hover);
-    background-color: var(--color-saffron-hover);
-    color: var(--color-charcoal);
-  }
-
-  @media (min-width: 760px) {
-    .member-grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 28px;
-    }
-
-    .player-card-main {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-      align-items: end;
-    }
+  .about-grid > div:last-child p + p {
+    margin-top: 11px;
   }
 </style>

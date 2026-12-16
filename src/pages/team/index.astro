@@ -1,7 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { teamPage } from '../../content/pages';
 import { teamProfiles } from '../../content/teamProfiles';
 import { teamProfilePageSchema } from '../../lib/schema';
@@ -11,6 +9,15 @@ const profiles = page.members.map(
   (member) => teamProfiles[member.slug as keyof typeof teamProfiles],
 );
 const schema = [teamProfilePageSchema(page.meta.description, profiles)];
+const accents = ['purple', 'teal', 'saff'];
+const initials = page.members.map((member) =>
+  member.name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2),
+);
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
 <BaseLayout
@@ -19,50 +26,95 @@ const schema = [teamProfilePageSchema(page.meta.description, profiles)];
   canonical={page.meta.canonical}
   schema={schema}
 >
-  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
-
-  <section class="mac-section" aria-labelledby="team-heading">
-    <div class="container">
-      <div class="mac-head" data-reveal>
-        <p class="mac-label">{page.section.label}</p>
-        <h2 class="mac-heading" id="team-heading">{page.section.heading}</h2>
+  <section class="hero hero-soft">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit small"></div>
+    <div class="hero-grid wide-left">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>05 / Team</div>
+        <h1 class="lg">Small team,<br /><span class="mark">named roles.</span></h1>
+        <p class="lede">
+          The core team leads branding, SEO and content at Advegen. Advegen is based in Pakistan
+          and works remotely.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-purple" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="/process/">See how we work</a>
+        </div>
       </div>
-      <ul class="mac-grid">
-        {
-          page.members.map((member) => (
-            <li class="mac-card" data-reveal>
-              <p class="mac-card-index">{member.role}</p>
-              <h3 class="mac-card-title">{member.name}</h3>
-              <p class="mac-card-text">{teamProfiles[member.slug as keyof typeof teamProfiles].heroLede}</p>
-              <a class="team-link" href={`/team/${member.slug}/`}>
-                {page.section.profileLabel}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mac-note">{page.section.note}</p>
+      <div class="hero-visual">
+        <div class="org-diagram">
+          <div class="org-row">
+            {
+              page.members.map((member, index) => (
+                <div class={`org-node${index === 0 ? ' active' : ''}`}>
+                  <div class="role">{member.role}</div>
+                  <strong>{member.name}</strong>
+                  <span>{['Branding', 'Leads SEO', 'Content Strategist'][index]}</span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="org-line"></div>
+          <div class="org-caption">Branding, SEO and Content under one roof. Pakistan, remote.</div>
+        </div>
+        <div class="hero-caption">
+          <span class="hand">names on the work.</span>
+          <span class="caption-label">Three core profiles</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <CtaBand
-    label={page.cta.label}
-    heading={page.cta.heading}
-    body={page.cta.body}
-    action={page.cta.action}
-  />
-</BaseLayout>
+  <section class="section section-white" aria-labelledby="team-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{page.section.label}</div>
+        <h2 id="team-heading">{page.section.heading}</h2>
+        <p class="sub">Each profile lists the role, the focus and what the person brings to an engagement.</p>
+      </div>
+      <a class="section-link" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+    </div>
+    <div class="team-grid">
+      {
+        page.members.map((member, index) => {
+          const profile = teamProfiles[member.slug as keyof typeof teamProfiles];
+          return (
+            <article class="team-card">
+              <div class={`team-color ${accents[index]}`}>
+                <span class="initials">{initials[index]}</span>
+                <span class="ring"></span><span class="ring two"></span>
+              </div>
+              <div class="team-body">
+                <h3>{member.name}</h3>
+                <p class="role">{profile.role}</p>
+                <div class="focus">
+                  {profile.card.focus.map((item) => <span>{item}</span>)}
+                </div>
+                <a class="team-link" href={`/team/${member.slug}/`}>
+                  {page.section.profileLabel} <Fragment set:html={arrow} />
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+    <div class="honour">
+      <strong>Honourable mentions:</strong> Arsal Haider Jaffri and Saad are Co-Founders and listed as honourable mentions.
+    </div>
+  </section>
 
-<style>
-  .team-link {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    min-height: 44px;
-    margin-top: auto;
-    padding-top: 12px;
-    color: var(--color-royal-purple);
-    font-weight: 600;
-    text-underline-offset: 3px;
-  }
-</style>
+  <section class="cta-band">
+    <div>
+      <div class="eyebrow">{page.cta.label}</div>
+      <h2>{page.cta.heading}</h2>
+      <p>{page.cta.body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-plum" href={page.cta.action.href}>
+        {page.cta.action.label} <Fragment set:html={arrow} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

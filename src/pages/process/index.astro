@@ -1,40 +1,150 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { processPage } from '../../content/pages';
+import { processSteps } from '../../content/process';
 
 const page = processPage;
+const stepLabels = [
+  'Pain points and deliverables',
+  'What the brand stands for',
+  'Identity, content and search',
+  'Review, test and refine',
+];
+const outputs = [
+  'Pain points and deliverables named before any quote.',
+  'What the brand stands for and what it leaves out.',
+  'The agreed scope, delivered in stages.',
+  'Work reviewed, tested and refined before handover.',
+];
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
->
-  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
-
-  <section class="mac-section" aria-labelledby="process-heading">
-    <div class="container">
-      <h2 class="sr-only" id="process-heading">Process stages</h2>
-      <ol class="mac-grid">
-        {
-          page.steps.map((step) => (
-            <li class="mac-card" data-reveal>
-              <p class="mac-card-index">{step.index}</p>
-              <h3 class="mac-card-title">{step.name}</h3>
-              <p class="mac-card-text">{step.text}</p>
-            </li>
-          ))
-        }
-      </ol>
+<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
+  <section class="hero hero-dark">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>10 / Process</div>
+        <h1 class="lg">How the work <span class="text-saff">moves.</span></h1>
+        <p class="lede">
+          Four stages move the work from first conversation to refinement. Each stage builds on
+          the one before it.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="#player">View the method</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="process-rail">
+          {
+            processSteps.map((step, index) => (
+              <div class={`step-node${index === 0 ? ' active' : ''}`}>
+                <div class="circle">{step.index}</div>
+                <strong>{step.name}</strong>
+                <span>{stepLabels[index]}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="hero-caption">
+          <span class="hand">four stages, one line.</span>
+          <span class="caption-label">Read each stage in order</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <CtaBand
-    label={page.cta.label}
-    heading={page.cta.heading}
-    body={page.cta.body}
-    action={page.cta.action}
-  />
+  <section class="section section-white" id="player">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Process overview</div>
+        <h2>The method, stage by stage.</h2>
+        <p class="sub">
+          A four-stage view of how the work moves. Read each stage below for the full outline.
+        </p>
+      </div>
+      <span class="note-chip">Four stages / one process</span>
+    </div>
+    <div class="player">
+      <div class="player-screen">
+        <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+        <div class="player-copy">
+          <span class="mini-label frame-label">Stage 02 / 04</span>
+          <div class="frame-word">Strategy<br /><span class="saff">decides.</span></div>
+          <p class="frame-note">Decide what the brand stands for and what it leaves out.</p>
+        </div>
+        <div class="player-visual">
+          <div class="shape shape-a"></div>
+          <div class="shape shape-b"></div>
+          <div class="shape shape-c"></div>
+          <div class="shape shape-d"></div>
+          <a class="play-btn" href="#stages" aria-label="Read the four stages">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="player-controls">
+        <div class="timeline">
+          <div class="timeline-top">
+            <span class="mini-label">Four stages</span>
+            <span class="mini-label">Stage 02 of 04</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:50%"></div></div>
+        </div>
+        <div class="chapters">
+          <span>01 Discovery</span>
+          <span class="active">02 Strategy</span>
+          <span>03 Execution</span>
+          <span>04 Refinement</span>
+        </div>
+        <div class="chips">
+          <a class="chip chip-dark" href="#stages">Read the stages</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="stages">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Four stages</div>
+        <h2>From discovery to refinement.</h2>
+        <p class="sub">Each stage has a clear job and a clear output before the next one starts.</p>
+      </div>
+    </div>
+    <div class="step-blocks">
+      {
+        processSteps.map((step, index) => (
+          <article class="step-block">
+            <div>
+              <div class="big">{step.index}</div>
+              <h3 class="step-name">{step.name}</h3>
+            </div>
+            <p>{step.text}</p>
+            <div class="out">
+              <span class="mini-label">Output</span>
+              <strong>{outputs[index]}</strong>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <div class="eyebrow">{page.cta.label}</div>
+      <h2>Start with discovery.</h2>
+      <p>{page.cta.body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-plum" href={page.cta.action.href}>
+        {page.cta.action.label} <Fragment set:html={arrow} />
+      </a>
+    </div>
+  </section>
 </BaseLayout>

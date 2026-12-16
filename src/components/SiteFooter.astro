@@ -1,204 +1,80 @@
 ---
-import { footer, footerItems, footerMain, site } from '../content/site';
+import { site } from '../content/site';
 
 const year = new Date().getFullYear();
+const explore = [
+  { label: 'Why us', href: '/why-work-with-us/' },
+  { label: 'What we do', href: '/services/' },
+  { label: 'Brands', href: '/brands-built-on-strategy/' },
+  { label: 'Team', href: '/team/' },
+  { label: 'Brandvegen', href: '/brandvegen/' },
+  { label: 'Process', href: '/process/' },
+];
+const more = [
+  { label: "Who it's for", href: '/who-we-work-with/' },
+  { label: 'Partners', href: '/partners/' },
+  { label: 'Brand Analyzer', href: '/brand-analyzer/' },
+  { label: 'Resources', href: '/resources/' },
+  { label: 'Privacy policy', href: '/privacy/' },
+  { label: 'Terms of service', href: '/terms/' },
+];
 ---
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="footer-brand-link" href="/" aria-label="Advegen home">
-          <img
-            class="footer-mark"
-            src="/assets/logos/advegen-primary-64.jpg"
-            alt=""
-            width="64"
-            height="64"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="footer-name">{site.name}</span>
-        </a>
-        <p class="footer-location">{footer.location}</p>
-        <ul class="footer-social">
-          <li>
-            <a class="footer-link" href={`tel:${site.phoneHref}`}>{site.phone}</a>
-          </li>
-          <li>
-            <a class="footer-link" href={site.whatsapp} rel="noopener noreferrer" target="_blank">
-              {footer.whatsappLabel}
-            </a>
-          </li>
-          <li>
-            <a class="footer-link" href={site.linkedin} rel="noopener noreferrer" target="_blank">
-              {footer.linkedinLabel}
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <nav class="footer-col" aria-label="Footer">
-        <p class="footer-label">{footer.exploreLabel}</p>
-        <ul class="footer-list footer-list-two">
-          {
-            footerMain.map((item) => (
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a class="footer-logo" href="/">
+        <img
+          src="/assets/logos/advegen-primary-64.jpg"
+          alt=""
+          width="36"
+          height="36"
+          loading="lazy"
+          decoding="async"
+        />
+        <strong>{site.name}</strong>
+      </a>
+      <p class="footer-tag">{site.tagline}</p>
+      <p class="footer-small">
+        Creative marketing agency doing branding in Pakistan, working remotely.
+      </p>
+    </div>
+    <div>
+      <p class="f-label">Explore</p>
+      <ul>
+        {explore.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="f-label">More</p>
+      <ul>
+        {
+          more.map((item) =>
+            item.href === '/brand-analyzer/' ? (
               <li>
-                <a class="footer-link" href={item.href}>
+                <a href={item.href}>
                   {item.label}
+                  <span class="footer-live">Live</span>
                 </a>
               </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div class="footer-col">
-        <p class="footer-label">{footer.moreLabel}</p>
-        <ul class="footer-list">
-          {
-            footerItems.map((item) => (
-              <li>
-                {item.href === '/brand-analyzer/' ? (
-                  <a class="footer-link footer-link-live" href={item.href}>
-                    {item.label}
-                    <span class="footer-live">{footer.liveLabel}</span>
-                  </a>
-                ) : (
-                  <a class="footer-link" href={item.href}>
-                    {item.label}
-                  </a>
-                )}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+            ) : (
+              <li><a href={item.href}>{item.label}</a></li>
+            ),
+          )
+        }
+      </ul>
     </div>
-
-    <p class="footer-copy">© {year} {site.name}. All rights reserved.</p>
+    <div>
+      <p class="f-label">Contact</p>
+      <ul>
+        <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+        <li><a href={site.whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
+        <li><a href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-fine">
+    <span>© {year} {site.name}. All rights reserved.</span>
+    <span>Pakistan, remote</span>
   </div>
 </footer>
-
-<style>
-  .site-footer {
-    margin: 0 12px 12px;
-    padding: 22px 0;
-    border: 1px solid var(--landing-line);
-    border-radius: var(--radius-lg);
-    background-color: var(--landing-surface);
-    color: var(--landing-ink);
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .footer-brand-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    min-height: 44px;
-    text-decoration: none;
-  }
-
-  .footer-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-md);
-    object-fit: cover;
-  }
-
-  .footer-name {
-    color: var(--landing-heading);
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-  }
-
-  .footer-location {
-    margin: 4px 0 8px;
-    color: var(--landing-muted);
-    font-size: var(--text-label);
-  }
-
-  .footer-label {
-    margin: 0 0 4px;
-    color: var(--landing-muted);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .footer-list,
-  .footer-social {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .footer-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 44px;
-    min-height: 44px;
-    color: var(--landing-ink);
-    font-size: var(--text-small);
-    text-decoration: none;
-  }
-
-  .footer-link:hover {
-    color: var(--landing-heading);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .footer-link-live {
-    gap: 8px;
-  }
-
-  .footer-live {
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-saffron);
-    color: var(--color-charcoal);
-    font-size: 0.6875rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .footer-copy {
-    margin: 18px 0 0;
-    color: var(--landing-muted);
-    font-size: var(--text-label);
-  }
-
-  .site-footer :focus-visible {
-    outline: 2px solid var(--landing-focus);
-    outline-offset: 2px;
-  }
-
-  @media (min-width: 700px) {
-    .footer-grid {
-      grid-template-columns: 1.1fr 1.4fr 0.9fr;
-      gap: 28px;
-    }
-
-    .footer-list-two {
-      columns: 2;
-      column-gap: 20px;
-    }
-  }
-
-  @media (max-width: 899px) {
-    .site-footer {
-      margin: 0 8px 8px;
-    }
-  }
-</style>

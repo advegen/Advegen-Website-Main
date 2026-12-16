@@ -1,13 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { servicesPage, serviceCards, onDemand } from '../../content/services';
+import { serviceCards, onDemand, servicesPage } from '../../content/services';
+import { processSteps } from '../../content/process';
 import { serviceSchema } from '../../lib/schema';
 
 const schema = serviceCards.map((item) =>
   serviceSchema({ name: item.name, description: item.summary, path: '/services/' }),
 );
+const accents = ['purple', 'teal', 'saff'];
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const stepLabels = [
+  'Pain points and deliverables',
+  'What the brand stands for',
+  'Identity, content and search',
+  'Review, test and refine',
+];
 ---
 
 <BaseLayout
@@ -16,69 +23,126 @@ const schema = serviceCards.map((item) =>
   canonical={servicesPage.meta.canonical}
   schema={schema}
 >
-  <PageHero
-    label={servicesPage.hero.label}
-    heading={servicesPage.hero.heading}
-    lede={servicesPage.hero.lede}
-  />
-
-  <section class="mac-section" aria-labelledby="services-list-heading">
-    <div class="container">
-      <div class="mac-head" data-reveal>
-        <p class="mac-label">{servicesPage.list.label}</p>
-        <h2 class="mac-heading" id="services-list-heading">{servicesPage.list.heading}</h2>
+  <section class="hero hero-paper">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit small"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>03 / Services / What we do</div>
+        <h1 class="lg">Three services.<br />Scoped <span class="text-purple">clearly.</span></h1>
+        <p class="lede">
+          Branding, SEO and Content are the three core services. Every engagement starts with a
+          discovery call and a scope priced to your budget.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-purple" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="/process/">See how the work moves</a>
+        </div>
       </div>
-
-      <ul class="mac-grid">
-        {
-          serviceCards.map((item) => (
-            <li class="mac-card" data-reveal>
-              <p class="mac-card-index">{item.index}</p>
-              <h3 class="mac-card-title">{item.name}</h3>
-              <p class="mac-card-text">{item.summary}</p>
-              <ul class="mac-card-points services-points">
-                {item.points.map((point) => (
-                  <li class="mac-card-point">{point}</li>
-                ))}
-              </ul>
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="mac-panel services-ondemand" data-reveal>
-        <p class="mac-label">{onDemand.label}</p>
-        <h2 class="mac-heading services-ondemand-heading">{onDemand.heading}</h2>
-        <p class="mac-intro">{onDemand.body}</p>
-        <ul class="mac-chips services-chips">
-          {onDemand.items.map((item) => <li class="mac-chip">{item}</li>)}
-        </ul>
+      <div class="hero-visual">
+        <div class="proof-stack purple">
+          <div class="proof-card dark">
+            <div class="proof-head">
+              <span class="mini-label">Engagement path</span>
+              <span class="chip chip-prep">No package grid</span>
+            </div>
+            <div class="start-rows">
+              <div class="start-row">
+                <span class="no">01</span>
+                <div><strong>Discovery call</strong><p>Pain points and deliverables are identified first.</p></div>
+              </div>
+              <div class="start-row">
+                <span class="no">02</span>
+                <div><strong>Scope and quote</strong><p>A scope is quoted and priced to your budget.</p></div>
+              </div>
+              <div class="start-row">
+                <span class="no">03</span>
+                <div><strong>Work begins</strong><p>Discovery, Strategy, Execution, Refinement.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span class="hand">scope after the call.</span>
+          <span class="caption-label">No packages or pricing sliders on the site</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <CtaBand
-    label={servicesPage.cta.label}
-    heading={servicesPage.cta.heading}
-    body={servicesPage.cta.body}
-    action={servicesPage.cta.action}
-  />
+  <section class="section section-white" aria-labelledby="services-list-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{servicesPage.list.label}</div>
+        <h2 id="services-list-heading">{servicesPage.list.heading}</h2>
+        <p class="sub">Branding, SEO and Content. On-demand work covers UI/UX, graphics and video editing.</p>
+      </div>
+    </div>
+    <div class="service-bands">
+      {
+        serviceCards.map((service, index) => (
+          <article class="service-band">
+            <div class={`service-id ${accents[index]}`}>
+              <div>
+                <span class="mini-label">Core service</span>
+                <div class="idx">{service.index}</div>
+              </div>
+              <h3>{service.name}</h3>
+            </div>
+            <div class="service-body">
+              <p>{service.summary}</p>
+              <ul class="point-list">
+                {service.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="ondemand">
+      <div>
+        <span class="mini-label">{onDemand.label}</span>
+        <h3>{onDemand.heading}</h3>
+      </div>
+      <div class="chips">
+        {onDemand.items.map((item) => <span class="chip chip-dark">{item}</span>)}
+      </div>
+      <p>{onDemand.body}</p>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Process</div>
+        <h2>One process behind every service.</h2>
+        <p class="sub">Discovery, Strategy, Execution, Refinement. Each stage builds on the one before it.</p>
+      </div>
+      <a class="section-link" href="/process/">View the process <Fragment set:html={arrow} /></a>
+    </div>
+    <div class="process-rail">
+      {
+        processSteps.map((step, index) => (
+          <div class={`step-node${index === 0 ? ' active' : ''}`}>
+            <div class="circle">{step.index}</div>
+            <strong>{step.name}</strong>
+            <span>{stepLabels[index]}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <div class="eyebrow">{servicesPage.cta.label}</div>
+      <h2>{servicesPage.cta.heading}</h2>
+      <p>{servicesPage.cta.body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-plum" href={servicesPage.cta.action.href}>
+        {servicesPage.cta.action.label} <Fragment set:html={arrow} />
+      </a>
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  .services-points {
-    margin-top: 14px;
-  }
-
-  .services-ondemand {
-    margin-top: 20px;
-  }
-
-  .services-ondemand-heading {
-    font-size: var(--text-h3);
-  }
-
-  .services-chips {
-    margin-top: 14px;
-  }
-</style>

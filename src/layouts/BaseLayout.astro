@@ -15,7 +15,6 @@ interface Props {
 }
 
 const { title, description, canonical, noindex = false, schema = [] } = Astro.props;
-const isLanding = Astro.url.pathname === '/';
 const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
 const schemaJson = JSON.stringify({
   '@context': 'https://schema.org',
@@ -30,7 +29,6 @@ const schemaJson = JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#240E33" />
     <link rel="icon" href="/assets/logos/advegen-primary-64.jpg" type="image/jpeg" />
-    <script is:inline src="/scripts/theme-init.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -60,28 +58,18 @@ const schemaJson = JSON.stringify({
       type="font/woff2"
       crossorigin
     />
-    {
-      isLanding && (
-        <link
-          rel="preload"
-          href="/assets/logos/advegen-primary-256.jpg"
-          as="image"
-          type="image/jpeg"
-          fetchpriority="high"
-        />
-      )
-    }
   </head>
-  <body class:list={['has-sidenav', { 'is-landing': isLanding }]}>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SideNav />
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
-    <SiteFooter />
+    <div class="shell">
+      <main class="main" id="main" tabindex="-1">
+        <slot />
+        <SiteFooter />
+      </main>
+      <SideNav />
+    </div>
     <script>
       import '../scripts/motion';
-      import '../scripts/theme';
       import { enhanceForms } from '../scripts/enhance-form';
       import { initBrandAnalyzer } from '../scripts/brand-analyzer';
 

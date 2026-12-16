@@ -1,42 +1,108 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { whoWeWorkWith } from '../../content/pages';
 
 const page = whoWeWorkWith;
+const chips = ['Brand building', 'Discovery ready', 'Core service', 'Community'];
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
->
-  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
-
-  <section class="mac-section" aria-labelledby="fit-heading">
-    <div class="container">
-      <div class="mac-head" data-reveal>
-        <p class="mac-label">{page.section.label}</p>
-        <h2 class="mac-heading" id="fit-heading">{page.section.heading}</h2>
+<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
+  <section class="hero hero-soft">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit small"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>11 / Who it's for</div>
+        <h1 class="lg">Where the <span class="mark">fit</span> is clearest.</h1>
+        <p class="lede">We work with brands that need a clear foundation before they make a bigger claim.</p>
+        <div class="hero-actions">
+          <a class="btn btn-purple" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="/brand-analyzer/">Check your brand</a>
+        </div>
       </div>
-      <ul class="mac-grid">
-        {
-          page.items.map((item) => (
-            <li class="mac-card" data-reveal>
-              <h3 class="mac-card-title">{item.title}</h3>
-              <p class="mac-card-text">{item.text}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="hero-visual">
+        <div class="check-panel">
+          <span class="mini-label" style="color:var(--saffron);display:block;margin-bottom:8px">Fit signals</span>
+          <h3>A quick fit check.</h3>
+          <ul class="check-list">
+            <li>A brand to build on evidence</li>
+            <li>Pain points you can name</li>
+            <li>Deliverables you need</li>
+            <li>A budget range to work with</li>
+          </ul>
+        </div>
+        <div class="hero-caption">
+          <span class="hand">fit before scope.</span>
+          <span class="caption-label">Four fit signals</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <CtaBand
-    label={page.cta.label}
-    heading={page.cta.heading}
-    body={page.cta.body}
-    action={page.cta.action}
-  />
+  <section class="section section-white" aria-labelledby="fit-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Where we do our best work</div>
+        <h2 id="fit-heading">Four kinds of engagement.</h2>
+        <p class="sub">
+          Each engagement starts with a discovery call. Pain points and deliverables are identified
+          before any quote.
+        </p>
+      </div>
+    </div>
+    <div class="fit-grid">
+      {
+        page.items.map((item, index) => (
+          <article class="fit-card">
+            <div class="row">
+              <span class="num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="chip chip-outline">{chips[index]}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">What happens next</div>
+        <h2 class="plain-h2">From conversation to scope.</h2>
+        <div class="mt-18" style="display:flex;flex-direction:column;gap:10px">
+          <div class="soft-note"><strong style="color:var(--plum)">01 Discovery call.</strong> Pain points and deliverables are identified first.</div>
+          <div class="soft-note"><strong style="color:var(--plum)">02 Scope and quote.</strong> A scope is quoted and priced to your budget.</div>
+          <div class="soft-note"><strong style="color:var(--plum)">03 Work begins.</strong> Discovery, Strategy, Execution, Refinement.</div>
+        </div>
+      </div>
+      <div class="stack">
+        <a class="card card-pad" href="/brand-analyzer/" style="display:block">
+          <span class="mini-label" style="color:var(--ochre)">Not sure yet</span>
+          <h3 style="margin-top:6px">Start with the checklist.</h3>
+          <p>Ten checks on logo and marketing. The checklist builds on your device and is not sent anywhere.</p>
+        </a>
+        <a class="card card-pad" href="/services/" style="display:block">
+          <span class="mini-label" style="color:var(--ochre)">Services</span>
+          <h3 style="margin-top:6px">Read the three core services.</h3>
+          <p>Branding, SEO and Content, with on-demand UI/UX, graphics and video editing.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <div class="eyebrow">{page.cta.label}</div>
+      <h2>{page.cta.heading}</h2>
+      <p>{page.cta.body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-plum" href={page.cta.action.href}>
+        {page.cta.action.label} <Fragment set:html={arrow} />
+      </a>
+    </div>
+  </section>
 </BaseLayout>

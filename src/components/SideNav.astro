@@ -1,413 +1,110 @@
 ---
 import { site, sideNavGroups } from '../content/site';
-import { home } from '../content/home';
 import NavIcon from './NavIcon.astro';
 
 const pathname = Astro.url.pathname;
-const isLanding = pathname === '/';
-const themeCopy = home.landing.theme;
 
 function isCurrent(href: string): boolean {
   if (href === '/') return pathname === '/';
   return pathname === href || pathname.startsWith(href);
 }
+
+const jumpLinks = sideNavGroups.flatMap((group) => group.items);
 ---
 
-<header class="side-nav" aria-label="Advegen workspace">
-  <a class="side-brand" href="/">
+<aside class="side" aria-label="Advegen workspace">
+  <a class="brand" href="/">
     <img
-      class="side-brand-mark"
       src="/assets/logos/advegen-primary-64.jpg"
       alt=""
-      width="64"
-      height="64"
+      width="40"
+      height="40"
       decoding="async"
     />
-    <span class="side-brand-text">
-      <span class="side-brand-name">{site.name}</span>
-      <span class="side-brand-meta">Pakistan, remote</span>
+    <span>
+      <strong>{site.name}</strong>
+      <small>Workspace</small>
     </span>
   </a>
 
-  <nav class="side-menu" aria-label="Primary">
+  <details class="jump">
+    <summary>
+      <span>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+        Jump to
+      </span>
+      <kbd>Menu</kbd>
+    </summary>
+    <div class="jump-menu">
+      {jumpLinks.map((item) => <a href={item.href}>{item.label}</a>)}
+    </div>
+  </details>
+
+  <nav class="nav" aria-label="Primary">
     {
       sideNavGroups.map((group) => (
-        <div class="side-group">
-          <p class="side-group-label">{group.label}</p>
-          <ul class="side-list">
-            {group.items.map((item) => (
-              <li class="side-item">
-                <a
-                  class="side-link"
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? 'page' : undefined}
-                  aria-label={item.label}
-                >
-                  <span class="side-icon">
+        <div>
+          <p class="group-label">{group.label}</p>
+          <ul>
+            {group.items.map((item) => {
+              const current = isCurrent(item.href);
+              const label = item.cycle && current ? 'What we do' : item.label;
+              const badge = item.href === '/brand-analyzer/' ? <span class="badge">10</span> : null;
+              return (
+                <li>
+                  <a class={current ? 'active' : undefined} href={item.href} aria-current={current ? 'page' : undefined}>
                     <NavIcon name={item.icon} />
-                  </span>
-                  {item.cycle ? (
-                    <span class="side-label side-label-cycle" aria-hidden="true">
-                      <span class="cycle-word cycle-word-a">{item.cycle[0]}</span>
-                      <span class="cycle-word cycle-word-b">{item.cycle[1]}</span>
-                    </span>
-                  ) : (
-                    <span class="side-label" aria-hidden="true">
-                      {item.label}
-                    </span>
-                  )}
-                </a>
-              </li>
-            ))}
+                    <span>{label}</span>
+                    {badge}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))
     }
   </nav>
 
-  {
-    isLanding && (
-      <div class="side-theme" role="group" aria-label={themeCopy.group}>
-        <button type="button" class="side-theme-option" data-theme-set="light" aria-pressed="true">
-          {themeCopy.light}
-        </button>
-        <button type="button" class="side-theme-option" data-theme-set="dark" aria-pressed="false">
-          {themeCopy.dark}
-        </button>
-      </div>
-    )
-  }
-</header>
+  <div class="side-foot">
+    <div class="studio-card">
+      <span class="mini-label">Studio status</span>
+      <div class="studio-row">Next project <span class="chip chip-open">Open</span></div>
+      <p>Pakistan, remote</p>
+    </div>
+  </div>
+</aside>
 
 <style>
-  .side-nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    width: var(--side-nav-width, 268px);
-    height: 100vh;
-    height: 100dvh;
-    padding: 12px;
+  .brand > span {
+    min-width: 0;
+  }
+
+  .nav-icon {
+    color: inherit;
+  }
+
+  .jump:not([open]) .jump-menu {
+    display: none;
+  }
+
+  .jump summary {
+    min-height: 34px;
+  }
+
+  .jump-menu {
+    max-height: 320px;
     overflow-y: auto;
-    background-color: var(--landing-bg-alt);
-    border-left: 1px solid var(--landing-line);
-    transition:
-      background-color 220ms ease,
-      border-color 220ms ease;
-  }
-
-  .side-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 4px;
-    border-radius: var(--radius-md);
-    text-decoration: none;
-  }
-
-  .side-brand-mark {
-    flex: none;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--landing-line);
-    border-radius: var(--radius-md);
-    object-fit: cover;
-  }
-
-  .side-brand-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.2;
-  }
-
-  .side-brand-name {
-    color: var(--landing-heading);
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    letter-spacing: 0.01em;
-  }
-
-  .side-brand-meta {
-    color: var(--landing-muted);
-    font-size: 0.6875rem;
-    font-weight: 600;
-  }
-
-  .side-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 12px;
-    min-width: 0;
-  }
-
-  .side-group {
-    min-width: 0;
-  }
-
-  .side-group-label {
-    margin: 0 0 4px;
-    padding: 0 10px;
-    color: var(--landing-muted);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .side-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .side-item {
-    min-width: 0;
-  }
-
-  .side-link {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-height: 44px;
-    padding: 0 10px;
-    border-radius: var(--radius-sm);
-    color: var(--landing-ink);
-    font-family: var(--font-label);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.25;
-    text-decoration: none;
-    transition:
-      background-color 160ms ease,
-      color 160ms ease;
-  }
-
-  .side-link:hover {
-    background-color: var(--landing-surface);
-    color: var(--landing-heading);
-  }
-
-  .side-link[aria-current="page"] {
-    background-color: var(--color-royal-purple);
-    color: var(--color-white);
-  }
-
-  .side-link[aria-current="page"] .side-icon {
-    color: var(--color-saffron);
-  }
-
-  .side-icon {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    color: var(--landing-muted);
-  }
-
-  .side-link[aria-current="page"] .side-icon {
-    color: var(--color-saffron);
-  }
-
-  .side-label {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .side-label-cycle {
-    display: grid;
-  }
-
-  .cycle-word {
-    grid-area: 1 / 1;
-    white-space: nowrap;
-  }
-
-  .cycle-word-b {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-
-  .side-link .cycle-word-a {
-    animation: side-cycle-a 8s ease-in-out infinite;
-  }
-
-  .side-link .cycle-word-b {
-    animation: side-cycle-b 8s ease-in-out infinite;
-  }
-
-  @keyframes side-cycle-a {
-    0%,
-    42% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    48%,
-    92% {
-      opacity: 0;
-      transform: translateY(-5px);
-    }
-    98%,
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes side-cycle-b {
-    0%,
-    42% {
-      opacity: 0;
-      transform: translateY(5px);
-    }
-    48%,
-    92% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    98%,
-    100% {
-      opacity: 0;
-      transform: translateY(5px);
-    }
-  }
-
-  .side-theme {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    margin-top: 14px;
-    padding: 3px;
-    border: 1px solid var(--landing-line);
-    border-radius: var(--radius-pill);
-    background-color: var(--landing-surface);
-    align-self: flex-start;
-  }
-
-  .side-theme-option {
-    min-height: 44px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    background-color: transparent;
-    color: var(--landing-muted);
-    font-family: var(--font-label);
-    font-size: 0.75rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition:
-      background-color 180ms ease,
-      color 180ms ease;
-  }
-
-  .side-theme-option[aria-pressed="true"] {
-    background-color: var(--landing-heading);
-    color: var(--landing-bg);
-  }
-
-  .side-brand:focus-visible,
-  .side-link:focus-visible,
-  .side-theme-option:focus-visible {
-    outline: 2px solid var(--landing-focus);
-    outline-offset: 2px;
-  }
-
-  .side-link[aria-current="page"]:focus-visible {
-    outline-color: var(--color-saffron);
-  }
-
-  @media (max-width: 899px) {
-    .side-nav {
-      position: sticky;
-      top: 0;
-      right: auto;
-      width: 100%;
-      height: auto;
-      padding: 8px 10px;
-      overflow: hidden;
-      border-left: 0;
-      border-bottom: 1px solid var(--landing-line);
-    }
-
-    .side-brand {
-      min-height: 44px;
-    }
-
-    .side-brand-mark {
-      width: 30px;
-      height: 30px;
-    }
-
-    .side-brand-meta {
-      display: none;
-    }
-
-    .side-menu {
-      flex-direction: row;
-      gap: 6px;
-      margin-top: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: thin;
-    }
-
-    .side-group {
-      display: flex;
-      flex: none;
-      align-items: center;
-    }
-
-    .side-group-label {
-      display: none;
-    }
-
-    .side-list {
-      flex-direction: row;
-      gap: 4px;
-    }
-
-    .side-link {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 11px;
-      border: 1px solid var(--landing-line);
-      border-radius: var(--radius-pill);
-      background-color: var(--landing-surface);
-      white-space: nowrap;
-    }
-
-    .side-icon {
-      display: none;
-    }
-
-    .side-theme {
-      margin-top: 8px;
-      align-self: flex-start;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .side-link .cycle-word-a,
-    .side-link .cycle-word-b {
-      animation: none;
-    }
-
-    .cycle-word-a {
-      opacity: 1;
-      transform: none;
-    }
-
-    .cycle-word-b {
-      display: none;
-    }
   }
 </style>

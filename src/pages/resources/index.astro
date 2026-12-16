@@ -1,35 +1,117 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
 import { resourcesPage } from '../../content/pages';
 
 const page = resourcesPage;
+const accents = ['plum', 'white', 'saff', 'white'];
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
->
-  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
-
-  <section class="mac-section" aria-labelledby="resources-heading">
-    <div class="container">
-      <div class="mac-head" data-reveal>
-        <p class="mac-label">{page.section.label}</p>
-        <h2 class="mac-heading" id="resources-heading">{page.section.heading}</h2>
+<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
+  <section class="hero hero-soft">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit small"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>14 / Resources / Library</div>
+        <h1 class="lg">Playbooks, tools and <span class="mark">frameworks.</span></h1>
+        <p class="lede">
+          Resources from Advegen include playbooks, internal documents, tools and frameworks. They
+          are shared to help clients, other agencies and other people.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-purple" href="/brand-analyzer/">Use the Brand Analyzer <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="/contact/">Start a conversation</a>
+        </div>
       </div>
-      <ul class="mac-grid">
+      <div class="hero-visual">
+        <div class="stack-visual">
+          <div class="doc d1"><div class="tab"></div><div class="line"></div><div class="line"></div><div class="line short"></div></div>
+          <div class="doc d2"><div class="tab"></div><div class="line"></div><div class="line"></div><div class="line short"></div></div>
+          <div class="doc d3"><div class="tab"></div><div class="line"></div><div class="line"></div><div class="line short"></div></div>
+        </div>
+        <div class="hero-caption" style="padding:0">
+          <span class="hand">shared when cleared.</span>
+          <span class="caption-label">Files are added when cleared for publication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="resources-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{page.section.label}</div>
+        <h2 id="resources-heading">{page.section.heading}</h2>
+        <p class="sub">Four categories. Resource files are added when they are cleared for publication.</p>
+      </div>
+      <span class="note-chip">Cleared files only</span>
+    </div>
+    <div class="shelf-grid">
+      <article class={`shelf-card ${accents[0]}`}>
+        <span class="num">01</span>
+        <div style="display:flex;flex-direction:column;flex:1">
+          <h3>{page.categories[0].title}.</h3>
+          <p>{page.categories[0].text}</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:22px">
+            <span class="chip chip-dark">Branding</span>
+            <span class="chip chip-dark">SEO</span>
+            <span class="chip chip-dark">Content</span>
+          </div>
+        </div>
+      </article>
+      <div class="col">
         {
-          page.categories.map((category) => (
-            <li class="mac-card" data-reveal>
-              <h3 class="mac-card-title">{category.title}</h3>
-              <p class="mac-card-text">{category.text}</p>
-            </li>
+          page.categories.slice(1).map((category, index) => (
+            <article class={`shelf-card${accents[index + 1] === 'saff' ? ' saff' : ''}`}>
+              <span class="num">{String(index + 2).padStart(2, '0')}</span>
+              <h3>{category.title}.</h3>
+              <p>{category.text}</p>
+            </article>
           ))
         }
-      </ul>
-      <p class="mac-note">{page.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="two-col">
+      <div class="rule-card">
+        <span class="mini-label">Publication rule</span>
+        <h3>Cleared before it is shared.</h3>
+        <p>
+          Resource files are added when they are cleared for publication. Nothing is listed before
+          it is ready.
+        </p>
+        <ul class="rule-list">
+          <li>Only cleared files are added.</li>
+          <li>Each file sits under one of four categories.</li>
+          <li>No file counts or dates are claimed before upload.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <a class="card card-pad" href="/brand-analyzer/" style="display:block">
+          <span class="mini-label" style="color:var(--ochre)">Available now</span>
+          <h3 style="margin-top:6px">Brand Analyzer.</h3>
+          <p>Ten checks on logo and marketing. The checklist builds on your device and is not sent anywhere.</p>
+        </a>
+        <div class="card card-pad">
+          <span class="mini-label" style="color:var(--ochre)">Sharing</span>
+          <h3 style="margin-top:6px">Built for more than clients.</h3>
+          <p>Resources are shared to help clients, other agencies and other people.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <div class="eyebrow">Start here</div>
+      <h2>Start with the checklist.</h2>
+      <p>Ten checks on logo and marketing. Nothing is uploaded, stored or sent.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-plum" href="/brand-analyzer/">Check your brand <Fragment set:html={arrow} /></a>
     </div>
   </section>
 </BaseLayout>

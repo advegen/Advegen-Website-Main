@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
 import { waitlist } from '../../content/system';
 import { formMessages } from '../../content/forms';
 import { createFormTimestampToken } from '../../lib/form-token';
@@ -18,52 +17,63 @@ const timestampToken = await createFormTimestampToken('waitlist');
   canonical={waitlist.meta.canonical}
   noindex
 >
-  <PageHero label={waitlist.hero.label} heading={waitlist.hero.heading} lede={waitlist.hero.lede} />
+  <section class="hero hero-soft">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit small"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>{waitlist.hero.label}</div>
+        <h1 class="md">{waitlist.hero.heading}</h1>
+        <p class="lede">{waitlist.hero.lede}</p>
+        <div class="hero-actions">
+          <a class="btn btn-purple" href="#waitlist">Join the waitlist</a>
+          <a class="link-underline" href="/contact/">Start a conversation</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section class="waitlist" aria-labelledby="waitlist-form-heading">
-    <div class="container">
-      <div class="waitlist-panel">
-        <p class="waitlist-label">{form.label}</p>
-        <h2 class="waitlist-heading" id="waitlist-form-heading">{form.heading}</h2>
-        <p class="waitlist-intro">{form.intro}</p>
+  <section class="section section-white" id="waitlist">
+    <div class="form-card" style="max-width:760px">
+      <div class="form-head">
+        <div>
+          <h2 id="waitlist-form-heading">{form.heading}</h2>
+          <p>{form.intro}</p>
+        </div>
+        <span class="chip chip-open">Waitlist</span>
+      </div>
 
-        <form
-          class="waitlist-form"
-          action={form.action}
-          method="post"
-          data-enhance
-          data-form-kind="waitlist"
-        >
-          <div class="waitlist-honeypot" aria-hidden="true">
-            <label for="waitlist-fax">Fax</label>
-            <input id="waitlist-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
-          </div>
-          <input type="hidden" name="startedAt" value={timestampToken} />
-          <div
-            class="form-status"
-            data-form-status
-            role="status"
-            aria-live="polite"
-            tabindex="-1"
-            hidden
-          >
+      <form
+        class="contact-form"
+        action={form.action}
+        method="post"
+        data-enhance
+        data-form-kind="waitlist"
+      >
+        <div class="form-honeypot waitlist-honeypot" aria-hidden="true">
+          <label for="waitlist-fax">Fax</label>
+          <input id="waitlist-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="startedAt" value={timestampToken} />
+
+        <div class="form-grid">
+          <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden>
           </div>
           <div class="form-fallback" data-form-fallback hidden>
             <p>{formMessages.fallback.intro}</p>
             <ul>
               {
                 formMessages.fallback.links.map((link) => (
-                  <li>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
+                  <li><a href={link.href}>{link.label}</a></li>
                 ))
               }
             </ul>
           </div>
-          <div class="waitlist-field">
-            <label class="waitlist-field-label" for="waitlist-name">{form.fields.name} *</label>
+
+          <div class="field">
+            <label for="waitlist-name">{form.fields.name} <em>*</em></label>
             <input
-              class="waitlist-input"
+              class="input"
               id="waitlist-name"
               name="name"
               type="text"
@@ -71,10 +81,10 @@ const timestampToken = await createFormTimestampToken('waitlist');
               required
             />
           </div>
-          <div class="waitlist-field">
-            <label class="waitlist-field-label" for="waitlist-email">{form.fields.email} *</label>
+          <div class="field">
+            <label for="waitlist-email">{form.fields.email} <em>*</em></label>
             <input
-              class="waitlist-input"
+              class="input"
               id="waitlist-email"
               name="email"
               type="email"
@@ -82,12 +92,10 @@ const timestampToken = await createFormTimestampToken('waitlist');
               required
             />
           </div>
-          <div class="waitlist-field">
-            <label class="waitlist-field-label" for="waitlist-business">
-              {form.fields.business} *
-            </label>
+          <div class="field full">
+            <label for="waitlist-business">{form.fields.business} <em>*</em></label>
             <input
-              class="waitlist-input"
+              class="input"
               id="waitlist-business"
               name="business"
               type="text"
@@ -95,196 +103,47 @@ const timestampToken = await createFormTimestampToken('waitlist');
               required
             />
           </div>
-          <div class="waitlist-field">
-            <label class="waitlist-consent" for="waitlist-consent">
-              <span class="waitlist-check">
-                <input
-                  class="waitlist-checkbox"
-                  id="waitlist-consent"
-                  name="consent"
-                  type="checkbox"
-                  value="yes"
-                  required
-                />
-                <span class="waitlist-checkbox-box" aria-hidden="true"></span>
-              </span>
-              <span>
-                {form.fields.consent} Read the <a href={form.privacy.href}>{form.privacy.label}</a> and
-                <a href={form.terms.href}>{form.terms.label}</a>.
-              </span>
-            </label>
-          </div>
-          <button class="waitlist-submit" type="submit">{form.submitLabel}</button>
-        </form>
+        </div>
 
-        <p class="waitlist-note">{waitlist.note}</p>
-      </div>
+        <label class="consent" for="waitlist-consent">
+          <span class="check-box-wrap">
+            <input
+              class="check-input"
+              id="waitlist-consent"
+              name="consent"
+              type="checkbox"
+              value="yes"
+              required
+            />
+            <span class="box" aria-hidden="true"></span>
+          </span>
+          <span>
+            {form.fields.consent} Read the <a href={form.privacy.href}>{form.privacy.label}</a> and
+            <a href={form.terms.href}>{form.terms.label}</a>.
+          </span>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn btn-purple" type="submit">{form.submitLabel}</button>
+          <a class="privacy" href={form.privacy.href}>{form.privacy.label}</a>
+        </div>
+      </form>
+
+      <p class="soft-note mt-14">{waitlist.note}</p>
     </div>
   </section>
 </BaseLayout>
 
-
-
 <style>
-  .waitlist {
-    background-color: var(--color-bg-primary);
-    padding-block: clamp(4rem, 8vw, 7rem);
-  }
-
-  .waitlist-panel {
-    max-width: 720px;
-    padding: clamp(24px, 5vw, 48px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-white);
-  }
-
-  .waitlist-label {
-    margin: 0 0 12px;
-    color: var(--color-ochre);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .waitlist-heading {
-    margin: 0 0 12px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-h2);
-  }
-
-  .waitlist-intro {
-    margin: 0 0 24px;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.6;
-  }
-
-  .waitlist-form {
-    display: grid;
-    gap: 20px;
-  }
-
-  .waitlist-field-label {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--color-charcoal);
-    font-size: var(--text-label);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .waitlist-input {
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-white);
-    color: var(--color-charcoal);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .waitlist-consent {
+  .contact-form {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.6;
-    cursor: pointer;
+    flex-direction: column;
+    flex: 1;
   }
 
-  .waitlist-check {
-    position: relative;
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin: -10px -12px;
-  }
-
-  .waitlist-checkbox {
-    position: absolute;
-    inset: 0;
-    width: 44px;
-    height: 44px;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .waitlist-checkbox-box {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    background-color: var(--color-white);
-    pointer-events: none;
-  }
-
-  .waitlist-checkbox:checked + .waitlist-checkbox-box {
-    border-color: var(--color-royal-purple);
-    background-color: var(--color-royal-purple);
-  }
-
-  .waitlist-checkbox:checked + .waitlist-checkbox-box::after {
-    content: '';
-    width: 5px;
-    height: 10px;
-    border: solid var(--color-white);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg) translate(-1px, -1px);
-  }
-
-  .waitlist-checkbox:focus-visible + .waitlist-checkbox-box {
-    outline: 2px solid var(--color-royal-purple);
-    outline-offset: 2px;
-  }
-
-  .waitlist-consent a {
-    color: var(--color-royal-purple);
+  .consent a {
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  .waitlist-submit {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 24px;
-    border: 0;
-    border-radius: var(--radius-md);
-    background-color: var(--color-saffron);
-    color: var(--color-charcoal);
-    font-family: var(--font-label);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
-    cursor: pointer;
-  }
-
-  .waitlist-submit:hover {
-    background-color: var(--color-saffron-hover);
-  }
-
-  .waitlist-submit:active {
-    background-color: var(--color-saffron-pressed);
-  }
-
-  .waitlist-note {
-    margin: 24px 0 0;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.6;
   }
 </style>

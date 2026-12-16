@@ -1,236 +1,184 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { analyzerPage } from '../../content/pages';
 
 const page = analyzerPage;
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const lock = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`;
+const check = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>`;
+const total = page.tool.groups.reduce((sum, group) => sum + group.items.length, 0);
 ---
 
-<BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
->
-  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
-
-  <section class="mac-section" aria-labelledby="analyzer-heading">
-    <div class="container">
-      <div class="mac-head" data-reveal>
-        <p class="mac-label">Checklist</p>
-        <h2 class="mac-heading" id="analyzer-heading">{page.tool.resultLabel}</h2>
-        <p class="mac-intro">{page.tool.intro}</p>
+<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
+  <section class="hero hero-paper">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit small"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>13 / Brand Analyzer / Local tool</div>
+        <h1 class="lg">Brand health <span class="text-purple">check.</span></h1>
+        <p class="lede">
+          A logo and marketing checklist built on the logic and framework of Advegen. Mark what
+          you have and see what is missing.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-purple" href="#checklist">Start the checklist <Fragment set:html={arrow} /></a>
+          <span class="note-chip">Nothing uploaded or stored</span>
+        </div>
+        <div class="hero-meta">
+          <span>Logo check / 4 items</span><span>Marketing check / 6 items</span><span>Runs on your device</span>
+        </div>
       </div>
-
-      <form class="analyzer" data-analyzer novalidate>
-        <div class="analyzer-groups">
-          {
-            page.tool.groups.map((group) => (
-              <fieldset class="analyzer-group">
-                <legend class="analyzer-legend">{group.title}</legend>
-                <ul class="analyzer-list">
-                  {group.items.map((item, index) => {
-                    const id = `${group.id}-${index + 1}`;
-                    return (
-                      <li class="analyzer-item">
-                        <label class="analyzer-label" for={id}>
-                          <input
-                            class="analyzer-check"
-                            id={id}
-                            type="checkbox"
-                            name={group.id}
-                            value={item}
-                          />
-                          <span class="analyzer-box" aria-hidden="true" />
-                          <span class="analyzer-text">{item}</span>
-                        </label>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </fieldset>
-            ))
-          }
-        </div>
-
-        <div class="analyzer-output">
-          <p class="analyzer-count" data-analyzer-count data-count-template={page.tool.countTemplate} aria-live="polite">
-            {page.tool.countTemplate.replace('{covered}', '0').replace('{total}', '10')}
-          </p>
-          <div class="analyzer-result" data-analyzer-result aria-live="polite">
-            <p class="analyzer-result-title">{page.tool.resultHeading}</p>
-            <p class="analyzer-result-empty">{page.tool.resultEmpty}</p>
+      <div class="hero-visual">
+        <div class="hero-gauge">
+          <div class="gauge-top">
+            <div>
+              <span class="mini-label" style="color:var(--ochre)">Your checklist</span>
+              <strong data-analyzer-gauge-total>{`0/${total}`}</strong>
+            </div>
+            <span class="chip chip-outline">Checks covered</span>
           </div>
-          <p class="analyzer-privacy">{page.tool.privacyNote}</p>
-          <button class="analyzer-reset" type="reset">{page.tool.resetLabel}</button>
+          <div class="gauge-bars">
+            {
+              page.tool.groups.map((group, index) => (
+                <div class="gauge-bar">
+                  <div class="lbl">
+                    <span>{group.title}</span>
+                    <span data-analyzer-gauge-group={group.id}>{`0 of ${group.items.length}`}</span>
+                  </div>
+                  <div class="track">
+                    <div
+                      class={`fill${index === 1 ? ' saff' : ''}`}
+                      data-analyzer-gauge-fill={group.id}
+                      style="width:0%"
+                    ></div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <div class="privacy-note" style="border-top-color:var(--line);color:var(--ochre)">
+            <Fragment set:html={lock} /> {page.tool.privacyNote}
+          </div>
         </div>
-      </form>
+      </div>
     </div>
   </section>
 
-  <CtaBand
-    label={page.cta.label}
-    heading={page.cta.heading}
-    body={page.cta.body}
-    action={page.cta.action}
-  />
+  <section class="section section-white" id="checklist">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">The checklist</div>
+        <h2>Ten checks. One clear view.</h2>
+        <p class="sub">{page.tool.intro}</p>
+      </div>
+      <span class="note-chip">Runs on your device</span>
+    </div>
+
+    <form class="analyzer-grid" data-analyzer novalidate>
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <h3>Your brand checklist.</h3>
+            <p class="tool-sub">Mark what you have. The result updates as you go.</p>
+          </div>
+          <div
+            class="tool-count"
+            data-analyzer-count
+            data-count-template={page.tool.countTemplate}
+            aria-live="polite"
+          >
+            {page.tool.countTemplate.replace('{covered}', '0').replace('{total}', String(total))}
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" data-analyzer-progress style="width:0%"></div></div>
+          <span class="progress-pct" data-analyzer-pct>0%</span>
+        </div>
+        {
+          page.tool.groups.map((group) => (
+            <div class="check-group" role="group" aria-labelledby={`group-${group.id}`}>
+              <div class="check-group-head">
+                <h4 id={`group-${group.id}`}>{group.title}</h4>
+                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count={group.id}>
+                  {`0 of ${group.items.length}`}
+                </span>
+              </div>
+              {group.items.map((item, index) => {
+                const id = `${group.id}-${index + 1}`;
+                return (
+                  <label class="check-item" for={id}>
+                    <input
+                      class="analyzer-check"
+                      id={id}
+                      type="checkbox"
+                      name={group.id}
+                      value={item}
+                    />
+                    <span class="box" aria-hidden="true"><Fragment set:html={check} /></span>
+                    <span>{item}</span>
+                  </label>
+                );
+              })}
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="result-card">
+        <span class="mini-label">{page.tool.resultLabel}</span>
+        <h3>{page.tool.resultHeading}</h3>
+        <p class="result-intro" data-analyzer-intro>{page.tool.resultIntro}</p>
+        <ul class="missing-list" data-analyzer-result aria-live="polite"></ul>
+        <p class="analyzer-result-empty" data-analyzer-empty hidden>{page.tool.resultEmpty}</p>
+        <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
+        <div class="privacy-note" style="margin-top:14px">
+          <Fragment set:html={lock} /> {page.tool.privacyNote}
+        </div>
+      </div>
+    </form>
+    <div class="soft-note mt-14">
+      The checklist updates on your device and can be cleared. Sample states are not stored or sent.
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">How it works</div>
+        <h2>Three steps on your device.</h2>
+        <p class="sub">The checklist builds on your device and is not sent anywhere.</p>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="n">01</span>
+        <h3>Tick what you have.</h3>
+        <p>Work through the four logo checks and six marketing checks.</p>
+      </article>
+      <article class="step-card">
+        <span class="n">02</span>
+        <h3>See what is missing.</h3>
+        <p>The checklist shows the items still to cover and the count covered.</p>
+      </article>
+      <article class="step-card">
+        <span class="n">03</span>
+        <h3>Bring gaps to discovery.</h3>
+        <p>Use the gaps as a starting point for a discovery call about deliverables.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <div class="eyebrow">{page.cta.label}</div>
+      <h2>{page.cta.heading}</h2>
+      <p>{page.cta.body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-plum" href={page.cta.action.href}>
+        {page.cta.action.label} <Fragment set:html={arrow} />
+      </a>
+    </div>
+  </section>
 </BaseLayout>
-
-
-
-<style>
-  .analyzer {
-    display: grid;
-    gap: 20px;
-  }
-
-  .analyzer-groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 14px;
-  }
-
-  .analyzer-group {
-    margin: 0;
-    padding: 20px;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-white);
-  }
-
-  .analyzer-legend {
-    padding: 0 6px;
-    color: var(--color-royal-purple);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .analyzer-list {
-    display: grid;
-    gap: 4px;
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .analyzer-label {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 6px 8px;
-    border-radius: var(--radius-sm);
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.45;
-    cursor: pointer;
-  }
-
-  .analyzer-label:hover {
-    background-color: var(--color-soft-lilac);
-  }
-
-  .analyzer-check {
-    position: absolute;
-    top: 50%;
-    left: 8px;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    opacity: 0;
-  }
-
-  .analyzer-box {
-    position: relative;
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--color-royal-purple);
-    border-radius: var(--radius-xs);
-    background-color: var(--color-white);
-  }
-
-  .analyzer-check:checked + .analyzer-box {
-    background-color: var(--color-royal-purple);
-  }
-
-  .analyzer-check:checked + .analyzer-box::after {
-    content: '';
-    width: 5px;
-    height: 10px;
-    border: solid var(--color-white);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg) translate(-1px, -1px);
-  }
-
-  .analyzer-check:focus-visible + .analyzer-box {
-    outline: 2px solid var(--color-royal-purple);
-    outline-offset: 2px;
-  }
-
-  .analyzer-output {
-    padding: 20px;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-soft-lilac);
-  }
-
-  .analyzer-count {
-    margin: 0 0 12px;
-    color: var(--color-deep-plum);
-    font-weight: 700;
-  }
-
-  .analyzer-result-title {
-    margin: 0 0 6px;
-    color: var(--color-deep-plum);
-    font-weight: 700;
-  }
-
-  .analyzer-result-empty,
-  .analyzer-result-intro {
-    margin: 0;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.55;
-  }
-
-  .analyzer-result-list {
-    margin: 8px 0 0;
-    padding-left: 20px;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.6;
-  }
-
-  .analyzer-privacy {
-    margin: 14px 0 0;
-    color: var(--color-charcoal);
-    font-size: var(--text-label);
-  }
-
-  .analyzer-reset {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 12px;
-    padding: 0 16px;
-    border: 1px solid var(--color-royal-purple);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-white);
-    color: var(--color-royal-purple);
-    font-family: var(--font-label);
-    font-size: var(--text-small);
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .analyzer-reset:hover {
-    background-color: var(--color-soft-lilac);
-  }
-</style>

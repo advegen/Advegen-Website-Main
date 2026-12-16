@@ -1,66 +1,153 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { brandsPage } from '../../content/pages';
 
 const page = brandsPage;
+const chipClass = (status: string) => {
+  if (status === 'In progress') return 'chip-progress';
+  if (status === 'Cohort in preparation') return 'chip-prep';
+  if (status === 'Completed community project') return 'chip-complete';
+  return 'chip-open';
+};
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
->
-  <PageHero label={page.hero.label} heading={page.hero.heading} lede={page.hero.lede} />
-
-  <section class="mac-section" aria-labelledby="brands-heading">
-    <div class="container">
-      <div class="mac-head" data-reveal>
-        <p class="mac-label">{page.section.label}</p>
-        <h2 class="mac-heading" id="brands-heading">{page.section.heading}</h2>
+<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
+  <section class="hero hero-purple">
+    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
+    <div class="orbit"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="sq"></span>04 / Brands</div>
+        <h1 class="lg">Work with <span class="text-saff">status</span> attached.</h1>
+        <p class="lede">
+          Projects appear here with their current status. More work is published only when
+          publication permission is confirmed.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
+          <a class="link-underline" href="#rule">Read the publication rule</a>
+        </div>
       </div>
-      <ul class="mac-rows">
-        {
-          page.projects.map((project) => (
-            <li class="mac-row" data-reveal>
-              <div>
-                <h3 class="mac-row-title">{project.name}</h3>
-                <p class="mac-row-text">{project.note}</p>
-                {'href' in project && project.href && (
-                  <p class="brands-link-row">
-                    <a class="brands-link" href={project.href}>{project.linkLabel}</a>
-                  </p>
-                )}
-              </div>
-              <span class="mac-pill">{project.status}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mac-note">{page.note}</p>
+      <div class="hero-visual">
+        <div class="proof-stack">
+          <div class="proof-card">
+            <div class="proof-head">
+              <span class="mini-label">Status ledger / live</span>
+              <span class="chip chip-outline">Four entries</span>
+            </div>
+            <div class="status-mini">
+              {
+                page.projects.map((project) => (
+                  <div class="status-mini-row">
+                    <strong>{project.name}</strong>
+                    <span class={`chip ${chipClass(project.status)}`}>{project.status}</span>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="proof-foot">
+              <div class="mini-step"><span>04</span> Status first</div>
+              <img
+                class="proof-logo"
+                src="/assets/logos/advegen-primary-64.jpg"
+                alt=""
+                width="36"
+                height="36"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span class="hand">status first.</span>
+          <span class="caption-label">Names, logos and results wait for permission</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <CtaBand
-    label={page.cta.label}
-    heading={page.cta.heading}
-    body={page.cta.body}
-    action={page.cta.action}
-  />
+  <section class="section section-paper" aria-labelledby="brands-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{page.section.label}</div>
+        <h2 id="brands-heading">{page.section.heading}</h2>
+        <p class="sub">Each entry carries the exact status recorded for it.</p>
+      </div>
+    </div>
+    <div class="row-list">
+      {
+        page.projects.map((project, index) => (
+          <div class="list-row">
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{project.name}</h3>
+            <p>
+              {project.note}
+              {'href' in project && project.href && (
+                <>
+                  {' '}<a class="inline-link" href={project.href}>{project.linkLabel}</a>
+                </>
+              )}
+            </p>
+            <span class={`chip ${chipClass(project.status)}`}>{project.status}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-soft" id="rule">
+    <div class="two-col">
+      <div class="rule-card">
+        <span class="mini-label">Publication rule</span>
+        <h3>Nothing is shown before permission.</h3>
+        <p>
+          No client names, logos or results are shown before publication permission is confirmed.
+        </p>
+        <ul class="rule-list">
+          <li>Status is updated for each listed project.</li>
+          <li>More work is published only when permission is confirmed.</li>
+          <li>Client outcomes and testimonials are never invented.</li>
+        </ul>
+      </div>
+      <div class="card card-pad">
+        <span class="mini-label" style="color:var(--ochre)">Status terms</span>
+        <h3 style="margin:6px 0 14px;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.1">
+          What each status says.
+        </h3>
+        <div class="status-terms">
+          <div class="status-term">
+            <p>Work is ongoing.</p>
+            <span class="chip chip-progress">In progress</span>
+          </div>
+          <div class="status-term">
+            <p>The cohort is being prepared. Enrolment, dates and price are not published.</p>
+            <span class="chip chip-prep">Cohort in preparation</span>
+          </div>
+          <div class="status-term">
+            <p>A completed community project.</p>
+            <span class="chip chip-complete">Completed community project</span>
+          </div>
+          <div class="status-term">
+            <p>The next project slot is open for a discovery call.</p>
+            <span class="chip chip-open">Open</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band plum">
+    <div>
+      <div class="eyebrow">{page.cta.label}</div>
+      <h2>The next project is open.</h2>
+      <p>{page.cta.body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-saff" href={page.cta.action.href}>
+        {page.cta.action.label} <Fragment set:html={arrow} />
+      </a>
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  .brands-link-row {
-    margin: 8px 0 0;
-  }
-
-  .brands-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--color-royal-purple);
-    font-weight: 600;
-    text-underline-offset: 3px;
-  }
-</style>

@@ -7,289 +7,178 @@ const { form } = contact;
 const timestampToken = await createFormTimestampToken('contact');
 ---
 
-<form
-  class="contact-form"
-  action={form.action}
-  method="post"
-  data-enhance
-  data-form-kind="contact"
->
-  <p class="form-intro">{form.intro}</p>
-
-  <div class="form-honeypot" aria-hidden="true">
-    <label for="contact-fax">Fax</label>
-    <input id="contact-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
+<div class="form-card">
+  <div class="form-head">
+    <div>
+      <h2 id="contact-form-heading">{form.heading}</h2>
+      <p>{form.intro}</p>
+    </div>
+    <span class="chip chip-open">Discovery first</span>
   </div>
-  <input type="hidden" name="startedAt" value={timestampToken} />
 
-  <div class="form-grid grid-shell">
-    <div
-      class="form-status"
-      data-form-status
-      role="status"
-      aria-live="polite"
-      tabindex="-1"
-      hidden
-    >
+  <form
+    class="contact-form"
+    action={form.action}
+    method="post"
+    data-enhance
+    data-form-kind="contact"
+  >
+    <div class="form-honeypot" aria-hidden="true">
+      <label for="contact-fax">Fax</label>
+      <input id="contact-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
     </div>
-    <div class="form-fallback" data-form-fallback hidden>
-      <p>{formMessages.fallback.intro}</p>
-      <ul>
-        {
-          formMessages.fallback.links.map((link) => (
-            <li>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="contact-name">{form.fields.name} *</label>
-      <input
-        class="form-input"
-        id="contact-name"
-        name="name"
-        type="text"
-        autocomplete="name"
-        required
-      />
-    </div>
+    <input type="hidden" name="startedAt" value={timestampToken} />
 
-    <div class="form-field">
-      <label class="form-label" for="contact-email">{form.fields.email} *</label>
-      <input
-        class="form-input"
-        id="contact-email"
-        name="email"
-        type="email"
-        autocomplete="email"
-        required
-      />
-    </div>
+    <div class="form-grid">
+      <div
+        class="form-status"
+        data-form-status
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        hidden
+      >
+      </div>
+      <div class="form-fallback" data-form-fallback hidden>
+        <p>{formMessages.fallback.intro}</p>
+        <ul>
+          {
+            formMessages.fallback.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-    <div class="form-field">
-      <label class="form-label" for="contact-business">{form.fields.business} *</label>
-      <input
-        class="form-input"
-        id="contact-business"
-        name="business"
-        type="text"
-        autocomplete="organization"
-        required
-      />
-    </div>
+      <div class="field">
+        <label for="contact-name">{form.fields.name} <em>*</em></label>
+        <input
+          class="input"
+          id="contact-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+        />
+      </div>
 
-    <div class="form-field">
-      <label class="form-label" for="contact-website">
-        {form.fields.website} ({form.websiteOptional})
-      </label>
-      <input
-        class="form-input"
-        id="contact-website"
-        name="website"
-        type="url"
-        inputmode="url"
-        autocomplete="url"
-        placeholder="https://"
-      />
-    </div>
+      <div class="field">
+        <label for="contact-email">{form.fields.email} <em>*</em></label>
+        <input
+          class="input"
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        />
+      </div>
 
-    <div class="form-field form-field-wide">
-      <label class="form-label" for="contact-pain-points">{form.fields.painPoints} *</label>
-      <textarea
-        class="form-input form-textarea"
-        id="contact-pain-points"
-        name="painPoints"
-        rows="4"
-        required
-      ></textarea>
-    </div>
+      <div class="field">
+        <label for="contact-business">{form.fields.business} <em>*</em></label>
+        <input
+          class="input"
+          id="contact-business"
+          name="business"
+          type="text"
+          autocomplete="organization"
+          required
+        />
+      </div>
 
-    <div class="form-field form-field-wide">
-      <label class="form-label" for="contact-deliverables">{form.fields.deliverables} *</label>
-      <textarea
-        class="form-input form-textarea"
-        id="contact-deliverables"
-        name="deliverables"
-        rows="4"
-        required
-      ></textarea>
-    </div>
+      <div class="field">
+        <label for="contact-website">
+          {form.fields.website} <em>{form.websiteOptional}</em>
+        </label>
+        <input
+          class="input"
+          id="contact-website"
+          name="website"
+          type="url"
+          inputmode="url"
+          autocomplete="url"
+          placeholder="https://"
+        />
+      </div>
 
-    <div class="form-field">
-      <label class="form-label" for="contact-budget">{form.fields.budget} *</label>
-      <input class="form-input" id="contact-budget" name="budget" type="text" required />
-    </div>
+      <div class="field full">
+        <label for="contact-pain-points">{form.fields.painPoints} <em>*</em></label>
+        <textarea
+          class="textarea"
+          id="contact-pain-points"
+          name="painPoints"
+          rows="3"
+          required
+        ></textarea>
+      </div>
 
-    <div class="form-field form-field-wide">
-      <label class="form-consent" for="contact-consent">
-        <span class="form-check">
-          <input
-            class="form-checkbox"
-            id="contact-consent"
-            name="consent"
-            type="checkbox"
-            value="yes"
-            required
-          />
-          <span class="form-checkbox-box" aria-hidden="true"></span>
-        </span>
-        <span>{form.fields.consent} Read the <a href={form.privacy.href}>{form.privacy.label}</a>.</span>
-      </label>
+      <div class="field full">
+        <label for="contact-deliverables">{form.fields.deliverables} <em>*</em></label>
+        <textarea
+          class="textarea"
+          id="contact-deliverables"
+          name="deliverables"
+          rows="3"
+          required
+        ></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="contact-budget">{form.fields.budget} <em>*</em></label>
+        <input class="input" id="contact-budget" name="budget" type="text" required />
+      </div>
     </div>
 
-    <div class="form-field form-field-wide">
-      <button class="form-submit" type="submit">{form.submitLabel}</button>
+    <label class="consent" for="contact-consent">
+      <span class="check-box-wrap">
+        <input
+          class="check-input"
+          id="contact-consent"
+          name="consent"
+          type="checkbox"
+          value="yes"
+          required
+        />
+        <span class="box" aria-hidden="true"></span>
+      </span>
+      <span>
+        {form.fields.consent} Read the <a href={form.privacy.href}>{form.privacy.label}</a>.
+      </span>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn-purple" type="submit">
+        {form.submitLabel}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
+        </svg>
+      </button>
+      <a class="privacy" href={form.privacy.href}>{form.privacy.label}</a>
     </div>
-  </div>
-</form>
-
-
+  </form>
+</div>
 
 <style>
-  .form-intro {
-    margin: 0 0 24px;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.6;
-  }
-
-  .form-grid {
-    row-gap: 20px;
-  }
-
-  .form-field {
-    grid-column: span 4;
-    min-width: 0;
-  }
-
-  .form-label {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--color-charcoal);
-    font-size: var(--text-label);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .form-input {
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-white);
-    color: var(--color-charcoal);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .form-textarea {
-    min-height: 120px;
-    resize: vertical;
-  }
-
-  .form-input::placeholder {
-    color: var(--color-charcoal);
-    opacity: 0.6;
-  }
-
-  .form-consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    color: var(--color-charcoal);
-    font-size: var(--text-small);
-    line-height: 1.6;
-    cursor: pointer;
-  }
-
-  .form-check {
-    position: relative;
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin: -10px -12px;
-  }
-
-  .form-checkbox {
-    position: absolute;
-    inset: 0;
-    width: 44px;
-    height: 44px;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .form-checkbox-box {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    background-color: var(--color-white);
-    pointer-events: none;
-  }
-
-  .form-checkbox:checked + .form-checkbox-box {
-    border-color: var(--color-royal-purple);
-    background-color: var(--color-royal-purple);
-  }
-
-  .form-checkbox:checked + .form-checkbox-box::after {
-    content: '';
-    width: 5px;
-    height: 10px;
-    border: solid var(--color-white);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg) translate(-1px, -1px);
-  }
-
-  .form-checkbox:focus-visible + .form-checkbox-box {
-    outline: 2px solid var(--color-royal-purple);
-    outline-offset: 2px;
-  }
-
-  .form-consent a {
-    color: var(--color-royal-purple);
+  .consent a {
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .form-submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 24px;
-    border: 0;
-    border-radius: var(--radius-md);
-    background-color: var(--color-saffron);
-    color: var(--color-charcoal);
-    font-family: var(--font-label);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
-    cursor: pointer;
-  }
-
-  .form-submit:hover {
-    background-color: var(--color-saffron-hover);
-  }
-
-  .form-submit:active {
-    background-color: var(--color-saffron-pressed);
-  }
-
-  @media (min-width: 900px) {
-    .form-field-wide {
-      grid-column: 1 / -1;
-    }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 </style>
