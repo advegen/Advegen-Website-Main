@@ -263,12 +263,12 @@ Brand Analyzer details: links 4 checks, logo 3 checks (presence, SVG viewBox or 
 
 ### Request format
 
-- `/contact/` and `/waitlist/` render on demand with `Cache-Control: no-store` and embed a server-signed `startedAt` token bound to the form kind. Signing uses HMAC-SHA256 through Web Crypto with `FORM_SIGNING_SECRET`; without the secret a numeric timestamp fallback is rendered.
+- `/contact/` and `/waitlist/` render on demand with `Cache-Control: no-store` and embed a server-signed `startedAt` token bound to the form kind. Signing uses HMAC-SHA256 through Web Crypto with `FORM_SIGNING_SECRET` and a random nonce. Production fails closed when the secret is unset: no unsigned token is rendered and verification rejects submissions; local development uses a dev-only fallback signer. Tokens expire after 2 hours, are reserved once per submission in a bounded in-memory guard and are rotated in the success JSON for the enhanced client.
 - Accepted media types are exactly `application/x-www-form-urlencoded` and `multipart/form-data`, parsed before parameters. Other types return HTTP 415.
-- Maximum body size is 32,000 bytes, enforced by a streaming read after the declared `Content-Length` check. Larger values return HTTP 413. Uploaded files and payloads over 32 fields are rejected.
-- Rate limit: 5 POST requests per 60 seconds per hashed client IP and form kind. Excess requests return HTTP 429 with `Retry-After`. Limits are held in memory per serverless isolate.
-- Same-origin check: `Origin` or `Referer` must be present and its host must match `X-Forwarded-Host` or the request host. `Sec-Fetch-Site` values `cross-site` and `same-site` return HTTP 403.
-- Spam protection: a non-empty `companyFax` honeypot returns HTTP 400; `startedAt` must verify against the signing secret, match the form kind and be between 1.2 seconds and 24 hours old. Control characters, CR or LF in single-line fields, and more than 5 links in text fields return HTTP 400. Hidden fields are removed before validation.
+- Maximum body size is 32,000 bytes, enforced by a streaming read after the declared `Content-Length` check. Larger values return HTTP 413. Uploaded files, duplicate field names and payloads over 32 fields are rejected.
+- Rate limit: 5 POST requests per 60 seconds per hashed client IP and form kind. Excess requests return HTTP 429 with `Retry-After`. The check runs after content-type, same-origin and declared-size checks so rejected probes do not consume quota. Client IP uses the rightmost valid `X-Forwarded-For` address, then a valid `X-Real-IP`, hashed with SHA-256. Buckets prune expired entries and evict least recently used keys when full. Limits are held in memory per serverless isolate.
+- Same-origin check: `Origin` or `Referer` must be present and its host must match a sanitised `X-Forwarded-Host` or the request host. HTTPS is required except for loopback hosts in local development. `Sec-Fetch-Site` values `cross-site` and `same-site` return HTTP 403.
+- Spam protection: a non-empty `companyFax` honeypot returns HTTP 400; `startedAt` must verify against the signing secret, match the form kind and be between 1.2 seconds and 2 hours old. Control characters including zero-width and bidirectional marks, CR, LF or Unicode line breaks in single-line fields, and more than 5 links in text fields return HTTP 400. Hidden fields are removed before validation.
 - Validation: Zod schemas are defined in each endpoint. Field lengths are trimmed before checking.
 
 Contact schema:
@@ -297,13 +297,13 @@ Validation failure returns HTTP 400 with the first field error as `message` and 
 
 ### Provider forwarding
 
-Environment keys are server-only and read from `process.env` first, then `import.meta.env`:
+Environment keys are server-only and read through `src/lib/env.ts` from `process.env`; `import.meta.env` is consulted only in local development so build-time values cannot bake into the production server bundle:
 
 | Key | Required | Use |
 | --- | --- | --- |
-| `FORM_PROVIDER_URL` | Yes for live delivery | Provider or webhook endpoint. Missing or invalid returns HTTP 503 with fallback. |
+| `FORM_PROVIDER_URL` | Yes for live delivery | Provider or webhook endpoint. Must be HTTPS except loopback HTTP in local development, with no embedded credentials. Missing or invalid returns HTTP 503 with fallback. |
 | `FORM_PROVIDER_TOKEN` | Optional | Sent as `Authorization: Bearer <token>` when present. |
-| `FORM_SIGNING_SECRET` | Recommended | Signs form timing tokens with HMAC-SHA256. Without it, timing tokens fall back to unsigned numeric timestamps. |
+| `FORM_SIGNING_SECRET` | Required in production | Signs form timing tokens with HMAC-SHA256. Production fails closed when unset. |
 
 The endpoint sends `POST` with `Content-Type: application/json` and body:
 
@@ -315,14 +315,14 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 }
 ```
 
-`form` is `contact` or `waitlist`; `submittedAt` is an ISO timestamp; `data` is the validated payload. The request has an 8 second abort timeout. A non-OK response or network error returns HTTP 502 with fallback.
+`form` is `contact` or `waitlist`; `submittedAt` is an ISO timestamp; `data` is the validated payload. Requests include an `Idempotency-Key` derived from the form-kind-bound token, refuse redirects and time out after 6 seconds per attempt. Network errors and 5xx responses are retried once after 250ms; 4xx responses are not retried. A 2xx response must return JSON with `{ "ok": true }`. Any failure returns HTTP 502 with fallback and releases the token reservation so the same token can be retried. On success the JSON response includes a fresh signed token for the next submission.
 
 ### Responses
 
-- JSON clients (request `Accept` includes `application/json`): success returns HTTP 200 with `{ "ok": true, "message": "..." }`; failure returns `{ "ok": false, "error": "<validation|origin|spam|rate_limit|provider|server>", "message": "...", "errors": { ... } }`. Error responses use `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`. Unknown failures return a generic HTTP 500 without details.
+- JSON clients (request `Accept` includes `application/json`): success returns HTTP 200 with `{ "ok": true, "message": "...", "token": "<next signed token>" }`; failure returns `{ "ok": false, "error": "<validation|origin|spam|rate_limit|provider|server>", "message": "...", "errors": { ... } }`. Error responses use `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`. Unknown failures return a generic HTTP 500 without details.
 - Native form submissions: success returns HTTP 303 with relative `Location: /thanks/`. Failures return an escaped HTML error page with the matching status, `Cache-Control: no-store`, a restrictive CSP and a `noindex` meta tag.
 - Structured logs emit only event name, form kind, status and error code. Field values, raw IP addresses and user agents are not logged.
-- Client enhancement in `src/scripts/enhance-form.ts` sends fetch requests, shows inline status, persists draft fields in `sessionStorage` under `advegen:draft:contact` and `advegen:draft:waitlist`, excludes consent, honeypot and token fields, restores empty fields on load and clears drafts on success. It leaves the server-rendered token intact. Without JavaScript, forms submit natively.
+- Client enhancement in `src/scripts/enhance-form.ts` sends fetch requests, shows inline status, persists draft fields in `sessionStorage` under `advegen:draft:contact` and `advegen:draft:waitlist`, excludes consent, honeypot and token fields, restores empty fields on load, clears drafts on success and replaces the hidden token with the rotated token returned by the server. Without JavaScript, forms submit natively.
 
 ## `vercel.json` rules
 
@@ -339,10 +339,13 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
   - `/services/branding/`, `/services/seo/`, `/services/content/`, `/what-we-do/` and their non-slash forms to `/services/`
 - Rewrites: `/admin/` and `/admin/:path*` to `/admin`
 - Headers on `/(.*)`:
-  - `Content-Security-Policy`: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'`
+  - `Content-Security-Policy`: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; upgrade-insecure-requests`
   - `Strict-Transport-Security`: `max-age=63072000; includeSubDomains; preload`
   - `X-Content-Type-Options`: `nosniff`
   - `X-Frame-Options`: `DENY`
+  - `Cross-Origin-Opener-Policy`: `same-origin`
+  - `Cross-Origin-Resource-Policy`: `same-origin`
+  - `X-Permitted-Cross-Domain-Policies`: `none`
   - `Referrer-Policy`: `strict-origin-when-cross-origin`
   - `Permissions-Policy`: `camera=(), microphone=(), geolocation=(), payment=(), usb=()`
 - Headers on `/assets/(.*)` and `/_astro/(.*)`:
@@ -354,7 +357,7 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 - `npm run check` runs Astro and TypeScript checks with zero errors, warnings and hints.
 - `npm run check:brand` validates locked brand tokens, fonts and banned effects.
 - `npm run check:design` validates design identity tokens, fonts, motion, controls, regions, imports, libraries and assets.
-- `npm run test:backend` starts a mock provider and dev server and verifies methods, validation, origin, token signing, payload limits, spam checks, provider forwarding, native redirect, rate limit, security.txt and log privacy.
+- `npm run test:backend` starts a mock provider and dev server and verifies methods, HEAD handling, validation, origin, signed single-use tokens and rotation, payload limits, duplicate-field and Unicode control rejection, provider retry, redirect and acknowledgement checks, native redirect, rate limit ordering, security headers, security.txt and log privacy.
 - `public/.well-known/security.txt` and `public/scripts/sidebar-init.js` are copied to the static output. The sidebar boot script is external so CSP `script-src 'self'` allows it.
 - `.env.example` contains blank placeholders for `FORM_PROVIDER_URL`, `FORM_PROVIDER_TOKEN` and `FORM_SIGNING_SECRET` only. Supabase is not used (Step 4.1 N/A).
 - Release and verification evidence lives in `STATE.md`; deployment state lives in `CONTEXT.md` section 6; the forward plan lives in `docs/NEXT_STEPS.md`.

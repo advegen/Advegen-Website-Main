@@ -1,24 +1,23 @@
+import { readServerEnv } from './env';
+
 export type FormKind = 'contact' | 'waitlist';
 
-const TOKEN_VERSION = 'v1';
+const TOKEN_VERSION = 'v2';
 const MIN_FILL_MS = 1_200;
-const MAX_TOKEN_AGE_MS = 24 * 60 * 60 * 1000;
+const MAX_TOKEN_AGE_MS = 2 * 60 * 60 * 1000;
+const MAX_CONSUMED_TOKENS = 10_000;
+const DEV_FALLBACK_SECRET = 'advegen-local-development-signing-secret';
+const NONCE_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const encoder = new TextEncoder();
+const consumedTokens = new Map<string, number>();
 
-function readEnv(name: string): string | undefined {
-  const runtime = globalThis as typeof globalThis & {
-    process?: { env?: Record<string, string | undefined> };
-  };
-  const value = runtime.process?.env?.[name];
-  if (value) return value;
-  const buildEnv = import.meta.env as unknown as Record<string, string | undefined>;
-  return buildEnv[name];
-}
-
-function signingSecret(): string | undefined {
-  const secret = readEnv('FORM_SIGNING_SECRET');
-  return secret && secret.length > 0 ? secret : undefined;
+function signingSecret(): string {
+  const secret = readServerEnv('FORM_SIGNING_SECRET');
+  if (secret) return secret;
+  if (import.meta.env.DEV) return DEV_FALLBACK_SECRET;
+  return '';
 }
 
 function toHex(bytes: ArrayBuffer): string {
@@ -27,7 +26,12 @@ function toHex(bytes: ArrayBuffer): string {
     .join('');
 }
 
-async function signatureFor(kind: FormKind, timestamp: number, secret: string): Promise<string> {
+async function signatureFor(
+  kind: FormKind,
+  timestamp: number,
+  nonce: string,
+  secret: string,
+): Promise<string> {
   const key = await crypto.subtle.importKey(
     'raw',
     encoder.encode(secret),
@@ -35,7 +39,11 @@ async function signatureFor(kind: FormKind, timestamp: number, secret: string): 
     false,
     ['sign'],
   );
-  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(`${kind}:${timestamp}`));
+  const signature = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    encoder.encode(`${kind}:${timestamp}:${nonce}`),
+  );
   return toHex(signature);
 }
 
@@ -48,14 +56,29 @@ function constantTimeEqual(left: string, right: string): boolean {
   return difference === 0;
 }
 
+function pruneConsumed(now: number): void {
+  if (consumedTokens.size < MAX_CONSUMED_TOKENS) return;
+  const cutoff = now - MAX_TOKEN_AGE_MS;
+  for (const [id, usedAt] of consumedTokens) {
+    if (usedAt <= cutoff) consumedTokens.delete(id);
+  }
+  while (consumedTokens.size >= MAX_CONSUMED_TOKENS) {
+    const oldest = consumedTokens.keys().next().value;
+    if (typeof oldest !== 'string') return;
+    consumedTokens.delete(oldest);
+  }
+}
+
 export async function createFormTimestampToken(kind: FormKind, now = Date.now()): Promise<string> {
   const secret = signingSecret();
-  if (!secret) return String(now);
-  return `${TOKEN_VERSION}.${now}.${await signatureFor(kind, now, secret)}`;
+  if (!secret) return '';
+  const nonce = crypto.randomUUID();
+  const signature = await signatureFor(kind, now, nonce, secret);
+  return `${TOKEN_VERSION}.${now}.${nonce}.${signature}`;
 }
 
 export type TimestampCheck =
-  | { ok: true }
+  | { ok: true; id: string }
   | { ok: false; reason: 'missing' | 'format' | 'signature' | 'timing' };
 
 export async function verifyFormTimestampToken(
@@ -68,29 +91,26 @@ export async function verifyFormTimestampToken(
   }
 
   const secret = signingSecret();
-  let timestamp: number;
+  if (!secret) return { ok: false, reason: 'signature' };
 
-  if (secret) {
-    const parts = raw.split('.');
-    if (parts.length !== 3 || parts[0] !== TOKEN_VERSION) {
-      return { ok: false, reason: 'format' };
-    }
-    timestamp = Number(parts[1]);
-    if (!Number.isSafeInteger(timestamp) || timestamp <= 0) {
-      return { ok: false, reason: 'format' };
-    }
-    const expected = await signatureFor(kind, timestamp, secret);
-    if (!constantTimeEqual(parts[2], expected)) {
-      return { ok: false, reason: 'signature' };
-    }
-  } else {
-    if (raw.includes('.')) {
-      return { ok: false, reason: 'format' };
-    }
-    timestamp = Number(raw);
-    if (!Number.isSafeInteger(timestamp) || timestamp <= 0) {
-      return { ok: false, reason: 'format' };
-    }
+  const parts = raw.split('.');
+  if (parts.length !== 4 || parts[0] !== TOKEN_VERSION) {
+    return { ok: false, reason: 'format' };
+  }
+
+  const timestamp = Number(parts[1]);
+  if (!Number.isSafeInteger(timestamp) || timestamp <= 0) {
+    return { ok: false, reason: 'format' };
+  }
+
+  const nonce = parts[2];
+  if (!NONCE_PATTERN.test(nonce)) {
+    return { ok: false, reason: 'format' };
+  }
+
+  const expected = await signatureFor(kind, timestamp, nonce, secret);
+  if (!constantTimeEqual(parts[3], expected)) {
+    return { ok: false, reason: 'signature' };
   }
 
   const age = now - timestamp;
@@ -98,5 +118,16 @@ export async function verifyFormTimestampToken(
     return { ok: false, reason: 'timing' };
   }
 
-  return { ok: true };
+  return { ok: true, id: `${kind}:${timestamp}:${nonce.toLowerCase()}` };
+}
+
+export function reserveFormToken(id: string, now = Date.now()): boolean {
+  pruneConsumed(now);
+  if (consumedTokens.has(id)) return false;
+  consumedTokens.set(id, now);
+  return true;
+}
+
+export function releaseFormToken(id: string): void {
+  consumedTokens.delete(id);
 }

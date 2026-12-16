@@ -71,7 +71,7 @@ Environment keys are documented in `.env.example` and `CONTEXT.md` with blank va
 | --- | --- | --- |
 | `FORM_PROVIDER_URL` | Yes for live form delivery | Missing returns HTTP 503 with direct-contact fallback |
 | `FORM_PROVIDER_TOKEN` | Optional | Bearer token only when the approved provider requires authentication |
-| `FORM_SIGNING_SECRET` | Recommended | Signs timing tokens with HMAC-SHA256; set as a hidden Secret in Vercel for Production and Preview |
+| `FORM_SIGNING_SECRET` | Required in production | Signs single-use timing tokens with HMAC-SHA256; production fails closed when unset; set as a hidden Secret in Vercel for Production and Preview |
 
 Sync procedure, also recorded in `DEPLOY_RUNBOOK.md`:
 

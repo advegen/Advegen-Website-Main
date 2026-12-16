@@ -14,7 +14,7 @@ const HEADERS: Record<string, string> = {
 function methodNotAllowed(): Response {
   return new Response(JSON.stringify({ ok: false, error: 'method_not_allowed' }), {
     status: 405,
-    headers: { ...HEADERS, allow: 'GET' },
+    headers: { ...HEADERS, allow: 'GET, HEAD' },
   });
 }
 
@@ -28,7 +28,7 @@ export const GET: APIRoute = () =>
     { status: 200, headers: HEADERS },
   );
 
-export const HEAD: APIRoute = () => methodNotAllowed();
+export const HEAD: APIRoute = () => new Response(null, { status: 200, headers: HEADERS });
 export const POST: APIRoute = () => methodNotAllowed();
 export const PUT: APIRoute = () => methodNotAllowed();
 export const PATCH: APIRoute = () => methodNotAllowed();

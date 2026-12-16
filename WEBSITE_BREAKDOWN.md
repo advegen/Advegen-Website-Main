@@ -340,21 +340,21 @@ Copy changes happen in these files. Components read typed data and do not hold l
 
 Both endpoints share `src/lib/forms.ts`:
 
-- `POST /api/contact` accepts name, email, optional website, message, consent, honeypot `companyFax`, and hidden signed `startedAt`.
-- `POST /api/waitlist` accepts name, email, optional website, interest or message fields, consent, honeypot, and signed `startedAt`.
+- `POST /api/contact` accepts name, email, optional website, pain points, deliverables, budget, consent, honeypot `companyFax`, and hidden signed `startedAt`.
+- `POST /api/waitlist` accepts name, email, business, consent, honeypot `companyFax`, and hidden signed `startedAt`.
 - Responses: JSON for fetch requests, HTML error pages or 303 redirects to `/thanks/` for native form posts.
-- Provider delivery posts JSON to `FORM_PROVIDER_URL` with optional `Authorization: Bearer FORM_PROVIDER_TOKEN` and an 8 second timeout.
-- Provider unset returns HTTP 503 with direct-contact fallback. Provider failure returns HTTP 502. Unsupported methods return HTTP 405 with `Allow: POST`.
+- Provider delivery posts JSON to `FORM_PROVIDER_URL` with optional `Authorization: Bearer FORM_PROVIDER_TOKEN`, an `Idempotency-Key`, HTTPS outside local development, redirects refused, a 6 second per-attempt timeout and one retry for network or 5xx failures. The acknowledgement must be JSON with `ok: true`.
+- Provider unset returns HTTP 503 with direct-contact fallback. Provider failure returns HTTP 502. Unsupported form methods return HTTP 405 with `Allow: POST`. The read APIs `/api/os`, `/api/nav` and `/api/design` support `GET` and bodyless `HEAD`; other methods return HTTP 405 with `Allow: GET, HEAD`.
 
 ### 6.2 Validation and Abuse Controls
 
 - Zod schemas validate required fields, email format, optional URL format, field lengths, and explicit consent.
-- Strict same-origin check requires `Origin` or `Referer`, rejects cross-site fetch metadata (`sec-fetch-site`), and validates the parsed media type as `application/x-www-form-urlencoded` or `multipart/form-data`.
-- Request bodies are read through a streaming reader with a 32KB cap and a 32 field cap. File entries are rejected.
+- Strict same-origin check requires `Origin` or `Referer`, rejects cross-site fetch metadata (`sec-fetch-site`), requires HTTPS outside loopback development and validates the parsed media type as `application/x-www-form-urlencoded` or `multipart/form-data`.
+- Request bodies are read through a streaming reader with a 32KB cap and a 32 field cap. File entries and duplicate field names are rejected.
 - Hidden honeypot `companyFax` must remain empty.
-- Signed timing token uses HMAC-SHA256 through Web Crypto, bound to the form kind, with a 1.2 second minimum fill time and 24 hour maximum age. When `FORM_SIGNING_SECRET` is unset, verification falls back to an unsigned numeric timestamp with the same bounds. Production and Preview have `FORM_SIGNING_SECRET` set in Vercel.
-- Rate limit: 5 requests per 60 seconds per hashed IP and form kind, returning HTTP 429 with `Retry-After`. Store is in memory per serverless isolate and bounded to 5000 buckets.
-- Control character checks, single-line CR or LF rejection, and link flood checks (more than 5 links in text fields) reject spam patterns.
+- Signed timing token uses HMAC-SHA256 through Web Crypto with a random nonce, bound to the form kind, with a 1.2 second minimum fill time, 2 hour maximum age and single-use reservation per serverless isolate. Production fails closed when `FORM_SIGNING_SECRET` is unset; local development uses a dev-only fallback signer. Production and Preview have `FORM_SIGNING_SECRET` set in Vercel. Successful JSON responses rotate the token for the next submission.
+- Rate limit: 5 requests per 60 seconds per SHA-256-hashed IP and form kind, returning HTTP 429 with `Retry-After`. The check runs after content-type, origin and declared-size checks so rejected probes do not consume quota. The IP uses the rightmost valid `X-Forwarded-For` entry, then a valid `X-Real-IP`. Store is in memory per serverless isolate, bounded to 5000 buckets with expiry pruning and least-recently-used eviction.
+- Control character checks including zero-width and bidirectional marks, single-line line-break rejection, duplicate-field rejection and link flood checks (more than 5 links in text fields) reject spam patterns.
 - API responses set `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex`, and `Referrer-Policy: no-referrer`.
 - Structured JSON logs include only event, form, status, and code, never personal data.
 - Unexpected errors return a generic 500 response. HTML error pages escape values and apply a restrictive CSP.
@@ -375,7 +375,7 @@ Values are never stored in the repository. Names only:
 
 ### 6.4 Residual Security Notes
 
-- In-memory rate limiting is best effort per isolate. For a strict global quota, add Vercel firewall rules or provider limits.
+- In-memory rate limiting and the single-use token replay guard are best effort per isolate. For a strict global quota, add Vercel firewall rules or provider limits.
 - The form provider is required before live submissions can be delivered.
 - Legal pages require review before removing the draft notice or `noindex`.
 - `security.txt` currently uses the contact page as the contact channel and carries an expiry date of 2027-12-16 that must be reviewed before then.
@@ -436,12 +436,12 @@ Additional verification performed in audits:
 ### 10.1 Vercel Setup
 
 - Project: `advegen/advegen-rebuild`.
-- Current production deployment: `https://advegen-rebuild-1hva4gdpr-advegen.vercel.app` (macOS sidebar pass `4696376`), aliased to `https://advegen.vercel.app` on 16 December 2026.
+- Current production deployment: `https://advegen-rebuild-epmkn5rdy-advegen.vercel.app` (documentation refresh pass through `ecf444e`), aliased to `https://advegen.vercel.app` on 16 December 2026.
 - Production aliases: `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app`.
-- Last preview alias: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-mvyuu76zi-advegen.vercel.app`).
+- Last preview alias: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-gqkkwtsgu-advegen.vercel.app`).
 - Custom domain `advegen.com` remains on the legacy target until DNS cutover is approved.
 - Environment: `FORM_SIGNING_SECRET` set for Production and Preview as a hidden Secret. `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` remain unset.
-- Local `main` holds the later 16 December 2026 passes including design identity `6124866`, service list, quote and roadmap `06fd559`, and documentation sync. They are committed and verified locally and not yet deployed to production; production deploy requires explicit current-turn approval.
+- Local `main` holds later passes including the surface and brand pass `8ee8a20` and the backend hardening pass. They are committed and verified locally and not yet deployed to production; production deploy requires explicit current-turn approval.
 
 ### 10.2 Deployment Flow
 

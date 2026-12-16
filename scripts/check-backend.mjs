@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -25,6 +26,16 @@ const provider = createServer((req, res) => {
     if (parsed?.data?.business === 'PROVIDER_FAIL') {
       res.writeHead(500, { 'content-type': 'application/json' });
       res.end('{"ok":false}');
+      return;
+    }
+    if (parsed?.data?.business === 'PROVIDER_BAD') {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end('{"ok":false}');
+      return;
+    }
+    if (parsed?.data?.business === 'PROVIDER_REDIRECT') {
+      res.writeHead(302, { location: 'http://127.0.0.1:1/redirected' });
+      res.end();
       return;
     }
     res.writeHead(200, { 'content-type': 'application/json' });
@@ -159,8 +170,13 @@ try {
 
   const contactToken = await formToken('/contact/');
   const waitlistToken = await formToken('/waitlist/');
-  assert.ok(contactToken.startsWith('v1.'), 'contact token is signed');
-  assert.ok(waitlistToken.startsWith('v1.'), 'waitlist token is signed');
+  assert.ok(contactToken.startsWith('v2.'), 'contact token is signed');
+  assert.ok(waitlistToken.startsWith('v2.'), 'waitlist token is signed');
+  assert.equal(contactToken.split('.').length, 4, 'contact token carries nonce and signature');
+  const contactTokens = [contactToken];
+  for (let index = 0; index < 5; index += 1) {
+    contactTokens.push(await formToken('/contact/'));
+  }
 
   const contactPage = await fetch(`${BASE}/contact/`);
   assert.equal(contactPage.status, 200);
@@ -193,6 +209,18 @@ try {
     contentType: 'application/x-www-form-urlencodedevil',
   });
   await expectJson(res, 415, 'validation');
+
+  const cleanIp = '10.99.0.2';
+  for (let i = 0; i < 6; i += 1) {
+    res = await post('/api/contact', contactFields(), {
+      ip: cleanIp,
+      contentType: 'application/json',
+      rawBody: '{}',
+    });
+    await expectJson(res, 415, 'validation');
+  }
+  res = await post('/api/contact', contactFields(), { ip: cleanIp });
+  await expectJson(res, 400, 'spam');
 
   res = await post('/api/contact', contactFields(), { origin: 'https://evil.example' });
   await expectJson(res, 403, 'origin');
@@ -242,6 +270,26 @@ try {
   await expectJson(res, 400, 'spam');
 
   res = await post('/api/contact', {
+    ...contactFields({ name: 'Bad\u202Ename' }),
+    startedAt: contactToken,
+  });
+  await expectJson(res, 400, 'spam');
+
+  res = await post('/api/contact', {
+    ...contactFields({ name: 'Bad\u200Bname' }),
+    startedAt: contactToken,
+  });
+  await expectJson(res, 400, 'spam');
+
+  const duplicateBody = new URLSearchParams([
+    ['name', 'Ayesha Khan'],
+    ['name', 'Other Name'],
+    ['startedAt', contactToken],
+  ]).toString();
+  res = await post('/api/contact', {}, { rawBody: duplicateBody });
+  await expectJson(res, 400, 'spam');
+
+  res = await post('/api/contact', {
     ...contactFields({
       painPoints:
         'https://a.example https://b.example https://c.example https://d.example https://e.example https://f.example',
@@ -251,21 +299,38 @@ try {
   await expectJson(res, 400, 'spam');
 
   providerRequests.length = 0;
-  res = await post('/api/contact', { ...contactFields(), startedAt: contactToken });
+  res = await post('/api/contact', {
+    ...contactFields(),
+    startedAt: contactTokens[0],
+  });
   const contactBody = await expectJson(res, 200);
   assert.equal(contactBody.ok, true);
+  assert.ok(String(contactBody.token ?? '').startsWith('v2.'), 'success returns a fresh token');
+  assert.notEqual(contactBody.token, contactTokens[0], 'success rotates the form token');
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(res.headers.get('cache-control'), 'no-store');
   assert.equal(res.headers.get('x-robots-tag'), 'noindex');
   assert.equal(providerRequests.length, 1);
   const providerCall = providerRequests[0];
   assert.equal(providerCall.headers.authorization, 'Bearer test-provider-token');
+  assert.equal(providerCall.headers['idempotency-key'], `contact:${contactTokens[0].split('.')[1]}:${contactTokens[0].split('.')[2]}`);
   assert.equal(providerCall.body.form, 'contact');
   assert.equal(providerCall.body.data.email, 'ayesha@example.com');
   assert.equal(providerCall.body.data.startedAt, undefined);
   assert.equal(providerCall.body.data.companyFax, undefined);
 
-  res = await post('/api/contact', { ...contactFields(), startedAt: contactToken }, {
+  providerRequests.length = 0;
+  res = await post('/api/contact', {
+    ...contactFields(),
+    startedAt: contactTokens[0],
+  });
+  await expectJson(res, 400, 'spam');
+  assert.equal(providerRequests.length, 0, 'replayed token rejected before provider');
+
+  res = await post('/api/contact', {
+    ...contactFields(),
+    startedAt: contactTokens[1],
+  }, {
     accept: 'text/html,application/xhtml+xml',
   });
   assert.equal(res.status, 303);
@@ -279,21 +344,47 @@ try {
   assert.equal(providerRequests.length, 1);
   assert.equal(providerRequests[0].body.form, 'waitlist');
   assert.equal(providerRequests[0].body.data.email, 'bilal@example.com');
+  assert.ok(
+    String(providerRequests[0].headers['idempotency-key'] ?? '').startsWith('waitlist:'),
+    'waitlist idempotency key bound to form kind',
+  );
 
+  providerRequests.length = 0;
   res = await post('/api/contact', {
     ...contactFields({ business: 'PROVIDER_FAIL' }),
-    startedAt: contactToken,
+    startedAt: contactTokens[2],
   });
   await expectJson(res, 502, 'provider');
+  assert.equal(providerRequests.length, 2, 'provider 5xx retried once');
+
+  providerRequests.length = 0;
+  res = await post('/api/contact', {
+    ...contactFields({ business: 'PROVIDER_FAIL' }),
+    startedAt: contactTokens[2],
+  });
+  await expectJson(res, 502, 'provider');
+  assert.equal(providerRequests.length, 2, 'failed submission releases token for retry');
+
+  providerRequests.length = 0;
+  res = await post('/api/contact', {
+    ...contactFields({ business: 'PROVIDER_BAD' }),
+    startedAt: contactTokens[3],
+  });
+  await expectJson(res, 502, 'provider');
+  assert.equal(providerRequests.length, 1, 'provider payload mismatch is not accepted');
+
+  providerRequests.length = 0;
+  res = await post('/api/contact', {
+    ...contactFields({ business: 'PROVIDER_REDIRECT' }),
+    startedAt: contactTokens[4],
+  });
+  await expectJson(res, 502, 'provider');
+  assert.equal(providerRequests.length, 2, 'provider redirect is rejected');
 
   const limitIp = '10.99.0.1';
   for (let i = 0; i < 5; i += 1) {
-    res = await post('/api/contact', contactFields(), {
-      ip: limitIp,
-      contentType: 'application/json',
-      rawBody: '{}',
-    });
-    await expectJson(res, 415, 'validation');
+    res = await post('/api/contact', contactFields(), { ip: limitIp });
+    await expectJson(res, 400, 'spam');
   }
   res = await post('/api/contact', { ...contactFields(), startedAt: contactToken }, { ip: limitIp });
   await expectJson(res, 429, 'rate_limit');
@@ -310,14 +401,18 @@ try {
   assert.equal(osBody.name, 'Advegen OS');
   assert.ok(Array.isArray(osBody.boot) && osBody.boot.length >= 2, 'OS boot steps returned');
   assert.ok(Array.isArray(osBody.tips) && osBody.tips.length >= 2, 'OS tips returned');
-  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) {
+  const osHead = await fetch(`${BASE}/api/os`, { method: 'HEAD' });
+  assert.equal(osHead.status, 200, 'HEAD /api/os status');
+  assert.equal(osHead.headers.get('cache-control'), 'no-store');
+  assert.equal(osHead.headers.get('content-type'), 'application/json; charset=utf-8');
+  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']) {
     const methodRes = await fetch(`${BASE}/api/os`, { method });
     if (method === 'OPTIONS') {
       assert.ok([204, 405].includes(methodRes.status), 'OPTIONS /api/os returns 204 or 405');
       continue;
     }
     assert.equal(methodRes.status, 405, `${method} /api/os returns 405`);
-    assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/os Allow header`);
+    assert.equal(methodRes.headers.get('allow'), 'GET, HEAD', `${method} /api/os Allow header`);
   }
 
   const navRes = await fetch(`${BASE}/api/nav`);
@@ -335,14 +430,18 @@ try {
     ['/why-work-with-us/', '/process/', '/who-we-work-with/', '/partners/', '/resources/'],
     'secondary pages returned',
   );
-  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) {
+  const navHead = await fetch(`${BASE}/api/nav`, { method: 'HEAD' });
+  assert.equal(navHead.status, 200, 'HEAD /api/nav status');
+  assert.equal(navHead.headers.get('cache-control'), 'no-store');
+  assert.equal(navHead.headers.get('content-type'), 'application/json; charset=utf-8');
+  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']) {
     const methodRes = await fetch(`${BASE}/api/nav`, { method });
     if (method === 'OPTIONS') {
       assert.ok([204, 405].includes(methodRes.status), 'OPTIONS /api/nav returns 204 or 405');
       continue;
     }
     assert.equal(methodRes.status, 405, `${method} /api/nav returns 405`);
-    assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/nav Allow header`);
+    assert.equal(methodRes.headers.get('allow'), 'GET, HEAD', `${method} /api/nav Allow header`);
   }
 
   const designRes = await fetch(`${BASE}/api/design`);
@@ -371,14 +470,18 @@ try {
   assert.equal(designBody.variables['--side-w'], 'clamp(228px, 17vw, 260px)');
   assert.equal(designBody.variables['--radius-lg'], '18px');
   assert.ok(designBody.variables['--motion-reveal'].includes('360ms'), 'reveal motion token exposed');
-  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) {
+  const designHead = await fetch(`${BASE}/api/design`, { method: 'HEAD' });
+  assert.equal(designHead.status, 200, 'HEAD /api/design status');
+  assert.equal(designHead.headers.get('cache-control'), 'no-store');
+  assert.equal(designHead.headers.get('content-type'), 'application/json; charset=utf-8');
+  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']) {
     const methodRes = await fetch(`${BASE}/api/design`, { method });
     if (method === 'OPTIONS') {
       assert.ok([204, 405].includes(methodRes.status), 'OPTIONS /api/design returns 204 or 405');
       continue;
     }
     assert.equal(methodRes.status, 405, `${method} /api/design returns 405`);
-    assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/design Allow header`);
+    assert.equal(methodRes.headers.get('allow'), 'GET, HEAD', `${method} /api/design Allow header`);
   }
 
   const securityTxt = await fetch(`${BASE}/.well-known/security.txt`);
@@ -390,6 +493,18 @@ try {
   const robots = await fetch(`${BASE}/robots.txt`);
   assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Disallow: \/api\//);
+
+  const vercelConfig = JSON.parse(
+    await readFile(new URL('../vercel.json', import.meta.url), 'utf8'),
+  );
+  const globalHeaders = Object.fromEntries(
+    vercelConfig.headers[0].headers.map((header) => [header.key.toLowerCase(), header.value]),
+  );
+  assert.match(globalHeaders['content-security-policy'], /upgrade-insecure-requests/);
+  assert.match(globalHeaders['content-security-policy'], /frame-ancestors 'none'/);
+  assert.equal(globalHeaders['cross-origin-opener-policy'], 'same-origin');
+  assert.equal(globalHeaders['cross-origin-resource-policy'], 'same-origin');
+  assert.equal(globalHeaders['x-permitted-cross-domain-policies'], 'none');
 
   assert.equal(devLogs.includes('ayesha@example.com'), false, 'no email in server logs');
   assert.equal(devLogs.includes('Khan Studio'), false, 'no business name in server logs');

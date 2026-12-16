@@ -162,12 +162,17 @@ function initForm(form: HTMLFormElement): void {
         message?: string;
         error?: string;
         errors?: FieldErrors;
+        token?: string;
       };
 
       if (response.ok && body.ok === true) {
         const kind = form.dataset.formKind === 'waitlist' ? 'waitlist' : 'contact';
         clearDraft(form);
         form.reset();
+        const tokenInput = form.querySelector<HTMLInputElement>('input[name="startedAt"]');
+        if (tokenInput && typeof body.token === 'string' && body.token.length > 0) {
+          tokenInput.value = body.token;
+        }
         setFormStatus(form, {
           state: 'success',
           message: body.message ?? formMessages.success[kind],

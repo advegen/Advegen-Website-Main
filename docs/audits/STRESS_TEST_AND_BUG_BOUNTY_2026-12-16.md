@@ -31,8 +31,8 @@ Interpretation:
 | ID | Severity | Finding | Evidence | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | BB-01 | Medium | Unsupported methods on `/api/contact` and `/api/waitlist` returned HTTP 500 instead of 405 | GET, HEAD, PUT, PATCH, DELETE, OPTIONS on production and preview returned 500 `FUNCTION_INVOCATION_FAILED` | Fixed in source: explicit 405 handlers, OPTIONS returns 204 on dev server; verify on preview |
-| BB-02 | Medium | No rate limiting on form POST. 20 rapid valid POSTs all returned 503 with no throttle | Autocannon run reached about 1,320 req/s | Open, add edge or provider rate limit |
-| BB-03 | Medium | Timing spam check skipped when `startedAt` is missing or empty | Source review and curl payload without `startedAt` reached validation and provider fallback | Open, needs signed token or combined approach without breaking no-JS |
+| BB-02 | Medium | No rate limiting on form POST. 20 rapid valid POSTs all returned 503 with no throttle | Autocannon run reached about 1,320 req/s | Mitigated in code: five per minute per IP and form; per-isolate only, platform quota still recommended |
+| BB-03 | Medium | Timing spam check skipped when `startedAt` is missing or empty | Source review and curl payload without `startedAt` reached validation and provider fallback | Resolved: signed single-use token required on every post; production fails closed without the signing secret |
 | BB-04 | Low | Security.txt missing | `/.well-known/security.txt` returned 404 | Optional |
 | BB-05 | Low | Preview alias is public and was used for stress testing | Public 200 responses before challenge, 403 challenge after | Operational note |
 | BB-06 | Info | Wrong content type returns 415, cross-origin POST returns 403, oversize body returns 413, honeypot returns 400 | Curl tests | Working as intended |

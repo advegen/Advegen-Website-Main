@@ -74,7 +74,7 @@ Environment keys:
 | --- | --- | --- |
 | `FORM_PROVIDER_URL` | Yes for live form delivery | `/api/contact` and `/api/waitlist` return HTTP 503 with a direct-contact fallback |
 | `FORM_PROVIDER_TOKEN` | Optional | Omit unless the approved provider requires bearer authentication |
-| `FORM_SIGNING_SECRET` | Recommended | Timing tokens fall back to unsigned numeric timestamps without it; already set for Production and Preview |
+| `FORM_SIGNING_SECRET` | Required in production | Form tokens fail closed without it; already set for Production and Preview |
 
 Add values for Development, Preview and Production as needed:
 

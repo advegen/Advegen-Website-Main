@@ -225,7 +225,7 @@ File: `src/pages/api/os.ts`.
 }
 ```
 
-- HEAD, POST, PUT, PATCH, DELETE and OPTIONS handlers return HTTP 405 with `allow: GET` and the same security headers (the backend test accepts the framework's automatic 204 for OPTIONS if present).
+- `HEAD` returns HTTP 200 with the same headers and no body. POST, PUT, PATCH, DELETE and OPTIONS handlers return HTTP 405 with `allow: GET, HEAD` and the same security headers (the backend test accepts the framework's automatic 204 for OPTIONS if present).
 - The client fetches this route with `cache: no-store` and falls back silently to bundled `osConfig` data if the request fails.
 
 ### 6.2 `GET /api/nav` and `GET /api/design`
@@ -233,8 +233,8 @@ File: `src/pages/api/os.ts`.
 Files: `src/pages/api/nav.ts` and `src/pages/api/design.ts`.
 
 - Both set `prerender = false` and return HTTP 200 with `cache-control: no-store`, `content-type: application/json; charset=utf-8`, `x-content-type-options: nosniff`, `x-robots-tag: noindex` and `referrer-policy: no-referrer`.
-- `/api/nav` returns `ok`, `primary` (the seven sidebar links) and `secondary` (grouped Method and Studio footer links). Other methods return HTTP 405 with `allow: GET`.
-- `/api/design` returns `ok`, `identity` (the full `design.json` object) and `variables` (the generated root CSS custom properties). Other methods return HTTP 405 with `allow: GET`.
+- `/api/nav` returns `ok`, `primary` (the seven sidebar links) and `secondary` (grouped Method and Studio footer links). `HEAD` returns HTTP 200 with no body. Other methods return HTTP 405 with `allow: GET, HEAD`.
+- `/api/design` returns `ok`, `identity` (the full `design.json` object) and `variables` (the generated root CSS custom properties). `HEAD` returns HTTP 200 with no body. Other methods return HTTP 405 with `allow: GET, HEAD`.
 - `npm run test:backend` checks status, headers, method handling and payload shape for both routes.
 
 ### 6.3 Form endpoints
@@ -250,13 +250,13 @@ Hidden security fields on both forms: off-screen honeypot `companyFax` and signe
 Shared controls:
 
 - Zod validation with field-level errors and explicit consent.
-- Same-origin enforcement requiring `Origin` or `Referer` and rejecting cross-site fetch metadata.
-- Honeypot rejection, control-character checks and link flood limit (maximum five links).
-- Signed HMAC-SHA256 timing token bound to form kind; minimum age 1.2 seconds, maximum 24 hours. Without `FORM_SIGNING_SECRET` an unsigned numeric timestamp fallback is used.
-- Per-IP rate limit: 5 submissions per minute per form.
+- Same-origin enforcement requiring `Origin` or `Referer`, rejecting cross-site fetch metadata and requiring HTTPS outside loopback development.
+- Honeypot rejection, duplicate-field rejection, control-character checks including zero-width and bidirectional marks, and link flood limit (maximum five links).
+- Signed HMAC-SHA256 timing token with a random nonce, bound to form kind; minimum age 1.2 seconds, maximum age 2 hours, single-use reservation per isolate and rotation in the success JSON. Production fails closed when `FORM_SIGNING_SECRET` is unset; local development uses a dev-only fallback signer.
+- Per-IP rate limit: 5 submissions per minute per form, checked after content-type, origin and declared-size checks. Client IP uses the rightmost valid `X-Forwarded-For` entry then a valid `X-Real-IP`, hashed with SHA-256.
 - Streaming payload cap 32KB and maximum 32 fields.
 - Safe structured logs without personal data.
-- Delivery by JSON POST to `FORM_PROVIDER_URL` with optional `FORM_PROVIDER_TOKEN` bearer auth and an 8 second timeout.
+- Delivery by JSON POST to `FORM_PROVIDER_URL` with optional `FORM_PROVIDER_TOKEN` bearer auth, an `Idempotency-Key`, HTTPS outside local loopback development, redirects refused, a 6 second per-attempt timeout, one retry for network or 5xx failures and a required JSON `ok: true` acknowledgement.
 - Native form posts redirect to `/thanks/` on success. Fetch submissions show inline success or error states with direct-contact fallback links.
 - `/contact/` and `/waitlist/` are server-rendered with `Cache-Control: no-store` so tokens are fresh.
 - Form drafts persist in `sessionStorage` under `advegen:draft:contact` and `advegen:draft:waitlist` (text fields only, never consent or security fields) and clear on successful submit.
@@ -274,10 +274,13 @@ Current environment state: `FORM_SIGNING_SECRET` is set as a hidden Vercel Secre
 
 `vercel.json` applies to every path:
 
-- Content-Security-Policy: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'`.
+- Content-Security-Policy: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; upgrade-insecure-requests`.
 - Strict-Transport-Security: `max-age=63072000; includeSubDomains; preload`.
 - X-Content-Type-Options: `nosniff`.
 - X-Frame-Options: `DENY`.
+- Cross-Origin-Opener-Policy: `same-origin`.
+- Cross-Origin-Resource-Policy: `same-origin`.
+- X-Permitted-Cross-Domain-Policies: `none`.
 - Referrer-Policy: `strict-origin-when-cross-origin`.
 - Permissions-Policy: `camera=(), microphone=(), geolocation=(), payment=(), usb=()`.
 
@@ -435,7 +438,7 @@ Never store values in the repository.
 | --- | --- | --- |
 | `FORM_PROVIDER_URL` | Server only | Unset, awaiting form provider approval; endpoints return 503 fallback |
 | `FORM_PROVIDER_TOKEN` | Server only | Unset, optional bearer token for provider |
-| `FORM_SIGNING_SECRET` | Server only | Set as hidden Secret in Vercel Production and Preview; long random value, never recorded |
+| `FORM_SIGNING_SECRET` | Server only | Required in production; set as hidden Secret in Vercel Production and Preview; production fails closed when unset; never recorded |
 | `PUBLIC_SUPABASE_URL` | Not used | Supabase not approved |
 | `PUBLIC_SUPABASE_ANON_KEY` | Not used | Supabase not approved |
 
