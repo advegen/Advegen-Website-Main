@@ -76,9 +76,9 @@ Contrast pairs follow the Final Brand Kit 2026 v2.0 matrix: Charcoal on Saffron 
 
 - Display: Boldonse 400 (`--display`).
 - Body, UI and labels: Plus Jakarta Sans variable 200 to 800 (`--body`).
-- Cursive accent: Playwrite US Trad variable 100 to 400 (`--hand`), used sparingly for non-heading accents.
+- Short caption notes use Plus Jakarta Sans; the extra Playwrite US Trad accent face was removed from the site on 16 December 2026.
 - Self-hosted WOFF2 subsets in `public/assets/fonts/` (six files: Latin and Latin Extended for each family), with `font-display: swap`. Licence files live in `assets/fonts/source/` under SIL OFL 1.1.
-- Boldonse and Plus Jakarta Sans are preloaded; Playwrite US Trad loads only where used.
+- Boldonse and Plus Jakarta Sans are preloaded; no other typeface is loaded.
 
 ### 3.4 Radius, surfaces and motion
 
@@ -304,7 +304,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | --- | --- |
 | `SideNav.astro` | macOS sidebar: traffic-light controls, brand, flat navigation |
 | `NavIcon.astro` | Inline SVG icon set for navigation |
-| `SiteFooter.astro` | Streamlined footer: brand, combined link columns, contact, social, legal, Back to top and fine print |
+| `SiteFooter.astro` | Streamlined footer: brand tagline, six links, inline contact, legal links and Back to top |
 | `MemberProfile.astro` | Team member profile layout |
 | `LegalDocument.astro` | Legal summary layout with draft notice |
 | `ContactForm.astro` | Contact form with honeypot, signed timestamp, consent and status region |
@@ -338,7 +338,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 - Touch targets are at least 44x44 CSS px for navigation links, window controls, form controls, FAQ summaries, footer links, analyzer buttons, contact lines and reset buttons. Inline links inside consent sentences are the documented WCAG 2.2 AA 2.5.8 exception.
 - Form inputs use 16px font at 1024px and below to prevent mobile zoom.
 - Skip link to `#main` is the first tab stop; focus outlines are 2px (Royal Purple on light, Saffron on Deep Plum).
-- One H1 per route, ordered headings, landmarks (`main`, `aside` nav, footer), `aria-label` on sidebar brand link, `aria-current="page"` on active nav, `aria-pressed` on window controls, `role="tooltip"` and `aria-describedby` for balloons.
+- One H1 per route, ordered headings, landmarks (`main`, `aside` nav, footer), `aria-label` on sidebar brand link, `aria-current="page"` on active nav and `aria-pressed` on window controls.
 - `prefers-reduced-motion` disables animations, transitions, smooth scrolling, boot screen and root view transitions.
 - No-JS behaviour: boot overlay and window controls stay hidden; sidebar navigation and forms work natively; FAQ uses native `details`/`summary`.
 - Audits recorded before the mobile fixes found zero overflow at 320 to 1440 and at 200% root text. The mobile audit fixes added auto-scroll of active nav, 44px targets and label contrast; the OS pass was rechecked at 320, 390, 768 and 1024 with zero horizontal overflow, 44px controls, anchor offset 140px and no console errors.

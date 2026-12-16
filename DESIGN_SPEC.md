@@ -1,13 +1,13 @@
 # DESIGN_SPEC.md — Decision Ledger Design Specification v2.0
 
-*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling and the Brand Analyzer gap-check redesign.*
+*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, macOS sidebar window controls, landing scroll panels for services, method and on-going projects, a compact checklist CTA and motion with reduced-motion fallback.*
 
 ## 0. LOCKED BRAND BASELINE
 
 - **Colours:** Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron `#F5B82E`, Ochre `#9A6B00`, Charcoal `#1A1622`, Soft Lilac `#F4EFF8`, Lilac Paper `#FAF8FC`, Velvet Violet `#5A2B7A`, Deep Teal `#1E6B6B` (charts and success only), Brick Red `#B83A3A` (error only), White `#FFFFFF`, hairline `#E4E2E7`.
 - **Retired v1 palette:** `#43225E`, `#2D133D`, `#4F2B62`, `#C1A4D2`, `#F3F0F6`, `#1C1A1F`, `#E4DFEA`, `#5F5866` are legacy reference only; never use them.
 - **Contrast:** Charcoal on Saffron 10.0:1; Saffron on Deep Plum 10.1:1; Royal Purple on Saffron 7.8:1; Ochre on White 5.5:1; Saffron on White 1.8:1 is fill only, never text.
-- **Type:** Boldonse display and bold headings (400 only); Playwrite US Trad short cursive accents (100 to 400); Plus Jakarta Sans body, UI and labels (variable 200 to 800). Self-hosted WOFF2 subsets with `font-display: swap`. No fourth typeface.
+- **Type:** Boldonse display and bold headings (400 only); Plus Jakarta Sans body, UI and labels (variable 200 to 800). Self-hosted WOFF2 subsets with `font-display: swap`. The extra cursive accent face was removed from the site on 16 December 2026.
 - **Logo:** supplied artwork only; 50% inner delta clear space; 16px digital / 6mm print minimum; no rotation, shadow, outline, skew, retype or recolouring. Raster only until vector artwork arrives. The supplied dark-surface raster is used in the sidebar brand and footer mark on a rounded tile.
 - **Surface:** flat, editorial, hairline-ruled panels. No gradients, shadows, glow, blur, glass, 3D or bevels.
 - **Motion:** `transform`, `opacity` and colour only; reduced-motion fallback; no scroll-jacking or custom cursor.
@@ -39,8 +39,8 @@
 ### Radii and fonts
 
 - Radii: `--radius-xs: 4px`, `--radius-sm: 7px`, `--radius-md: 11px`, `--radius-lg: 18px`, `--radius-xl: 29px`, `--radius-pill: 9999px`.
-- Fonts: `--display: "Boldonse"`, `--body: "Plus Jakarta Sans"`, `--hand: "Playwrite US Trad"`.
-- Display headings use Boldonse 400 with tight leading. Body copy uses Plus Jakarta Sans with a 15px base. Labels and eyebrows are uppercase with wide tracking. Playwrite US Trad is limited to short accents.
+- Fonts: `--display: "Boldonse"`, `--body: "Plus Jakarta Sans"`.
+- Display headings use Boldonse 400 with tight leading. Body copy uses Plus Jakarta Sans with a 15px base. Labels and eyebrows are uppercase with wide tracking; short caption notes use Plus Jakarta Sans.
 
 ### Fluid scaling
 
@@ -127,13 +127,13 @@ The site scales between compact desktop and large screens without a fixed pixel 
 
 ### Streamlined footer
 
-`src/components/SiteFooter.astro` replaces the old four-column grid with `.footer-main`, a three-column Plum panel:
+`src/components/SiteFooter.astro` uses `.footer-main`, a compact three-column Plum panel:
 
-1. `.footer-brand`: footer logo link, tagline "Branding built on strategy." and one-line business description.
-2. `.footer-nav`: a single `<nav aria-label="Footer">` with one `.footer-links` inline wrapping list combining `footerMain` and `footerItems`: Why us, What we do, Brands, Team, Brandvegen, Process, Who it's for, Partners, Contact, Brand Analyzer (with Live tag), Resources, Privacy policy, Terms of service.
-3. `.footer-contact`: phone, WhatsApp and LinkedIn links.
+1. `.footer-brand`: footer logo link and tagline "Branding built on strategy.".
+2. `.footer-nav`: a single `<nav aria-label="Footer">` with one `.footer-links` inline wrapping list: What we do, Brands, Team, Brandvegen, Brand Analyzer, Contact.
+3. `.footer-contact`: inline phone, WhatsApp and LinkedIn links.
 
-A `.footer-fine` row below shows copyright and "Pakistan, remote". Desktop links have 30px hit height with 2px wrapping gap; at 1024px and below footer links use 44px minimum touch height, the grid becomes two columns with the brand spanning both, and at 620px it becomes one column. Focus rings on the footer use Saffron.
+A `.footer-fine` row below shows copyright, Privacy policy and Terms of service links, and Back to top. Footer links use 44px minimum touch height and Saffron focus rings; at 1024px and below the grid becomes two columns and at 620px one column.
 
 ### Mobile shell
 
@@ -145,9 +145,9 @@ All pages follow the Decision Ledger pattern: a role-tinted hero with kicker, Bo
 
 | Route | Key sections and components |
 |---|---|
-| `/` | Deep Plum hero ("Brands built on strategy."), Decision Ledger proof card with Discovery basis, services strip; core services cards with point lists; process rail; status/brands ledger preview; analyzer prompt; FAQ; CTA band; footer |
+| `/` | Deep Plum hero ("Brands built on strategy."), Decision Ledger proof card with Discovery basis, services strip; core services cards with two scroll panels (summary then feature list); horizontal scroll method player with four stage frames starting at Discovery; scrollable on-going projects rectangle; compact checklist CTA band; footer |
 | `/why-work-with-us/` | Paper hero "Reasons that hold up."; reason cards; standards/decision ledger; process context; CTA |
-| `/services/` | Hero; core service cards (Branding, SEO, Content); on-demand panel (UI/UX, graphics, video editing; Content Creation on demand not covered); engagement bands; process; FAQ; CTA |
+| `/services/` | Hero; core service cards (Branding, SEO, Content); on-demand panel (content creation, creative work, UI/UX, graphics, video editing); engagement bands; process; FAQ; CTA |
 | `/brands-built-on-strategy/` | Hero; status ledger with exact terms In progress (Emplowise), Cohort in preparation (Brandvegen), Completed community project (AWS Community Day Karachi 2026), Open (Next project); publication rules; CTA |
 | `/team/` | Hero; team cards for Muhammad Ali, Tooba Sheikh, Abdul Hadi, with honourable mentions Arsal Haider Jaffri and Saad; profile links; CTA |
 | `/team/<member>/` | Profile hero; facts and role; strengths; connect links; CTA. Member pages are indexable and listed in the sitemap |
