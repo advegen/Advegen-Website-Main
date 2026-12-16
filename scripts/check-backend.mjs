@@ -300,6 +300,26 @@ try {
   const retryAfter = Number(res.headers.get('retry-after'));
   assert.ok(Number.isInteger(retryAfter) && retryAfter >= 1, 'retry-after header set');
 
+  const osRes = await fetch(`${BASE}/api/os`);
+  assert.equal(osRes.status, 200, 'GET /api/os status');
+  assert.match(osRes.headers.get('content-type') ?? '', /application\/json/);
+  assert.equal(osRes.headers.get('cache-control'), 'no-store');
+  assert.equal(osRes.headers.get('x-robots-tag'), 'noindex');
+  const osBody = await osRes.json();
+  assert.equal(osBody.ok, true);
+  assert.equal(osBody.name, 'Advegen OS');
+  assert.ok(Array.isArray(osBody.boot) && osBody.boot.length >= 2, 'OS boot steps returned');
+  assert.ok(Array.isArray(osBody.tips) && osBody.tips.length >= 2, 'OS tips returned');
+  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) {
+    const methodRes = await fetch(`${BASE}/api/os`, { method });
+    if (method === 'OPTIONS') {
+      assert.ok([204, 405].includes(methodRes.status), 'OPTIONS /api/os returns 204 or 405');
+      continue;
+    }
+    assert.equal(methodRes.status, 405, `${method} /api/os returns 405`);
+    assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/os Allow header`);
+  }
+
   const securityTxt = await fetch(`${BASE}/.well-known/security.txt`);
   assert.equal(securityTxt.status, 200);
   const securityBody = await securityTxt.text();
@@ -313,7 +333,7 @@ try {
   assert.equal(devLogs.includes('ayesha@example.com'), false, 'no email in server logs');
   assert.equal(devLogs.includes('Khan Studio'), false, 'no business name in server logs');
 
-  console.log('Backend checks passed: 30 assertions across forms, security and rate limits.');
+  console.log('Backend checks passed: forms, security, OS status and rate limits.');
 } catch (error) {
   console.error(error);
   console.error(devLogs.slice(-2000));

@@ -17,10 +17,45 @@ function persistCollapsed(collapsed: boolean): void {
   }
 }
 
-function syncToggle(button: HTMLButtonElement, collapsed: boolean): void {
-  button.hidden = false;
-  button.setAttribute('aria-expanded', String(!collapsed));
-  button.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+function syncWindowControls(collapsed: boolean): void {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-win-action]')) {
+    button.hidden = false;
+    const action = button.dataset.winAction;
+    if (action === 'minimize') {
+      button.setAttribute('aria-pressed', String(collapsed));
+    } else if (action === 'restore') {
+      button.setAttribute('aria-pressed', String(!collapsed));
+    }
+  }
+}
+
+function syncMaximize(): void {
+  const active = Boolean(document.fullscreenElement);
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '[data-win-action="maximize"]',
+  )) {
+    const supported = typeof document.documentElement.requestFullscreen === 'function';
+    if (!supported) {
+      button.disabled = true;
+      button.setAttribute('aria-label', 'Full screen unavailable');
+      button.dataset.balloon = 'Full screen unavailable';
+      continue;
+    }
+    const label = active ? 'Exit full screen' : 'Maximize window';
+    button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-label', label);
+    button.dataset.balloon = label;
+  }
+}
+
+async function toggleMaximize(): Promise<void> {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch (error) {
+    /* full screen was blocked: keep the current view */
+  }
+  syncMaximize();
 }
 
 function isEditableTarget(target: EventTarget | null): boolean {
@@ -89,27 +124,37 @@ function initJumpMenu(): void {
 
 export function initSidebar(): void {
   const root = document.documentElement;
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-side-toggle]'));
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-win-action]'));
   if (buttons.length === 0) return;
 
   const collapsed = readCollapsed();
   if (collapsed) root.dataset.side = 'collapsed';
   else delete root.dataset.side;
 
+  syncWindowControls(collapsed);
+  syncMaximize();
+
   for (const button of buttons) {
-    syncToggle(button, collapsed);
     if (button.dataset.sideBound === 'true') continue;
     button.dataset.sideBound = 'true';
     button.addEventListener('click', () => {
-      const next = root.dataset.side !== 'collapsed';
+      const action = button.dataset.winAction;
+      if (action === 'maximize') {
+        void toggleMaximize();
+        return;
+      }
+      const next = action === 'minimize';
       if (next) root.dataset.side = 'collapsed';
       else delete root.dataset.side;
       persistCollapsed(next);
-      for (const item of document.querySelectorAll<HTMLButtonElement>('[data-side-toggle]')) {
-        syncToggle(item, next);
-      }
+      syncWindowControls(next);
       if (!next) window.requestAnimationFrame(revealActiveNav);
     });
+  }
+
+  if (root.dataset.fullscreenBound !== 'true') {
+    root.dataset.fullscreenBound = 'true';
+    document.addEventListener('fullscreenchange', syncMaximize);
   }
 
   bindNavReveal();

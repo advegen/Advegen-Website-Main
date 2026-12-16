@@ -1,6 +1,7 @@
 ---
 import { site, sideNavGroups } from '../content/site';
 import { analyzerPage } from '../content/pages';
+import { osConfig } from '../content/os';
 import NavIcon from './NavIcon.astro';
 
 const pathname = Astro.url.pathname;
@@ -14,9 +15,9 @@ const jumpLinks = sideNavGroups.flatMap((group) => group.items);
 const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + group.total, 0);
 ---
 
-<aside class="side" id="side-nav" aria-label="Advegen workspace">
+<aside class="side" id="side-nav" aria-label="Advegen OS">
   <div class="side-top">
-    <a class="brand" href="/" aria-label="Advegen home">
+    <a class="brand" href="/" aria-label="Advegen home" data-balloon="Advegen OS home">
       <img
         src="/assets/logos/advegen-primary-64.jpg"
         alt=""
@@ -26,36 +27,80 @@ const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + grou
       />
       <span>
         <strong>{site.name}</strong>
-        <small>Workspace</small>
+        <small>OS</small>
       </span>
     </a>
-    <button
-      class="side-toggle"
-      type="button"
-      data-side-toggle
-      aria-controls="side-nav"
-      aria-expanded="true"
-      aria-label="Collapse sidebar"
-      hidden
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.9"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+    <div class="window-controls" role="group" aria-label="Window controls">
+      <button
+        class="win-btn"
+        type="button"
+        data-win-action="minimize"
+        data-balloon="Minimize sidebar"
+        aria-label="Minimize sidebar"
+        aria-pressed="false"
+        hidden
       >
-        <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-        <path d="M15 4.5v15" />
-        <path d="m11.5 9.5-2.5 2.5 2.5 2.5" />
-      </svg>
-    </button>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 12h12" />
+        </svg>
+      </button>
+      <button
+        class="win-btn"
+        type="button"
+        data-win-action="restore"
+        data-balloon="Restore window"
+        aria-label="Restore window"
+        aria-pressed="true"
+        hidden
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="6" y="6" width="12" height="12" rx="1.5" />
+        </svg>
+      </button>
+      <button
+        class="win-btn"
+        type="button"
+        data-win-action="maximize"
+        data-balloon="Maximize window"
+        aria-label="Maximize window"
+        aria-pressed="false"
+        hidden
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 4H4v4" />
+          <path d="M16 4h4v4" />
+          <path d="M20 16v4h-4" />
+          <path d="M4 16v4h4" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <details class="jump" data-jump>
-    <summary aria-keyshortcuts="/" title="Press / to open the jump menu">
+    <summary aria-keyshortcuts="/" title="Press / to open the jump menu" data-balloon="Jump to a page">
       <span>
         <svg
           viewBox="0 0 24 24"
@@ -110,30 +155,30 @@ const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + grou
   </nav>
 
   <div class="side-foot">
-    <details class="studio-card">
-      <summary>
-        <span class="mini-label">Studio status</span>
-        <span class="studio-summary">
-          <span class="chip chip-open">Open</span>
-          <svg
-            class="studio-chevron"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
-      </summary>
-      <div class="studio-body">
-        <div class="studio-row">Next project</div>
-        <p>Pakistan, remote</p>
-      </div>
-    </details>
+    <div class="os-info-balloon" data-os-info>
+      <span class="mini-label">OS tip</span>
+      <p data-os-tip-text>{osConfig.tips[0]}</p>
+      <button
+        class="os-tip-next"
+        type="button"
+        data-os-tip-next
+        aria-label="Show next tip"
+        data-balloon="Next tip"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
+        </svg>
+      </button>
+    </div>
   </div>
 </aside>
 
@@ -157,9 +202,5 @@ const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + grou
   .jump-menu {
     max-height: 320px;
     overflow-y: auto;
-  }
-
-  .studio-card:not([open]) .studio-body {
-    display: none;
   }
 </style>

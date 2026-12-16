@@ -49,7 +49,7 @@ export type SideNavGroup = {
 
 export const sideNavGroups: readonly SideNavGroup[] = [
   {
-    label: 'Workspace',
+    label: 'OS',
     items: [
       { label: 'Home', href: '/', icon: 'home' },
       { label: 'Why us', href: '/why-work-with-us/', icon: 'why' },
