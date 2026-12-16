@@ -45,6 +45,14 @@
 | **Primary Backup** | Private backup of site history | N/A | [`advegen/advegen-main-backup`](https://github.com/advegen/advegen-main-backup) *(private)* |
 | **Shadow Mirror** | Private secondary mirror of the site repository | N/A | [`advegen/advegen-main-shadow`](https://github.com/advegen/advegen-main-shadow) *(private)* |
 
+### Current Build Sync (16 Dec 2026)
+
+- **Build**: local `main` commit `20f69da`, audit, optimization and cleanup pass.
+- **Production**: [advegen.vercel.app](https://advegen.vercel.app/) and [advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/) follow deployment `https://advegen-rebuild-huvhk0ii3-advegen.vercel.app`.
+- **Preview**: [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) follows deployment `https://advegen-rebuild-9akwcfae7-advegen.vercel.app`.
+- **Verified**: all 15 public routes, `sitemap.xml` and `robots.txt` return HTTP 200; unsupported API methods return 405; `/_astro` CSS returns immutable cache headers; `/admin/` returns 410; the retired logo path returns 404.
+- **GitHub sync**: repository links remain `advegen/Advegen-Website-Main`; push of `20f69da` is pending GitHub credentials in this environment.
+
 ---
 
 ## Website Preview (Desktop & Mobile · Light & Dark Mode)
