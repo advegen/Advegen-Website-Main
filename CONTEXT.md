@@ -67,7 +67,7 @@
 ## 5. ENVIRONMENT VARIABLE KEYS (NEVER STORE VALUES)
 - `FORM_PROVIDER_URL` — server-only endpoint of the approved form provider or webhook; unset pending `[NEED: form provider and endpoint]`. When unset, form endpoints return a 503 error state with direct-contact fallback.
 - `FORM_PROVIDER_TOKEN` — optional server-only bearer token if the approved provider requires authentication; unset.
-- `FORM_SIGNING_SECRET` - server-only HMAC secret for signing form timing tokens; unset in Vercel. Without it, timing checks use an unsigned numeric timestamp fallback. Use a long random value in preview and production.
+- `FORM_SIGNING_SECRET` - server-only HMAC secret for signing form timing tokens; set as a hidden Secret in Vercel for Production and Preview. Without it, timing checks use an unsigned numeric timestamp fallback. Use a long random value in preview and production.
 - `PUBLIC_SUPABASE_URL` — not used; Supabase not approved (Step 4.1 N/A)
 - `PUBLIC_SUPABASE_ANON_KEY` — not used; Supabase not approved (Step 4.1 N/A)
 
@@ -75,9 +75,9 @@
 - CLI Authenticated: `yes` — Vercel CLI 69.2.0 as `advegen` (global agent setup 15 Dec 2026)
 - Project Linked (`.vercel/project.json`): `yes` — `advegen/advegen-rebuild` (ignored by git; do not read internals)
 - Adapter: `@astrojs/vercel`
-- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-9akwcfae7-advegen.vercel.app`, 16 Dec 2026 audit and optimization pass; deployment URL returned HTTP 200 on all 15 public routes, sitemap and robots; API unsupported methods returned 405; `/_astro` CSS returned immutable cache; `/admin/` returned 410). The preview alias was challenged by Vercel Security Checkpoint for the sandbox IP during stress testing; use the deployment URL or `vercel curl` if the alias returns 403 from one address. After each preview deploy, reassign the alias with `vercel alias set <deployment-url> advegen-preview.vercel.app`.
+- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-g672uiuvm-advegen.vercel.app`, 16 Dec 2026 backend hardening pass; deployment URL returned HTTP 200 on `/`, `/services/`, `/contact/`, `/waitlist/`, `/thanks/`, sitemap, robots and `/.well-known/security.txt`; `/does-not-exist` returned 404, `/admin/` returned 410; `/contact/` and `/waitlist/` returned `cache-control: no-store` with signed `v1` timing tokens; GET `/api/contact` returned 405 with `Allow: POST`; cross-origin 403, wrong content type 415, honeypot 400, valid posts reached 503 provider fallback, repeated POSTs returned 429 with `Retry-After`; the preview alias was reassigned). After each preview deploy, reassign the alias with `vercel alias set <deployment-url> advegen-preview.vercel.app`.
 - Production URL: `https://advegen.vercel.app` (project domain, follows production; 16 Dec 2026 deployment `https://advegen-rebuild-huvhk0ii3-advegen.vercel.app`) and `https://advegen-rebuild.vercel.app` (follows production; all 15 public routes, utility pages, 15-URL sitemap and robots verified HTTP 200 via plain `curl`; API unsupported methods 405; `/_astro` CSS immutable cache; `/does-not-exist` 404, `/admin/` 410, legacy redirects 301; tag `v2.0.0-advegen`; `advegen.com` DNS unchanged pending Step 8.4 approval)
-- Environment: no `FORM_PROVIDER_URL` or `FORM_PROVIDER_TOKEN` set; `/api/contact` and `/api/waitlist` return HTTP 503 fallback
+- Environment: `FORM_SIGNING_SECRET` set as a hidden Secret in Vercel for Production and Preview; no `FORM_PROVIDER_URL` or `FORM_PROVIDER_TOKEN` set; `/api/contact` and `/api/waitlist` return HTTP 503 fallback after validation
 - GitHub sync: blocked 16 Dec 2026 — sandbox has no GitHub credentials and `gh auth status` reports no login; `git push --dry-run` fails with terminal prompts disabled. `advegen/Advegen-Website-Main`, `advegen/advegen-main` and `advegen/advegen-documentation` are reachable read-only. README, media, light-band fix, audit optimization, production sync and docs sync commits `21989c7`, `c461a6e`, `4c8e4f6`, `20f69da`, `7d1d2aa` and the final remote note commit remain local on `main`.
 
 ## 7. DATA ROUTE DECISION (`4.1`)

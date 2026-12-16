@@ -47,11 +47,11 @@
 
 ### Current Build Sync (16 Dec 2026)
 
-- **Build**: local `main` commit `20f69da`, audit, optimization and cleanup pass.
+- **Build**: local `main` adds the 16 Dec 2026 backend hardening pass on top of production build `20f69da`.
 - **Production**: [advegen.vercel.app](https://advegen.vercel.app/) and [advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/) follow deployment `https://advegen-rebuild-huvhk0ii3-advegen.vercel.app`.
-- **Preview**: [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) follows deployment `https://advegen-rebuild-9akwcfae7-advegen.vercel.app`.
+- **Preview**: [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) follows deployment `https://advegen-rebuild-g672uiuvm-advegen.vercel.app` with signed form tokens, rate limits, `security.txt` and server-rendered contact and waitlist forms.
 - **Verified**: all 15 public routes, `sitemap.xml` and `robots.txt` return HTTP 200; unsupported API methods return 405; `/_astro` CSS returns immutable cache headers; `/admin/` returns 410; the retired logo path returns 404.
-- **GitHub sync**: repository links remain `advegen/Advegen-Website-Main`; push of `20f69da` is pending GitHub credentials in this environment.
+- **GitHub sync**: repository links remain `advegen/Advegen-Website-Main`; push of local `main` is pending GitHub credentials in this environment.
 
 ---
 
@@ -196,7 +196,7 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 
 | Layer | Technology / Mechanism | Role on the Site |
 | :--- | :--- | :--- |
-| **Application Core** | Astro 5.18 static output, strict TypeScript | Pre-renders 22 HTML routes plus `sitemap.xml` and `robots.txt`, and bundles the Vercel server function for the form and admin routes |
+| **Application Core** | Astro 5.18 static output, strict TypeScript | Pre-renders 20 HTML routes plus `sitemap.xml` and `robots.txt`, renders `/contact/` and `/waitlist/` on demand with signed tokens, and bundles the Vercel server function for the form and admin routes |
 | **Templates & Copy** | Typed `src/content/*.ts` files | Single source of truth for page copy, metadata, team profiles, statuses and form labels |
 | **Styling System** | Tailwind CSS v4 `@theme` tokens, self-hosted WOFF2 fonts | Enforces the Final Brand Kit 2026 palette, type scale, radius scale and hairline; no gradients, shadows, glow, blur, glass or 3D |
 | **Layout Shell** | `BaseLayout.astro`, `SideNav.astro`, `SiteFooter.astro` | Right sidebar navigation on desktop, horizontal pill navigation below 900px, skip link, theme switch and reduced-motion support |
@@ -210,7 +210,7 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 ## Known Limitations
 
 - **Form provider not configured**: `FORM_PROVIDER_URL` is unset in Vercel, so both form endpoints return HTTP 503 with direct-contact fallback (phone, WhatsApp, LinkedIn).
-- **Signing secret not set**: `FORM_SIGNING_SECRET` is unset in Vercel, so timing tokens use the unsigned fallback until it is configured. Set a long random value in Vercel preview and production.
+- **Signing secret configured**: `FORM_SIGNING_SECRET` is set as a hidden Secret in Vercel for Production and Preview, so deployed timing tokens are HMAC signed. Local development falls back to an unsigned timestamp unless the key is set in `.env.local`.
 - **Rate limit scope**: the 5 per minute IP limit runs in memory per serverless function isolate. Add Vercel firewall rules or provider-side limits for a strict global quota.
 - **Legal pages are draft-safe**: `/terms/` and `/privacy/` carry `noindex` and a notice pending legal review and placeholder clearance.
 - **Raster logo only**: the supplied source logo is a 1000 x 1000 JPEG; the site serves 256 px and 64 px JPEG derivatives. Vector artwork and approved partner logos are still pending.
