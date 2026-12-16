@@ -1,6 +1,6 @@
 # Advegen Handoff Lock
 
-Handoff record for the clean-slate rebuild release `v2.0.0-advegen` plus the 16 December 2026 Decision Ledger refinements, design identity, macOS sidebar, service list, quote, roadmap and texture passes. Governed by `ADVEGEN_REBUILD_LOCK_v4.3.md` (lock v4.3), `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `GOVERNANCE_POLICIES.md` and `STATE.md`. Read `STATE.md`, `CONTEXT.md` and `docs/NEXT_STEPS.md` for the latest step state, open blockers and forward plan before any change.
+Handoff record for the clean-slate rebuild release `v2.0.0-advegen` plus the 16 December 2026 Decision Ledger refinements, design identity, macOS sidebar, service list, quote, roadmap and later UI passes. Governed by `ADVEGEN_REBUILD_LOCK_v4.3.md` (lock v4.3), `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `GOVERNANCE_POLICIES.md` and `STATE.md`. Read `STATE.md`, `CONTEXT.md` and `docs/NEXT_STEPS.md` for the latest step state, open blockers and forward plan before any change.
 
 ## 1. Release identity
 

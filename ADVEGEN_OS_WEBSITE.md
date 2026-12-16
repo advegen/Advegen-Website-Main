@@ -4,7 +4,7 @@ Last updated: 16 December 2026
 Release: `v2.0.0-advegen`
 Repository: `/data/outputs/advegen-rebuild` (local `main` branch)
 
-This document is the single reference for the current website: its purpose, brand rules, Advegen OS shell, routes, content model, backend endpoints, security, SEO, accessibility, performance, tooling, verification, deployment state and open approvals. It records the repository as it exists after the 16 December 2026 design identity pass `6124866`, macOS sidebar and navigation passes, service list, quote, roadmap and texture pass `06fd559`, GitHub sync and documentation refresh on `main`.
+This document is the single reference for the current website: its purpose, brand rules, Advegen OS shell, routes, content model, backend endpoints, security, SEO, accessibility, performance, tooling, verification, deployment state and open approvals. It records the repository as it exists after the 16 December 2026 design identity pass `6124866`, macOS sidebar and navigation passes, service list, quote and roadmap pass `06fd559`, GitHub sync and documentation refresh on `main`.
 
 ## 1. What the website is
 
@@ -82,7 +82,7 @@ Contrast pairs follow the Final Brand Kit 2026 v2.0 matrix: Charcoal on Saffron 
 ### 3.4 Radius, surfaces and motion
 
 - Radius scale: `4px`, `7px`, `11px`, `18px`, `29px`, plus pill `9999px`.
-- No gradients, box shadows, text shadows, backdrop blur, glass effects or 3D. Surfaces use flat SVG data-URI dot and hatch texture patterns.
+- No gradients, box shadows, text shadows, backdrop blur, glass effects or 3D. Surfaces use flat colour fills with hairline rules.
 - Motion is restricted to `transform`, `opacity` and colour. All animations and transitions have a `prefers-reduced-motion: reduce` fallback that disables motion and smooth scrolling. Reveal motion runs as a load-time animation rather than waiting for scroll.
 - Design identity is canonical in `src/content/design.json`; `src/content/design.ts` generates the root CSS variables injected by `BaseLayout.astro`.
 - Logo: supplied raster `public/assets/logos/advegen-primary.jpg` in the sidebar and footer, with sized derivatives `advegen-primary-256.jpg` and `advegen-primary-64.jpg`. Vector logo artwork remains an open need. Supplied originals remain in `assets/logos/`.
@@ -387,7 +387,7 @@ Recorded Lighthouse mobile audit (before the mobile fixes and OS pass, on the bu
     lib/                    forms.ts, form-token.ts, rate-limit.ts, schema.ts
     pages/                  Route pages plus api/, admin, sitemap.xml.ts, robots.txt.ts, 404, 500
     scripts/                sidebar.ts, os.ts, brand-analyzer.ts, enhance-form.ts, motion.ts
-    styles/global.css       Tokens, fonts, textures, layout, OS shell, components, responsive, reduced motion
+    styles/global.css       Tokens, fonts, layout, OS shell, components, responsive, reduced motion
   assets/                   Original fonts (including retired Playwrite archive) and logos, ASSET_MANIFEST.md
   docs/                     audits/ reports, media screenshots, NEXT_STEPS.md
   Authority and state docs  BRAND_AUTHORITY_v2.md, DESIGN_SPEC.md, TYPOGRAPHY_SPEC.md,
@@ -413,7 +413,7 @@ Ignored and excluded from deploy: `_legacy/` (removed after backup), `_design_re
 
 ## 14. Verification state
 
-Latest checks after the 16 December 2026 service list, quote, roadmap and texture pass:
+Latest checks after the 16 December 2026 UI passes:
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints across 71 files.
 - `npm run check:brand`: Brand guard passed.

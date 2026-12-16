@@ -173,7 +173,7 @@ Package scripts:
 - `--radius-xs: 4px`, `--radius-sm: 7px`, `--radius-md: 11px`, `--radius-lg: 18px`, `--radius-xl: 29px`, `--radius-pill: 9999px`.
 - `@font-face` definitions load self-hosted WOFF2 subsets from `/assets/fonts/` with `font-display: swap` and explicit Unicode ranges.
 - `--display`: Boldonse, weight 400. `--body`: Plus Jakarta Sans, variable weight 200 to 800. Playwrite US Trad files and `--hand` were removed from the site on 16 Dec 2026.
-- SVG data-URI dot and hatch textures (`--texture-dots-light`, `--texture-hatch-light`, `--texture-dots-dark`, `--texture-hatch-dark`) add surface grain without CSS gradients.
+- Surfaces use flat colour fills; no gradients, shadows, blur or texture patterns are used.
 - Fluid scaling: `.shell` has `max-width: 1680px`, centred with fluid padding and gap `clamp(8px, 0.85vw, 12px)`. Desktop grid columns are `minmax(0, 1fr) clamp(228px, 17vw, 260px)` with the sidebar on the right. Headings, hero padding, section padding and footer spacing use `clamp()` with compaction at 1220px, 1024px, 820px and 620px.
 - Motion: `transform`, `opacity` and colour only; `prefers-reduced-motion` disables transitions, animations, smooth scrolling and root view transitions.
 - Surface rules: flat editorial layout with no gradients, shadows, glow, blur, glass, 3D or bevels.

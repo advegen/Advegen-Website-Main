@@ -1,6 +1,6 @@
 # DESIGN_SPEC.md — Decision Ledger Design Specification v2.0
 
-*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the seven-link Advegen OS sidebar with macOS window controls, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, single-source design identity, service pillar list rows, transparent on-demand quote, connected process roadmap with colour bleed, SVG dot and hatch textures and motion with reduced-motion fallback.*
+*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the seven-link Advegen OS sidebar with macOS window controls, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, single-source design identity, service pillar list rows, transparent on-demand quote, connected process roadmap with colour bleed, flat surfaces and motion with reduced-motion fallback.*
 
 ## 0. LOCKED BRAND BASELINE
 

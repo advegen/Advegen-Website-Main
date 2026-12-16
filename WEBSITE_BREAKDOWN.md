@@ -125,7 +125,7 @@ Vector artwork is still an open item. Partner logos are not published unless app
 
 ### 2.7 Motion Rules
 
-Motion is limited to transform, opacity, and colour changes. Reveal animations use a load-time CSS animation in `src/scripts/motion.ts` so desktop sections render without waiting for scroll. All motion surfaces respect `prefers-reduced-motion` and have no-JavaScript fallbacks. Astro `<ClientRouter />` provides client navigation with hover prefetch. SVG data-URI dot and hatch textures are used as flat background patterns; no gradients, shadows, or blur are used.
+Motion is limited to transform, opacity, and colour changes. Reveal animations use a load-time CSS animation in `src/scripts/motion.ts` so desktop sections render without waiting for scroll. All motion surfaces respect `prefers-reduced-motion` and have no-JavaScript fallbacks. Astro `<ClientRouter />` provides client navigation with hover prefetch. Surfaces use flat colour fills; no textures, gradients, shadows, or blur are used.
 
 ### 2.8 Copy Rails
 
@@ -166,7 +166,7 @@ Destination language is en-GB. Copy avoids em dashes, en dashes, exclamation mar
 | `src/lib/rate-limit.ts` | In-memory per-IP and per-form rate limiter |
 | `src/lib/schema.ts` | JSON-LD builders for Organization, Service, Person, ProfilePage, BreadcrumbList |
 | `src/scripts/` | Browser modules for Brand Analyzer, forms, motion, OS boot and collapsible sidebar |
-| `src/styles/global.css` | Design tokens, typography, texture patterns, layout, motion, fluid scaling, responsive rules |
+| `src/styles/global.css` | Design tokens, typography, layout, motion, fluid scaling, responsive rules |
 | `public/` | Static assets, fonts, logos, sidebar and OS boot scripts, security.txt |
 | `scripts/` | Brand guard, design identity guard, backend checks, iteration backup script |
 | `docs/audits/` | Security, UI/UX, speed, agency and stack, stress test, backend plan and roadmap |
@@ -520,7 +520,7 @@ Exit check: live forms deliver to an approved inbox; legal pages are approved; o
 
 Actions:
 
-1. Review the implemented Decision Ledger layout, macOS sidebar, service pillar list, transparent quote, roadmap process, textured surfaces, streamlined footer and fluid scaling against the 15-page mockups and record accepted differences.
+1. Review the implemented Decision Ledger layout, macOS sidebar, service pillar list, transparent quote, roadmap process, flat surfaces, streamlined footer and fluid scaling against the 15-page mockups and record accepted differences.
 2. Rerun Lighthouse, 200% text, contrast, keyboard, no-JavaScript and reduced-motion audits on the current build across all 15 public routes.
 3. Fix any regressions found and keep accessibility, performance and copy rails intact.
 4. Refresh media and docs after any further owner-directed design change.
