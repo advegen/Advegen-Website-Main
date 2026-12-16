@@ -345,6 +345,42 @@ try {
     assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/nav Allow header`);
   }
 
+  const designRes = await fetch(`${BASE}/api/design`);
+  assert.equal(designRes.status, 200, 'GET /api/design status');
+  assert.match(designRes.headers.get('content-type') ?? '', /application\/json/);
+  assert.equal(designRes.headers.get('cache-control'), 'no-store');
+  assert.equal(designRes.headers.get('x-robots-tag'), 'noindex');
+  assert.equal(designRes.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(designRes.headers.get('referrer-policy'), 'no-referrer');
+  const designBody = await designRes.json();
+  assert.equal(designBody.ok, true);
+  assert.equal(designBody.identity.name, 'Advegen Decision Ledger');
+  assert.equal(designBody.identity.version, 'v2.0.0-advegen');
+  assert.equal(designBody.identity.fonts.display.family, 'Boldonse');
+  assert.equal(designBody.identity.fonts.body.family, 'Plus Jakarta Sans');
+  assert.equal(designBody.identity.fonts.faces.length, 4, 'four font faces declared');
+  assert.ok(
+    designBody.identity.fonts.faces.every((face) => face.file.startsWith('/assets/fonts/')),
+    'font faces point to shipped assets',
+  );
+  assert.equal(designBody.variables['--royal'], '#3d1a54');
+  assert.equal(designBody.variables['--saffron'], '#f5b82e');
+  assert.equal(designBody.variables['--display'], '"Boldonse", "Plus Jakarta Sans", sans-serif');
+  assert.equal(designBody.variables['--body'], '"Plus Jakarta Sans", system-ui, sans-serif');
+  assert.equal(designBody.variables['--shell-max'], '1680px');
+  assert.equal(designBody.variables['--side-w'], 'clamp(228px, 17vw, 260px)');
+  assert.equal(designBody.variables['--radius-lg'], '18px');
+  assert.ok(designBody.variables['--motion-reveal'].includes('360ms'), 'reveal motion token exposed');
+  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) {
+    const methodRes = await fetch(`${BASE}/api/design`, { method });
+    if (method === 'OPTIONS') {
+      assert.ok([204, 405].includes(methodRes.status), 'OPTIONS /api/design returns 204 or 405');
+      continue;
+    }
+    assert.equal(methodRes.status, 405, `${method} /api/design returns 405`);
+    assert.equal(methodRes.headers.get('allow'), 'GET', `${method} /api/design Allow header`);
+  }
+
   const securityTxt = await fetch(`${BASE}/.well-known/security.txt`);
   assert.equal(securityTxt.status, 200);
   const securityBody = await securityTxt.text();
@@ -358,7 +394,7 @@ try {
   assert.equal(devLogs.includes('ayesha@example.com'), false, 'no email in server logs');
   assert.equal(devLogs.includes('Khan Studio'), false, 'no business name in server logs');
 
-  console.log('Backend checks passed: forms, security, OS status, navigation and rate limits.');
+  console.log('Backend checks passed: forms, security, OS status, navigation, design identity and rate limits.');
 } catch (error) {
   console.error(error);
   console.error(devLogs.slice(-2000));

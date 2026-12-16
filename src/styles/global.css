@@ -50,42 +50,9 @@
 }
 
 /* ------------------------------------------------------------------
-   Design tokens. Final Brand Kit 2026 v2.0. Do not add a hue.
-   Decision Ledger layout tokens match the approved 15-page mockups.
+   Design identity. Tokens are generated from src/content/design.json
+   by BaseLayout so the landing identity updates one source.
    ------------------------------------------------------------------ */
-
-:root {
-  --royal: #3d1a54;
-  --plum: #240e33;
-  --saffron: #f5b82e;
-  --ochre: #9a6b00;
-  --charcoal: #1a1622;
-  --soft: #f4eff8;
-  --paper: #faf8fc;
-  --violet: #5a2b7a;
-  --teal: #1e6b6b;
-  --brick: #b83a3a;
-  --white: #ffffff;
-  --line: #e4e2e7;
-  --saffron-hover: #dda629;
-  --saffron-pressed: #c49325;
-  --display: "Boldonse", "Plus Jakarta Sans", sans-serif;
-  --body: "Plus Jakarta Sans", system-ui, sans-serif;
-  --radius-xs: 4px;
-  --radius-sm: 7px;
-  --radius-md: 11px;
-  --radius-lg: 18px;
-  --radius-xl: 29px;
-  --radius-pill: 9999px;
-  --gutter: clamp(20px, 3.2vw, 44px);
-  --section-y: clamp(56px, 5.5vw + 48px, 136px);
-  --hero-y: clamp(44px, 4.2vw + 26px, 88px);
-  --cta-y: clamp(48px, 5vw + 24px, 96px);
-  --footer-y: clamp(44px, 4vw + 20px, 72px);
-  --grid-gap: clamp(16px, 1.8vw + 8px, 32px);
-  --head-gap: clamp(28px, 3vw + 12px, 64px);
-  --card-pad: clamp(16px, 1.4vw, 20px);
-}
 
 *,
 *::before,
@@ -325,11 +292,11 @@ html[data-os-boot="show"] {
 
 .shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(228px, 17vw, 260px);
-  gap: clamp(8px, 0.85vw, 12px);
-  max-width: 1680px;
+  grid-template-columns: minmax(0, 1fr) var(--side-w);
+  gap: var(--shell-gap);
+  max-width: var(--shell-max);
   margin: 0 auto;
-  padding: clamp(8px, 0.85vw, 12px);
+  padding: var(--shell-pad);
   align-items: stretch;
 }
 
@@ -345,12 +312,12 @@ html[data-os-boot="show"] {
 
 .side {
   position: sticky;
-  top: clamp(8px, 0.85vw, 12px);
+  top: var(--side-top);
   display: flex;
   flex-direction: column;
   gap: 12px;
   align-self: start;
-  height: calc(100vh - clamp(16px, 1.7vw, 24px));
+  height: var(--side-h);
   min-height: 0;
   padding: 12px;
   overflow: hidden;
@@ -387,7 +354,7 @@ html[data-os-boot="show"] {
   border-radius: 50%;
   background-color: transparent;
   color: var(--violet);
-  transition: background-color 160ms ease;
+  transition: background-color var(--motion-fast);
 }
 
 .win-dot {
@@ -395,7 +362,7 @@ html[data-os-boot="show"] {
   height: 12px;
   border-radius: 50%;
   background-color: currentColor;
-  transition: transform 160ms ease;
+  transition: transform var(--motion-fast);
 }
 
 .win-close {
@@ -639,9 +606,9 @@ h1.md {
   letter-spacing: 0.01em;
   white-space: nowrap;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
 }
 
 .btn svg {
@@ -702,11 +669,6 @@ h1.md {
   background-color: var(--violet);
 }
 
-.btn-outline {
-  border-color: currentColor;
-  background-color: transparent;
-  color: inherit;
-}
 
 .link-underline {
   display: inline-flex;
@@ -1446,8 +1408,8 @@ h1.md {
   border-radius: var(--radius-lg);
   background-color: var(--white);
   transition:
-    transform 180ms ease,
-    border-color 180ms ease;
+    transform var(--motion-hover),
+    border-color var(--motion-hover);
 }
 
 .svc-card:hover {
@@ -1951,9 +1913,9 @@ h1.md {
   white-space: nowrap;
   text-decoration: none;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
 }
 
 .chapters span.active,
@@ -4396,7 +4358,7 @@ a.card:hover {
 
 @media (min-width: 1025px) {
   html[data-side="collapsed"] .shell {
-    grid-template-columns: minmax(0, 1fr) 64px;
+    grid-template-columns: minmax(0, 1fr) var(--side-collapsed);
   }
 
   html[data-side="collapsed"] .side {
@@ -5063,7 +5025,7 @@ a.card:hover {
 
 @media (prefers-reduced-motion: no-preference) {
   html.motion-ready [data-reveal] {
-    animation: reveal-in 360ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation: reveal-in var(--motion-reveal) both;
   }
 }
 
@@ -5090,11 +5052,11 @@ a.card:hover {
 .nav a,
 .win-btn {
   transition:
-    transform 180ms ease,
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    opacity 160ms ease;
+    transform var(--motion-hover),
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast),
+    opacity var(--motion-fast);
 }
 
 .status-tile:hover,

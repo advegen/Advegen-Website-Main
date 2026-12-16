@@ -5,6 +5,7 @@ import { site } from '../content/site';
 import SideNav from '../components/SideNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { organizationSchema, type SchemaNode } from '../lib/schema';
+import { designRootCss } from '../content/design';
 
 interface Props {
   title: string;
@@ -28,6 +29,7 @@ const schemaJson = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#240E33" />
+    <style is:inline set:html={designRootCss()} />
     <link rel="icon" href="/assets/logos/advegen-primary-64.jpg" type="image/jpeg" />
     <title>{title}</title>
     <meta name="description" content={description} />

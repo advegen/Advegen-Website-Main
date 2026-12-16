@@ -1,0 +1,149 @@
+{
+  "name": "Advegen Decision Ledger",
+  "version": "v2.0.0-advegen",
+  "source": {
+    "identity": "Landing page and Final Brand Kit 2026 v2.0",
+    "brandKit": "Final Brand Kit 2026 v2.0",
+    "layout": "Decision Ledger 15-page mockups"
+  },
+  "colors": {
+    "royal": "#3d1a54",
+    "plum": "#240e33",
+    "saffron": "#f5b82e",
+    "ochre": "#9a6b00",
+    "charcoal": "#1a1622",
+    "soft": "#f4eff8",
+    "paper": "#faf8fc",
+    "violet": "#5a2b7a",
+    "teal": "#1e6b6b",
+    "brick": "#b83a3a",
+    "white": "#ffffff",
+    "line": "#e4e2e7",
+    "saffron-hover": "#dda629",
+    "saffron-pressed": "#c49325"
+  },
+  "fonts": {
+    "display": {
+      "var": "--display",
+      "family": "Boldonse",
+      "stack": "\"Boldonse\", \"Plus Jakarta Sans\", sans-serif"
+    },
+    "body": {
+      "var": "--body",
+      "family": "Plus Jakarta Sans",
+      "stack": "\"Plus Jakarta Sans\", system-ui, sans-serif"
+    },
+    "faces": [
+      {
+        "family": "Boldonse",
+        "weight": "400",
+        "file": "/assets/fonts/boldonse-latin.woff2",
+        "preload": true
+      },
+      {
+        "family": "Boldonse",
+        "weight": "400",
+        "file": "/assets/fonts/boldonse-latin-ext.woff2",
+        "preload": false
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "200 800",
+        "file": "/assets/fonts/plus-jakarta-sans-latin.woff2",
+        "preload": true
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "200 800",
+        "file": "/assets/fonts/plus-jakarta-sans-latin-ext.woff2",
+        "preload": false
+      }
+    ]
+  },
+  "radii": {
+    "xs": "4px",
+    "sm": "7px",
+    "md": "11px",
+    "lg": "18px",
+    "xl": "29px",
+    "pill": "9999px"
+  },
+  "spacing": {
+    "gutter": "clamp(20px, 3.2vw, 44px)",
+    "section-y": "clamp(56px, 5.5vw + 48px, 136px)",
+    "hero-y": "clamp(44px, 4.2vw + 26px, 88px)",
+    "cta-y": "clamp(48px, 5vw + 24px, 96px)",
+    "footer-y": "clamp(44px, 4vw + 20px, 72px)",
+    "grid-gap": "clamp(16px, 1.8vw + 8px, 32px)",
+    "head-gap": "clamp(28px, 3vw + 12px, 64px)",
+    "card-pad": "clamp(16px, 1.4vw, 20px)"
+  },
+  "layout": {
+    "shellMax": "1680px",
+    "shellPad": "clamp(8px, 0.85vw, 12px)",
+    "shellGap": "clamp(8px, 0.85vw, 12px)",
+    "sidebarWidth": "clamp(228px, 17vw, 260px)",
+    "sidebarCollapsed": "64px",
+    "sidebarTop": "clamp(8px, 0.85vw, 12px)",
+    "sidebarHeight": "calc(100vh - clamp(16px, 1.7vw, 24px))"
+  },
+  "motion": {
+    "reveal": {
+      "name": "reveal-in",
+      "duration": "360ms",
+      "easing": "cubic-bezier(0.22, 0.61, 0.36, 1)"
+    },
+    "hover": "180ms ease",
+    "fast": "160ms ease",
+    "float": {
+      "name": "shape-float",
+      "easing": "ease-in-out",
+      "durations": [
+        "5s",
+        "6s",
+        "5.5s",
+        "6.5s"
+      ]
+    },
+    "boot": [
+      "os-boot-pulse",
+      "os-boot-progress"
+    ],
+    "reducedMotionQuery": "prefers-reduced-motion: reduce"
+  },
+  "regions": {
+    "shell": ".shell",
+    "main": ".main",
+    "sidebar": ".side",
+    "nav": ".nav",
+    "footer": ".footer"
+  },
+  "controls": {
+    "base": "btn",
+    "variants": [
+      "btn-saff",
+      "btn-plum",
+      "btn-purple"
+    ],
+    "iconOnly": [
+      "win-btn",
+      "play-btn",
+      "reset-btn",
+      "copy-btn"
+    ]
+  },
+  "icons": [
+    "home",
+    "why",
+    "services",
+    "brands",
+    "brandvegen",
+    "team",
+    "process",
+    "who",
+    "partners",
+    "analyzer",
+    "resources",
+    "contact"
+  ]
+}

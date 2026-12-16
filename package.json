@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:brand": "node scripts/check-brand.mjs",
-    "test:backend": "node scripts/check-backend.mjs"
+    "test:backend": "node scripts/check-backend.mjs",
+    "check:design": "node scripts/check-design.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",
