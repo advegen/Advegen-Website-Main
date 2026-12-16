@@ -1,26 +1,27 @@
 # Advegen Next Steps
 
-Forward plan from the Decision Ledger build and the 16 December 2026 owner refinements. Governed by `ADVEGEN_REBUILD_LOCK_v4.3.md`, `GOVERNANCE_POLICIES.md`, `DESIGN_SPEC.md` v2.0, `SEO_PLAN_v1.md` and `STATE.md`. Explicit current-turn approval is required for any gated action; approval does not carry across turns.
+Forward plan from the Decision Ledger build and the 16 December 2026 owner refinements, UI passes and documentation refresh. Governed by `ADVEGEN_REBUILD_LOCK_v4.3.md`, `GOVERNANCE_POLICIES.md`, `DESIGN_SPEC.md` v2.0, `SEO_PLAN_v1.md` and `STATE.md`. Explicit current-turn approval is required for any gated action; approval does not carry across turns.
 
 ## Current state
 
-- Local `main` holds the Decision Ledger port (`d27d922`), the backend hardening and the 16 December 2026 owner refinements (collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling, Brand Analyzer gap check) with documentation synced.
-- Production serves `https://advegen-rebuild-p43kr561z-advegen.vercel.app` via `https://advegen.vercel.app` and `https://advegen-rebuild.vercel.app`. It does not include the latest owner refinements.
-- Preview alias `https://advegen-preview.vercel.app` points to `https://advegen-rebuild-fxzpj1wcq-advegen.vercel.app`.
-- Open blockers unchanged: form provider unset, legal pages draft-safe, GitHub push has no credentials, Google Drive rclone remote unconfigured, production deploy approval not given for the refinements, DNS cutover not approved.
+- Local `main` holds the Decision Ledger port (`d27d922`), backend hardening, the 16 December 2026 owner refinements, the design identity pass (`6124866`), the macOS sidebar and navigation passes, the service list, quote, roadmap and texture pass (`06fd559`), and the refreshed documentation and media.
+- GitHub is synced: local `main` is pushed to `github/main` on `https://github.com/advegen/Advegen-Website-Main.git`; the diverged pre-rebuild remote main `0dff297` is preserved on `archive/pre-rebuild-main-20261216`; tag `v2.0.0-advegen` is pushed.
+- Production serves the macOS sidebar pass `4696376` at `https://advegen-rebuild-1hva4gdpr-advegen.vercel.app` via `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app`. It does not include the later local passes.
+- Preview alias `https://advegen-preview.vercel.app` also predates the later local passes.
+- Open blockers unchanged: form provider unset, legal pages draft-safe, Google Drive rclone remote unconfigured, production deploy approval not given for the later passes, DNS cutover not approved.
 
-## P0. Unblock sync and backups
+## P0. Unblock backups and deployment sync
 
-1. Authenticate GitHub CLI in the sandbox, then push local `main` to `advegen/Advegen-Website-Main` without force push. Decide with the owner whether to merge or replace the diverged legacy remote history before any rewrite.
-2. Configure rclone remote `gdrive:` with the owner's Google Drive authorization and upload local iteration backups to folder `17C6dMD40HMuCplEeCMBsgMVhI8EvbYMI`.
-3. After every committed iteration run `scripts/backup-iteration.sh` and record the outcome in `STATE.md`.
+1. Configure rclone remote `gdrive:` with the owner's Google Drive authorization and upload local iteration backups to folder `17C6dMD40HMuCplEeCMBsgMVhI8EvbYMI`.
+2. After every committed iteration run `scripts/backup-iteration.sh` and record the outcome in `STATE.md`.
+3. Keep `github/main` updated after each committed iteration with `git push github main`.
 
-Exit check: remote commit matches local `main`; backup archive and bundle present in Google Drive; blockers cleared in `CONTEXT.md` section 6.
+Exit check: backup archive and bundle present in Google Drive; blockers cleared in `CONTEXT.md` section 6.
 
-## P1. Deploy the current refinements (approval required)
+## P1. Deploy the current build (approval required)
 
-1. Run pre-flight: `npm run check`, `npm run check:brand`, `npm run test:backend`, `npm run build`.
-2. With explicit approval, deploy a preview with `vercel deploy` and alias it to `advegen-preview.vercel.app`; verify 22 HTML routes plus sitemap, robots, `security.txt`, `/scripts/sidebar-init.js`, 410 on `/admin/`, 301 on legacy paths, 404 on unknown paths, `no-store` on contact and waitlist, and form fallback behaviour.
+1. Run pre-flight: `npm run check`, `npm run check:brand`, `npm run check:design`, `npm run test:backend`, `npm run build`.
+2. With explicit approval, deploy a preview with `vercel deploy` and alias it to `advegen-preview.vercel.app`; verify 22 HTML routes plus sitemap, robots, `security.txt`, `/scripts/sidebar-init.js`, `/scripts/os-boot.js`, `/api/os`, `/api/nav`, `/api/design`, 410 on `/admin/`, 301 on legacy paths, 404 on unknown paths, `no-store` on contact and waitlist, and form fallback behaviour.
 3. With explicit current-turn `deploy-prod` approval, run `vercel --prod --yes`, verify production with plain `curl`, and record deployment URLs and checks in `CONTEXT.md` and `STATE.md`.
 
 Exit check: production serves the current build; live checks match local verification; rollback target recorded.
@@ -35,11 +36,11 @@ Exit check: production serves the current build; live checks match local verific
 
 Exit check: live forms deliver to an approved inbox; legal pages approved; open content questions resolved or explicitly deferred.
 
-## P3. Audits on the Decision Ledger build
+## P3. Audits on the current Decision Ledger build
 
 1. Rerun Lighthouse mobile audits on all 15 public routes and record Performance, Accessibility, Best Practices, SEO, LCP, CLS and asset budgets in `STATE.md`.
-2. Repeat the 200% text reflow audit from 320px to 767px, contrast and axe checks, full keyboard pass, no-JavaScript pass and reduced-motion pass on the Decision Ledger layout, collapsible sidebar and studio status, footer and Brand Analyzer.
-3. Confirm footer 13-link order and touch targets at 320px to 1920px, and check the analyzer result card at 320px with long filenames and invalid inputs.
+2. Repeat the 200% text reflow audit from 320px to 767px, contrast and axe checks, full keyboard pass, no-JavaScript pass and reduced-motion pass on the Decision Ledger layout, macOS sidebar and window controls, boot screen, footer, Brand Analyzer, service pillar list, transparent quote and process roadmap.
+3. Confirm footer link order and touch targets at 320px to 1920px, and check the analyzer result card at 320px with long filenames and invalid inputs.
 4. Review `docs/media/` screenshots after the next production deploy.
 
 Exit check: audit evidence recorded; zero accessibility, overflow or console defects; budgets met.
@@ -68,4 +69,4 @@ Exit check: approved measurement installed with consent; baseline recorded; mont
 2. Review dependency versions and CVEs when the registry audit endpoint is available; approve major upgrades before applying.
 3. Move to Vercel Pro before any payment, booking or commercial launch.
 4. Add Vercel firewall rules or provider-side quotas for strict global form rate limits.
-5. Keep documentation current after every committed iteration and keep monthly reviews evidenced in `STATE.md`.
+5. Keep documentation current after every committed iteration and keep monthly reviews evidenced in `STATE.md`. `npm run check:design` runs alongside the existing brand and backend guards.

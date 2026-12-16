@@ -32,7 +32,9 @@ Findings:
 - Sampled logo colours #411F5B and #FF9900 do not match kit tokens Royal Purple #3D1A54 and Saffron Yellow #F5B82E. Owner decision needed on source of truth. Kit tokens remain canonical in code.
 - JPEG compression softens logo edges; do not use as production UI assets until vector files arrive.
 
-## 15 December 2026 addition: Playwrite US Trad
+## 15 December 2026 addition: Playwrite US Trad (retired from site 16 December 2026)
+
+Retired from the site on 16 December 2026. Archive files remain in `assets/fonts/` for the record and are not shipped in `public/assets/fonts/`.
 
 | File | Notes |
 |---|---|

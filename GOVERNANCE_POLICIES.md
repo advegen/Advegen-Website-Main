@@ -82,7 +82,7 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 ## GV-07 Third-party, licence and AI governance
 
 1. **Providers.** Record each provider's purpose and data handling in `CONTEXT.md` and in the Privacy Policy provider list before launch.
-2. **Licences.** Use only licensed assets. Boldonse, Playwrite US Trad and Plus Jakarta Sans are SIL Open Font License 1.1 with licence files saved in `assets/fonts/source/`. Vector logo artwork remains `[NEED]`. Keep an asset manifest with source and licence.
+2. **Licences.** Use only licensed assets. Boldonse and Plus Jakarta Sans are SIL Open Font License 1.1 with licence files saved in `assets/fonts/source/`. Playwrite US Trad was retired from the site on 16 December 2026 and its archive files remain under `assets/fonts/`. Vector logo artwork remains `[NEED]`. Keep an asset manifest with source and licence.
 3. **Open-source.** Respect licences and attribution requirements.
 4. **AI drafts.** AI may draft, but a human approves every published word, image and claim. AI output is checked against the copy rails, brand facts and the no-invented-proof rule. Never paste secrets, personal data or client confidential material into prompts.
 

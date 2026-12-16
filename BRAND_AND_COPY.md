@@ -85,10 +85,9 @@ Source file caveat: the supplied raster logos sample `#411F5B` and `#FF9900`, wh
 | Role | Typeface | Rules |
 | --- | --- | --- |
 | Display and bold headings | Boldonse | Single weight 400, `font-synthesis: none` |
-| Cursive accent | Playwrite US Trad | Variable weight 100 to 400, short accents only, never below 18px |
 | Body, UI and labels | Plus Jakarta Sans | Variable weight 200 to 800 |
 
-All three faces are SIL Open Font License 1.1 with licence evidence in `assets/fonts/source/` and self-hosted WOFF2 subsets in `public/assets/fonts/`. League Spartan and Manrope are retired. No fourth typeface may be added. Full rules live in `TYPOGRAPHY_SPEC.md`.
+Both active faces are SIL Open Font License 1.1 with licence evidence in `assets/fonts/source/` and self-hosted WOFF2 subsets in `public/assets/fonts/`. Playwrite US Trad was added on 15 December 2026 and retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped. League Spartan and Manrope are retired. No other typeface may be added. Full rules live in `TYPOGRAPHY_SPEC.md`.
 
 ## 3. Brand Personality v2.0
 
@@ -294,7 +293,7 @@ All entries dated 15 December 2026 unless stated otherwise.
 - Owner confirmed the six proof-of-concept brands exist and that publication permission is pending per brand. Publish none until cleared.
 - Owner retired the four-pillar, 16-service breakdown. Services are Branding, SEO, Content; on-demand services are UI/UX, graphics, video editing; Content Creation is on demand and not covered. No packages or pricing on the main site.
 - Owner supplied the sitemap diagram and approved integration into `DESIGN_SPEC.md`: page list and sitemap approved; keyword map accepted as draft.
-- Owner supplied font and logo assets. Boldonse and Plus Jakarta Sans confirmed final; Playwrite US Trad confirmed as cursive accent. League Spartan and Manrope retired. Font licence evidence in `assets/fonts/source/`. Five raster logo files ingested with opaque backgrounds and no SVG; sampled colours differ from kit tokens and kit tokens remain canonical.
+- Owner supplied font and logo assets. Boldonse and Plus Jakarta Sans confirmed final; Playwrite US Trad was confirmed as cursive accent on 15 December 2026 and retired from the site on 16 December 2026. League Spartan and Manrope retired. Font licence evidence in `assets/fonts/source/`. Five raster logo files ingested with opaque backgrounds and no SVG; sampled colours differ from kit tokens and kit tokens remain canonical.
 - Owner directed token resolution from the brand kit plus golden ratio. Radius scale set to `4 / 7 / 11 / 18 / 29px` plus pill; hairline set to `#E4E2E7` sampled from the approved kit render.
 - Owner approved the supplied dark-surface raster `advegen-primary.jpg` as the header and footer mark on a Royal Purple tile with kit colour tokens and clear space for Step 3.2, pending vector artwork.
 - Legal and policy drafts created: `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`, `PACKAGE_PLAN.md`, `GOVERNANCE_POLICIES.md`. All drafts remain unpublished for legal review and placeholder clearance; site legal pages show draft-safe summaries with notice and `noindex`.

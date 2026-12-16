@@ -1,6 +1,6 @@
 # DESIGN_SPEC.md — Decision Ledger Design Specification v2.0
 
-*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, macOS sidebar window controls, landing scroll panels for services, method and on-going projects, a compact checklist CTA and motion with reduced-motion fallback.*
+*Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the seven-link Advegen OS sidebar with macOS window controls, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, single-source design identity, service pillar list rows, transparent on-demand quote, connected process roadmap with colour bleed, SVG dot and hatch textures and motion with reduced-motion fallback.*
 
 ## 0. LOCKED BRAND BASELINE
 
@@ -145,14 +145,14 @@ All pages follow the Decision Ledger pattern: a role-tinted hero with kicker, Bo
 
 | Route | Key sections and components |
 |---|---|
-| `/` | Deep Plum hero ("Brands built on strategy."), Decision Ledger proof card with Discovery basis, services strip; core services cards with two scroll panels (summary then feature list); horizontal scroll method player with four stage frames starting at Discovery; scrollable on-going projects rectangle; compact checklist CTA band; footer |
+| `/` | Deep Plum hero ("Brands built on strategy."), Decision Ledger proof card with Discovery basis, services strip; core service pillar list rows (summary, "Three pillars" label, three bullets); dark on-demand block with transparent quote; connected four-stage roadmap with arrows and colour bleed; on-going projects rectangle; compact checklist CTA band; footer |
 | `/why-work-with-us/` | Paper hero "Reasons that hold up."; reason cards; standards/decision ledger; process context; CTA |
-| `/services/` | Hero; core service cards (Branding, SEO, Content); on-demand panel (content creation, creative work, UI/UX, graphics, video editing); engagement bands; process; FAQ; CTA |
+| `/services/` | Hero; core service pillar list rows (Branding, SEO, Content) with "Three pillars" bullets; dark on-demand block with transparent quote (content creation, creative work, UI/UX, graphics, video editing); engagement bands; compact connected roadmap; FAQ; CTA |
 | `/brands-built-on-strategy/` | Hero; status ledger with exact terms In progress (Emplowise), Cohort in preparation (Brandvegen), Completed community project (AWS Community Day Karachi 2026), Open (Next project); publication rules; CTA |
 | `/team/` | Hero; team cards for Muhammad Ali, Tooba Sheikh, Abdul Hadi, with honourable mentions Arsal Haider Jaffri and Saad; profile links; CTA |
 | `/team/<member>/` | Profile hero; facts and role; strengths; connect links; CTA. Member pages are indexable and listed in the sitemap |
 | `/brandvegen/` | Hero with Cohort in preparation chip; programme facts; three-stage visual and step cards; enrolment/date/price not published; FAQ; CTA |
-| `/process/` | Hero; four stage block rows (Discovery, Strategy, Execution, Refinement); deliverable notes; CTA |
+| `/process/` | Dark hero with compact vertical connected roadmap; full connected roadmap with arrows and colour bleed; four stage block rows (Discovery, Strategy, Execution, Refinement); deliverable notes; CTA |
 | `/who-we-work-with/` | Hero; fit cards; what a discovery call covers; CTA |
 | `/partners/` | Hero; partner rows for Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art; collaboration context; CTA |
 | `/brand-analyzer/` | Hero "Brand gap check." with three-group gauge (12 checks); analyzer form and sticky result card; how it works steps; CTA (see section 5) |

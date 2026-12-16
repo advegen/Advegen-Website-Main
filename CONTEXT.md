@@ -12,7 +12,7 @@
 - SITE_RELEASE: `v2.0.0-advegen`
 
 ## 0.1 OPEN BRAND ITEMS (`[NEED]` / `[CONFIRM]`)
-- `[CONFIRMED 15 Dec 2026: typography final, Boldonse display + Playwrite US Trad cursive + Plus Jakarta Sans body, OFL 1.1; TYPOGRAPHY_SPEC.md]`
+- `[CONFIRMED 15 Dec 2026: typography final, Boldonse display + Playwrite US Trad cursive + Plus Jakarta Sans body, OFL 1.1; TYPOGRAPHY_SPEC.md. RETIRED 16 Dec 2026: Playwrite US Trad removed from the site, archive files remain in assets/fonts/; current site uses Boldonse and Plus Jakarta Sans only]`
 - `[CONFIRMED 15 Dec 2026: radius scale 4/7/11/18/29px plus pill, golden-ratio steps from kit rounding; hairline #E4E2E7 sampled from kit render]`
 - `[NEED: vector logo artwork]`
 - `[CONFIRMED 15 Dec 2026: font licence evidence, OFL files in assets/fonts/source/]`

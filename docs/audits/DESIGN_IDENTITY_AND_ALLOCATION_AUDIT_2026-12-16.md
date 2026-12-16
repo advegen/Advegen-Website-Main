@@ -16,12 +16,12 @@ Colour tokens follow Final Brand Kit 2026 v2.0: `#3d1a54`, `#240e33`, `#f5b82e`,
 - Active families: Boldonse (display, weight 400) and Plus Jakarta Sans (body, variable weight 200 to 800), both OFL 1.1.
 - Shipped faces: four WOFF2 files in `public/assets/fonts/` (latin and latin-ext for each family). Boldonse latin and Plus Jakarta Sans latin are preloaded.
 - `@font-face` declarations in `src/styles/global.css` are checked against `design.json` faces and shipped files by `npm run check:design`.
-- Playwrite US Trad was retired in the landing pass. No `src/` or `public/` reference remains; retired archive files under `assets/fonts/` are not shipped. `CONTEXT.md` §0.1 still records the earlier typography confirmation that named Playwrite; the current site and design identity use only Boldonse and Plus Jakarta Sans.
+- Playwrite US Trad was retired in the landing pass. No `src/` or `public/` reference remains; retired archive files under `assets/fonts/` are not shipped. `CONTEXT.md` §0.1 records the 15 December confirmation and the 16 December retirement note; the current site and design identity use only Boldonse and Plus Jakarta Sans.
 
 ## 3. Buttons and controls
 
 - Base button class `btn` with variants `btn-saff`, `btn-plum` and `btn-purple`, all declared in `design.json` controls.
-- Icon-only controls: `win-btn` (sidebar window controls), `play-btn` (method player), `reset-btn` and `copy-btn` (Brand Analyzer).
+- Icon-only controls: `win-btn` (sidebar window controls), `reset-btn` and `copy-btn` (Brand Analyzer). `play-btn` was removed from the method player in the later service list and roadmap pass on 16 December 2026.
 - Unused `.btn-outline` rule was removed from `src/styles/global.css`.
 - `npm run check:design` checks class usage, control types, links and forms so a control cannot point at a missing handler or element.
 
@@ -72,4 +72,4 @@ Colour tokens follow Final Brand Kit 2026 v2.0: `#3d1a54`, `#240e33`, `#f5b82e`,
 
 - `[NEED: vector logo artwork]` and `[NEED: logo colour source of truth]` remain open from `CONTEXT.md`.
 - Existing pages still contain some inline `style=` attributes using design variables and literal sizes. They were not mass-refactored in this pass to avoid visual churn; the guard records them as drift risk for a later pass.
-- Retired Playwrite archive files under `assets/fonts/` and the older `CONTEXT.md` typography line are documentation cleanup candidates, not shipped assets.
+- Retired Playwrite archive files remain under `assets/fonts/` as an archival record and are not shipped; they are documented as retired in `TYPOGRAPHY_SPEC.md` and `CONTEXT.md`.

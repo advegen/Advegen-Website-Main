@@ -58,16 +58,17 @@ Package scripts:
 │   │   ├── boldonse-latin.woff2
 │   │   ├── boldonse-latin-ext.woff2
 │   │   ├── plus-jakarta-sans-latin.woff2
-│   │   ├── plus-jakarta-sans-latin-ext.woff2
-│   │   ├── playwrite-us-trad-latin.woff2
-│   │   └── playwrite-us-trad-latin-ext.woff2
+│   │   └── plus-jakarta-sans-latin-ext.woff2
 │   ├── assets/logos/advegen-primary-256.jpg
 │   ├── assets/logos/advegen-primary-64.jpg
-│   └── scripts/sidebar-init.js
+│   └── scripts/
+│       ├── os-boot.js
+│       └── sidebar-init.js
 ├── scripts/
 │   ├── backup-iteration.sh
 │   ├── check-backend.mjs
-│   └── check-brand.mjs
+│   ├── check-brand.mjs
+│   └── check-design.mjs
 └── src/
     ├── components/
     │   ├── ContactForm.astro
@@ -75,14 +76,20 @@ Package scripts:
     │   ├── MemberProfile.astro
     │   ├── MessagePage.astro
     │   ├── NavIcon.astro
+    │   ├── OnDemandBlock.astro
+    │   ├── ProcessRoadmap.astro
+    │   ├── ServiceList.astro
     │   ├── SideNav.astro
     │   └── SiteFooter.astro
     ├── content/
     │   ├── brandvegen.ts
     │   ├── contact.ts
+    │   ├── design.json
+    │   ├── design.ts
     │   ├── forms.ts
     │   ├── home.ts
     │   ├── legal.ts
+    │   ├── os.ts
     │   ├── pages.ts
     │   ├── process.ts
     │   ├── services.ts
@@ -99,6 +106,9 @@ Package scripts:
     │   ├── admin.ts
     │   ├── admin/[...path].ts
     │   ├── api/contact.ts
+    │   ├── api/design.ts
+    │   ├── api/nav.ts
+    │   ├── api/os.ts
     │   ├── api/waitlist.ts
     │   ├── brand-analyzer/index.astro
     │   ├── brands-built-on-strategy/index.astro
@@ -128,6 +138,7 @@ Package scripts:
     │   ├── brand-analyzer.ts
     │   ├── enhance-form.ts
     │   ├── motion.ts
+    │   ├── os.ts
     │   └── sidebar.ts
     └── styles/global.css
 ```
@@ -136,7 +147,7 @@ Package scripts:
 
 ## Design tokens, typography and shell
 
-`src/styles/global.css` is the single source for palette, radius, type and layout tokens. The brand guard `scripts/check-brand.mjs` fails if locked values drift. Token details are recorded in `DESIGN_SPEC.md` section 1.
+`src/content/design.json` is the canonical design identity and `src/content/design.ts` generates the root CSS variables injected by `BaseLayout.astro` from it; `src/styles/global.css` consumes those tokens for palette, radius, type and layout. `scripts/check-design.mjs` and `scripts/check-brand.mjs` fail if locked values drift. Token details are recorded in `DESIGN_SPEC.md` section 1.
 
 ### Colour tokens
 
@@ -161,7 +172,8 @@ Package scripts:
 
 - `--radius-xs: 4px`, `--radius-sm: 7px`, `--radius-md: 11px`, `--radius-lg: 18px`, `--radius-xl: 29px`, `--radius-pill: 9999px`.
 - `@font-face` definitions load self-hosted WOFF2 subsets from `/assets/fonts/` with `font-display: swap` and explicit Unicode ranges.
-- `--display`: Boldonse, weight 400. `--body`: Plus Jakarta Sans, variable weight 200 to 800. `--hand`: Playwrite US Trad, variable weight 100 to 400.
+- `--display`: Boldonse, weight 400. `--body`: Plus Jakarta Sans, variable weight 200 to 800. Playwrite US Trad files and `--hand` were removed from the site on 16 Dec 2026.
+- SVG data-URI dot and hatch textures (`--texture-dots-light`, `--texture-hatch-light`, `--texture-dots-dark`, `--texture-hatch-dark`) add surface grain without CSS gradients.
 - Fluid scaling: `.shell` has `max-width: 1680px`, centred with fluid padding and gap `clamp(8px, 0.85vw, 12px)`. Desktop grid columns are `minmax(0, 1fr) clamp(228px, 17vw, 260px)` with the sidebar on the right. Headings, hero padding, section padding and footer spacing use `clamp()` with compaction at 1220px, 1024px, 820px and 620px.
 - Motion: `transform`, `opacity` and colour only; `prefers-reduced-motion` disables transitions, animations, smooth scrolling and root view transitions.
 - Surface rules: flat editorial layout with no gradients, shadows, glow, blur, glass, 3D or bevels.
@@ -171,10 +183,12 @@ Package scripts:
 `BaseLayout.astro` renders the skip link, `<script is:inline src="/scripts/sidebar-init.js">`, `.shell#top` with `main.main#main` (page slot plus `SiteFooter`) and the right-hand `SideNav`. There is no top header. Every page uses the same shell.
 
 - `public/scripts/sidebar-init.js` reads localStorage key `advegen:sidebar` and sets `html[data-side='collapsed']` before first paint, without inline JavaScript.
-- `src/scripts/sidebar.ts` exports `initSidebar()`, called on load and on `astro:page-load`. It toggles the collapsed state, persists the choice, unhides `[data-side-toggle]`, and syncs `aria-expanded` and the label "Collapse sidebar" / "Expand sidebar". It also wires the Jump to menu: `/` opens it when focus is not in a form control, Escape closes it, and choosing a link closes it.
-- Desktop collapsed rail is 64px wide: nav icons remain as keyboard-operable links with visually hidden text, Jump to and studio status hide, and the toggle arrow rotates.
-- Mobile at 1024px and below: `SideNav` becomes a sticky top bar with brand, toggle and horizontally scrolling nav strip; collapsed hides the nav.
-- Studio status is a native `<details class="studio-card">` summary "Studio status" with an Open chip and chevron, body "Next project" and "Pakistan, remote", closed by default.
+- `src/scripts/sidebar.ts` exports `initSidebar()`, called on load and on `astro:page-load`. It wires the macOS-style collapse, expand and fullscreen controls, persists collapse state, and syncs ARIA pressed states and control labels.
+- Desktop collapsed rail is 64px wide: the expand dot, brand logo and nav icons remain as keyboard-operable links with visually hidden text.
+- Sidebar navigation is one flat seven-link list: Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact, with no sidebar scrollbar. Secondary routes sit in the footer More pages directory.
+- `public/scripts/os-boot.js` and `src/scripts/os.ts` run the first-visit boot overlay from `/api/os` once per tab session, skipped for reduced motion and no JavaScript.
+- Mobile at 1024px and below: `SideNav` becomes a sticky top bar with brand, 44x44 controls and a horizontally scrolling nav strip; collapsed hides the nav.
+- Page components: `ServiceList.astro` renders three service rows with a summary, "Three pillars" label and three bullets; `OnDemandBlock.astro` pairs the dark on-demand block with a transparent quote; `ProcessRoadmap.astro` renders the connected four-stage roadmap with arrow connectors, colour bleed blobs and a compact variant; `BaseLayout.astro` injects the design root variables from `src/content/design.ts`.
 - `SiteFooter.astro` renders `.footer-main` with three columns: brand and tagline, one combined footer nav of `footerMain` plus `footerItems` (13 links, Brand Analyzer tagged Live), and contact details. `.footer-fine` holds copyright, a "Back to top" link to `#top`, and "Pakistan, remote".
 
 ## Route tree
@@ -223,6 +237,9 @@ Package scripts:
 | `POST /api/contact` | `src/pages/api/contact.ts` | Server route, `prerender = false` |
 | `POST /api/waitlist` | `src/pages/api/waitlist.ts` | Server route, `prerender = false` |
 | `/admin` and `/admin/*` | `src/pages/admin.ts`, `src/pages/admin/[...path].ts` | Server route, `ALL` returns HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex` |
+| `GET /api/design` | `src/pages/api/design.ts` | Server route, returns the design identity JSON with `no-store`, `nosniff`, `noindex` and `no-referrer`; non-GET returns 405 |
+| `GET /api/nav` | `src/pages/api/nav.ts` | Server route, returns primary and secondary navigation with `no-store`, `noindex`; non-GET returns 405 |
+| `GET /api/os` | `src/pages/api/os.ts` | Server route, returns Advegen OS config and boot steps with `no-store`, `nosniff`, `noindex` and `no-referrer`; non-GET returns 405 |
 
 Built output contains 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt` and the Vercel server function. Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, skip link, `SideNav`, `main#main` and `SiteFooter`. Structured data builders live in `src/lib/schema.ts`.
 
@@ -232,9 +249,11 @@ Built output contains 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well
 | --- | --- |
 | `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit categories; live counts, gauge, progress, gap list, Copy gaps and reset; zero network requests |
 | `src/scripts/enhance-form.ts` | Fetch submission states, inline errors and draft persistence in sessionStorage |
-| `src/scripts/motion.ts` | IntersectionObserver reveal for sections with reduced-motion and no-JS fallbacks |
-| `src/scripts/sidebar.ts` | Collapsible sidebar toggle, ARIA sync, localStorage persistence and Jump to keyboard shortcut |
+| `src/scripts/motion.ts` | Load-time reveal animation for sections with reduced-motion and no-JS fallbacks; never leaves content hidden |
+| `src/scripts/os.ts` | First-visit boot progression from `/api/os` with reduced-motion and error fallbacks |
+| `src/scripts/sidebar.ts` | macOS window controls, collapse persistence, maximize fullscreen and active nav handling |
 | `public/scripts/sidebar-init.js` | Pre-paint collapsed state applied from localStorage to satisfy CSP `script-src 'self'` |
+| `public/scripts/os-boot.js` | Pre-paint first-visit boot flag with per-tab `sessionStorage` guard |
 
 Brand Analyzer details: links 4 checks, logo 3 checks (presence, SVG viewBox or raster at least 512px short side, transparent background) and brand kit 5 category checks (guidelines, logo file, colour reference, font or typography, templates or social files) by file name and extension heuristics. Total 12 checks. Files are read on the device only and never uploaded, stored or sent. When gaps exist, Copy gaps copies the visible list to the clipboard through the browser API.
 
@@ -333,7 +352,8 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 
 - `npm run build` emits `dist/` and `.vercel/output/`; 22 HTML routes are pre-rendered and `/contact/`, `/waitlist/`, the API routes and the admin routes are bundled into the Vercel server function.
 - `npm run check` runs Astro and TypeScript checks with zero errors, warnings and hints.
-- `npm run check:brand` validates locked brand tokens and fonts.
+- `npm run check:brand` validates locked brand tokens, fonts and banned effects.
+- `npm run check:design` validates design identity tokens, fonts, motion, controls, regions, imports, libraries and assets.
 - `npm run test:backend` starts a mock provider and dev server and verifies methods, validation, origin, token signing, payload limits, spam checks, provider forwarding, native redirect, rate limit, security.txt and log privacy.
 - `public/.well-known/security.txt` and `public/scripts/sidebar-init.js` are copied to the static output. The sidebar boot script is external so CSP `script-src 'self'` allows it.
 - `.env.example` contains blank placeholders for `FORM_PROVIDER_URL`, `FORM_PROVIDER_TOKEN` and `FORM_SIGNING_SECRET` only. Supabase is not used (Step 4.1 N/A).

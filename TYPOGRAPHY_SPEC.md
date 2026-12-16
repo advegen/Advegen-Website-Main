@@ -1,6 +1,6 @@
 # Typography Spec
 
-**Status:** v1.1, 15 December 2026. Typefaces finalised by the owner: Boldonse, Playwrite US Trad, Plus Jakarta Sans. Type scale marked "proposed" until the design handoff confirms sizes.
+**Status:** v1.2, 16 December 2026. Typefaces active on the site: Boldonse and Plus Jakarta Sans, finalised by the owner. Playwrite US Trad was added on 15 December 2026 and retired from the site on 16 December 2026; archive files remain under `assets/fonts/`. Type scale values are implemented in `DESIGN_SPEC.md` v2.0 and `src/styles/global.css`; the reference scale below is retained for documentation.
 **Owner:** Advegen
 **Applies to:** Main site, Brandvegen pages, legal pages, OG images, proposals.
 
@@ -11,13 +11,13 @@
 | Role | Family | Weights | Notes |
 |---|---|---|---|
 | Display / bold | **Boldonse** | 400 only | Heavy display face. Headlines, hero display, bold statements. Never body copy. No italic, no faux bold |
-| Cursive accent | **Playwrite US Trad** | Variable 100 to 400 | Short handwritten accents only: annotations, pull quotes, small labels. Never long paragraphs. Added 15 Dec 2026 |
 | Body, UI, labels | **Plus Jakarta Sans** | Variable 200 to 800 | Final, confirmed 15 Dec 2026. Body 400. Emphasis 500. Labels and buttons 600. Strong 700. Headline support 700 to 800. Has arrow glyph `→` |
+| Retired archive | **Playwrite US Trad** | Variable 100 to 400 | Added 15 Dec 2026, retired from the site 16 Dec 2026. Archive files remain under `assets/fonts/` and are not shipped or referenced in `public/` or `src/` |
 
-All three families are licensed under the **SIL Open Font License 1.1**. Licence texts kept beside the source files in `assets/fonts/source/`:
+Both active families are licensed under the **SIL Open Font License 1.1**. Licence texts kept beside the source files in `assets/fonts/source/`:
 - `OFL-Boldonse.txt` (Copyright 2024 The Boldonse Project Authors)
 - `OFL-PlusJakartaSans.txt` (Copyright 2020 The Plus Jakarta Sans Project Authors)
-- `OFL-PlaywriteUSTrad.txt` (Copyright 2023 The Playwrite Project Authors)
+- `OFL-PlaywriteUSTrad.txt` (Copyright 2023 The Playwrite Project Authors, retired archive)
 
 This replaces the interim pairing of League Spartan and Manrope. League Spartan and Manrope are retired from the new build.
 
@@ -27,16 +27,16 @@ Self-hosted WOFF2, subset, with `font-display: swap`.
 
 | File | Size | Use |
 |---|---|---|
-| `assets/fonts/boldonse-latin.woff2` | 22.8 KB | Display, Latin |
-| `assets/fonts/boldonse-latin-ext.woff2` | 13.3 KB | Display, Latin extended |
-| `assets/fonts/plus-jakarta-sans-latin.woff2` | 34.0 KB | Body, Latin (includes arrows) |
-| `assets/fonts/plus-jakarta-sans-latin-ext.woff2` | 26.2 KB | Body, Latin extended |
-| `assets/fonts/playwrite-us-trad-latin.woff2` | 55.5 KB | Cursive accents, Latin |
-| `assets/fonts/playwrite-us-trad-latin-ext.woff2` | 43.2 KB | Cursive accents, Latin extended |
+| `public/assets/fonts/boldonse-latin.woff2` | 22.8 KB | Display, Latin |
+| `public/assets/fonts/boldonse-latin-ext.woff2` | 13.3 KB | Display, Latin extended |
+| `public/assets/fonts/plus-jakarta-sans-latin.woff2` | 34.0 KB | Body, Latin (includes arrows) |
+| `public/assets/fonts/plus-jakarta-sans-latin-ext.woff2` | 26.2 KB | Body, Latin extended |
 
-Licence files for all three families are in `assets/fonts/source/`.
+Archive files under `assets/fonts/` (not shipped): `playwrite-us-trad-latin.woff2` and `playwrite-us-trad-latin-ext.woff2`.
 
-Sources kept in `assets/fonts/source/`: `Boldonse-Regular.ttf`, `PlusJakartaSans-VariableFont_wght.ttf`, the three OFL licence files and the Plus Jakarta Sans README.
+Licence files for the families are in `assets/fonts/source/`. The Playwrite licence file is retained with the archive.
+
+Sources kept in `assets/fonts/source/`: `Boldonse-Regular.ttf`, `PlusJakartaSans-VariableFont_wght.ttf`, `OFL-Boldonse.txt`, `OFL-PlusJakartaSans.txt`, `OFL-PlaywriteUSTrad.txt` (archive) and the Plus Jakarta Sans README.
 
 `@font-face` rules for the build:
 
@@ -84,31 +84,9 @@ Sources kept in `assets/fonts/source/`: `Boldonse-Regular.ttf`, `PlusJakartaSans
     U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
     U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
-@font-face {
-  font-family: "Playwrite US Trad";
-  font-style: normal;
-  font-weight: 100 400;
-  font-display: swap;
-  src: url("/assets/fonts/playwrite-us-trad-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Playwrite US Trad";
-  font-style: normal;
-  font-weight: 100 400;
-  font-display: swap;
-  src: url("/assets/fonts/playwrite-us-trad-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
-    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
-    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
 ```
 
-Note: Playwrite US Trad is only loaded on pages that use a cursive accent, not globally.
+Note: only the four active faces are declared in `src/styles/global.css`. Playwrite US Trad `@font-face` rules were removed with the site retirement on 16 December 2026.
 
 ## 3. Tokens
 
@@ -117,7 +95,6 @@ Note: Playwrite US Trad is only loaded on pages that use a cursive accent, not g
   --font-display: "Boldonse", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-label: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-cursive: "Playwrite US Trad", "Segoe Script", cursive;
 }
 ```
 
@@ -127,11 +104,11 @@ Note: Playwrite US Trad is only loaded on pages that use a cursive accent, not g
 2. **Plus Jakarta Sans** is for all body text, UI, navigation, buttons, forms, tables and labels. Body default 400 at 18px and line-height 1.65 on desktop.
 3. Labels are Plus Jakarta Sans 600, uppercase, wide tracking (0.08em). Do not set labels in Boldonse.
 4. Keep sentence case for headings, uppercase only for labels. This matches the copy rail.
-5. One display face, one body family, plus the single cursive accent face. Do not add any other typeface.
+5. One display face and one body family. Do not add any other typeface.
 6. Never use Boldonse italic or Boldonse fake bold. There is no italic file in the brand delivery; use Plus Jakarta Sans italic only where needed for quoted or editorial text.
-7. **Playwrite US Trad** is for short cursive accents only: a single annotation, a pull quote, a handwritten-style note, a small label. Maximum 8 to 12 words per use. Never use it for body copy, navigation, buttons, form fields or legal text. Do not set it below 18px. Use sparingly; one cursive moment per screen.
+7. Short caption notes and pull quotes use Plus Jakarta Sans; Playwrite US Trad is retired from the site and must not be reintroduced without owner approval.
 
-## 5. Proposed scale (to confirm in design handoff)
+## 5. Reference scale
 
 | Token | Size | Weight / family | Line height | Use |
 |---|---|---|---|---|
@@ -143,7 +120,7 @@ Note: Playwrite US Trad is only loaded on pages that use a cursive accent, not g
 | `--type-small` | 0.9375rem (15px) | 400 Plus Jakarta Sans | 1.5 | Captions, legal small text |
 | `--type-label` | 0.875rem (14px) | 600 Plus Jakarta Sans, uppercase, 0.08em | 1.4 | Labels, buttons, meta |
 
-These sizes carry over from the prior approved pairing and are marked proposed until the design handoff locks the new layout values. Do not publish before the design spec confirms them.
+These sizes carry over from the prior approved pairing and are retained as the reference scale. Implemented fluid sizes and tokens live in `DESIGN_SPEC.md` v2.0, `src/content/design.json` and `src/styles/global.css`.
 
 ## 6. Loading and performance
 

@@ -14,7 +14,7 @@ Core Web Vitals and Lighthouse Performance are already at maximum on audited rou
 - TBT 0, CLS 0.
 - JS per route: 0 KB gzip on static pages, about 1.5 KB gzip on contact and waitlist pages, plus shared router and layout scripts within the 80 KB budget.
 - CSS: 4.66 to 6.42 KB gzip per route, within the 40 KB budget.
-- Fonts: self-hosted WOFF2 subsets with `font-display: swap`; Boldonse and Plus Jakarta Sans preloaded; Playwrite loads only where used.
+- Fonts: self-hosted WOFF2 subsets with `font-display: swap`; Boldonse and Plus Jakarta Sans preloaded; Playwrite US Trad retired from the site on 16 December 2026 and not shipped.
 - Static output `dist/` about 944 KB before cleanup.
 
 ## Findings and fixes

@@ -38,8 +38,8 @@
 
 | Project | Role | Live URL | GitHub Repository |
 | :--- | :--- | :--- | :--- |
-| **Advegen Website (Main)** | Public site: 15 routes, workspace sidebar shell, Brand Analyzer, contact and waitlist forms | [advegen.vercel.app](https://advegen.vercel.app/) ([advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/)) | [`advegen/Advegen-Website-Main`](https://github.com/advegen/Advegen-Website-Main) |
-| **Advegen Current Version** | Pre-production build in progress, available for review | [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) (alias of `advegen-rebuild-fxzpj1wcq-advegen.vercel.app`) | Same repository |
+| **Advegen Website (Main)** | Public site: 15 routes, Advegen OS sidebar shell, Brand Analyzer, contact and waitlist forms | [advegen.vercel.app](https://advegen.vercel.app/) ([advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/)) | [`advegen/Advegen-Website-Main`](https://github.com/advegen/Advegen-Website-Main) |
+| **Advegen Current Version** | Pre-production build in progress, available for review | [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) | Same repository |
 | **Advegen GitHub Pages (Legacy)** | Earlier static site hosted on GitHub Pages | [advegen.github.io/advegen-main](https://advegen.github.io/advegen-main/) | [`advegen/advegen-main`](https://github.com/advegen/advegen-main) |
 | **Advegen Documentation Mirror** | Public documentation mirror | N/A | [`advegen/advegen-documentation`](https://github.com/advegen/advegen-documentation) |
 | **Primary Backup** | Private backup of site history | N/A | [`advegen/advegen-main-backup`](https://github.com/advegen/advegen-main-backup) *(private)* |
@@ -47,13 +47,13 @@
 
 ### Current Build Sync (16 Dec 2026)
 
-- **Build**: local `main` includes the 16 Dec 2026 Decision Ledger port, the owner refinements (collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling, Brand Analyzer gap check), backend hardening and `WEBSITE_BREAKDOWN.md`.
-- **Production**: [advegen.vercel.app](https://advegen.vercel.app/) and [advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/) follow deployment `https://advegen-rebuild-p43kr561z-advegen.vercel.app` with the Decision Ledger shell, signed form tokens, rate limits, `security.txt` and server-rendered contact and waitlist forms.
-- **Preview**: [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) follows deployment `https://advegen-rebuild-fxzpj1wcq-advegen.vercel.app`. Local owner refinements after that preview are committed on `main` and await explicit production deploy approval.
-- **Verified**: all 15 public routes, utility pages, `sitemap.xml`, `robots.txt` and `/.well-known/security.txt` return HTTP 200; unsupported API methods return 405; `/contact/` and `/waitlist/` return `cache-control: no-store` and signed timing tokens; cross-origin POST returns 403; wrong content type returns 415; `/admin/` returns 410; legacy redirects return 301; the retired logo path returns 404. Local verification: `npm run check`, `npm run check:brand`, `npm run test:backend` and `npm run build` pass; Playwright checks all 15 routes at six widths with one H1 and zero overflow.
+- **Build**: local `main` matches GitHub `main` at `c1115e8` and includes the 16 Dec 2026 design identity source, seven-link Advegen OS sidebar, service pillar list, transparent on-demand quote, connected process roadmap with colour bleed, SVG texture system, Brand Analyzer gap check and backend hardening.
+- **Production**: [advegen.vercel.app](https://advegen.vercel.app/), [advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/) and [advegen-rebuild-advegen.vercel.app](https://advegen-rebuild-advegen.vercel.app/) follow the latest production deployment in `CONTEXT.md` section 6. Later local commits await explicit production deploy approval.
+- **Preview**: [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) follows the latest preview alias recorded in `CONTEXT.md` section 6.
+- **Verified**: `npm run check` passes with 0 errors, 0 warnings and 0 hints (71 files); `npm run check:brand`, `npm run check:design`, `npm run test:backend` and `npm run build` pass with 22 HTML routes plus sitemap, robots, `security.txt` and the Vercel server function; Playwright checks `/`, `/services/` and `/process/` at 320, 390, 768, 1024 and 1440 with zero overflow and zero console errors.
 - **Website breakdown**: see [`WEBSITE_BREAKDOWN.md`](WEBSITE_BREAKDOWN.md) for the full platform document and phased plan.
 - **Next steps**: see [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) for the prioritised forward plan.
-- **GitHub sync**: repository links remain `advegen/Advegen-Website-Main`; push of local `main` is pending GitHub credentials in this environment.
+- **GitHub sync**: `advegen/Advegen-Website-Main` `main` is synced with local `main`; the previous remote main was preserved on `archive/pre-rebuild-main-20261216` and tag `v2.0.0-advegen` is pushed.
 
 ---
 
@@ -71,12 +71,14 @@
 
 ## Website Features
 
-- **Unified Decision Ledger shell on every route**: a right-hand sidebar (`SideNav`) with Workspace, Method, Tools and Contact groups, a collapsible desktop rail and collapsible mobile nav, a collapsible studio status (`<details>`), a streamlined three-column footer (`SiteFooter`), and a sticky horizontal nav bar below 1025px. Fluid scaling spans 320px to 1920px with a 1680px shell cap.
+- **Advegen OS shell with the Decision Ledger**: every route uses the right-hand `SideNav` with macOS-style collapse, expand and fullscreen controls, the brand mark, and one flat seven-link navigation list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact) with no sidebar scrollbar. Secondary pages sit in the grouped More pages footer directory. A first-visit boot screen runs once per tab session with reduced-motion and no-JS fallbacks. Fluid scaling spans 320px to 1920px with a 1680px shell cap.
 - **15 public routes plus utility surfaces**: Why work with us, Services, Brands built on strategy, Team and three member profiles, Brandvegen, Process, Who we work with, Partners, Brand Analyzer, Resources and Contact, plus noindex legal, waitlist, thanks, 404, 500 and easter-egg pages.
+- **Design identity from one source**: `src/content/design.json` and `src/content/design.ts` define the colour, font, radius, spacing, layout, motion and control tokens, generate the root CSS variables injected by `BaseLayout`, and power `GET /api/design` and `npm run check:design`.
+- **Service pillars, quote and roadmap**: core services are three flat list rows, each with summary, a visible "Three pillars" label and three bullets. The on-demand panel pairs a dark block with a transparent quote block. The process uses a connected roadmap with arrows, dots and colour bleed blobs on home, services and process. Dot and hatch SVG data-URI textures run across shell, hero and section surfaces.
 - **Brand Analyzer, local only**: a 12-check gap check covering links (4), logo (3) and brand kit categories (5) that updates the covered count, progress, gauge and gap list; files are read on the device only and nothing is uploaded, stored or sent; reset clears the materials.
 - **Status-led proof**: the Brands page carries exact status terms (`In progress`, `Cohort in preparation`, `Completed community project`, `Open`). Further client names, logos and results appear only when publication permission is confirmed.
 - **Discovery-first commercial copy**: no fixed packages or prices are published. Every engagement starts with a discovery call that identifies pain points and deliverables, followed by a scope priced to the client's budget.
-- **Motion limited by rule**: `src/scripts/motion.ts` adds IntersectionObserver reveal and transform, opacity and colour transitions only, with reduced-motion and no-JS fallbacks. Astro `<ClientRouter />` adds client navigation with hover prefetch.
+- **Motion limited by rule**: `src/scripts/motion.ts` applies a load-time reveal animation, and transitions cover transform, opacity and colour only, with reduced-motion and no-JS fallbacks. Astro `<ClientRouter />` adds client navigation with hover prefetch.
 - **Accessible by default**: one H1 per page, skip link, 2px visible focus rings, 44px touch targets, no horizontal scroll from 320 to 1440 and at 200% text. Contrast is checked against the Final Brand Kit 2026 matrix.
 - **Forms with validation and fallback**: `POST /api/contact` and `POST /api/waitlist` use Zod validation, strict same-origin checks, a signed server-rendered timing token, a five-per-minute IP rate limit, a honeypot, a streaming 32KB payload cap and content checks. Draft text persists in session storage. When `FORM_PROVIDER_URL` is unset, both endpoints return HTTP 503 with direct-contact fallback. `/.well-known/security.txt` and `robots.txt` rules are included.
 - **Brand guard and release checks**: `npm run check:brand` fails on retired colours, retired fonts or banned effects. `astro check` and `astro build` pass with zero errors and zero warnings.
@@ -89,15 +91,15 @@
 
 ```mermaid
 flowchart TD
-    Home["/ (Home)"] --> Workspace["Workspace"]
+    Home["/ (Home)"] --> Core["Core pages"]
     Home --> Method["Method"]
     Home --> Tools["Tools & Contact"]
 
-    Workspace --> Why["/why-work-with-us/"]
-    Workspace --> Services["/services/"]
-    Workspace --> Brands["/brands-built-on-strategy/"]
-    Workspace --> Team["/team/ and /team/<member>/"]
-    Workspace --> Brandvegen["/brandvegen/"]
+    Core --> Why["/why-work-with-us/"]
+    Core --> Services["/services/"]
+    Core --> Brands["/brands-built-on-strategy/"]
+    Core --> Team["/team/ and /team/<member>/"]
+    Core --> Brandvegen["/brandvegen/"]
 
     Method --> Process["/process/"]
     Method --> Who["/who-we-work-with/"]
@@ -121,18 +123,18 @@ flowchart TD
 ## Tool Stack
 
 - **Framework & Rendering**: Astro 5.18 with static output, strict TypeScript, `@astrojs/vercel` 9.0.5 adapter, Node.js 22 or later
-- **Styling System**: Tailwind CSS v4 through `@tailwindcss/vite` for reset and utility layers plus Decision Ledger CSS custom properties in `src/styles/global.css`; self-hosted WOFF2 subsets for Boldonse, Plus Jakarta Sans and Playwrite US Trad
-- **Content Model**: typed `src/content/*.ts` files for site, home, pages, services, process, teamProfiles, contact, brandvegen, legal, forms and system
-- **Interaction & Motion**: vanilla TypeScript modules (`brand-analyzer.ts`, `enhance-form.ts`, `motion.ts`, `sidebar.ts`) plus external `public/scripts/sidebar-init.js`, Astro `<ClientRouter />` and hover prefetch; reduced-motion and no-JS fallbacks
+- **Styling System**: Tailwind CSS v4 through `@tailwindcss/vite` for reset and utility layers plus Decision Ledger CSS custom properties in `src/styles/global.css`; root tokens come from `src/content/design.json` and `src/content/design.ts`; self-hosted WOFF2 subsets for Boldonse and Plus Jakarta Sans; SVG data-URI dot and hatch textures
+- **Content Model**: typed `src/content/*.ts` files and `src/content/design.json` for site, home, pages, services, process, teamProfiles, contact, brandvegen, legal, forms, system, os and design identity
+- **Interaction & Motion**: vanilla TypeScript modules (`brand-analyzer.ts`, `enhance-form.ts`, `motion.ts`, `sidebar.ts`, `os.ts`) plus external `public/scripts/sidebar-init.js` and `public/scripts/os-boot.js`, Astro `<ClientRouter />` and hover prefetch; reduced-motion and no-JS fallbacks
 - **Forms & Validation**: Zod schemas in `src/lib/forms.ts`, signed timing tokens in `src/lib/form-token.ts`, in-memory rate limits in `src/lib/rate-limit.ts`, server routes at `/api/contact` and `/api/waitlist`, provider forwarding with `FORM_PROVIDER_URL` and optional bearer `FORM_PROVIDER_TOKEN`, and HMAC signing with `FORM_SIGNING_SECRET`
-- **Brand & Quality Tooling**: `scripts/check-brand.mjs`, `scripts/check-backend.mjs`, `astro check`, `astro build`, `vercel` CLI, static SEO helpers in `src/lib/schema.ts`, `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts`
-- **Hosting Targets**: Vercel project `advegen/advegen-rebuild`; production aliases `advegen.vercel.app` and `advegen-rebuild.vercel.app`; preview alias `advegen-preview.vercel.app`; legacy GitHub Pages site at `advegen.github.io/advegen-main`
+- **Brand & Quality Tooling**: `scripts/check-brand.mjs`, `scripts/check-design.mjs`, `scripts/check-backend.mjs`, `astro check`, `astro build`, `vercel` CLI, static SEO helpers in `src/lib/schema.ts`, `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts`
+- **Hosting Targets**: Vercel project `advegen/advegen-rebuild`; production aliases `advegen.vercel.app`, `advegen-rebuild.vercel.app` and `advegen-rebuild-advegen.vercel.app`; preview alias `advegen-preview.vercel.app`; legacy GitHub Pages site at `advegen.github.io/advegen-main`
 
 ---
 
 ## Why This Build Holds
 
-- **Decision Ledger design live**: the 15-page Decision Ledger layout from `/data/outputs/advegen-design/mockups/full/` is implemented across all public routes, with the collapsible sidebar, collapsible studio status, streamlined footer and fluid scaling added on 16 Dec 2026. `DESIGN_SPEC.md` v2.0 records the current design.
+- **Decision Ledger design live**: the 15-page Decision Ledger layout from `/data/outputs/advegen-design/mockups/full/` is implemented across all public routes, with the Advegen OS sidebar, service pillar list, transparent quote, connected roadmap, textures, design identity source and fluid scaling added on 16 Dec 2026. `DESIGN_SPEC.md` v2.0 records the current design.
 - **Proof permissions**: confirm publication permission for remaining proof-of-concept brands before any further name, logo or result is added; the Brands page keeps the exact status terms (`In progress`, `Cohort in preparation`, `Completed community project`, `Open`).
 - **Brandvegen enrolment details**: publish dates, enrolment and price only after owner confirmation; status remains `Cohort in preparation`.
 - **Forms and legal clearance**: set `FORM_PROVIDER_URL` and any required `FORM_PROVIDER_TOKEN`, clear legal placeholders, and publish reviewed Terms and Privacy summaries. Select a provider and destination inbox before live delivery. `FORM_SIGNING_SECRET` is already set in Vercel for Production and Preview.
@@ -154,17 +156,17 @@ Full prioritised detail lives in [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).
 | [`DEPLOY_RUNBOOK.md`](DEPLOY_RUNBOOK.md) | Preview gate, production gate, DNS cutover and rollback |
 | [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) | Prioritised forward plan from the current build |
 | [`WEBSITE_BREAKDOWN.md`](WEBSITE_BREAKDOWN.md) | Full platform reference and phased plan |
-| [`docs/audits/`](docs/audits/) | Security, UI/UX, speed, agency and stack review, stress test, bug bounty, backend plan and backend roadmap (16 Dec 2026) |
+| [`ADVEGEN_OS_WEBSITE.md`](ADVEGEN_OS_WEBSITE.md) | Complete reference for the Advegen OS shell, routes, content model and backend |
+| [`docs/audits/`](docs/audits/) | Security, UI/UX, speed, agency and stack review, stress test, bug bounty, backend plan, backend roadmap and design identity audit (16 Dec 2026) |
 | [`DESIGN_SPEC.md`](DESIGN_SPEC.md) | Decision Ledger design specification v2.0: routes, shell, pages, analyzer and scaling |
 | [`BRAND_AUTHORITY_v2.md`](BRAND_AUTHORITY_v2.md) | Brand Personality v2.0, Final Brand Kit 2026 tokens and voice |
 | [`BRAND_AND_COPY.md`](BRAND_AND_COPY.md) | Copy rails, fact base, content model and open `[NEED]` register |
-| [`TYPOGRAPHY_SPEC.md`](TYPOGRAPHY_SPEC.md) | Boldonse, Plus Jakarta Sans and Playwrite US Trad rules |
+| [`TYPOGRAPHY_SPEC.md`](TYPOGRAPHY_SPEC.md) | Boldonse and Plus Jakarta Sans site type rules; Playwrite US Trad archive record |
 | [`SEO_PLAN_v1.md`](SEO_PLAN_v1.md) | SEO programme stages, keyword map and measurement conditions |
 | [`GOVERNANCE_POLICIES.md`](GOVERNANCE_POLICIES.md) | Approval, data, safety and release policies |
 | [`STATE.md`](STATE.md) | Step ledger and verification evidence |
 | [`CONTEXT.md`](CONTEXT.md) | Repo map, open items, routes, environment keys and Vercel state |
 | [`PACKAGE_PLAN.md`](PACKAGE_PLAN.md) | Commercial scope and quote model; no fixed packages |
-| [`LICENSE`](LICENSE) | GNU General Public License v3.0 |
 
 ---
 
@@ -183,8 +185,9 @@ Checks and builds:
 ```bash
 npm run check
 npm run check:brand
-npm run build
+npm run check:design
 npm run test:backend
+npm run build
 ```
 
 Deployment flow:
@@ -200,9 +203,10 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 | :--- | :--- | :--- |
 | **Application Core** | Astro 5.18 static output, strict TypeScript | Pre-renders 22 HTML routes plus `sitemap.xml` and `robots.txt`, renders `/contact/` and `/waitlist/` on demand with signed tokens, and bundles the Vercel server function for the form and admin routes |
 | **Templates & Copy** | Typed `src/content/*.ts` files | Single source of truth for page copy, metadata, team profiles, statuses and form labels |
-| **Styling System** | Tailwind CSS v4 reset and utilities, Decision Ledger CSS custom properties, self-hosted WOFF2 fonts | Enforces the Final Brand Kit 2026 palette, fluid type scale, radius scale and hairline; no gradients, shadows, glow, blur, glass or 3D |
-| **Layout Shell** | `BaseLayout.astro`, `SideNav.astro`, `SiteFooter.astro`, `sidebar.ts`, `sidebar-init.js` | Right sidebar navigation on desktop with collapsible rail, sticky horizontal navigation at 1024px and below, collapsible studio status, streamlined footer, skip link and reduced-motion support |
-| **Interactivity & Motion** | Vanilla TypeScript modules and `<ClientRouter />` | Brand Analyzer counts, gauge and gap list, form draft and submit states, reveal motion, sidebar state persistence and link prefetch |
+| **Styling System** | Tailwind CSS v4 reset and utilities, Decision Ledger CSS custom properties from `src/content/design.json`, self-hosted WOFF2 fonts, SVG data-URI textures | Enforces the Final Brand Kit 2026 palette, fluid type scale, radius scale and hairline; no gradients, shadows, glow, blur, glass or 3D |
+| **Layout Shell** | `BaseLayout.astro`, `SideNav.astro`, `SiteFooter.astro`, `sidebar.ts`, `os.ts`, `sidebar-init.js`, `os-boot.js` | Right-hand Advegen OS sidebar with macOS window controls, seven flat nav links, first-visit boot screen, streamlined footer, skip link and reduced-motion support |
+| **Page Components** | `ServiceList.astro`, `OnDemandBlock.astro`, `ProcessRoadmap.astro` | Service pillar rows, dark on-demand block with transparent quote and connected process roadmap with colour bleed |
+| **Interactivity & Motion** | Vanilla TypeScript modules and `<ClientRouter />` | Brand Analyzer counts, gauge and gap list, form draft and submit states, load-time reveal motion, sidebar state persistence and link prefetch |
 | **Static Delivery** | `@astrojs/vercel` 9.0.5 and `vercel.json` | Clean URLs, 301 redirects, `/admin` rewrites, CSP and security headers, immutable asset caching |
 | **SEO & Schema** | `src/lib/schema.ts`, `sitemap.xml.ts`, `robots.txt.ts` | Canonical, Open Graph, Twitter cards, JSON-LD and the 15-URL sitemap |
 | **Forms & Data** | `src/lib/forms.ts`, Zod, `/api/contact`, `/api/waitlist` | Server-side validation, spam checks and provider forwarding; no database, accounts or stored profile data |
@@ -219,7 +223,7 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 - **No analytics or tracking**: Google Analytics, Google Search Console, Bing Webmaster Tools and conversion tracking are not approved or installed.
 - **Brandvegen details unpublished**: enrolment dates and price are not confirmed and are not published on the site.
 - **Proof permissions pending**: further client names, logos and results appear only after publication permission is confirmed; the Brands page shows the approved status terms only.
-- **Owner refinements pending deploy**: the 16 Dec 2026 collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling and Brand Analyzer gap check are committed locally; production still serves the earlier Decision Ledger deployment `https://advegen-rebuild-p43kr561z-advegen.vercel.app` until explicit deploy approval.
+- **Latest commits await deploy**: the 16 Dec 2026 design identity, seven-link Advegen OS sidebar, service pillar list, transparent quote, roadmap, textures and Brand Analyzer refinements are committed and synced to GitHub `main`; production follows the latest deployment recorded in `CONTEXT.md` section 6 until explicit deploy approval is given.
 - **Custom domain unchanged**: `advegen.com` DNS still points at the legacy site pending DNS cutover approval.
 - **Static content only**: there is no database; form submissions depend on the external provider.
 

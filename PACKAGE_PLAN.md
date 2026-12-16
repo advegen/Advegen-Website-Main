@@ -27,9 +27,9 @@ Advegen does not sell fixed packages. This plan defines the equivalent: how a di
 ### `/services/` page brief (for execution)
 
 - One H1, one primary action: book a discovery call.
-- Three core service cards (Branding, SEO, Content), then an "On demand" block listing UI/UX, graphics and video editing, with a clear note that Content Creation is on demand and not covered.
+- Three core service pillar rows (Branding, SEO, Content) with three bullet points each, then an "On demand" block listing UI/UX, graphics and video editing plus content creation and creative work, with a clear note that Content Creation is on demand and not covered, and a transparent quote.
 - A short "How quoting works" strip: discovery call, pain points and deliverables identified, written quote shaped to budget.
-- Brand Kit v2.0 surface: Lilac Paper ground, White or Soft Lilac Tint rounded cards, Royal Purple headings, Charcoal Ink body, Saffron used as fill with Charcoal text, no gradients, shadows or glass. Radius and hairline use `[NEED: radius scale]` and `[NEED: hairline token]`.
+- Brand Kit v2.0 surface: Lilac Paper ground, White or Soft Lilac Tint rounded cards, Royal Purple headings, Charcoal Ink body, Saffron used as fill with Charcoal text, no gradients, shadows or glass. Radius scale is 4/7/11/18/29px plus pill and the hairline token is `#E4E2E7`.
 - No prices, no package labels, no "starting from" figures.
 
 ## 3. Engagement flow

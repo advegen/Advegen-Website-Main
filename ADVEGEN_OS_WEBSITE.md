@@ -4,7 +4,7 @@ Last updated: 16 December 2026
 Release: `v2.0.0-advegen`
 Repository: `/data/outputs/advegen-rebuild` (local `main` branch)
 
-This document is the single reference for the current website: its purpose, brand rules, Advegen OS shell, routes, content model, backend endpoints, security, SEO, accessibility, performance, tooling, verification, deployment state and open approvals. It records the repository as it exists after the Advegen OS pass committed as `2b17c50`.
+This document is the single reference for the current website: its purpose, brand rules, Advegen OS shell, routes, content model, backend endpoints, security, SEO, accessibility, performance, tooling, verification, deployment state and open approvals. It records the repository as it exists after the 16 December 2026 design identity pass `6124866`, macOS sidebar and navigation passes, service list, quote, roadmap and texture pass `06fd559`, GitHub sync and documentation refresh on `main`.
 
 ## 1. What the website is
 
@@ -14,7 +14,7 @@ Public tagline: "Branding built on strategy."
 
 Primary audience: business owners and teams in Pakistan and remote markets who need branding, SEO or Content work, or who want to understand the agency's strategy-first method before making contact.
 
-The site is a mostly static Astro 5 marketing site with three server endpoints: two form handlers and one read-only OS status endpoint. There are no user accounts, dashboards, uploads, search or stored user data.
+The site is a mostly static Astro 5 marketing site with five server API routes: two form handlers and three read-only JSON endpoints for OS status, navigation and design identity. There are no user accounts, dashboards, uploads, search or stored user data.
 
 ## 2. Stack and release facts
 
@@ -29,9 +29,9 @@ The site is a mostly static Astro 5 marketing site with three server endpoints: 
 | Canonical host (intended) | `https://advegen.com` |
 | Release tag | `v2.0.0-advegen` |
 | Hosting | Vercel Hobby now, Pro required before commercial launch |
-| Current production aliases | `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` |
+| Current production aliases | `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app`, `https://advegen-rebuild-advegen.vercel.app` |
 | Preview alias | `https://advegen-preview.vercel.app` |
-| Latest recorded production deployment | `eaa4955` (predates mobile fixes `969e898` and Advegen OS pass `2b17c50`) |
+| Latest recorded production deployment | macOS sidebar pass `4696376` (later passes including `6124866` and `06fd559` are local only) |
 
 No external runtime services are installed. Supabase is not approved and not installed. No analytics, tracking or ad scripts are present. No new dependencies were added for the Advegen OS pass.
 
@@ -74,17 +74,17 @@ Contrast pairs follow the Final Brand Kit 2026 v2.0 matrix: Charcoal on Saffron 
 
 ### 3.3 Typography
 
-- Display: Boldonse 400 (`--display`).
-- Body, UI and labels: Plus Jakarta Sans variable 200 to 800 (`--body`).
-- Short caption notes use Plus Jakarta Sans; the extra Playwrite US Trad accent face was removed from the site on 16 December 2026.
-- Self-hosted WOFF2 subsets in `public/assets/fonts/` (six files: Latin and Latin Extended for each family), with `font-display: swap`. Licence files live in `assets/fonts/source/` under SIL OFL 1.1.
+- Active fonts: Boldonse 400 (`--display`) and Plus Jakarta Sans variable 200 to 800 (`--body`).
+- Playwrite US Trad was retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped. Short caption notes use Plus Jakarta Sans.
+- Self-hosted WOFF2 subsets in `public/assets/fonts/` (four files: Latin and Latin Extended for each active family), with `font-display: swap`. Licence files live in `assets/fonts/source/` under SIL OFL 1.1.
 - Boldonse and Plus Jakarta Sans are preloaded; no other typeface is loaded.
 
 ### 3.4 Radius, surfaces and motion
 
 - Radius scale: `4px`, `7px`, `11px`, `18px`, `29px`, plus pill `9999px`.
-- No gradients, box shadows, text shadows, backdrop blur, glass effects or 3D.
-- Motion is restricted to `transform`, `opacity` and colour. All animations and transitions have a `prefers-reduced-motion: reduce` fallback that disables motion and smooth scrolling.
+- No gradients, box shadows, text shadows, backdrop blur, glass effects or 3D. Surfaces use flat SVG data-URI dot and hatch texture patterns.
+- Motion is restricted to `transform`, `opacity` and colour. All animations and transitions have a `prefers-reduced-motion: reduce` fallback that disables motion and smooth scrolling. Reveal motion runs as a load-time animation rather than waiting for scroll.
+- Design identity is canonical in `src/content/design.json`; `src/content/design.ts` generates the root CSS variables injected by `BaseLayout.astro`.
 - Logo: supplied raster `public/assets/logos/advegen-primary.jpg` in the sidebar and footer, with sized derivatives `advegen-primary-256.jpg` and `advegen-primary-64.jpg`. Vector logo artwork remains an open need. Supplied originals remain in `assets/logos/`.
 
 ## 4. Advegen OS shell
@@ -98,7 +98,7 @@ Component: `src/components/SideNav.astro`, styled in `src/styles/global.css`, be
 - Accessible landmark: `<aside class="side" id="side-nav" aria-label="Advegen OS">`.
 - macOS title area: three circular traffic-light controls (brick collapse, saffron expand, teal maximize) sit above the brand block, with a hairline below.
 - Brand block: logo plus `Advegen` wordmark and small `OS` label, linked to `/`, with `aria-label="Advegen home"`.
-- Simple navigation: one flat 7-link list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact), each with its `NavIcon` only, with no scrollbar. Why us, Process, Who it's for, Partners and Resources use the grouped More pages directory in the footer. No group labels, cycling label, analyzer badge, Jump to menu, OS tip card or balloon tooltips remain in the sidebar. `GET /api/nav` exposes the primary and secondary navigation data.
+- Simple navigation: one flat 7-link list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact), each with an icon and label, and no scrollbar. Why us, Process, Who it's for, Partners and Resources use the grouped More pages directory in the footer. No group labels, cycling label, analyzer badge, Jump to menu, OS tip card or balloon tooltips remain in the sidebar. `GET /api/nav` exposes the primary and secondary navigation data.
 - No studio status symbol, studio card or studio CSS remains in `src/`.
 
 ### 4.2 Window controls
@@ -118,9 +118,9 @@ State persists across pages and reloads through `localStorage` key `advegen:side
 ### 4.3 Boot screen
 
 - Markup lives in `src/layouts/BaseLayout.astro`: `.os-boot` overlay with logo, "Advegen OS" title, progress track and status line `[data-os-boot-status]`.
-- `public/scripts/os-boot.js` runs inline in `<head>` before paint. It sets `html[data-os-boot="show"]` only when the user does not prefer reduced motion and `sessionStorage["advegen:booted"]` is not `1`; it then sets the storage flag. A 3600ms fallback removes the attribute.
+- `public/scripts/os-boot.js` runs inline in `<head>` before paint. It sets `html[data-os-boot="show"]` only when the user does not prefer reduced motion and `sessionStorage["advegen:booted"]` is not `1`; it then sets the storage flag. A 1300ms fallback removes the attribute.
 - Overlay CSS is hidden by default, so without JavaScript or with reduced motion no overlay appears.
-- `src/scripts/os.ts` `startBoot()` fetches `/api/os`, steps the status text through the returned boot steps (`Starting Advegen OS`, `Loading local tools`, `Ready`) about every 320ms, finishes after at least 960ms (hard fallback 2400ms), adds `.is-leaving`, sets `data-os-boot="done"` and removes the attribute after 240ms.
+- `src/scripts/os.ts` `startBoot()` fetches `/api/os`, steps the status text through the returned boot steps (`Starting Advegen OS`, `Loading local tools`, `Ready`) about every 190ms, finishes after a 900ms cap, adds `.is-leaving`, sets `data-os-boot="done"` and removes the attribute after 160ms.
 - Boot shows once per browser session and tab (sessionStorage is per tab); reload and client-side navigation do not replay it. New tabs show it again.
 
 ### 4.4 Removed sidebar extras
@@ -133,13 +133,15 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 | --- | --- |
 | `src/content/os.ts` | `osConfig`: name `Advegen OS`, version `v2.0.0-advegen`, boot steps and three tips |
 | `src/pages/api/os.ts` | Read-only JSON status endpoint |
+| `src/pages/api/nav.ts` | Read-only navigation JSON endpoint |
+| `src/pages/api/design.ts` | Read-only design identity and generated variables endpoint |
 | `public/scripts/os-boot.js` | Pre-paint boot flag and sessionStorage guard |
 | `src/scripts/os.ts` | `initOs()`, boot progression and backend fetch with fallback |
 | `src/scripts/sidebar.ts` | `initSidebar()`, macOS window controls, persistence, nav reveal |
 | `src/components/SideNav.astro` | macOS sidebar markup, window controls, flat nav |
 | `src/layouts/BaseLayout.astro` | Boot overlay markup, boot script tag, `initOs()` and `initSidebar()` calls |
-| `src/styles/global.css` | Shell, control, balloon, boot animation and responsive rules |
-| `scripts/check-backend.mjs` | Automated checks for `/api/os` and other backend routes |
+| `src/styles/global.css` | Shell, control, boot animation and responsive rules |
+| `scripts/check-backend.mjs` | Automated checks for `/api/os`, `/api/nav`, `/api/design` and other backend routes |
 
 ## 5. Route map
 
@@ -147,16 +149,16 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Decision Ledger home: hero "Brands built on strategy.", proof card, services, process, ledger preview, analyzer prompt, FAQ, CTA |
+| `/` | Decision Ledger home: hero "Brands built on strategy.", proof card, three-pillar service list, transparent quote, roadmap process, ledger preview, analyzer prompt, FAQ, CTA |
 | `/why-work-with-us/` | Reasons to work with Advegen, twelve checks, FAQ and CTA |
-| `/services/` | Services overview: Branding, SEO, Content cards, on-demand panel, process, FAQ, CTA |
+| `/services/` | Services overview: Branding, SEO, Content pillar rows, on-demand block with transparent quote, process roadmap, FAQ, CTA |
 | `/brands-built-on-strategy/` | Brand status list: Emplowise In progress, Brandvegen Cohort in preparation, AWS Community Day Karachi 2026 Completed community project, Next project Open; publication principles |
 | `/team/` | Team index with three listed profiles |
 | `/team/muhammad-ali/` | Founder profile (also referenced as Organization founder in schema) |
 | `/team/tooba-sheikh/` | Team Manager, leads SEO profile |
 | `/team/abdul-hadi/` | Team profile |
 | `/brandvegen/` | Brandvegen education programme: three stages, confirmed facts, FAQ, waitlist action. Enrolment, dates and price are not published |
-| `/process/` | Four-step process: Discovery, Strategy, Execution, Refinement |
+| `/process/` | Four-step process: Discovery, Strategy, Execution, Refinement with connected roadmap |
 | `/who-we-work-with/` | Client fit and working relationship guidance |
 | `/partners/` | Partners: Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art |
 | `/brand-analyzer/` | Local-only gap check for links, logo and brand kit: 12 checks, zero network, Copy gaps action |
@@ -185,6 +187,8 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 | `/api/contact` | Server (`prerender = false`) | POST form handler |
 | `/api/waitlist` | Server (`prerender = false`) | POST form handler |
 | `/api/os` | Server (`prerender = false`) | GET status JSON |
+| `/api/nav` | Server (`prerender = false`) | GET navigation JSON |
+| `/api/design` | Server (`prerender = false`) | GET design identity and root variables JSON |
 | `/admin`, `/admin/`, `/admin/...` | Server | Returns HTTP 410 with `no-store` and `noindex` |
 
 ### 5.4 Redirects
@@ -214,7 +218,7 @@ File: `src/pages/api/os.ts`.
   "version": "v2.0.0-advegen",
   "boot": ["Starting Advegen OS", "Loading local tools", "Ready"],
   "tips": [
-    "Press / to jump to any page.",
+    "Process, partners and resources live in the footer.",
     "The Brand Analyzer runs on this device.",
     "Window controls resize the sidebar."
   ]
@@ -224,7 +228,16 @@ File: `src/pages/api/os.ts`.
 - HEAD, POST, PUT, PATCH, DELETE and OPTIONS handlers return HTTP 405 with `allow: GET` and the same security headers (the backend test accepts the framework's automatic 204 for OPTIONS if present).
 - The client fetches this route with `cache: no-store` and falls back silently to bundled `osConfig` data if the request fails.
 
-### 6.2 Form endpoints
+### 6.2 `GET /api/nav` and `GET /api/design`
+
+Files: `src/pages/api/nav.ts` and `src/pages/api/design.ts`.
+
+- Both set `prerender = false` and return HTTP 200 with `cache-control: no-store`, `content-type: application/json; charset=utf-8`, `x-content-type-options: nosniff`, `x-robots-tag: noindex` and `referrer-policy: no-referrer`.
+- `/api/nav` returns `ok`, `primary` (the seven sidebar links) and `secondary` (grouped Method and Studio footer links). Other methods return HTTP 405 with `allow: GET`.
+- `/api/design` returns `ok`, `identity` (the full `design.json` object) and `variables` (the generated root CSS custom properties). Other methods return HTTP 405 with `allow: GET`.
+- `npm run test:backend` checks status, headers, method handling and payload shape for both routes.
+
+### 6.3 Form endpoints
 
 Files: `src/pages/api/contact.ts`, `src/pages/api/waitlist.ts`, shared logic in `src/lib/forms.ts`, `src/lib/form-token.ts`, `src/lib/rate-limit.ts`.
 
@@ -252,7 +265,7 @@ Response statuses: 200 success, 400 validation or spam, 403 origin, 405 method, 
 
 Current environment state: `FORM_SIGNING_SECRET` is set as a hidden Vercel Secret for Production and Preview. `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` are not set, so valid submissions return the 503 fallback state with direct-contact options.
 
-### 6.3 Admin and security.txt
+### 6.4 Admin and security.txt
 
 - `src/pages/admin.ts` and `src/pages/admin/[...path].ts` respond 410 Gone with `Cache-Control: no-store` and `X-Robots-Tag: noindex`.
 - `public/.well-known/security.txt` is static and lists the contact page and expiry 2027-12-16.
@@ -288,15 +301,17 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `site.ts` | Site identity, tagline, description, URL, locale, contact channels, sidebar groups with icons, footer links, partners, team list |
 | `home.ts` | Home page sections: hero, doctrine, services overview, process, FAQ, CTA copy |
 | `pages.ts` | Shared secondary page copy, including Brand Analyzer groups and checks |
-| `services.ts` | Branding, SEO and Content service content, on-demand list, process and FAQ |
+| `services.ts` | Branding, SEO and Content pillar rows, on-demand block and quote, process and FAQ |
 | `teamProfiles.ts` | Three team profiles with meta, roles, hero lede, sections |
-| `process.ts` | Shared four-step process content |
+| `process.ts` | Shared four-step process content plus roadmap labels and outputs |
 | `brandvegen.ts` | Programme stages, facts panel, FAQ and waitlist copy |
 | `contact.ts` | Contact page copy and steps |
 | `legal.ts` | Draft-safe terms and privacy summaries |
 | `system.ts` | Shared system and message page copy |
 | `forms.ts` | Form error messages, success messages, fallback contact links and HTML error copy |
 | `os.ts` | Advegen OS config: name, version, boot steps, tips |
+| `design.json` | Canonical design identity: colours, fonts, radii, spacing, layout, motion, regions, controls, icons |
+| `design.ts` | Generates root CSS variables from `design.json` |
 
 ### 9.2 Components (`src/components/`)
 
@@ -309,6 +324,9 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `LegalDocument.astro` | Legal summary layout with draft notice |
 | `ContactForm.astro` | Contact form with honeypot, signed timestamp, consent and status region |
 | `MessagePage.astro` | Reusable message layout for 404, 500, thanks, easter egg and admin responses |
+| `OnDemandBlock.astro` | Dark on-demand panel with transparent quote |
+| `ProcessRoadmap.astro` | Connected roadmap with arrows, colour bleed and compact variant |
+| `ServiceList.astro` | Three flat service pillar rows with summary and bullet points |
 
 ### 9.3 Client scripts (`src/scripts/` and `public/scripts/`)
 
@@ -326,7 +344,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 `src/layouts/BaseLayout.astro` wraps every route:
 
-- `<head>`: charset, viewport, title, description, canonical, Open Graph, Twitter, theme colour, favicon, font preloads, boot script.
+- `<head>`: charset, viewport, title, description, canonical, Open Graph, Twitter, theme colour, favicon, font preloads, generated design root variables, boot script.
 - `<body>`: skip link, boot overlay, `.shell` containing `SideNav`, `<main id="main" tabindex="-1">` with page slot, and `SiteFooter`.
 - Client router (Astro `ClientRouter`) with hover prefetch runs client-side navigation; `astro:page-load` reinitializes sidebar, OS UI and motion bindings.
 - `initOs()` and `initSidebar()` are invoked on page load.
@@ -341,7 +359,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 - One H1 per route, ordered headings, landmarks (`main`, `aside` nav, footer), `aria-label` on sidebar brand link, `aria-current="page"` on active nav and `aria-pressed` on window controls.
 - `prefers-reduced-motion` disables animations, transitions, smooth scrolling, boot screen and root view transitions.
 - No-JS behaviour: boot overlay and window controls stay hidden; sidebar navigation and forms work natively; FAQ uses native `details`/`summary`.
-- Audits recorded before the mobile fixes found zero overflow at 320 to 1440 and at 200% root text. The mobile audit fixes added auto-scroll of active nav, 44px targets and label contrast; the OS pass was rechecked at 320, 390, 768 and 1024 with zero horizontal overflow, 44px controls, anchor offset 140px and no console errors.
+- Audits recorded before the mobile fixes found zero overflow at 320 to 1440 and at 200% root text. The mobile audit fixes added auto-scroll of active nav, 44px targets and label contrast; the OS and later UI passes were rechecked at 320, 390, 768, 1024 and 1440 with zero horizontal overflow, 44px controls, anchor offset 140px and no console errors. The 16 December 2026 service list, quote, roadmap and texture pass confirmed three service rows with three pillars each, one transparent quote block, three or six roadmap arrows and single-line stage names across `/`, `/services/` and `/process/`.
 
 ## 11. Performance
 
@@ -356,21 +374,21 @@ Recorded Lighthouse mobile audit (before the mobile fixes and OS pass, on the bu
   tsconfig.json             Strict TypeScript config
   package.json              Scripts and dependencies
   .env.example              Blank env keys for forms
-  scripts/                  check-brand.mjs, check-backend.mjs, backup-iteration.sh
+  scripts/                  check-brand.mjs, check-design.mjs, check-backend.mjs, backup-iteration.sh
   public/
     .well-known/security.txt
     scripts/                os-boot.js, sidebar-init.js
-    assets/fonts/           Six WOFF2 subsets
+    assets/fonts/           Four WOFF2 subsets
     assets/logos/           advegen-primary-64.jpg, advegen-primary-256.jpg
   src/
-    components/             Seven Astro components
-    content/                Twelve typed content files
+    components/             Ten Astro components
+    content/                Fourteen content files and folders including design.json and design.ts
     layouts/BaseLayout.astro
     lib/                    forms.ts, form-token.ts, rate-limit.ts, schema.ts
     pages/                  Route pages plus api/, admin, sitemap.xml.ts, robots.txt.ts, 404, 500
     scripts/                sidebar.ts, os.ts, brand-analyzer.ts, enhance-form.ts, motion.ts
-    styles/global.css       Tokens, fonts, layout, OS shell, components, responsive, reduced motion
-  assets/                   Original fonts and logos, ASSET_MANIFEST.md
+    styles/global.css       Tokens, fonts, textures, layout, OS shell, components, responsive, reduced motion
+  assets/                   Original fonts (including retired Playwrite archive) and logos, ASSET_MANIFEST.md
   docs/                     audits/ reports, media screenshots, NEXT_STEPS.md
   Authority and state docs  BRAND_AUTHORITY_v2.md, DESIGN_SPEC.md, TYPOGRAPHY_SPEC.md,
                             SEO_PLAN_v1.md, CONTEXT.md, STATE.md, ARCHITECTURE.md,
@@ -389,24 +407,25 @@ Ignored and excluded from deploy: `_legacy/` (removed after backup), `_design_re
 | `npm run preview` | Preview the build |
 | `npm run check` | `astro check`, strict diagnostics |
 | `npm run check:brand` | Brand guard for retired colours, typefaces and banned effects |
-| `npm run test:backend` | Backend checks: form validation, security, OS status and rate limits |
+| `npm run check:design` | Design identity guard for tokens, fonts, motion, controls, regions, icons and assets |
+| `npm run test:backend` | Backend checks: forms, security, OS status, navigation, design identity and rate limits |
 | `scripts/backup-iteration.sh --local` | Create local iteration tar.gz, git bundle and SHA-256 checksums (Google Drive upload requires an unconfigured rclone remote) |
 
 ## 14. Verification state
 
-Latest checks after the Advegen OS pass:
+Latest checks after the 16 December 2026 service list, quote, roadmap and texture pass:
 
-- `npm run check`: 0 errors, 0 warnings, 0 hints across 64 files.
+- `npm run check`: 0 errors, 0 warnings, 0 hints across 71 files.
 - `npm run check:brand`: Brand guard passed.
-- `npm run test:backend`: Backend checks passed: forms, security, OS status and rate limits.
+- `npm run check:design`: Design identity guard passed.
+- `npm run test:backend`: Backend checks passed: forms, security, OS status, navigation, design identity and rate limits.
 - `npm run build`: 22 HTML routes plus sitemap, robots and server function.
-- Playwright on Chromium against local dev server:
-  - First visit shows the boot overlay with "Starting Advegen OS", then removes it. Reload in the same tab and client-side navigation to `/services/` skip it. Reduced motion shows no overlay. No-JS shows no overlay and 12 nav links remain usable.
+- Playwright on Chromium against the local dev server:
+  - At 320, 390, 768, 1024 and 1440 across `/`, `/services/` and `/process/`: zero horizontal overflow, zero console errors, three service rows with three pillars each, one transparent quote block, three or six roadmap arrows, single-line stage names and no removed scroll classes.
+  - First visit shows the boot overlay with "Starting Advegen OS", then removes it. Reload in the same tab and client-side navigation to `/services/` skip it. Reduced motion shows no overlay. No-JS shows no overlay and all seven primary nav links remain usable.
   - Three window controls render at 44x44 and are hidden without JavaScript. Minimize sets `data-side="collapsed"`, persists across reload, restore clears it. Maximize enters fullscreen, updates label to "Exit full screen", and exits back to "Maximize window".
-  - Hover on the brand shows the balloon "Advegen OS home" inside the viewport; Escape hides it; keyboard focus on Restore shows "Restore window" with `aria-describedby="os-tooltip"`.
-  - Tip button cycles through the three tips; `/api/os` returns 200 and is fetched by the page.
   - At 320, 390, 768 and 1024: no horizontal overflow, sticky header height about 114 to 116px, controls 44x44, anchor target top lands at 140px below the header, zero console or page errors.
-- Prior mobile audit pass (`969e898`) verified 320, 390, 768, 1024 with no overflow, 44px targets, 16px inputs, gauge overlap resolved and active nav visible.
+- Prior mobile audit pass (`969e898`) verified 320, 390, 768, 1024 with no overflow, 44px targets, 16px inputs, gauge overlap resolved and active nav visible. Prior OS pass checks covered boot, window controls, sidebar persistence and `/api/os`.
 
 ## 15. Environment variables
 
@@ -424,11 +443,11 @@ Never store values in the repository.
 
 ## 16. Git, backup and deployment state
 
-- Branch `main`. Commit history locally includes `2085276` (Phase 0), `d27d922` (Decision Ledger port), `3997fba` (backend hardening), `1bf8342` (website breakdown), `e2e9ee1` (framework cleanup and QoL), `969e898` (mobile audit fixes), `275d05f` (mobile docs), `2b17c50` (Advegen OS pass) and the documentation commit that records it.
-- Release tag `v2.0.0-advegen` exists on `main`.
-- Git remote `origin` points to a local bundle and is not pushable. A `github` remote exists at `https://github.com/advegen/Advegen-Website-Main.git`; push is blocked because the sandbox has no GitHub credentials. Local commits are complete; never claim GitHub sync.
-- Local iteration backups in `/data/backups/iterations/`. Latest verified backup for the OS pass: `advegen-rebuild-20261216T022703Z-2b17c50.tar.gz` and `.bundle` with `.sha256`, verified with `sha256sum -c` (both OK). Google Drive upload is blocked because rclone has no configured remote.
-- Production deployment: `https://advegen.vercel.app` and `https://advegen-rebuild.vercel.app`; latest recorded production release `eaa4955`. The mobile fixes and Advegen OS pass are committed locally but not deployed. Preview alias `https://advegen-preview.vercel.app` likewise not updated for those commits.
+- Branch `main`. Commit history locally includes `2085276` (Phase 0), `d27d922` (Decision Ledger port), `3997fba` (backend hardening), `1bf8342` (website breakdown), `e2e9ee1` (framework cleanup and QoL), `969e898` (mobile audit fixes), `275d05f` (mobile docs), `2b17c50` (Advegen OS pass), `59b8b29` (landing scroll and motion pass), `6124866` (design identity pass), `06fd559` (service list, quote, roadmap and texture pass), `58fe292` (UI docs pass), `c1115e8` (GitHub sync docs) and the documentation refresh commit.
+- Release tag `v2.0.0-advegen` exists on `main` and on `github`.
+- GitHub sync completed 16 December 2026: `gh auth status` reports logged in as `advegen`; local `main` is pushed to `github/main` at `https://github.com/advegen/Advegen-Website-Main.git`; old remote main `0dff297` is preserved on branch `archive/pre-rebuild-main-20261216`; existing remote branches `feat/mobile-content-readme` and `feat/vision-completion` were left untouched. Remote `origin` points to the local backup bundle and is not pushable.
+- Local iteration backups in `/data/backups/iterations/`. Latest verified backup is `advegen-rebuild-20261216T061148Z-06fd559.tar.gz` with `.bundle` and `.sha256`, verified with `sha256sum -c`. Google Drive upload is blocked because rclone has no configured remote.
+- Production deployment: `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app`; latest recorded production release is the macOS sidebar pass `4696376` at `https://advegen-rebuild-1hva4gdpr-advegen.vercel.app`. Later passes including `59b8b29`, `6124866` and `06fd559` are committed locally but not deployed. Preview alias `https://advegen-preview.vercel.app` also predates those commits.
 - Deployment rule: preview or production deployment requires an explicit current-turn `deploy-preview` or `deploy-prod` trigger or owner approval. After each preview deploy, reassign `advegen-preview.vercel.app` with `vercel alias set`. Vercel Hobby is acceptable for preview; Pro is required before commercial launch.
 - DNS: `advegen.com` DNS is untouched pending Step 8.4 approval. Step 8.4 and 8.5 remain open.
 
@@ -436,7 +455,7 @@ Never store values in the repository.
 
 - `[NEED: vector logo artwork]` and `[NEED: logo colour source of truth]` (raster logos sample `#411F5B` and `#FF9900` versus kit tokens `#3D1A54` and `#F5B82E`).
 - `[CONFIRM: use of supplied monochrome logo PNG variants]`.
-- `[CONFIRM: owner sign-off on the implemented Decision Ledger shell, 1680px max width, fluid scaling, collapsible sidebar and Advegen OS window controls, boot screen, balloons and OS tip card]`.
+- `[CONFIRM: owner sign-off on the implemented Decision Ledger shell, 1680px max width, fluid scaling, collapsible sidebar, Advegen OS window controls, boot screen, flat seven-link navigation and footer More pages directory]`.
 - `[NEED: form provider and endpoint]`; set `FORM_PROVIDER_URL` and optional `FORM_PROVIDER_TOKEN` before launch.
 - `[BLOCKED: full Terms and Privacy policies pending legal review]`; current pages are draft-safe summaries with notice and `noindex`.
 - Brandvegen enrolment status, dates and price are not confirmed and must not be published.
@@ -445,7 +464,11 @@ Never store values in the repository.
 
 ## 18. Recent change history
 
-- 16 Dec 2026: Advegen OS pass (`2b17c50`): renamed sidebar group from Workspace to OS, removed studio status block and CSS, added three window controls (minimize, restore square, maximize fullscreen) with persistence and ARIA state, added first-visit boot screen with backend-driven steps and reduced-motion and no-JS guards, added floating information balloons and an OS tip card with cycling tips, added `/api/os` endpoint and backend tests, added mobile scroll margin and control sizing, verified and backed up locally.
+- 16 Dec 2026: Service list, quote, roadmap and texture pass (`06fd559`): replaced service card grids and scroll-snap panels with `ServiceList.astro`, added `OnDemandBlock.astro` with transparent quote, added `ProcessRoadmap.astro` with arrows and colour bleed, added SVG data-URI textures, widened step-block columns, verified and backed up locally.
+- 16 Dec 2026: Design identity and backend allocation pass (`6124866`): added `src/content/design.json` and `design.ts`, `/api/design`, `scripts/check-design.mjs` and audit report; Playwright and backend tests passed.
+- 16 Dec 2026: Landing scroll, footer and motion pass (`59b8b29`) and macOS sidebar, secondary navigation and reveal fix passes: flat seven-link sidebar, footer More pages directory, load-time reveal motion, boot delay cap, Playwrite retired from the site; verified locally.
+- 16 Dec 2026: GitHub sync: `main`, tag `v2.0.0-advegen` and archive branch `archive/pre-rebuild-main-20261216` pushed to `https://github.com/advegen/Advegen-Website-Main.git`; documentation updated to `c1115e8`.
+- 16 Dec 2026: Advegen OS pass (`2b17c50`): renamed sidebar group from Workspace to OS, removed studio status block and CSS, added three window controls (minimize, restore square, maximize fullscreen) with persistence and ARIA state, added first-visit boot screen with backend-driven steps and reduced-motion and no-JS guards, added floating information balloons and an OS tip card with cycling tips (both later removed), added `/api/os` endpoint and backend tests, added mobile scroll margin and control sizing, verified and backed up locally.
 - 16 Dec 2026: Mobile audit fixes (`969e898`): accessible brand link name, active nav auto-scroll, contact label contrast on light cards, external link safety attributes, 44px touch targets, 16px inputs at 1024px and below, gauge label overlap fix, "Twelve checks" copy alignment in seven places.
 - 16 Dec 2026: Framework cleanup and QoL pass (`e2e9ee1`): corrected stale framework docs, added `/` Jump shortcut, footer Back to top, Brand Analyzer Copy gaps with status feedback; deployed to preview and production.
 - 16 Dec 2026: Decision Ledger port (`d27d922`) then owner refinements: collapsible sidebar and studio status (now replaced by Advegen OS), streamlined footer, fluid scaling to 1680px, Brand Analyzer gap-check redesign, DESIGN_SPEC v2.0; production release `eaa4955`.
@@ -467,6 +490,6 @@ Never store values in the repository.
 | `TYPOGRAPHY_SPEC.md` | Font families, scales and licences |
 | `DEPLOY_RUNBOOK.md` | Preview, production, DNS and rollback procedure |
 | `HANDOFF.md` | Release handoff and compliance lock |
-| `WEBSITE_BREAKDOWN.md` | Earlier breakdown kept for history; this document supersedes it for current state |
+| `WEBSITE_BREAKDOWN.md` | Full platform reference and phased plan, kept aligned with current state |
 | `docs/NEXT_STEPS.md` | Forward maintenance plan |
 | `docs/audits/` | Dated backend, security, speed, UI/UX and stress audit reports |
