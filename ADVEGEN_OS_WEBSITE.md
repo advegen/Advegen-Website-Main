@@ -96,23 +96,22 @@ The previous "Workspace" sidebar concept was converted into an operating-system-
 Component: `src/components/SideNav.astro`, styled in `src/styles/global.css`, behaviour in `src/scripts/sidebar.ts`, `src/scripts/os.ts` and `public/scripts/os-boot.js`.
 
 - Accessible landmark: `<aside class="side" id="side-nav" aria-label="Advegen OS">`.
-- Brand block: logo plus `Advegen` wordmark and small `OS` label, linked to `/`, with `aria-label="Advegen home"` and balloon "Advegen OS home".
-- Jump menu: native `<details data-jump>` with all navigation links, `/` keyboard shortcut, Escape to close, link click closes the menu. Summary has balloon "Jump to a page".
-- Navigation groups: `OS` (Home, Why us, Services cycling with "What we do" when current, Brands, Team, Brandvegen), `Method` (Process, Who it's for, Partners), `Tools` (Brand Analyzer with a 12 badge, Resources), `Contact` (Contact).
-- Footer info balloon: card labelled "OS tip" with a tip line and a next-tip button. It replaces the old studio status `<details>` block entirely.
+- macOS title area: three circular traffic-light controls (brick collapse, saffron expand, teal maximize) sit above the brand block, with a hairline below.
+- Brand block: logo plus `Advegen` wordmark and small `OS` label, linked to `/`, with `aria-label="Advegen home"`.
+- Simple navigation: one flat 12-link list (Home, Why us, Services, Brands, Team, Brandvegen, Process, Who it's for, Partners, Brand Analyzer, Resources, Contact), each with its `NavIcon` only. No group labels, cycling label, analyzer badge, Jump to menu, OS tip card or balloon tooltips remain in the sidebar.
 - No studio status symbol, studio card or studio CSS remains in `src/`.
 
 ### 4.2 Window controls
 
-Three 44x44 buttons in a `Window controls` group at the top of the sidebar. They are rendered with the `hidden` attribute by default and revealed by JavaScript so they do not appear as dead controls without JavaScript. Each has an SVG icon, an `aria-label`, `aria-pressed` where applicable and a balloon.
+Three macOS-style circular dots in a `Window controls` group at the top of the sidebar, 28x28 on desktop and 44x44 at 1024px and below. They are rendered with the `hidden` attribute by default and revealed by JavaScript so they do not appear as dead controls without JavaScript. Each button has an `aria-label` and `aria-pressed`; collapse and expand disable when already in that state.
 
 | Control | Action | Behaviour |
 | --- | --- | --- |
-| Minimize | `data-win-action="minimize"` | Sets `html[data-side="collapsed"]` and stores `localStorage["advegen:sidebar"] = "collapsed"` |
-| Restore (square) | `data-win-action="restore"` | Clears collapsed state, removes the stored key and returns to the expanded layout |
-| Maximize | `data-win-action="maximize"` | Toggles the Fullscreen API on `document.documentElement`; updates label to "Exit full screen" and `aria-pressed`; if unsupported the button is disabled with label "Full screen unavailable"; if denied it keeps the current view |
+| Collapse (brick dot) | `data-win-action="minimize"` | Sets `html[data-side="collapsed"]` and stores `localStorage["advegen:sidebar"] = "collapsed"` |
+| Expand (saffron dot) | `data-win-action="restore"` | Clears collapsed state, removes the stored key and returns to the expanded layout |
+| Maximize (teal dot) | `data-win-action="maximize"` | Toggles the Fullscreen API on `document.documentElement`; updates label to "Exit full screen" and `aria-pressed`; if unsupported the button is disabled with label "Full screen unavailable"; if denied it keeps the current view |
 
-Desktop: collapsing leaves a 64px rail, hides the jump menu and tip card, keeps icons and shows the controls in a column. At 1024px and below the sidebar is a sticky two-row header: brand and window controls on the first row, horizontally scrollable nav on the second. Minimize hides the nav row on mobile; restore brings it back. Anchor targets (`.hero`, `.section`, `.cta-band`, `.contact-hero`) use `scroll-margin-top: 140px` on mobile to clear the taller sticky header. Active nav items are centred automatically on load, expand and resize.
+Desktop: collapsing leaves a 64px rail showing only the expand dot, brand logo and nav icons. At 1024px and below the sidebar is a sticky two-row header: brand and window controls on the first row, horizontally scrollable nav with icons and labels on the second. Collapse hides the nav row on mobile; expand brings it back. Anchor targets (`.hero`, `.section`, `.cta-band`, `.contact-hero`) use `scroll-margin-top: 140px` on mobile to clear the taller sticky header. Active nav items are centred automatically on load, expand and resize.
 
 State persists across pages and reloads through `localStorage` key `advegen:sidebar`, initialized before paint by `public/scripts/sidebar-init.js` to avoid layout flicker.
 
@@ -124,13 +123,9 @@ State persists across pages and reloads through `localStorage` key `advegen:side
 - `src/scripts/os.ts` `startBoot()` fetches `/api/os`, steps the status text through the returned boot steps (`Starting Advegen OS`, `Loading local tools`, `Ready`) about every 320ms, finishes after at least 960ms (hard fallback 2400ms), adds `.is-leaving`, sets `data-os-boot="done"` and removes the attribute after 240ms.
 - Boot shows once per browser session and tab (sessionStorage is per tab); reload and client-side navigation do not replay it. New tabs show it again.
 
-### 4.4 Information balloons
+### 4.4 Removed sidebar extras
 
-- `src/scripts/os.ts` creates a single fixed-position `.os-tooltip` (`role="tooltip"`) on demand, positioned above the target, or below when there is no room above, clamped horizontally within the viewport with 8px margins.
-- Triggered by pointer hover on non-touch devices, keyboard focus (`focusin`/`focusout`), and announced through `aria-describedby`.
-- Dismissed by pointer out, blur, Escape, scroll and resize. On touch devices the balloon auto-hides after 2200ms.
-- Balloon targets are declared with `data-balloon="..."` on the brand link, Jump summary, the three window controls and the next-tip button.
-- The OS tip card cycles through the tips array from the backend payload (with bundled fallback) using `[data-os-tip-next]`; the text node is `[data-os-tip-text]`.
+The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer badge and navigation group labels were removed from the sidebar and their CSS and script code deleted. `src/scripts/os.ts` now runs only the boot screen and `/api/os` boot fetch; `/api/os` still returns its status payload for compatibility.
 
 ### 4.5 Advegen OS source files
 
@@ -139,9 +134,9 @@ State persists across pages and reloads through `localStorage` key `advegen:side
 | `src/content/os.ts` | `osConfig`: name `Advegen OS`, version `v2.0.0-advegen`, boot steps and three tips |
 | `src/pages/api/os.ts` | Read-only JSON status endpoint |
 | `public/scripts/os-boot.js` | Pre-paint boot flag and sessionStorage guard |
-| `src/scripts/os.ts` | `initOs()`, boot progression, backend fetch with fallback, balloon system, tip cycling |
-| `src/scripts/sidebar.ts` | `initSidebar()`, window controls, persistence, nav reveal, Jump menu shortcut |
-| `src/components/SideNav.astro` | Sidebar markup, window controls, jump menu, nav, OS tip card |
+| `src/scripts/os.ts` | `initOs()`, boot progression and backend fetch with fallback |
+| `src/scripts/sidebar.ts` | `initSidebar()`, macOS window controls, persistence, nav reveal |
+| `src/components/SideNav.astro` | macOS sidebar markup, window controls, flat nav |
 | `src/layouts/BaseLayout.astro` | Boot overlay markup, boot script tag, `initOs()` and `initSidebar()` calls |
 | `src/styles/global.css` | Shell, control, balloon, boot animation and responsive rules |
 | `scripts/check-backend.mjs` | Automated checks for `/api/os` and other backend routes |
@@ -307,7 +302,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 | Component | Role |
 | --- | --- |
-| `SideNav.astro` | Advegen OS sidebar: brand, window controls, Jump menu, grouped nav, OS tip card |
+| `SideNav.astro` | macOS sidebar: traffic-light controls, brand, flat navigation |
 | `NavIcon.astro` | Inline SVG icon set for navigation |
 | `SiteFooter.astro` | Streamlined footer: brand, combined link columns, contact, social, legal, Back to top and fine print |
 | `MemberProfile.astro` | Team member profile layout |
@@ -319,8 +314,8 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 | Script | Role |
 | --- | --- |
-| `sidebar.ts` | Window controls, minimize/restore persistence, maximize fullscreen, nav active reveal, Jump menu and `/` shortcut |
-| `os.ts` | Boot progression, `/api/os` fetch with fallback, tooltip balloons, tip cycling |
+| `sidebar.ts` | Window controls, collapse/expand persistence, maximize fullscreen, nav active reveal |
+| `os.ts` | Boot progression and `/api/os` fetch with fallback |
 | `brand-analyzer.ts` | Local 12-check gap analysis for links, logo and brand kit; no network calls |
 | `enhance-form.ts` | Progressive form submission, inline states, draft persistence |
 | `motion.ts` | IntersectionObserver reveal with reduced-motion and no-JS fallbacks |
@@ -345,7 +340,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 - Skip link to `#main` is the first tab stop; focus outlines are 2px (Royal Purple on light, Saffron on Deep Plum).
 - One H1 per route, ordered headings, landmarks (`main`, `aside` nav, footer), `aria-label` on sidebar brand link, `aria-current="page"` on active nav, `aria-pressed` on window controls, `role="tooltip"` and `aria-describedby` for balloons.
 - `prefers-reduced-motion` disables animations, transitions, smooth scrolling, boot screen and root view transitions.
-- No-JS behaviour: boot overlay and window controls stay hidden; sidebar navigation, Jump menu details and forms work natively; FAQ uses native `details`/`summary`.
+- No-JS behaviour: boot overlay and window controls stay hidden; sidebar navigation and forms work natively; FAQ uses native `details`/`summary`.
 - Audits recorded before the mobile fixes found zero overflow at 320 to 1440 and at 200% root text. The mobile audit fixes added auto-scroll of active nav, 44px targets and label contrast; the OS pass was rechecked at 320, 390, 768 and 1024 with zero horizontal overflow, 44px controls, anchor offset 140px and no console errors.
 
 ## 11. Performance

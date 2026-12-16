@@ -114,17 +114,16 @@ The site scales between compact desktop and large screens without a fixed pixel 
 - Page ground: `--soft`. `.main` is a `--paper` panel with a 1px `--line` border, 18px radius and hidden overflow.
 - `.side` is a sticky white panel 1px `--line` bordered, 18px radius, height `calc(100vh - gutters)`. It sits in the right grid column and stops at the viewport gutter on scroll.
 - Sidebar contents, top to bottom:
-  1. `.side-top` with the brand link (40px rounded logo tile, Advegen display name and "Workspace" micro-label) and the sidebar toggle button.
-  2. Jump to menu: native `<details class="jump">` with a search icon, "Jump to", kbd hint and a dropdown list of all nav links.
-  3. Primary `<nav class="nav" aria-label="Primary">` grouped as Workspace (Home, Why us, Services cycling with "What we do" on the current route, Brands, Team, Brandvegen), Method (Process, Who it's for, Partners), Tools (Brand Analyzer with a 12-item badge, Resources) and Contact (Contact). Each link has a `NavIcon`. Active link is Royal Purple with Saffron icon and `aria-current="page"`.
-  4. `.side-foot` with a collapsible `<details class="studio-card">` studio status. The summary shows the "Studio status" label, an "Open" chip and a chevron; the body shows "Next project" and "Pakistan, remote". It is closed by default and opens with native details keyboard support.
+  1. `.side-top` as a macOS title area with three circular traffic-light controls (brick collapse, saffron expand, teal maximize) above the brand link (40px rounded logo tile, Advegen display name and "OS" micro-label). Controls are hidden in server HTML and revealed by JavaScript.
+  2. Primary `<nav class="nav" aria-label="Primary">` as one flat 12-link list with the 12 main `NavIcon` icons only: Home, Why us, Services, Brands, Team, Brandvegen, Process, Who it's for, Partners, Brand Analyzer, Resources and Contact. Active link is Royal Purple with Saffron icon and `aria-current="page"`.
+  3. No Jump to menu, OS tip card, group labels, analyzer badge, cycling label or balloon tooltips in the sidebar.
 
 ### Collapsible sidebar
 
 - `public/scripts/sidebar-init.js` runs in the document head (external file so CSP `script-src 'self'` allows it) and applies `document.documentElement.dataset.side = 'collapsed'` from localStorage key `advegen:sidebar` before first paint.
 - `src/scripts/sidebar.ts` exports `initSidebar()`, called on initial load and on `astro:page-load` so state persists across ClientRouter navigation. It unhides the toggle button (hidden in server HTML so no-JS users do not see a dead control), syncs `aria-expanded` and the label "Collapse sidebar" / "Expand sidebar", toggles `html[data-side]`, and persists the choice.
-- Desktop (1025px and up), collapsed: the shell sidebar column becomes 64px; the sidebar centres its contents; brand text becomes visually hidden; Jump to and studio status hide; nav group labels and link text become visually hidden while icons remain as 17px targets with `aria-label` reaching assistive tech through the link text; the analyzer badge sits on the icon; the toggle arrow rotates 180 degrees. The rail remains keyboard operable and all link names remain accessible.
-- Mobile (1024px and below), collapsed: the sticky top bar keeps the brand and toggle, and the horizontal nav is hidden. Expanded, the nav scrolls horizontally as before. Studio status and Jump to are hidden on mobile; sidebar groups and links remain reachable through the horizontal nav.
+- Desktop (1025px and up), collapsed: the shell sidebar column becomes 64px; the sidebar centres the expand dot, brand logo and nav icons; the collapse and maximize dots hide; brand text, nav labels and link text become visually hidden while icons remain as 17px targets with accessible link names. The rail remains keyboard operable.
+- Mobile (1024px and below), collapsed: the sticky top bar keeps the brand and 44x44 controls, and the horizontal nav is hidden. Expanded, the nav scrolls horizontally as before with icons and labels; links remain reachable through the horizontal nav.
 
 ### Streamlined footer
 
@@ -138,7 +137,7 @@ A `.footer-fine` row below shows copyright and "Pakistan, remote". Desktop links
 
 ### Mobile shell
 
-At 1024px and below the shell switches to a single column; `SideNav` moves to a sticky top bar (order -1) with brand, toggle and a horizontally scrolling nav strip with hidden scrollbar. Jump to and studio status are hidden; group labels are hidden; links remain 38px tall. At 620px the brand name text hides, shell padding drops to 6px and main panel radius becomes 11px.
+At 1024px and below the shell switches to a single column; `SideNav` moves to a sticky top bar (order -1) with brand, 44x44 traffic-light controls and a horizontally scrolling nav strip with icons, labels and hidden scrollbar. Links remain 44px tall. At 620px the brand name text hides, shell padding drops to 6px and main panel radius becomes 11px.
 
 ## 4. PAGE INVENTORY
 
