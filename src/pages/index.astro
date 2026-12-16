@@ -1,13 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { home, ongoingProjects } from '../content/home';
-import { processSteps } from '../content/process';
-import { serviceCards, onDemand } from '../content/services';
-
-const services = serviceCards;
-const demand = onDemand;
-const barClass = ['purple', 'teal', 'saff'];
-const stageLines = ['first.', 'next.', 'built.', 'tested.'];
+import ServiceList from '../components/ServiceList.astro';
+import OnDemandBlock from '../components/OnDemandBlock.astro';
+import ProcessRoadmap from '../components/ProcessRoadmap.astro';
 ---
 
 <BaseLayout
@@ -96,113 +92,23 @@ const stageLines = ['first.', 'next.', 'built.', 'tested.'];
       </a>
     </div>
 
-    <div class="svc-grid">
-      {
-        services.map((service, index) => (
-          <article class="svc-card" aria-label={service.name}>
-            <div class={`svc-bar ${barClass[index]}`}></div>
-            <h3 class="sr-only">{service.name}</h3>
-            <div class="svc-scroll" tabindex="0" aria-label={`${service.name} summary and features`}>
-              <div class="svc-slide">
-                <div class="svc-top">
-                  <span class="svc-index">{service.index}</span>
-                  <span class="chip chip-outline">Core service</span>
-                </div>
-                <p class="svc-summary">{service.summary}</p>
-                <span class="scroll-hint">Scroll for features</span>
-              </div>
-              <div class="svc-slide svc-slide-features">
-                <span class="mini-label">Features</span>
-                <ul class="point-list">
-                  {service.points.map((point) => <li>{point}</li>)}
-                </ul>
-              </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <div class="ondemand">
-      <div>
-        <span class="mini-label">{demand.label}</span>
-        <h3>{demand.heading}</h3>
-      </div>
-      <div class="chips">
-        {demand.items.map((item) => <span class="chip chip-dark">{item}</span>)}
-      </div>
-      <p>{demand.body}</p>
-    </div>
+    <ServiceList />
+    <OnDemandBlock />
   </section>
 
   <section class="section section-white" aria-labelledby="method-heading">
     <div class="section-head">
       <div>
         <div class="eyebrow">02 / Method</div>
-        <h2 id="method-heading">See the method move.</h2>
+        <h2 id="method-heading">The roadmap, stage by stage.</h2>
         <p class="sub">
-          A four-stage view of how work moves from discovery to refinement, built around the
-          process behind every engagement.
+          Four stages connected from Discovery to Refinement, built around the process behind
+          every engagement.
         </p>
       </div>
-      <span class="note-chip">Four stages / one process</span>
+      <span class="note-chip">Four stages / one road</span>
     </div>
-    <div class="player">
-      <div class="player-screen stage-player">
-        <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-        <div class="stage-scroll" tabindex="0" aria-label="Four process stages">
-          {
-            processSteps.map((step, index) => (
-              <article class="stage-slide" id={`stage-${step.index}`}>
-                <div class="player-copy">
-                  <span class="mini-label frame-label">Frame {step.index} / 04</span>
-                  <div class="frame-word">
-                    {step.name}
-                    <br />
-                    <span class="saff">{stageLines[index]}</span>
-                  </div>
-                  <p class="frame-note">{step.text}</p>
-                </div>
-                <div class="player-visual">
-                  <div class="shape shape-a"></div>
-                  <div class="shape shape-b"></div>
-                  <div class="shape shape-c"></div>
-                  <div class="shape shape-d"></div>
-                  {index === 0 && (
-                    <a class="play-btn" href="/process/" aria-label="Read the four-stage process">
-                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M8 5v14l11-7z"></path>
-                      </svg>
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-      <div class="player-controls">
-        <div class="timeline">
-          <div class="timeline-top">
-            <span class="mini-label">Four stages</span>
-            <span class="mini-label">Scroll to view</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:25%"></div></div>
-        </div>
-        <div class="chapters">
-          {
-            processSteps.map((step, index) => (
-              <a class={index === 0 ? 'active' : undefined} href={`#stage-${step.index}`}>
-                {step.index} {step.name}
-              </a>
-            ))
-          }
-        </div>
-        <div class="chips">
-          <a class="chip chip-dark" href="/process/">View process</a>
-        </div>
-      </div>
-    </div>
+    <ProcessRoadmap />
   </section>
 
   <section class="section section-paper" aria-labelledby="status-heading">

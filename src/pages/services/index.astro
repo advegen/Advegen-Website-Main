@@ -1,20 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { serviceCards, onDemand, servicesPage } from '../../content/services';
-import { processSteps } from '../../content/process';
+import { serviceCards, servicesPage } from '../../content/services';
 import { serviceSchema } from '../../lib/schema';
+import ServiceList from '../../components/ServiceList.astro';
+import OnDemandBlock from '../../components/OnDemandBlock.astro';
+import ProcessRoadmap from '../../components/ProcessRoadmap.astro';
 
 const schema = serviceCards.map((item) =>
   serviceSchema({ name: item.name, description: item.summary, path: '/services/' }),
 );
-const accents = ['purple', 'teal', 'saff'];
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
-const stepLabels = [
-  'Pain points and deliverables',
-  'What the brand stands for',
-  'Identity, content and search',
-  'Review, test and refine',
-];
 ---
 
 <BaseLayout
@@ -78,37 +73,8 @@ const stepLabels = [
         <p class="sub">Branding, SEO and Content. On-demand work covers content creation, creative work, UI/UX, graphics and video editing.</p>
       </div>
     </div>
-    <div class="service-bands">
-      {
-        serviceCards.map((service, index) => (
-          <article class="service-band">
-            <div class={`service-id ${accents[index]}`}>
-              <div>
-                <span class="mini-label">Core service</span>
-                <div class="idx">{service.index}</div>
-              </div>
-              <h3>{service.name}</h3>
-            </div>
-            <div class="service-body">
-              <p>{service.summary}</p>
-              <ul class="point-list">
-                {service.points.map((point) => <li>{point}</li>)}
-              </ul>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-    <div class="ondemand">
-      <div>
-        <span class="mini-label">{onDemand.label}</span>
-        <h3>{onDemand.heading}</h3>
-      </div>
-      <div class="chips">
-        {onDemand.items.map((item) => <span class="chip chip-dark">{item}</span>)}
-      </div>
-      <p>{onDemand.body}</p>
-    </div>
+    <ServiceList />
+    <OnDemandBlock />
   </section>
 
   <section class="section section-soft">
@@ -120,17 +86,7 @@ const stepLabels = [
       </div>
       <a class="section-link" href="/process/">View the process <Fragment set:html={arrow} /></a>
     </div>
-    <div class="process-rail">
-      {
-        processSteps.map((step, index) => (
-          <div class={`step-node${index === 0 ? ' active' : ''}`}>
-            <div class="circle">{step.index}</div>
-            <strong>{step.name}</strong>
-            <span>{stepLabels[index]}</span>
-          </div>
-        ))
-      }
-    </div>
+    <ProcessRoadmap compact />
   </section>
 
   <section class="cta-band">

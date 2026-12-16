@@ -39,6 +39,10 @@ export const onDemand = {
   heading: 'Content creation and creative work on demand.',
   body: 'We also do content creation and creative work on demand, alongside UI/UX, graphics and video editing. Scope is set on a discovery call and quoted to your budget.',
   items: ['Content creation', 'Creative work', 'UI/UX', 'Graphics', 'Video editing'],
+  quote: {
+    text: 'It is not enough to be busy; so are the ants. The question is: what are we busy about?',
+    author: 'Henry David Thoreau',
+  },
 } as const;
 
 export const servicesPage = {

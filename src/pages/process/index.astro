@@ -1,21 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { processPage } from '../../content/pages';
-import { processSteps } from '../../content/process';
+import { processSteps, processOutputs } from '../../content/process';
+import ProcessRoadmap from '../../components/ProcessRoadmap.astro';
 
 const page = processPage;
-const stepLabels = [
-  'Pain points and deliverables',
-  'What the brand stands for',
-  'Identity, content and search',
-  'Review, test and refine',
-];
-const outputs = [
-  'Pain points and deliverables named before any quote.',
-  'What the brand stands for and what it leaves out.',
-  'The agreed scope, delivered in stages.',
-  'Work reviewed, tested and refined before handover.',
-];
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
@@ -37,20 +26,10 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         </div>
       </div>
       <div class="hero-visual">
-        <div class="process-rail">
-          {
-            processSteps.map((step, index) => (
-              <div class={`step-node${index === 0 ? ' active' : ''}`}>
-                <div class="circle">{step.index}</div>
-                <strong>{step.name}</strong>
-                <span>{stepLabels[index]}</span>
-              </div>
-            ))
-          }
-        </div>
+        <ProcessRoadmap compact />
         <div class="hero-caption">
-          <span class="caption-note">four stages, one line.</span>
-          <span class="caption-label">Read each stage in order</span>
+          <span class="caption-note">four stages, one road.</span>
+          <span class="caption-label">Follow the arrows in order</span>
         </div>
       </div>
     </div>
@@ -60,52 +39,15 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     <div class="section-head">
       <div>
         <div class="eyebrow">Process overview</div>
-        <h2>The method, stage by stage.</h2>
+        <h2>The method, as a roadmap.</h2>
         <p class="sub">
-          A four-stage view of how the work moves. Read each stage below for the full outline.
+          Four stages connected by arrows from first conversation to refinement. Read each stage
+          in order.
         </p>
       </div>
-      <span class="note-chip">Four stages / one process</span>
+      <span class="note-chip">Four stages / one road</span>
     </div>
-    <div class="player">
-      <div class="player-screen">
-        <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-        <div class="player-copy">
-          <span class="mini-label frame-label">Stage 02 / 04</span>
-          <div class="frame-word">Strategy<br /><span class="saff">decides.</span></div>
-          <p class="frame-note">Decide what the brand stands for and what it leaves out.</p>
-        </div>
-        <div class="player-visual">
-          <div class="shape shape-a"></div>
-          <div class="shape shape-b"></div>
-          <div class="shape shape-c"></div>
-          <div class="shape shape-d"></div>
-          <a class="play-btn" href="#stages" aria-label="Read the four stages">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-      <div class="player-controls">
-        <div class="timeline">
-          <div class="timeline-top">
-            <span class="mini-label">Four stages</span>
-            <span class="mini-label">Stage 02 of 04</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:50%"></div></div>
-        </div>
-        <div class="chapters">
-          <span>01 Discovery</span>
-          <span class="active">02 Strategy</span>
-          <span>03 Execution</span>
-          <span>04 Refinement</span>
-        </div>
-        <div class="chips">
-          <a class="chip chip-dark" href="#stages">Read the stages</a>
-        </div>
-      </div>
-    </div>
+    <ProcessRoadmap />
   </section>
 
   <section class="section section-soft" id="stages">
@@ -127,7 +69,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             <p>{step.text}</p>
             <div class="out">
               <span class="mini-label">Output</span>
-              <strong>{outputs[index]}</strong>
+              <strong>{processOutputs[index]}</strong>
             </div>
           </article>
         ))

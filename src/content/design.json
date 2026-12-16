@@ -127,7 +127,6 @@
     ],
     "iconOnly": [
       "win-btn",
-      "play-btn",
       "reset-btn",
       "copy-btn"
     ]

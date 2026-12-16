@@ -26,3 +26,17 @@ export const processSteps: ProcessStep[] = [
     text: 'Review the work against the agreed goals, test what was built and refine it before handover.',
   },
 ];
+
+export const processStageLabels = [
+  'Pain points and deliverables',
+  'What the brand stands for',
+  'Identity, content and search',
+  'Review, test and refine',
+] as const;
+
+export const processOutputs = [
+  'Pain points and deliverables named before any quote.',
+  'What the brand stands for and what it leaves out.',
+  'The agreed scope, delivered in stages.',
+  'Work reviewed, tested and refined before handover.',
+] as const;

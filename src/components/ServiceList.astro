@@ -1,0 +1,28 @@
+---
+import { serviceCards } from '../content/services';
+
+const accents = ['purple', 'teal', 'saff'];
+---
+
+<div class="svc-list">
+  {
+    serviceCards.map((service, index) => (
+      <article class={`svc-row ${accents[index]}`}>
+        <div class="svc-row-head">
+          <span class="mini-label">Core service</span>
+          <span class="svc-row-index">{service.index}</span>
+          <h3>{service.name}</h3>
+        </div>
+        <div class="svc-row-body">
+          <p class="svc-row-summary">{service.summary}</p>
+          <div class="svc-pillars">
+            <span class="pillar-label">Three pillars</span>
+            <ul class="pillar-list">
+              {service.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</div>

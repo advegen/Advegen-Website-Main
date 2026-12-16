@@ -1,0 +1,21 @@
+---
+import { onDemand } from '../content/services';
+---
+
+<div class="demand-wrap">
+  <div class="ondemand">
+    <div>
+      <span class="mini-label">{onDemand.label}</span>
+      <h3>{onDemand.heading}</h3>
+    </div>
+    <div class="chips">
+      {onDemand.items.map((item) => <span class="chip chip-dark">{item}</span>)}
+    </div>
+    <p>{onDemand.body}</p>
+  </div>
+  <blockquote class="demand-quote">
+    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+    <p>{onDemand.quote.text}</p>
+    <footer><cite>{onDemand.quote.author}</cite></footer>
+  </blockquote>
+</div>

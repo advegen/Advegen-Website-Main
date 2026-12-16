@@ -1,0 +1,34 @@
+---
+import { processSteps, processStageLabels } from '../content/process';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const accents = ['royal', 'teal', 'saffron', 'violet'];
+---
+
+<div class={`roadmap${compact ? ' roadmap-compact' : ''}`}>
+  <span class="roadmap-bleed bleed-a" aria-hidden="true"></span>
+  <span class="roadmap-bleed bleed-b" aria-hidden="true"></span>
+  <div class="roadmap-track" role="list">
+    {
+      processSteps.map((step, index) => (
+        <>
+          <article class={`roadmap-stop accent-${accents[index]}`} role="listitem">
+            <span class="roadmap-dot">{step.index}</span>
+            <div class="roadmap-card">
+              <span class="mini-label">Stage {step.index} / 04</span>
+              <h3>{step.name}</h3>
+              <p>{compact ? processStageLabels[index] : step.text}</p>
+            </div>
+            {index < processSteps.length - 1 && (
+              <span class="roadmap-arrow" aria-hidden="true"></span>
+            )}
+          </article>
+        </>
+      ))
+    }
+  </div>
+</div>
