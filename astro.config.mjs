@@ -13,6 +13,11 @@ export default defineConfig({
   security: {
     checkOrigin: false,
   },
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/noop',
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
     build: {

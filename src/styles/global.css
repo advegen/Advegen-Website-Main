@@ -505,10 +505,6 @@ html.motion-ready [data-reveal].is-revealed {
   background-color: var(--color-white);
 }
 
-.mac-section-paper {
-  background-color: var(--color-lilac-paper);
-}
-
 .mac-section-soft {
   background-color: var(--color-soft-lilac);
 }
@@ -626,10 +622,6 @@ html.motion-ready [data-reveal].is-revealed {
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
   background-color: var(--color-soft-lilac);
-}
-
-.mac-panel-white {
-  background-color: var(--color-white);
 }
 
 .mac-rows {

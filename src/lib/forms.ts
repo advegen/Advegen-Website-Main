@@ -87,6 +87,20 @@ function htmlErrorResponse(status: number, message: string, options: FormHandler
   });
 }
 
+export function methodNotAllowed(): Response {
+  return new Response(
+    JSON.stringify({ ok: false, error: 'method_not_allowed', message: 'Method not allowed' }),
+    {
+      status: 405,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        allow: 'POST',
+      },
+    },
+  );
+}
+
 export async function handleFormRequest(
   request: Request,
   options: FormHandlerOptions,

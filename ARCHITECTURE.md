@@ -47,7 +47,8 @@ Package scripts:
 │   ├── plus-jakarta-sans-latin-ext.woff2
 │   ├── playwrite-us-trad-latin.woff2
 │   └── playwrite-us-trad-latin-ext.woff2
-├── public/assets/logos/advegen-primary.jpg
+├── public/assets/logos/advegen-primary-256.jpg
+├── public/assets/logos/advegen-primary-64.jpg
 ├── scripts/check-brand.mjs
 └── src/
     ├── components/
@@ -116,7 +117,7 @@ Package scripts:
     └── styles/global.css
 ```
 
-Quarantined and excluded from git and deployment: `_legacy/` (legacy v1 source) and `_design_refs/` (brand reference PDF and PNG slices). `dist/`, `.astro/` and `.vercel/` are ignored build output.
+`_legacy/` was removed on 16 Dec 2026 after the rebuild passed verification and the pre-rebuild backup and `legacy-v1` branch were confirmed. `_design_refs/` (brand reference PDF and PNG slices) remains excluded from git and deployment. `dist/`, `.astro/` and `.vercel/` are ignored build output. Audit reports live in `docs/audits/`.
 
 ## `@theme` tokens and typography
 

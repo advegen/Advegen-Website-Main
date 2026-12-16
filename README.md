@@ -144,6 +144,7 @@ flowchart TD
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Source tree, `@theme` tokens, route table, API contracts and `vercel.json` rules |
 | [`HANDOFF.md`](HANDOFF.md) | Release `v2.0.0-advegen` lock, Vercel environment sync and post-launch rules |
 | [`DEPLOY_RUNBOOK.md`](DEPLOY_RUNBOOK.md) | Preview gate, production gate, DNS cutover and rollback |
+| [`docs/audits/`](docs/audits/) | Security, UI/UX, speed, agency and stack review, stress test, bug bounty and backend plan (16 Dec 2026) |
 | [`DESIGN_SPEC.md`](DESIGN_SPEC.md) | Route tree, section inventory, motion and SEO plan from the Final Brand Kit 2026 |
 | [`BRAND_AUTHORITY_v2.md`](BRAND_AUTHORITY_v2.md) | Brand Personality v2.0, Final Brand Kit 2026 tokens and voice |
 | [`BRAND_AND_COPY.md`](BRAND_AND_COPY.md) | Copy rails, fact base, content model and open `[NEED]` register |
@@ -201,7 +202,7 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 
 - **Form provider not configured**: `FORM_PROVIDER_URL` is unset in Vercel, so both form endpoints return HTTP 503 with direct-contact fallback (phone, WhatsApp, LinkedIn).
 - **Legal pages are draft-safe**: `/terms/` and `/privacy/` carry `noindex` and a notice pending legal review and placeholder clearance.
-- **Raster logo only**: the supplied logo is a 1000 x 1000 JPEG; vector artwork and approved partner logos are still pending.
+- **Raster logo only**: the supplied source logo is a 1000 x 1000 JPEG; the site serves 256 px and 64 px JPEG derivatives. Vector artwork and approved partner logos are still pending.
 - **No analytics or tracking**: Google Analytics, Google Search Console, Bing Webmaster Tools and conversion tracking are not approved or installed.
 - **Brandvegen details unpublished**: enrolment dates and price are not confirmed and are not published on the site.
 - **Proof permissions pending**: further client names, logos and results appear only after publication permission is confirmed; the Brands page shows the approved status terms only.

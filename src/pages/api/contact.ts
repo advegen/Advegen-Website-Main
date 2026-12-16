@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { formMessages } from '../../content/forms';
-import { handleFormRequest } from '../../lib/forms';
+import { handleFormRequest, methodNotAllowed } from '../../lib/forms';
 
 export const prerender = false;
 
@@ -59,3 +59,10 @@ export const POST: APIRoute = ({ request }) =>
     successRedirect: '/thanks/',
     backHref: '/contact/#contact-form-heading',
   });
+
+export const GET: APIRoute = () => methodNotAllowed();
+export const HEAD: APIRoute = () => methodNotAllowed();
+export const PUT: APIRoute = () => methodNotAllowed();
+export const PATCH: APIRoute = () => methodNotAllowed();
+export const DELETE: APIRoute = () => methodNotAllowed();
+export const OPTIONS: APIRoute = () => methodNotAllowed();
