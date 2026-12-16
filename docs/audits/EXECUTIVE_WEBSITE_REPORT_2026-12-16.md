@@ -158,6 +158,14 @@ The future visual direction stays inside the locked brand rails rather than repl
 - `npm run build`: passed with 20 prerendered HTML routes, 2 server-rendered pages (`/contact/`, `/waitlist/`), sitemap, robots, security.txt and Vercel server function.
 - Playwright verification on the local build: quick search, contents list, share action, contextual service CTA, contact prefill, reading progress, proof filter, command palette, dark toggle and persistence, copy feedback, autosave restore, analyzer export, dark contrast scan across 17 routes, zero mobile overflow at 320 in light and dark and zero page errors.
 
+### Release status
+
+- Source commit: `8dfb8e2` on `github/main`.
+- Local backup: `/data/backups/iterations/advegen-rebuild-20261216T074910Z-8dfb8e2.tar.gz` and `.bundle`, checksums verified.
+- Preview: `https://advegen-preview.vercel.app` (`https://advegen-rebuild-6mduypmc5-advegen.vercel.app`).
+- Production: `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app` (`https://advegen-rebuild-qjw13hqwc-advegen.vercel.app`).
+- Live verification: HTTP 200 on all public, utility, generated and API routes checked, expected 404, 301 and 410 responses, no-store and noindex headers and new feature markup present on all production hosts.
+
 ## 10. Related documents
 
 - `CONTEXT.md`: authority record, routes, environment keys, deployment state and approvals log.
