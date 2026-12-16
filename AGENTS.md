@@ -19,6 +19,7 @@
 - Never publish Brand Kit mockup stats, services, category labels or CTAs. They are illustrative only.
 - Follow the SEO plan for sequencing only. No analytics, tracking, routes or claims without approval. Never guarantee rankings, traffic, leads, conversions or AI mentions.
 - Never run the v4 `install.sh` or `install.ps1` after v4.3 is applied.
+- Every iteration must create and upload a Google Drive backup with `scripts/backup-iteration.sh`; an iteration is not complete until the upload is verified and recorded in `STATE.md`. Never upload secrets or claim GitHub sync unless `git push` succeeds.
 
 ## Command Triggers
 - `start`, `go`, `next`, or `run`: Execute the single `ACTIVE_STEP` in `STATE.md` using the <=90-token INPUT LOCK, verify, record evidence, update `STATE.md` + `CONTEXT.md`, and commit exact files.
@@ -28,6 +29,7 @@
 - `design`: Read `DESIGN_SPEC.md` and at most one slice. No edits unless a step is active.
 - `deploy-preview`: Verify clean build and run `vercel deploy` from terminal.
 - `deploy-prod`: Requires Phases `0`–`8.2` `[x]`, preview HTTP 200 on all routes, and explicit current-turn approval.
+- `backup`: Run `scripts/backup-iteration.sh` after each committed iteration and upload the archive, git bundle and checksums to Google Drive folder `17C6dMD40HMuCplEeCMBsgMVhI8EvbYMI`; record the result in `STATE.md`. Never include `.env*` secrets or credentials.
 - `rollback`: Two-strike rollback or redeploy the last known good tag.
 - `rebrand RB-0..RB-3`: Change rebrand level with required assets and approval; update `CONTEXT.md` and `STATE.md`.
 - Approval gates and the full input protocol are in `ADVEGEN_REBUILD_LOCK_v4.3.md` sections 17 and 18. SEO delivery rules are in section 14A.

@@ -54,3 +54,10 @@ alwaysApply: true
 - **Production Gate:** Do not run `vercel --prod` until Phases `0`–`8.2` are `[x]`, the preview returns HTTP `200`, and the user explicitly approves `deploy-prod` in the current turn.
 - **DNS Cutover Gate:** Separate step (8.4) after production passes. Keep the legacy site reachable until cutover and lower DNS TTL first.
 - **Brand & Copy Rails:** Follow the Final Brand Kit v2.0 and copy rails in LOCK v4.3, `BRAND_AUTHORITY_v2.md`, `.qoder/rules/advegen-ui.md` and `.qoder/rules/advegen-copy.md` on content files, components and docs.
+
+## 5. ITERATION BACKUP & SYNC GUARDRAIL
+- After every committed iteration, run `scripts/backup-iteration.sh` to create a full working tree archive and `git bundle --all`, with SHA-256 checksums, and upload all three files to the approved Google Drive folder `17C6dMD40HMuCplEeCMBsgMVhI8EvbYMI`.
+- Use the `gdrive:` rclone remote, or set `GDRIVE_REMOTE` to the configured remote. `GDRIVE_FOLDER_ID` defaults to the approved folder ID and must not be changed without owner instruction.
+- Never upload `.env`, `.env.local`, tokens, credentials or `node_modules/`. Archives exclude `.git`, `node_modules`, `dist`, `.astro`, `.vercel` and secret env files; history is preserved in the bundle.
+- An iteration is not complete until the backup archive, bundle and checksum upload succeeds and the timestamp, commit and checksums are recorded in `STATE.md`. If upload fails, log the blocker and retry; do not delete older backups.
+- When GitHub credentials are available, push local `main` to the `github` remote and verify the remote commit matches the local backup commit. Never claim GitHub sync when the push fails.
