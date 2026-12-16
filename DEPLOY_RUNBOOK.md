@@ -8,9 +8,9 @@ Current repository and hosting state at runbook update:
 
 - Vercel CLI 69.2.0 is installed and authenticated as `advegen`
 - `.vercel/project.json` links the repo to `advegen/advegen-rebuild` (ignored by git)
-- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-fxzpj1wcq-advegen.vercel.app`, Decision Ledger redesign pass)
-- Production URL: `https://advegen.vercel.app` and `https://advegen-rebuild.vercel.app` (alias of `https://advegen-rebuild-p43kr561z-advegen.vercel.app`)
-- Local `main` also holds the 16 December 2026 owner refinements (collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling, Brand Analyzer gap check). These are committed locally and not yet deployed to production; a production deploy needs explicit current-turn approval
+- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-8z9jn0298-advegen.vercel.app`, framework cleanup and QoL pass)
+- Production URL: `https://advegen.vercel.app` and `https://advegen-rebuild.vercel.app` (alias of `https://advegen-rebuild-ilt3ktveg-advegen.vercel.app`, commit `e2e9ee1`)
+- Local `main` holds the 16 December 2026 owner refinements and framework cleanup and QoL pass, committed locally and deployed to production on 16 Dec 2026 after explicit current-turn approval; `advegen.com` DNS still awaits separate Step 8.4 approval
 - Hosting is Vercel Hobby during build and pre-launch. Moving to Vercel Pro is a launch gate before any payment, booking or commercial launch; Hobby must not be used for commercial production
 - Environment: `FORM_SIGNING_SECRET` is set as a hidden Secret in Vercel for Production and Preview; `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` are unset
 - No analytics, tracking, Search Console, Bing Webmaster Tools or third-party scripts are enabled without explicit current-turn approval and any required privacy review
