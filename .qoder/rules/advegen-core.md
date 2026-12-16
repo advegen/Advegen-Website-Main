@@ -12,12 +12,11 @@ alwaysApply: true
 - Never publish Brand Kit mockup stats, services, category labels or CTAs. Never use the retired v1 palette.
 - Never add analytics, tracking, routes or SEO claims without approval. Never guarantee rankings, traffic, leads, conversions or AI mentions. Follow `SEO_PLAN_v1.md` for sequencing only.
 
-## 1. ZERO-PROMPT STATE MACHINE
+## 1. TURN SCOPE & STATE MACHINE
 - On every turn, read `CONTEXT.md` and `STATE.md` first.
 - Classify the input with the LOCK v4.3 input protocol before any work.
-- Locate the **single first unchecked task** (`[ ]`) matching `ACTIVE_STEP` in `STATE.md`.
-- Execute strictly that single atomic task. Do not combine steps, skip ahead, or touch files outside the active step's scope.
-- One input, one atomic outcome. If a prompt asks for multiple independent things, queue them and execute the first atomic one. Only `auto-phase` may run sequential steps, capped at 3.
+- If the user gives an explicit multi-item request, execute that scoped set in one pass and record each item. Otherwise locate the single first unchecked task (`[ ]`) matching `ACTIVE_STEP` in `STATE.md` and execute strictly that single atomic task.
+- Never skip a gated action; approval remains per item and per turn. One input otherwise means one atomic outcome. If a prompt asks for multiple independent things without explicit scope, queue them and execute the first atomic one.
 - When verification passes:
   1. Record the exact verification command and result under the step in `STATE.md`.
   2. Change `[ ]` to `[x]` in `STATE.md` and advance `ACTIVE_STEP` (and `ACTIVE_PHASE` when a phase finishes).
@@ -51,13 +50,13 @@ alwaysApply: true
 - **2-Strike Rollback:** Run the step's verification command before marking `[x]`. If it fails, fix only the reported error. If still failing after 2 attempts, run `git checkout -- .`, log the error under `## BLOCKERS` in `STATE.md`, and halt.
 - **Secret & Asset Hygiene:** Keep `.env*`, `.vercel/`, and `_design_refs/` out of production deploys (add `_design_refs/` to `.vercelignore`). No secrets in the repo, client bundle or docs. Env keys only in `CONTEXT.md`; values only in Vercel.
 - **Preview Gate:** All core routes must return HTTP `200` on a Vercel preview before production.
-- **Production Gate:** Do not run `vercel --prod` until Phases `0`–`8.2` are `[x]`, the preview returns HTTP `200`, and the user explicitly approves `deploy-prod` in the current turn.
+- **Production Gate:** Do not run `vercel --prod` until the required build phases are verified in `STATE.md`, the preview returns HTTP `200` on all routes, and the user explicitly approves `deploy-prod` in the current turn.
 - **DNS Cutover Gate:** Separate step (8.4) after production passes. Keep the legacy site reachable until cutover and lower DNS TTL first.
 - **Brand & Copy Rails:** Follow the Final Brand Kit v2.0 and copy rails in LOCK v4.3, `BRAND_AUTHORITY_v2.md`, `.qoder/rules/advegen-ui.md` and `.qoder/rules/advegen-copy.md` on content files, components and docs.
 
 ## 5. ITERATION BACKUP & SYNC GUARDRAIL
-- After every committed iteration, run `scripts/backup-iteration.sh` to create a full working tree archive and `git bundle --all`, with SHA-256 checksums, and upload all three files to the approved Google Drive folder `17C6dMD40HMuCplEeCMBsgMVhI8EvbYMI`.
-- Use the `gdrive:` rclone remote, or set `GDRIVE_REMOTE` to the configured remote. `GDRIVE_FOLDER_ID` defaults to the approved folder ID and must not be changed without owner instruction.
-- Never upload `.env`, `.env.local`, tokens, credentials or `node_modules/`. Archives exclude `.git`, `node_modules`, `dist`, `.astro`, `.vercel` and secret env files; history is preserved in the bundle.
-- An iteration is not complete until the backup archive, bundle and checksum upload succeeds and the timestamp, commit and checksums are recorded in `STATE.md`. If upload fails, log the blocker and retry; do not delete older backups.
+- After every committed iteration, run `scripts/backup-iteration.sh` to create a working tree archive, `git bundle --all` and SHA-256 checksums locally in `/data/backups/iterations/`.
+- Google Drive upload is optional and runs only when the `gdrive:` rclone remote, or the `GDRIVE_REMOTE` override, is configured. If the remote is missing, run the script with `--local` or record the upload blocker in `STATE.md`; never claim upload success.
+- Use folder ID `17C6dMD40HMuCplEeCMBsgMVhI8EvbYMI` when upload is available. Never upload `.env`, `.env.local`, tokens, credentials or `node_modules/`. Archives exclude `.git`, `node_modules`, `dist`, `.astro`, `.vercel` and secret env files; history is preserved in the bundle.
+- An iteration is complete when the local archive, bundle and checksum are verified and recorded in `STATE.md`; if an approved upload fails, log the blocker and retry without deleting older backups.
 - When GitHub credentials are available, push local `main` to the `github` remote and verify the remote commit matches the local backup commit. Never claim GitHub sync when the push fails.

@@ -192,7 +192,21 @@ const total = page.tool.groups.reduce((sum, group) => sum + group.total, 0);
           {page.tool.resultStart}
         </p>
         <ul class="missing-list" data-analyzer-result aria-live="polite" hidden></ul>
-        <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
+        <div class="result-actions">
+          <button
+            class="reset-btn copy-btn"
+            type="button"
+            data-analyzer-copy
+            data-copy-title={page.tool.copyTitle}
+            data-copy-done={page.tool.copyDone}
+            data-copy-fail={page.tool.copyFail}
+            hidden
+          >
+            {page.tool.copyLabel}
+          </button>
+          <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
+        </div>
+        <p class="copy-status" data-analyzer-copy-status role="status" aria-live="polite"></p>
         <div class="privacy-note" style="margin-top:14px">
           <Fragment set:html={lock} /> {page.tool.privacyNote}
         </div>

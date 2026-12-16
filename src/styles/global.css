@@ -390,6 +390,8 @@ button {
   font-family: var(--body);
   font-size: 9px;
   font-weight: 800;
+  min-width: 20px;
+  text-align: center;
 }
 
 .jump-menu {
@@ -2161,6 +2163,27 @@ h1.md {
   font-size: 10px;
 }
 
+.footer-fine .back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  color: var(--saffron);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.footer-fine .back-top svg {
+  width: 12px;
+  height: 12px;
+}
+
+.footer-fine .back-top:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Generic cards and lists */
 
 .card {
@@ -3554,6 +3577,37 @@ a.card:hover {
 
 .reset-btn:hover {
   border-color: var(--royal);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.result-actions .reset-btn {
+  margin-top: 0;
+}
+
+.copy-btn {
+  border-color: var(--saffron);
+  background-color: var(--saffron);
+  color: var(--charcoal);
+}
+
+.copy-btn:hover {
+  border-color: var(--white);
+  background-color: var(--saffron-hover);
+}
+
+.copy-status {
+  min-height: 14px;
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 10px;
+  line-height: 1.4;
 }
 
 .hero-gauge {

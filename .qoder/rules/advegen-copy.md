@@ -49,7 +49,7 @@ Destination + success: <one line>
 - Headlines 3 to 8 words on web.
 - Paragraphs 2 to 4 sentences. One idea per paragraph.
 - Sentence case for headings. Uppercase only for labels.
-- Status terms are exact: In progress, Cohort in preparation, Completed, Open.
+- Status terms are exact: In progress, Cohort in preparation, Completed community project, Open.
 - Missing fact: `[NEED: ...]`. Missing evidence: `[NEED: evidence]`. Never fill the gap.
 - Never use Brand Kit mockup stats (`73%`, `+42%`, `94%`, `52%`, `68%`), mockup claims, mockup services, mockup category labels or mockup CTAs.
 - Never use the retired v1 brand palette as a copy or design reference.
@@ -66,8 +66,8 @@ Destination + success: <one line>
 - Discovery calls identify pain points and deliverables first, then quote. Pricing is scoped and set to the client's budget. No packages, pricing or sliders on the main site.
 - Engagements: brand intelligence and audit; brand strategy development; complete brand transformation.
 - Process: Discovery, Strategy, Execution, Refinement.
-- Projects: Emplowise (in progress), Brandvegen (cohort in preparation), AWS Community Day Karachi 2026 (completed community project), next project open.
-- Team: Muhammad Ali (Founder), Tooba Sheikh (Team Manager, leads SEO), Abdul Hadi (Content Strategist, contract), Arsal Haider Jaffri and Saad (Co-Founders, honorable mentions).
+- Projects: Emplowise (In progress), Brandvegen (Cohort in preparation), AWS Community Day Karachi 2026 (Completed community project), next project (Open).
+- Team: Muhammad Ali (Founder), Tooba Sheikh (Team Manager, leads SEO), Abdul Hadi (Content Strategist, contract), Arsal Haider Jaffri and Saad (Co-Founders, honourable mentions).
 - Contact: +92 316 2821983, WhatsApp `wa.me/923162821983`, LinkedIn `linkedin.com/company/advegen`, Pakistan, remote.
 - Email and public URL remain `[CONFIRM]` until approved.
 

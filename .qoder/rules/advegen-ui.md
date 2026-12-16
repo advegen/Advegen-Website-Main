@@ -24,7 +24,7 @@ globs: src/**/*.astro,src/**/*.tsx,src/**/*.ts,src/**/*.css,src/content/**/*,src
 
 ## 3. ARCHITECTURE & PERFORMANCE DISCIPLINE
 - Build static structural sections as zero-JS `.astro` components.
-- Use React (`client:idle` or `client:visible`) strictly for stateful interactive islands defined in `DESIGN_SPEC.md`.
+- Interactive behaviour uses external vanilla TypeScript modules in `src/scripts/` loaded by Astro plus native HTML controls. React and framework islands are not installed; new dependencies need approval. No inline scripts under CSP `script-src 'self'`.
 - All page copy lives in typed content files under `src/content/` or `src/data/`. No page copy hardcoded in components, except short UI microcopy.
 - Maintain strict semantic HTML (`header`, `nav`, `main`, `section`, `footer`), accessible focus states and landmark structure.
 - No-JS fallback required for navigation, menus and forms.

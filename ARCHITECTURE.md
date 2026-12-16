@@ -168,14 +168,14 @@ Package scripts:
 
 ### Shared shell and sidebar
 
-`BaseLayout.astro` renders the skip link, `<script is:inline src="/scripts/sidebar-init.js">`, `.shell` with `main.main#main` (page slot plus `SiteFooter`) and the right-hand `SideNav`. There is no top header. Every page uses the same shell.
+`BaseLayout.astro` renders the skip link, `<script is:inline src="/scripts/sidebar-init.js">`, `.shell#top` with `main.main#main` (page slot plus `SiteFooter`) and the right-hand `SideNav`. There is no top header. Every page uses the same shell.
 
 - `public/scripts/sidebar-init.js` reads localStorage key `advegen:sidebar` and sets `html[data-side='collapsed']` before first paint, without inline JavaScript.
-- `src/scripts/sidebar.ts` exports `initSidebar()`, called on load and on `astro:page-load`. It toggles the collapsed state, persists the choice, unhides `[data-side-toggle]`, and syncs `aria-expanded` and the label "Collapse sidebar" / "Expand sidebar".
+- `src/scripts/sidebar.ts` exports `initSidebar()`, called on load and on `astro:page-load`. It toggles the collapsed state, persists the choice, unhides `[data-side-toggle]`, and syncs `aria-expanded` and the label "Collapse sidebar" / "Expand sidebar". It also wires the Jump to menu: `/` opens it when focus is not in a form control, Escape closes it, and choosing a link closes it.
 - Desktop collapsed rail is 64px wide: nav icons remain as keyboard-operable links with visually hidden text, Jump to and studio status hide, and the toggle arrow rotates.
 - Mobile at 1024px and below: `SideNav` becomes a sticky top bar with brand, toggle and horizontally scrolling nav strip; collapsed hides the nav.
 - Studio status is a native `<details class="studio-card">` summary "Studio status" with an Open chip and chevron, body "Next project" and "Pakistan, remote", closed by default.
-- `SiteFooter.astro` renders `.footer-main` with three columns: brand and tagline, one combined footer nav of `footerMain` plus `footerItems` (13 links, Brand Analyzer tagged Live), and contact details. `.footer-fine` holds copyright and "Pakistan, remote".
+- `SiteFooter.astro` renders `.footer-main` with three columns: brand and tagline, one combined footer nav of `footerMain` plus `footerItems` (13 links, Brand Analyzer tagged Live), and contact details. `.footer-fine` holds copyright, a "Back to top" link to `#top`, and "Pakistan, remote".
 
 ## Route tree
 
@@ -230,13 +230,13 @@ Built output contains 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well
 
 | Script | Role |
 | --- | --- |
-| `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit categories; live counts, gauge, progress, gap list and reset; zero network requests |
+| `src/scripts/brand-analyzer.ts` | Local gap check for links, logo and brand kit categories; live counts, gauge, progress, gap list, Copy gaps and reset; zero network requests |
 | `src/scripts/enhance-form.ts` | Fetch submission states, inline errors and draft persistence in sessionStorage |
 | `src/scripts/motion.ts` | IntersectionObserver reveal for sections with reduced-motion and no-JS fallbacks |
-| `src/scripts/sidebar.ts` | Collapsible sidebar toggle, ARIA sync and localStorage persistence |
+| `src/scripts/sidebar.ts` | Collapsible sidebar toggle, ARIA sync, localStorage persistence and Jump to keyboard shortcut |
 | `public/scripts/sidebar-init.js` | Pre-paint collapsed state applied from localStorage to satisfy CSP `script-src 'self'` |
 
-Brand Analyzer details: links 4 checks, logo 3 checks (presence, SVG viewBox or raster at least 512px short side, transparent background) and brand kit 5 category checks (guidelines, logo file, colour reference, font or typography, templates or social files) by file name and extension heuristics. Total 12 checks. Files are read on the device only and never uploaded, stored or sent.
+Brand Analyzer details: links 4 checks, logo 3 checks (presence, SVG viewBox or raster at least 512px short side, transparent background) and brand kit 5 category checks (guidelines, logo file, colour reference, font or typography, templates or social files) by file name and extension heuristics. Total 12 checks. Files are read on the device only and never uploaded, stored or sent. When gaps exist, Copy gaps copies the visible list to the clipboard through the browser API.
 
 ## API contracts
 

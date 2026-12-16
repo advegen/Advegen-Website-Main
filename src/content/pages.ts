@@ -256,6 +256,10 @@ export const analyzerPage = {
     resultIntro: 'Gaps found in the supplied materials:',
     countTemplate: '{covered} of {total} checks covered.',
     resetLabel: 'Clear materials',
+    copyLabel: 'Copy gaps',
+    copyTitle: 'Brand gap check',
+    copyDone: 'Gaps copied.',
+    copyFail: 'Could not copy. Select the gap list and copy it manually.',
     privacyNote: 'Files and links stay on this device.',
     limitNote:
       'Links are checked for format and presence. Linked pages are not opened. Files are read on your device only.',

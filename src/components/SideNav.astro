@@ -54,8 +54,8 @@ const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + grou
     </button>
   </div>
 
-  <details class="jump">
-    <summary>
+  <details class="jump" data-jump>
+    <summary aria-keyshortcuts="/" title="Press / to open the jump menu">
       <span>
         <svg
           viewBox="0 0 24 24"
@@ -71,7 +71,7 @@ const analyzerTotal = analyzerPage.tool.groups.reduce((sum, group) => sum + grou
         </svg>
         Jump to
       </span>
-      <kbd>Menu</kbd>
+      <kbd>/</kbd>
     </summary>
     <div class="jump-menu">
       {jumpLinks.map((item) => <a href={item.href}>{item.label}</a>)}

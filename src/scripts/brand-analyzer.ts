@@ -267,6 +267,8 @@ export function initBrandAnalyzer(): void {
   const kitInput = form.querySelector<HTMLInputElement>('[data-analyzer-kit]');
   const logoMeta = form.querySelector<HTMLElement>('[data-analyzer-logo-meta]');
   const kitList = form.querySelector<HTMLElement>('[data-analyzer-kit-list]');
+  const copyButton = form.querySelector<HTMLButtonElement>('[data-analyzer-copy]');
+  const copyStatus = form.querySelector<HTMLElement>('[data-analyzer-copy-status]');
   if (!websiteInput || !socialsInput || !logoInput || !kitInput) return;
 
   const total = LINK_TOTAL + LOGO_TOTAL + KIT_TOTAL;
@@ -274,9 +276,25 @@ export function initBrandAnalyzer(): void {
   let logoInfo: LogoInfo = emptyLogo();
   let kitFiles: File[] = [];
   let inspectSeq = 0;
+  let lastGapText = '';
+  let copyStatusTimer = 0;
 
   function clearChildren(element: HTMLElement): void {
     element.replaceChildren();
+  }
+
+  function clearCopyStatus(): void {
+    window.clearTimeout(copyStatusTimer);
+    if (copyStatus) copyStatus.textContent = '';
+  }
+
+  function setCopyStatus(message: string): void {
+    if (!copyStatus) return;
+    copyStatus.textContent = message;
+    window.clearTimeout(copyStatusTimer);
+    copyStatusTimer = window.setTimeout(() => {
+      copyStatus.textContent = '';
+    }, 4000);
   }
 
   function renderLogoMeta(): void {
@@ -338,6 +356,9 @@ export function initBrandAnalyzer(): void {
     renderKitList();
 
     const gaps = [...groups.links.gaps, ...groups.logo.gaps, ...groups.kit.gaps];
+    lastGapText = gaps.map((gap) => `- ${gap.group}: ${gap.text}`).join('\n');
+    clearCopyStatus();
+    if (copyButton) copyButton.hidden = !hasInput || gaps.length === 0;
     clearChildren(result!);
     if (!hasInput) {
       result!.hidden = true;
@@ -403,6 +424,19 @@ export function initBrandAnalyzer(): void {
       kitFiles = [];
       render();
     }, 0);
+  });
+
+  copyButton?.addEventListener('click', async () => {
+    if (!lastGapText) return;
+    const title = copyButton.dataset.copyTitle ?? 'Brand gap check';
+    const text = `${title}\n\n${lastGapText}`;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(text);
+      setCopyStatus(copyButton.dataset.copyDone ?? 'Gaps copied.');
+    } catch {
+      setCopyStatus(copyButton.dataset.copyFail ?? 'Could not copy.');
+    }
   });
 
   render();

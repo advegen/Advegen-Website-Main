@@ -23,6 +23,47 @@ function syncToggle(button: HTMLButtonElement, collapsed: boolean): void {
   button.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
 }
 
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (target instanceof HTMLElement && target.isContentEditable) return true;
+  return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+}
+
+function initJumpMenu(): void {
+  const jump = document.querySelector<HTMLDetailsElement>('details[data-jump]');
+  if (jump) {
+    const summary = jump.querySelector<HTMLElement>('summary');
+    if (jump.dataset.jumpBound !== 'true') {
+      jump.dataset.jumpBound = 'true';
+      for (const link of jump.querySelectorAll<HTMLAnchorElement>('.jump-menu a')) {
+        link.addEventListener('click', () => {
+          jump.open = false;
+        });
+      }
+      jump.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !jump.open) return;
+        event.preventDefault();
+        jump.open = false;
+        summary?.focus();
+      });
+    }
+  }
+
+  if (document.documentElement.dataset.jumpShortcutBound === 'true') return;
+  document.documentElement.dataset.jumpShortcutBound = 'true';
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (isEditableTarget(event.target)) return;
+    const currentJump = document.querySelector<HTMLDetailsElement>('details[data-jump]');
+    if (!currentJump || currentJump.getClientRects().length === 0) return;
+    event.preventDefault();
+    currentJump.open = true;
+    const firstLink = currentJump.querySelector<HTMLAnchorElement>('.jump-menu a');
+    if (firstLink) firstLink.focus();
+    else currentJump.querySelector<HTMLElement>('summary')?.focus();
+  });
+}
+
 export function initSidebar(): void {
   const root = document.documentElement;
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-side-toggle]'));
@@ -46,4 +87,6 @@ export function initSidebar(): void {
       }
     });
   }
+
+  initJumpMenu();
 }
