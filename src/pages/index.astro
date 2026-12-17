@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { home } from '../content/home';
-import { site, sideNav, footerMain, footerLegal } from '../content/site';
-import { serviceCards, onDemand, servicesPage } from '../content/services';
+import { site, sideNav, footerLegal } from '../content/site';
+import { serviceCards, onDemand } from '../content/services';
 import { processSteps } from '../content/process';
 import { contact } from '../content/contact';
-import { brandsPage, processPage, whyWorkWithUs } from '../content/pages';
+import { brandsPage, processPage } from '../content/pages';
 import { themeUi } from '../content/tools';
 
-const hero = home.landing.hero;
+const landing = home.landing;
 const arrow = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
-const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
+const arrowUp = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
 ---
 
 <BaseLayout
@@ -19,14 +19,25 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
   canonical={home.meta.canonical}
 >
   <div class="landing-page">
+    <section class="landing-splash" aria-label={landing.splashLabel}>
+      <img
+        src="/assets/logos/advegen-primary-256.jpg"
+        alt={landing.splashLabel}
+        width="256"
+        height="256"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </section>
+
     <header class="landing-header">
       <div class="landing-header-inner">
         <a class="landing-brand" href="/" aria-label="Advegen home">
           <img
             src="/assets/logos/advegen-primary-64.jpg"
             alt=""
-            width="42"
-            height="42"
+            width="52"
+            height="52"
             decoding="async"
           />
         </a>
@@ -57,8 +68,11 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
             <span class="theme-icon" aria-hidden="true"></span>
             <span class="sr-only">{themeUi.label}</span>
           </button>
-          <a class="landing-pill" href="/contact/">
-            Start a conversation <Fragment set:html={arrow} />
+          <a class="landing-header-cta" href={landing.header.cta.href}>
+            {landing.header.cta.label}
+            <span class="landing-cta-arrow" aria-hidden="true">
+              <Fragment set:html={arrow} />
+            </span>
           </a>
         </div>
       </div>
@@ -68,88 +82,64 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
       <div class="landing-inner">
         <div class="landing-hero-grid">
           <div class="landing-hero-copy">
-            <div class="kicker"><span class="sq"></span>{hero.kicker}</div>
             <h1 class="landing-hero-title" id="home-hero-heading">
-              <span>{hero.questionLead}</span>
-              <span class="landing-hl">{hero.questionAccent}</span>
+              {landing.hero.titlePre}
+              <span class="landing-hl">{landing.hero.titleHighlight}</span>
+              {landing.hero.titlePost}
             </h1>
-            <p class="landing-lede">{site.description}</p>
-            <div class="hero-actions">
-              <a class="btn btn-saff" href={hero.primaryCta.href}>
-                {hero.primaryCta.label} <Fragment set:html={arrow} />
-              </a>
-              <a class="link-underline" href={hero.secondaryLink.href}>{hero.secondaryLink.label}</a>
-            </div>
+            <p class="landing-lede">{landing.hero.lede}</p>
           </div>
-          <aside class="landing-proof" aria-label="Decision ledger">
-            <div class="landing-proof-head">
-              <span class="mini-label">Decision ledger / 01</span>
-              <span class="chip chip-open">Basis attached</span>
-            </div>
-            <p class="landing-proof-claim">Discovery comes before the quote.</p>
-            <div class="landing-proof-rule"></div>
-            <span class="mini-label">Basis</span>
-            <p class="landing-proof-basis">
-              Pain points and deliverables are identified first. The scope and quote follow that
-              conversation.
-            </p>
-            <div class="landing-proof-foot">
-              <span class="landing-proof-step">
-                <span>01</span> Discovery
-              </span>
-              <img
-                src="/assets/logos/advegen-primary-64.jpg"
-                alt=""
-                width="34"
-                height="34"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+          <aside class="landing-hero-rail" aria-label={landing.hero.railLabel}>
+            {
+              landing.hero.rail.map((item) => (
+                <div class="landing-hero-stat">
+                  <strong>{item.index}</strong>
+                  <span>{item.label}</span>
+                </div>
+              ))
+            }
           </aside>
         </div>
-        <ul class="landing-frames" aria-label={hero.secondaryLink.label}>
-          {
-            serviceCards.map((service) => (
-              <li class="landing-frame">
-                <span>{service.index}</span>
-                <strong>{service.name}</strong>
-              </li>
-            ))
-          }
-          <li class="landing-frame landing-frame-accent">
-            <span>+</span>
-            <strong>{onDemand.label}</strong>
-          </li>
-        </ul>
-        <div class="landing-hero-meta">
-          {serviceCards.map((service) => <span>{service.name}</span>)}
-          <span>
-            {onDemand.label}: {onDemand.items.join(', ')}
-          </span>
-        </div>
+      </div>
+    </section>
+
+    <section class="landing-strip" aria-label={landing.strip.label}>
+      <div class="landing-strip-track">
+        {
+          landing.strip.items.map((item) => (
+            <article class={`landing-strip-card tone-${item.tone}`}>
+              <span class="landing-strip-index">{item.index}</span>
+              <strong>{item.name}</strong>
+            </article>
+          ))
+        }
       </div>
     </section>
 
     <section class="landing-manifesto band-dark" aria-labelledby="manifesto-heading">
       <div class="landing-inner">
-        <span class="landing-eyebrow">Manifesto</span>
-        <h2 id="manifesto-heading">
-          Brands built on <span class="landing-hl">strategy.</span>
-        </h2>
-        <p class="landing-manifesto-body">{site.description}</p>
-        <ul class="landing-manifesto-points">
-          {whyWorkWithUs.reasons.slice(0, 3).map((reason) => <li>{reason.title}</li>)}
-        </ul>
+        <h2 class="sr-only" id="manifesto-heading">{landing.manifesto.label}</h2>
+        <p class="landing-manifesto-text">
+          {
+            landing.manifesto.segments.map((segment) =>
+              segment.highlight ? (
+                <span class="landing-gold">{segment.text}</span>
+              ) : (
+                <Fragment>{segment.text}</Fragment>
+              ),
+            )
+          }
+        </p>
       </div>
     </section>
 
     <section class="landing-section" id="what-we-offer" aria-labelledby="offer-heading">
       <div class="landing-inner">
         <div class="landing-section-head">
-          <span class="landing-eyebrow">{hero.secondaryLink.label}</span>
-          <h2 id="offer-heading">What We <span class="landing-hl">Offer</span></h2>
-          <p class="landing-sub">{servicesPage.hero.lede}</p>
+          <h2 id="offer-heading">
+            {landing.offers.pre} <span class="landing-hl">{landing.offers.highlight}</span>
+          </h2>
+          <p class="landing-sub">{landing.offers.lede}</p>
         </div>
         <div class="offer-grid">
           {
@@ -160,30 +150,20 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
                 <ul class="pillar-list">
                   {service.points.map((point) => <li>{point}</li>)}
                 </ul>
-                <a
-                  class="landing-card-link"
-                  href={`/contact/?service=${encodeURIComponent(service.name)}#contact-form-heading`}
-                >
-                  Enquire about {service.name} <Fragment set:html={arrow} />
+                <a class="landing-card-link" href={`/services/#service-${service.slug}`}>
+                  {landing.offers.linkLabel} <span class="sr-only">about {service.name}</span>
+                  <Fragment set:html={arrow} />
                 </a>
               </article>
             ))
           }
         </div>
         <article class="card-hairline offer-strip" id="service-on-demand">
-          <div class="offer-strip-copy">
-            <span class="mini-label">{onDemand.label}</span>
-            <h3>{onDemand.heading}</h3>
-            <p>{onDemand.body}</p>
-          </div>
-          <ul class="offer-chips">
-            {onDemand.items.map((item) => <li class="chip chip-dark">{item}</li>)}
-          </ul>
-          <a
-            class="landing-card-link"
-            href="/contact/?service=On%20demand#contact-form-heading"
-          >
-            Enquire about on-demand work <Fragment set:html={arrow} />
+          <h3>{onDemand.heading}</h3>
+          <p>{onDemand.body}</p>
+          <a class="landing-card-link" href="/services/#service-on-demand">
+            {landing.offers.linkLabel} <span class="sr-only">about on-demand work</span>
+            <Fragment set:html={arrow} />
           </a>
         </article>
       </div>
@@ -192,13 +172,39 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
     <section class="landing-works band-dark" id="selected-works" aria-labelledby="works-heading">
       <div class="landing-inner">
         <div class="landing-section-head">
-          <h2 id="works-heading">Selected <span class="landing-hl">Works</span></h2>
+          <h2 id="works-heading">
+            {landing.works.pre} <span class="landing-hl">{landing.works.highlight}</span>
+          </h2>
           <p class="landing-sub">{brandsPage.hero.lede}</p>
         </div>
-        <div class="landing-empty">
+        <div class="landing-works-grid">
+          {
+            brandsPage.projects.map((project, index) => (
+              <article class="landing-work-tile">
+                <div class="landing-work-visual" aria-hidden="true">
+                  <span class="landing-work-label">
+                    {landing.works.tileLabel} / {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="landing-work-index">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div>
+                  <h3>
+                    {'href' in project && project.href ? (
+                      <a href={project.href}>{project.name}</a>
+                    ) : (
+                      project.name
+                    )}
+                  </h3>
+                  <p>{project.status}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <div class="landing-works-foot">
           <p>{brandsPage.note}</p>
-          <a class="landing-pill landing-pill-light" href="/brands-built-on-strategy/">
-            View brands <Fragment set:html={arrow} />
+          <a class="landing-pill-light" href="/brands-built-on-strategy/">
+            {landing.works.cta} <Fragment set:html={arrow} />
           </a>
         </div>
       </div>
@@ -207,40 +213,51 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
     <section class="landing-section landing-process" id="our-process" aria-labelledby="process-heading">
       <div class="landing-inner">
         <div class="landing-section-head">
-          <h2 id="process-heading">Our <span class="landing-hl">Process</span></h2>
+          <h2 id="process-heading">
+            {landing.process.pre} <span class="landing-hl">{landing.process.highlight}</span>
+          </h2>
           <p class="landing-sub">{processPage.hero.lede}</p>
         </div>
         <ol class="landing-timeline">
           {
             processSteps.map((step, index) => (
-              <li class:list={['landing-timeline-step', index % 2 === 0 ? 'is-left' : 'is-right']}>
+              <li class:list={['landing-timeline-step', index % 2 === 0 ? 'is-right' : 'is-left']}>
                 <span class="landing-timeline-dot" aria-hidden="true" />
                 <div class="landing-timeline-card">
                   <span class="step-badge">{step.index}</span>
-                  <div>
-                    <h3>{step.name}</h3>
-                    <p>{step.text}</p>
-                  </div>
+                  <h3>{step.name}</h3>
+                  <p>{step.text}</p>
                 </div>
               </li>
             ))
           }
         </ol>
-        <div class="landing-section-foot">
-          <a class="landing-card-link" href="/process/">
-            View the process <Fragment set:html={arrow} />
-          </a>
-        </div>
       </div>
     </section>
 
     <section class="landing-testimonials band-dark" id="testimonials" aria-labelledby="testimonials-heading">
       <div class="landing-inner">
         <div class="landing-section-head">
-          <h2 id="testimonials-heading">What Our <span class="landing-hl">Clients Say</span></h2>
+          <h2 id="testimonials-heading">
+            {landing.testimonials.pre} <span class="landing-hl">{landing.testimonials.highlight}</span>
+          </h2>
+          <p class="landing-sub">{brandsPage.note}</p>
         </div>
-        <div class="landing-empty">
-          <p>Results are shared only when confirmed.</p>
+        <div class="landing-testimonial-grid">
+          <div class="landing-testimonial-visual">
+            <img
+              src="/assets/logos/advegen-primary-256.jpg"
+              alt=""
+              width="256"
+              height="256"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="landing-testimonial-card">
+            <span class="landing-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="landing-quote-text">{landing.testimonials.empty}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -248,17 +265,18 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
     <section class="landing-section" id="common-questions" aria-labelledby="faq-heading">
       <div class="landing-inner">
         <div class="landing-section-head">
-          <span class="landing-eyebrow">{contact.faq.label}</span>
-          <h2 id="faq-heading">Common <span class="landing-hl">Questions</span></h2>
-          <p class="landing-sub">{contact.faq.heading}</p>
+          <h2 id="faq-heading">
+            {landing.faq.pre} <span class="landing-hl">{landing.faq.highlight}</span>
+          </h2>
+          <p class="landing-sub">{landing.faq.lede}</p>
         </div>
         <div class="landing-faq">
           {
             contact.faq.items.map((item, index) => (
               <details class="landing-faq-item" open={index === 0}>
                 <summary>
-                  <h3>{item.question}</h3>
-                  <span class="faq-toggle" aria-hidden="true">
+                  <span class="landing-faq-question">{item.question}</span>
+                  <span class="landing-faq-toggle" aria-hidden="true">
                     <span />
                   </span>
                 </summary>
@@ -274,22 +292,43 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
       <div class="landing-inner">
         <div class="landing-footer-top">
           <div class="landing-footer-lead">
-            <h2>Let's make your brand grow</h2>
-            <a class="landing-pill landing-pill-saff" href="/contact/">
-              Start a conversation <Fragment set:html={arrow} />
+            <h2>{landing.footer.heading}</h2>
+            <a class="landing-footer-cta" href={landing.footer.cta.href}>
+              {landing.footer.cta.label}
+              <span class="landing-cta-arrow" aria-hidden="true">
+                <Fragment set:html={arrow} />
+              </span>
             </a>
           </div>
           <div class="landing-footer-contact">
-            <div class="landing-social">
-              <a href={site.whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp</a>
-              <a href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a>
-            </div>
+            <ul class="landing-social">
+              <li>
+                <a
+                  href={site.whatsapp}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  aria-label="Advegen on WhatsApp"
+                >
+                  <span aria-hidden="true">WA</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.linkedin}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  aria-label="Advegen on LinkedIn"
+                >
+                  <span aria-hidden="true">in</span>
+                </a>
+              </li>
+            </ul>
             <a class="landing-footer-phone" href={`tel:${site.phoneHref}`}>{site.phone}</a>
           </div>
           <nav class="landing-footer-nav" aria-label="Footer">
             <ul>
               {
-                footerMain.map((item) => (
+                sideNav.map((item) => (
                   <li>
                     <a href={item.href}>
                       {item.label} <Fragment set:html={arrowUp} />
@@ -305,7 +344,7 @@ const arrowUp = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
           <span class="landing-legal">
             {footerLegal.map((item) => <a href={item.href}>{item.label}</a>)}
           </span>
-          <span>© 2026 {site.name}</span>
+          <span>© 2026 {site.name}. All rights reserved.</span>
         </div>
       </div>
     </footer>
