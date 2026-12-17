@@ -1,0 +1,225 @@
+---
+interface Props {
+  provider: 'youtube-nocookie' | 'r2-mp4' | 'cloudflare-stream' | 'mux';
+  playbackId: string;
+  posterUrl: string;
+  title: string;
+  aspectRatio: '16/9' | '9/16' | '1/1';
+  autoplayMutedLoop?: boolean;
+  approvedForPublic?: boolean;
+}
+
+const {
+  provider,
+  playbackId,
+  posterUrl,
+  title,
+  aspectRatio,
+  autoplayMutedLoop = false,
+  approvedForPublic = false,
+} = Astro.props as Props;
+
+const isApproved = approvedForPublic === true;
+const ratioClass =
+  aspectRatio === '9/16' ? 'ratio-portrait' : aspectRatio === '1/1' ? 'ratio-square' : 'ratio-wide';
+const posterSrc = posterUrl.startsWith('/') && !posterUrl.startsWith('//') ? posterUrl : '';
+const r2Source =
+  provider === 'r2-mp4' && /^https:\/\/\S+$/.test(playbackId) ? playbackId : '';
+const showsYoutube = provider === 'youtube-nocookie';
+const showsR2 = provider === 'r2-mp4' && r2Source.length > 0;
+const showsPosterFallback =
+  provider === 'cloudflare-stream' ||
+  provider === 'mux' ||
+  (provider === 'r2-mp4' && r2Source.length === 0);
+---
+
+{
+  isApproved && (
+    <figure class="video-showcase" data-video-provider={provider}>
+      <div class:list={['video-frame', ratioClass]} data-video-frame>
+        {showsPosterFallback && (
+          <>
+            {/* TODO(RG-03): cloudflare-stream and mux provider integration pending. Poster fallback only. */}
+            {posterSrc && (
+              <img
+                class="video-poster"
+                src={posterSrc}
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </>
+        )}
+
+        {showsYoutube && (
+          <>
+            {posterSrc && (
+              <img
+                class="video-poster"
+                src={posterSrc}
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <button
+              class="video-play"
+              type="button"
+              data-video-play
+              data-video-provider="youtube-nocookie"
+              data-video-id={playbackId}
+              data-video-title={title}
+              aria-label={`Play video: ${title}`}
+            >
+              <span class="video-play-icon" aria-hidden="true"></span>
+              <span class="video-play-label">Play video</span>
+            </button>
+          </>
+        )}
+
+        {showsR2 && (
+          <video
+            class="video-media"
+            controls
+            playsinline
+            preload="none"
+            poster={posterSrc || undefined}
+            autoplay={autoplayMutedLoop}
+            muted={autoplayMutedLoop}
+            loop={autoplayMutedLoop}
+          >
+            <source src={r2Source} type="video/mp4" />
+          </video>
+        )}
+      </div>
+      <figcaption class="video-caption">{title}</figcaption>
+    </figure>
+  )
+}
+
+{isApproved && showsYoutube && (
+  <script is:inline src="/scripts/video-showcase.js" defer></script>
+)}
+
+<style>
+  .video-showcase {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .video-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background-color: var(--plum);
+  }
+
+  .ratio-wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ratio-portrait {
+    aspect-ratio: 9 / 16;
+  }
+
+  .ratio-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .video-poster,
+  .video-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .video-play:focus-visible {
+    outline: 2px solid var(--saffron);
+    outline-offset: -4px;
+  }
+
+  .video-play-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-pill);
+    background-color: var(--royal);
+    color: var(--white);
+    transition:
+      background-color var(--motion-fast),
+      color var(--motion-fast),
+      transform var(--motion-fast);
+  }
+
+  .video-play-icon::before {
+    content: '';
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid currentColor;
+  }
+
+  .video-play:hover .video-play-icon,
+  .video-play:focus-visible .video-play-icon {
+    background-color: var(--saffron);
+    color: var(--charcoal);
+  }
+
+  .video-play-label {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--plum);
+    color: var(--white);
+  }
+
+  .video-caption {
+    margin: 0;
+    color: var(--charcoal);
+    font-size: 0.9rem;
+  }
+
+  :global(.video-embed) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-play-icon {
+      transition: none;
+    }
+  }
+</style>

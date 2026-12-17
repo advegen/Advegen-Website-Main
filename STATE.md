@@ -290,10 +290,16 @@ Each step records its exact verification command and result under the step befor
 - [x] **3.1 to 3.3 Figma landing slot:** Left `src/pages/index.astro` unchanged and did not create `src/components/VideoShowcase.astro`. Added `docs/FIGMA_LANDING_HANDOFF.md` with extract-once rules, section map placeholder, RG-03 video gate and acceptance gates. Commit `8690425`.
 
 ### OPEN GATES FOR OWNER
-- RG-01: live form delivery and CRM provider, destination, confirmation or team alert and latency.
-- RG-02: persistent distributed rate limiter choice, Upstash or Vercel option, and region.
-- RG-03: video provider choice, aspect ratios and playback behaviour; `VideoShowcase.astro` stays unbuilt.
-- RG-04: CMS choice, publisher roles and permission fields.
-- RG-05: upload file types, size limits and object storage choice.
+- RG-01: DEFERRED (user-provided later). Live form delivery and CRM provider details remain unset; no lead pipeline, webhook endpoint or form submission target was invented, mocked, stubbed, renamed or altered.
+- RG-02: Pilot default keeps the in-memory Map rate limiter and HMAC single-use nonce behind async `checkRateLimit()` and `reserveFormToken()`; cold starts reset serverless isolate state. Future option is Upstash Redis REST in Mumbai or Singapore through environment variables only.
+- RG-03: Pilot VideoShowcase is provider-agnostic for `youtube-nocookie`, `r2-mp4`, `cloudflare-stream` and `mux`; default is lazy click-to-play `youtube-nocookie` with a local poster or static poster fallback. `cloudflare-stream` and `mux` stay typed poster stubs with TODO(RG-03) and no proprietary SDK.
+- RG-04: Git-backed `src/content/*.ts` remains source of truth with Owner and Editor roles via GitHub; `approvedForPublic?: boolean` defaults to false and is fail-closed. Future option is Sanity JSON export plus Deploy Hook.
+- RG-05: Keep `MAX_BODY_BYTES = 32 KB` with no binary upload endpoints; `/contact/` accepts optional `externalBriefUrl` validated strictly as `^https://`. Future option is Cloudflare R2 presigned PUT.
 - Figma landing file intake and any token override approval.
 - Legal review for `/terms/` and `/privacy/`; analytics and Search Console approval; `vercel --prod` and `advegen.com` DNS cutover approvals.
+
+## FREE PILOT ARCHITECTURE v4.5 (17 Dec 2026)
+- [x] **Decision lock:** Recorded RG-01 DEFERRED (user-provided later) and RG-02 to RG-05 $0 per month Pilot defaults plus hosting portability and CSP and redirect mirroring rules in `CONTEXT.md` and this ledger. No new npm packages, dashboards or external services.
+- [x] **RG-03 VideoShowcase:** Added `src/components/VideoShowcase.astro` with strict props, local poster, aspect ratios, fail-closed `approvedForPublic` default false, lazy click-to-play `youtube-nocookie` via CSP-safe `public/scripts/video-showcase.js`, poster-backed `r2-mp4`, and typed `cloudflare-stream` and `mux` poster stubs with TODO(RG-03). Added a staged component exemption in `scripts/check-design.mjs` because the component is not wired into a route yet.
+- [x] **CSP and contact field:** Added `frame-src 'self' https://www.youtube-nocookie.com` to the global CSP in `vercel.json`. Added optional `externalBriefUrl` field to `ContactForm.astro`, `src/content/contact.ts`, `src/content/forms.ts` and `/api/contact` schema with strict lowercase `^https://` validation and 500 character cap. `MAX_BODY_BYTES = 32 KB` and RG-01 submission target unchanged. QA placeholder scan allows the explicit `TODO(RG-03)` stub marker.
+- [x] **Scope guards:** `/terms/` and `/privacy/` remain `noindex` and excluded from `sitemap.xml.ts`; `src/pages/index.astro` unchanged; `src/content/design.json` already mirrors locked tokens and was not changed. No Vercel-specific imports exist in `src/`.

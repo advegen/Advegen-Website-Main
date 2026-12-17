@@ -5,6 +5,7 @@ export const formMessages = {
     email: 'Enter a valid email address.',
     business: 'Enter the business name.',
     website: 'Enter a full website address starting with http:// or https://.',
+    briefUrl: 'Enter a full brief link starting with https://.',
     painPoints: 'Describe the pain points you want to address.',
     deliverables: 'Describe the deliverables you need.',
     budget: 'Enter a budget range.',

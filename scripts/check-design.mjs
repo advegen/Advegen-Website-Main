@@ -227,9 +227,10 @@ for (const [file, text] of srcText) {
   }
   importsBy.set(file, targets);
 }
+const deferredComponents = new Set(['src/components/VideoShowcase.astro']);
 for (const dir of ['src/components', 'src/scripts', 'src/lib', 'src/content']) {
   for (const file of srcFiles.filter((path) => path.startsWith(`${dir}/`))) {
-    if (file.endsWith('.json')) continue;
+    if (file.endsWith('.json') || deferredComponents.has(file)) continue;
     let imported = false;
     for (const [owner, targets] of importsBy) {
       if (owner !== file && targets.has(file)) imported = true;

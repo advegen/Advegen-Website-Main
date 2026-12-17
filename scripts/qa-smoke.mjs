@@ -40,7 +40,7 @@ const API_ENDPOINTS = ['/api/design', '/api/nav', '/api/os'];
 
 const RETIRED_FONTS = /league\s+spartan|manrope|playwrite/i;
 const V1_HEX = /#(?:43225e|2d133d|4f2b62|c1a4d2|f3f0f6|1c1a1f|e4dfea|5f5866)\b/i;
-const PLACEHOLDERS = /\b(?:TODO|FIXME)\b|lorem ipsum/i;
+const PLACEHOLDERS = /\b(?:TODO(?!\(RG-03\))|FIXME)\b|lorem ipsum/i;
 const MOCKUP_STATS = /(?:\b73%|\+42%|\b94%)/i;
 const TEXT_EXTENSIONS = new Set([
   '.astro',

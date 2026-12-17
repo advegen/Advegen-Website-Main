@@ -111,6 +111,22 @@ const timestampToken = await createFormTimestampToken('contact');
       </div>
 
       <div class="field full">
+        <label for="contact-external-brief-url">
+          {form.fields.externalBriefUrl} <em>{form.websiteOptional}</em>
+        </label>
+        <input
+          class="input"
+          id="contact-external-brief-url"
+          name="externalBriefUrl"
+          type="url"
+          inputmode="url"
+          autocomplete="url"
+          maxlength="500"
+          placeholder="https://"
+        />
+      </div>
+
+      <div class="field full">
         <label for="contact-pain-points">{form.fields.painPoints} <em>*</em></label>
         <textarea
           class="textarea"

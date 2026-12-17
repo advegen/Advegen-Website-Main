@@ -32,6 +32,14 @@ const contactSchema = z.object({
       message: error.website,
     })
     .optional(),
+  externalBriefUrl: z
+    .string({ invalid_type_error: error.briefUrl })
+    .trim()
+    .max(500, error.briefUrl)
+    .refine((value) => value === '' || /^https:\/\/\S+$/.test(value), {
+      message: error.briefUrl,
+    })
+    .optional(),
   painPoints: z
     .string({ required_error: error.painPoints, invalid_type_error: error.painPoints })
     .trim()

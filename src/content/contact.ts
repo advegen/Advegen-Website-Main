@@ -19,6 +19,7 @@ export const contact = {
       email: 'Email address',
       business: 'Business name',
       website: 'Website',
+      externalBriefUrl: 'External brief link',
       painPoints: 'Pain points',
       deliverables: 'Deliverables you need',
       budget: 'Budget range',

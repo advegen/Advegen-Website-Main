@@ -24,7 +24,7 @@
 - `[CONFIRMED 15 Dec 2026: 12-page public route list and sitemap in DESIGN_SPEC.md §2 from owner diagram; keyword map accepted as draft in §4]`
 - `[CONFIRM: whether team detail pages are indexable or noindex; DESIGN_SPEC v2.0 lists them in the 15 public routes and sitemap]`
 - `[CONFIRM: owner sign-off on the implemented Decision Ledger shell, 1680px max width, fluid scaling, compact sidebar and streamlined footer]`
-- `[NEED: form provider and endpoint; set FORM_PROVIDER_URL and optional FORM_PROVIDER_TOKEN before launch]`
+- `[DEFERRED 17 Dec 2026: RG-01 form provider and endpoint; user-provided later. Do not invent, mock, stub, rename or alter the lead pipeline, webhook endpoint or form submission target. FORM_PROVIDER_URL and FORM_PROVIDER_TOKEN remain unset]`
 - `[BLOCKED: publish full Terms and Privacy policies only after legal review and placeholder clearance; current `/terms/` and `/privacy/` are draft-safe summaries with notice and noindex]`
 
 ## 0.2 SEO PLAN CONDITIONS
@@ -33,6 +33,18 @@
 - `[APPROVAL: Google Analytics setup, consent and privacy review]`
 - `[APPROVAL: Google Search Console, Bing Webmaster Tools and conversion tracking]`
 - `[APPROVAL: Stage 01 sitemap, page list and keyword map]`
+
+## 0.3 FREE PILOT ARCHITECTURE DECISIONS (v4.5, 17 DEC 2026)
+- Cost and setup: $0 per month, zero manual setup, zero external dashboards, zero new npm dependencies.
+- RG-01: DEFERRED (user-provided later). No lead pipeline, webhook endpoint, provider target or existing form submission logic altered, mocked or stubbed.
+- RG-02: Keep the existing in-memory Map rate limiter in `src/lib/rate-limit.ts` and the HMAC single-use nonce token in `src/lib/form-token.ts` behind the async `checkRateLimit()` and `reserveFormToken()` interfaces. Cold starts reset the in-memory buckets and single-use reservation map per serverless isolate; this is the accepted Pilot limitation. Future option: Upstash Redis REST in Mumbai or Singapore using environment variables only.
+- RG-03: `src/components/VideoShowcase.astro` is provider-agnostic with `youtube-nocookie`, `r2-mp4`, `cloudflare-stream` and `mux`. Pilot default is lazy click-to-play `youtube-nocookie` using a local poster or a static poster only. `cloudflare-stream` and `mux` remain typed poster fallbacks marked TODO(RG-03) with zero proprietary SDKs.
+- RG-04: Git-backed `src/content/*.ts` remains the source of truth. Owner and Editor roles are controlled through GitHub repository permissions. Public visibility is fail-closed through `approvedForPublic?: boolean`, default `false`, which renders nothing and leaks no playback ID unless strictly `true`. Future option: Sanity JSON export plus Deploy Hook.
+- RG-05: Form API routes keep `MAX_BODY_BYTES = 32 KB` in `src/lib/forms.ts`. No binary upload endpoint is added. `/contact/` accepts optional `externalBriefUrl`, validated strictly against `^https://` so `javascript:` and `data:` are rejected. Future option: Cloudflare R2 presigned PUT.
+- Design tokens: CSS and Tailwind custom properties derived from `src/content/design.json` remain the Pilot source of truth. Existing locked colours, fonts, radii and spacing are mirrored only; no new colours or fonts were introduced.
+- Hosting portability: `src/pages/api/*.ts` uses standard Web `Request` and `Response` plus native `fetch()` only. Host-specific settings stay isolated to `astro.config.mjs` and `vercel.json`. Canonical URLs derive strictly from `site: 'https://advegen.com'`.
+- CSP and redirect mirroring for future Cloudflare Pages, Netlify or Node migration: copy the global headers in `vercel.json` into Cloudflare Pages `public/_headers` or Netlify `public/_headers`, or into Nginx `add_header` directives. The CSP is `default-src 'self'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; upgrade-insecure-requests`. Mirror HSTS `max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, COOP `same-origin`, CORP `same-origin`, `X-Permitted-Cross-Domain-Policies: none`, `Permissions-Policy` and immutable cache for `/assets/*` and `/_astro/*`.
+- Redirect mirroring: copy all 32 301 rules from `vercel.json` into `_redirects` or Nginx `return 301` equivalents, keeping both trailing-slash and non-slash forms for `/about`, `/meet-advegen`, three `/meet-advegen/<member>` paths, `/ali-nisar`, `/abdul-hadi`, five `/work` paths, `/services/branding`, `/services/seo`, `/services/content`, `/what-we-do`. Mirror `/admin/` and `/admin/:path*` to the `/admin` handler returning HTTP 410. Draft `/terms/` and `/privacy/` remain `noindex` and excluded from sitemap generation.
 
 ## 1. LEGACY ARCHIVE & WORKSPACE STATUS
 - Legacy Git Branch: `legacy-v1` at `d5f0fd2` (verified Step 0.1)
