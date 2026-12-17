@@ -14,7 +14,9 @@
     "check": "astro check",
     "check:brand": "node scripts/check-brand.mjs",
     "test:backend": "node scripts/check-backend.mjs",
-    "check:design": "node scripts/check-design.mjs"
+    "test:qa": "node scripts/qa-smoke.mjs",
+    "check:design": "node scripts/check-design.mjs",
+    "check:all": "npm run check && npm run check:brand && npm run check:design && npm run test:backend && npm run test:qa && npm run build"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",
