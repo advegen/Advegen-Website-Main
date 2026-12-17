@@ -2,7 +2,7 @@
 *Status: GROUNDED - Backend lock, QA mode and Figma landing slot prep verified 17 Dec 2026*
 
 ## 0. LOCK & VERSION STATE
-- LOCK_VERSION: `v4.5`
+- LOCK_VERSION: `v4.6`
 - REBRAND_LEVEL: `RB-2` (Confirm in Step 0.0; default because Final Brand Kit v2.0 is supplied)
 - BRAND_KIT_VERSION: `Final Brand Kit 2026 v2.0`
 - BRAND_PERSONALITY: `v2.0`
@@ -10,7 +10,7 @@
 - SEO_PLAN_VERSION: `v1`
 - DESIGN_SPEC_VERSION: `v2.0` (Decision Ledger, 16 Dec 2026)
 - SITE_RELEASE: `v2.0.0-advegen`
-- Lock documents: `ADVEGEN_REBUILD_LOCK_v4.5.md` active; `ADVEGEN_REBUILD_LOCK_v4.1.md`, `v4.2.md` and `v4.3.md` archived in `docs/archive/`. `BOOTSTRAP_PROMPT.txt` updated for v4.5 and current fonts.
+- Lock documents: `ADVEGEN_REBUILD_LOCK_v4.6.md` active; `ADVEGEN_REBUILD_LOCK_v4.1.md` to `v4.5.md` archived in `docs/archive/`. `BOOTSTRAP_PROMPT.txt` updated for v4.6 and current fonts.
 
 ## 0.1 OPEN BRAND ITEMS (`[NEED]` / `[CONFIRM]`)
 - `[CONFIRMED 15 Dec 2026: typography final, Boldonse display + Playwrite US Trad cursive + Plus Jakarta Sans body, OFL 1.1; TYPOGRAPHY_SPEC.md. RETIRED 16 Dec 2026: Playwrite US Trad removed from the site, archive files remain in assets/fonts/; current site uses Boldonse and Plus Jakarta Sans only]`
@@ -160,3 +160,10 @@
 - 16 Dec 2026 — Owner requested collapsible sidebar, collapsible studio status, streamlined footer, overall website scaling and Brand Analyzer gap-check redesign (links, logo and brand kit, local only). Implemented and verified locally; no production deploy authorised. `DESIGN_SPEC.md` updated to v2.0. Documentation synced and forward plan added at `docs/NEXT_STEPS.md`.
 - 16 Dec 2026 — Owner requested removal of the studio status symbol, square, minimize and maximize options, conversion of the Advegen Workspace into Advegen OS, animations, a boot screen, information balloons, refinement, cohesive backend code and a complete website `.md`. Implemented and verified locally; no deploy authorised.
 - 16 Dec 2026 — Owner requested macOS sidebar layout and simplified navigation; implemented as `b95be4a`, then requested deployment of that pass first: preview `mvyuu76zi` and production `1hva4gdpr` deployed across the Vercel preview and production hosts. Owner also requested landing and site refinements (scroll features, on-demand content creation and creative work, removed service and team names, scrollable on-going projects, smaller checklist CTA, streamlined footer, removed cursive font, working buttons, animations, reduced delay and consistent desktop and mobile layout), implemented and committed as `59b8b29`; not yet deployed.
+
+## 11. FIGMA LANDING, 3-THEME SYSTEM AND v4.6 LOCK (17 DEC 2026)
+- Lock: `ADVEGEN_REBUILD_LOCK_v4.5.md` archived in `docs/archive/`; active `ADVEGEN_REBUILD_LOCK_v4.6.md`; `BOOTSTRAP_PROMPT.txt` updated to v4.6. Implementation commit `892486f`.
+- Themes: default `light-yellow`, cycle `light-yellow` -> `light-purple` -> `purple-dark`; tokens in `src/content/design.json` and `src/content/design.ts`; three `[data-theme]` blocks and shared classes `.band-dark`, `.accent-bar`, `.card-hairline`, `.step-badge` in `src/styles/global.css`; `public/scripts/theme-init.js` pre-paint restore; `src/scripts/appearance.ts` per-button binding across ClientRouter; persisted under `localStorage` key `advegen:appearance`. `scripts/check-design.mjs` validates themes, shared classes and mapped values atomically with `design.json`.
+- Landing: `src/pages/index.astro` rebuilt to the nine-section Figma flow with approved copy only: splash mark, hero with Saffron highlight and `#1A1622` ink, dark `#240E33` Manifesto band, three hairline offer cards plus content creation strip, Selected Works and client quotes skipped, staggered four-step timeline with numbered Saffron square badges, Common Questions FAQ with circular plus and minus controls, and dark `#240E33` footer with "Let's make your brand grow", nav, Advegen wordmark and `© 2026 Advegen`. Shared design language propagated across all public pages with copy, routes, forms and tool logic unchanged.
+- Motion and icons: reveals and staggers in `src/scripts/motion.ts` bound on `astro:page-load` with `astro:before-swap` cleanup, transform and opacity only, reduced-motion fallback; `NavIcon.astro` and inline SVGs standardised to 1.75px strokes at 20x20 or 24x24 with zero runtime JavaScript. Splash states handled by `public/scripts/os-boot.js` and `src/scripts/os.ts`.
+- Verification: `npm run check` 0 errors, 0 warnings, 0 hints (89 files); `check:brand`, `check:design`, `test:backend`, `test:qa` (20 prerendered routes, 2 server routes, 3 APIs) and `npm run build` pass; Playwright Chromium QA 27 of 27 checks passed with 0 page errors. `docs/media/v4.6/` holds 30 desktop and mobile screenshots; `docs/media/ADVEGEN_WEBSITE_FULL_SCREENSHOTS_v4.6.pdf` compiles all 30 pages. Backend APIs and libs untouched (`src/pages/api/*`, `src/lib/forms.ts`, `src/lib/rate-limit.ts`, `src/lib/form-token.ts`, `FORM_PROVIDER_URL`). No push, deploy, DNS, analytics or Phase 9 SEO. Parked items remain proof permissions, vector logo and assets, legal review, RG-01 to RG-05, launch and SEO approvals.
