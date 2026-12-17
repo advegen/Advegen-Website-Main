@@ -1,7 +1,7 @@
 # ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.5
 LOCK_VERSION: v4.5
 ACTIVE_PHASE: 8
-ACTIVE_STEP: 8.3
+ACTIVE_STEP: 8.4
 STEPS_IN_SESSION: 19
 REBRAND_LEVEL: RB-2 (confirm in Step 0.0; Final Brand Kit v2.0 supplied)
 BRAND_KIT_VERSION: Final Brand Kit 2026 v2.0
@@ -303,3 +303,9 @@ Each step records its exact verification command and result under the step befor
 - [x] **RG-03 VideoShowcase:** Added `src/components/VideoShowcase.astro` with strict props, local poster, aspect ratios, fail-closed `approvedForPublic` default false, lazy click-to-play `youtube-nocookie` via CSP-safe `public/scripts/video-showcase.js`, poster-backed `r2-mp4`, and typed `cloudflare-stream` and `mux` poster stubs with TODO(RG-03). Added a staged component exemption in `scripts/check-design.mjs` because the component is not wired into a route yet.
 - [x] **CSP and contact field:** Added `frame-src 'self' https://www.youtube-nocookie.com` to the global CSP in `vercel.json`. Added optional `externalBriefUrl` field to `ContactForm.astro`, `src/content/contact.ts`, `src/content/forms.ts` and `/api/contact` schema with strict lowercase `^https://` validation and 500 character cap. `MAX_BODY_BYTES = 32 KB` and RG-01 submission target unchanged. QA placeholder scan allows the explicit `TODO(RG-03)` stub marker.
 - [x] **Scope guards:** `/terms/` and `/privacy/` remain `noindex` and excluded from `sitemap.xml.ts`; `src/pages/index.astro` unchanged; `src/content/design.json` already mirrors locked tokens and was not changed. No Vercel-specific imports exist in `src/`.
+- [x] **Interactive browser QA (17 Dec 2026):** Ran Playwright Chromium against the local dev server at `127.0.0.1:4399` covering splash, reveal, dark mode, contact and waitlist forms. Results recorded in `docs/audits/INTERACTIVE_QA_CHECKLIST.md`.
+  - Fix 1: `ClientRouter` navigation removed `html[data-theme]` and left dark mode buttons out of sync. `src/scripts/appearance.ts` now restores the stored or system theme when `data-theme` is missing and binds each toggle button individually. Verified dark theme and button state survive navigation to `/contact/` and `/services/`.
+  - Fix 2: server and client validation marked `aria-invalid` and showed a summary only. `src/scripts/enhance-form.ts` now renders inline field error text linked with `aria-describedby`, cleared on the next submit, and `src/styles/global.css` styles `.field-error` in light and dark themes. Field error contrast measured 5.67:1 light and 12.58:1 dark at 320px with 0 horizontal overflow.
+  - Verification: 45 Playwright checks passed, 0 failed. Splash cleared in 1182 ms, reload skipped boot, reduced motion and no-JS skipped boot. Reveal initialised on `/`, `/services/`, `/process/` and `/team/` with 0 hidden targets after ClientRouter back and forward navigation. Theme keyboard toggle, reload persistence, system dark, contrast scan and banned effects scan passed. Contact and waitlist empty submit blocked with 0 requests, valid submit with provider unset returned fallback with no personal data leak, invalid values mapped 4 contact and 2 waitlist inline errors, missing required field mapped server error, draft excluded consent, honeypot and `startedAt`, reload restored allowed fields, and no-JS native POST returned 503 accessible error page. No provider configured and no packages added.
+  - Cleanup: stopped the local dev server after the run. Not deployed.
+- [x] **Owner action register:** Added `docs/OWNER_ACTION_ITEMS_v4.5.md` with detailed owner inputs, launch and DNS approvals, future pilot choices and Phase 9 decisions. RG-01 remains deferred; no provider, endpoint or workflow values were invented.

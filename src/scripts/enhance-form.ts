@@ -41,16 +41,44 @@ function setFormStatus(form: HTMLFormElement, options: FormStatusOptions): void 
 }
 
 function clearFieldState(form: HTMLFormElement): void {
-  for (const control of form.querySelectorAll<HTMLElement>('[aria-invalid]')) {
+  const removedIds = new Set<string>();
+  for (const error of form.querySelectorAll<HTMLElement>('[data-field-error]')) {
+    if (error.id) removedIds.add(error.id);
+    error.remove();
+  }
+  for (const control of form.querySelectorAll<HTMLElement>('[aria-invalid], [aria-describedby]')) {
     control.removeAttribute('aria-invalid');
+    const describedBy = control.getAttribute('aria-describedby');
+    if (!describedBy) continue;
+    const remaining = describedBy
+      .split(/\s+/)
+      .filter((id) => id && !removedIds.has(id));
+    if (remaining.length > 0) control.setAttribute('aria-describedby', remaining.join(' '));
+    else control.removeAttribute('aria-describedby');
   }
 }
 
 function markInvalidFields(form: HTMLFormElement, errors: FieldErrors): void {
   clearFieldState(form);
-  for (const name of Object.keys(errors)) {
+  for (const [name, message] of Object.entries(errors)) {
     const control = form.elements.namedItem(name);
-    if (control instanceof HTMLElement) control.setAttribute('aria-invalid', 'true');
+    if (!(control instanceof HTMLElement)) continue;
+    control.setAttribute('aria-invalid', 'true');
+    const field = control.closest('.field');
+    if (!field) continue;
+    const error = document.createElement('p');
+    error.className = 'field-error';
+    error.dataset.fieldError = '';
+    if (control.id) error.id = `${control.id}-error`;
+    error.textContent = message;
+    field.append(error);
+    if (error.id) {
+      const describedBy = control.getAttribute('aria-describedby');
+      control.setAttribute(
+        'aria-describedby',
+        describedBy ? `${describedBy} ${error.id}` : error.id,
+      );
+    }
   }
 }
 

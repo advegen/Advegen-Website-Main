@@ -3859,6 +3859,12 @@ a.card:hover {
   border-color: var(--brick);
 }
 
+.field-error {
+  color: var(--brick);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
 .field-hint {
   color: var(--violet);
   font-size: 10px;
@@ -5868,6 +5874,10 @@ a.card:hover {
 
   html[data-theme="dark"] .main .form-status[data-state="error"] {
     border-color: var(--brick);
+    color: var(--soft);
+  }
+
+  html[data-theme="dark"] .main .field-error {
     color: var(--soft);
   }
 
