@@ -8,6 +8,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PORT = Number(process.env.BACKEND_TEST_PORT ?? 4399);
 const BASE = `http://127.0.0.1:${PORT}`;
+const NO_PROVIDER_PORT = PORT + 1;
+const NO_PROVIDER_BASE = `http://127.0.0.1:${NO_PROVIDER_PORT}`;
 const providerRequests = [];
 
 const provider = createServer((req, res) => {
@@ -99,25 +101,25 @@ function waitlistFields(overrides = {}) {
   };
 }
 
-async function waitForServer(timeoutMs = 90_000) {
+async function waitForServer(base = BASE, proc = dev, logs = devLogs, timeoutMs = 90_000) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
-    if (dev.exitCode !== null) {
-      throw new Error(`Dev server exited early with code ${dev.exitCode}\n${devLogs}`);
+    if (proc.exitCode !== null) {
+      throw new Error(`Dev server exited early with code ${proc.exitCode}\n${logs}`);
     }
     try {
-      const res = await fetch(`${BASE}/contact/`);
+      const res = await fetch(`${base}/contact/`);
       if (res.status === 200) return;
     } catch {
       /* server still starting */
     }
     await delay(300);
   }
-  throw new Error(`Dev server did not become ready\n${devLogs}`);
+  throw new Error(`Dev server did not become ready\n${logs}`);
 }
 
-async function formToken(path) {
-  const res = await fetch(`${BASE}${path}`);
+async function formToken(path, base = BASE) {
+  const res = await fetch(`${base}${path}`);
   assert.equal(res.status, 200, `GET ${path} status`);
   assert.match(res.headers.get('cache-control') ?? '', /no-store/i, `${path} cache header`);
   const html = await res.text();
@@ -128,7 +130,7 @@ async function formToken(path) {
   return match[1];
 }
 
-async function post(path, fields, options = {}) {
+async function post(path, fields, options = {}, base = BASE) {
   const headers = {
     accept: options.accept ?? 'application/json',
     'x-forwarded-for': options.ip ?? nextIp(),
@@ -138,9 +140,9 @@ async function post(path, fields, options = {}) {
     headers['content-type'] = options.contentType ?? 'application/x-www-form-urlencoded';
   }
   if (options.origin !== null) {
-    headers.origin = options.origin ?? BASE;
+    headers.origin = options.origin ?? base;
   }
-  return fetch(`${BASE}${path}`, {
+  return fetch(`${base}${path}`, {
     method: options.method ?? 'POST',
     redirect: 'manual',
     headers,
@@ -259,6 +261,15 @@ try {
   await expectJson(res, 400, 'spam');
 
   await delay(1300);
+
+  providerRequests.length = 0;
+  res = await post('/api/contact', {
+    ...contactFields({ name: 'A' }),
+    startedAt: contactTokens[5],
+  });
+  const zodBody = await expectJson(res, 400, 'validation');
+  assert.equal(zodBody.errors?.name, 'Enter your name.', 'invalid Zod input returns field error');
+  assert.equal(providerRequests.length, 0, 'invalid Zod input rejected before provider');
 
   res = await post('/api/contact', { ...contactFields(), startedAt: contactToken, companyFax: 'bot' });
   await expectJson(res, 400, 'spam');
@@ -506,8 +517,56 @@ try {
   assert.equal(globalHeaders['cross-origin-resource-policy'], 'same-origin');
   assert.equal(globalHeaders['x-permitted-cross-domain-policies'], 'none');
 
+  let noProviderLogs = '';
+  const noProviderDev = spawn(
+    process.execPath,
+    ['node_modules/astro/astro.js', 'dev', '--host', '127.0.0.1', '--port', String(NO_PROVIDER_PORT)],
+    {
+      cwd: ROOT,
+      env: (() => {
+        const env = {
+          ...process.env,
+          ASTRO_TELEMETRY_DISABLED: '1',
+          FORM_SIGNING_SECRET: 'test-signing-secret-not-for-production',
+        };
+        delete env.FORM_PROVIDER_URL;
+        delete env.FORM_PROVIDER_TOKEN;
+        return env;
+      })(),
+      stdio: ['ignore', 'pipe', 'pipe'],
+    },
+  );
+  noProviderDev.stdout.on('data', (chunk) => {
+    noProviderLogs += chunk;
+  });
+  noProviderDev.stderr.on('data', (chunk) => {
+    noProviderLogs += chunk;
+  });
+  try {
+    await waitForServer(NO_PROVIDER_BASE, noProviderDev, noProviderLogs);
+    const noProviderToken = await formToken('/contact/', NO_PROVIDER_BASE);
+    await delay(1300);
+    res = await post('/api/contact', {
+      ...contactFields(),
+      startedAt: noProviderToken,
+    }, {}, NO_PROVIDER_BASE);
+    const providerUnsetBody = await expectJson(res, 503, 'provider');
+    assert.match(String(providerUnsetBody.message ?? ''), /Contact Advegen directly/);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  } finally {
+    noProviderDev.kill('SIGTERM');
+    await Promise.race([
+      new Promise((resolve) => noProviderDev.once('exit', resolve)),
+      delay(2000),
+    ]);
+    if (noProviderDev.exitCode === null) noProviderDev.kill('SIGKILL');
+  }
+
   assert.equal(devLogs.includes('ayesha@example.com'), false, 'no email in server logs');
   assert.equal(devLogs.includes('Khan Studio'), false, 'no business name in server logs');
+  assert.equal(devLogs.includes('test-provider-token'), false, 'no provider token in server logs');
+  assert.equal(devLogs.includes('test-signing-secret-not-for-production'), false, 'no signing secret in server logs');
 
   console.log('Backend checks passed: forms, security, OS status, navigation, design identity and rate limits.');
 } catch (error) {
