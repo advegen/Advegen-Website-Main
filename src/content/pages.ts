@@ -46,7 +46,7 @@ export const brandsPage = {
   meta: {
     title: 'Brands built on strategy | Advegen work and status',
     description:
-      'Brands built on strategy by Advegen. See the current status of Emplowise, Brandvegen, AWS Community Day Karachi 2026 and the next open project.',
+      'Brands built on strategy by Advegen. See the current status of Emplowise, Brandvegen and the next open project.',
     canonical: '/brands-built-on-strategy/',
   },
   hero: {
@@ -68,12 +68,6 @@ export const brandsPage = {
       note: 'An education programme built by Abdul Hadi with the Advegen team.',
       href: '/brandvegen/',
       linkLabel: 'View Brandvegen',
-    },
-    {
-      name: 'AWS Community Day Karachi 2026',
-      status: 'Completed community project',
-      note: 'A completed community project.',
-      href: undefined,
     },
     {
       name: 'Next project',
@@ -171,8 +165,8 @@ export const whoWeWorkWith = {
       text: 'Engagements start with Branding, SEO or Content. On-demand work covers content creation, creative work, UI/UX, graphics and video editing.',
     },
     {
-      title: 'Education and community partners.',
-      text: 'Work includes community projects such as AWS Community Day Karachi 2026 and the Brandvegen education programme.',
+      title: 'Education partners.',
+      text: 'Work includes the Brandvegen education programme, built by Abdul Hadi with the Advegen team.',
     },
   ],
   cta: {

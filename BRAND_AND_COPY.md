@@ -198,7 +198,7 @@ These are the only permitted facts unless the owner approves a change.
 - Pricing: discovery calls identify pain points and deliverables first, then quote a scope priced to the client's budget. No packages, fixed pricing or sliders on the main site.
 - Engagements: brand intelligence and audit; brand strategy development; complete brand transformation
 - Process: Discovery, Strategy, Execution, Refinement
-- Projects: Emplowise (In progress), Brandvegen (Cohort in preparation), AWS Community Day Karachi 2026 (Completed community project), next project Open
+- Projects: Emplowise (In progress), Brandvegen (Cohort in preparation), next project Open
 - Team: Muhammad Ali (Founder); Tooba Sheikh (Team Manager, leads SEO); Abdul Hadi (Content Strategist, contract); Arsal Haider Jaffri and Saad (Co-Founders, honourable mentions)
 - Contact: +92 316 2821983; WhatsApp `wa.me/923162821983`; LinkedIn `linkedin.com/company/advegen`; Pakistan, remote
 - Email and public URL remain `[CONFIRM]` in `BRAND_AUTHORITY_v2.md` section 9 until approved

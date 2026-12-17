@@ -147,7 +147,7 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 | `/` | Decision Ledger home: hero "Brands built on strategy.", proof card, three-pillar service list, transparent quote, roadmap process, ledger preview, analyzer prompt, FAQ, CTA |
 | `/why-work-with-us/` | Reasons to work with Advegen, twelve checks, FAQ and CTA |
 | `/services/` | Services overview: Branding, SEO, Content pillar rows, on-demand block with transparent quote, process roadmap, FAQ, CTA |
-| `/brands-built-on-strategy/` | Brand status list: Emplowise In progress, Brandvegen Cohort in preparation, AWS Community Day Karachi 2026 Completed community project, Next project Open; publication principles |
+| `/brands-built-on-strategy/` | Brand status list: Emplowise In progress, Brandvegen Cohort in preparation, Next project Open; publication principles |
 | `/team/` | Team index with three listed profiles |
 | `/team/muhammad-ali/` | Founder profile (also referenced as Organization founder in schema) |
 | `/team/tooba-sheikh/` | Team Manager, leads SEO profile |

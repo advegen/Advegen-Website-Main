@@ -64,7 +64,7 @@ Open backend dependency: `FORM_PROVIDER_URL` and optional `FORM_PROVIDER_TOKEN` 
 - **Surfaces**: flat white, soft lilac, lilac paper, plum and royal purple bands with 1px hairlines and no gradients, shadows, glow, blur, glass, 3D or beams.
 - **Home**: "Brands built on strategy." hero, proof card, three flat service pillar rows, connected process roadmap, ledger preview, analyzer prompt, FAQ and CTA.
 - **Services**: three service rows with summary and three bullet points each, on-demand panel with transparent Thoreau quote, and a contextual enquiry action per service that opens contact with the service context and deliverables prefilled.
-- **Proof**: Brands built on strategy lists Emplowise `In progress`, Brandvegen `Cohort in preparation`, AWS Community Day Karachi 2026 `Completed community project` and Next project `Open`, now filterable by exact status term.
+- **Proof**: Brands built on strategy lists Emplowise `In progress`, Brandvegen `Cohort in preparation` and Next project `Open`, now filterable by exact status term.
 - **Tools**: resources and service pages have copy-link and share actions; long pages show reading progress and a table of contents; contact and waitlist show static status panels; forms show autosave and restore notices; Brand Analyzer exports a local gap list.
 - **Appearance**: inner routes have a persisted light and dark toggle using locked palette tokens only, with system preference fallback and a pre-paint script under the strict CSP. Print styles keep documents light and hide the sidebar.
 - **Functional states**: contact and waitlist pages are server-rendered with no-store caching and signed tokens. The Brand Analyzer runs 12 local checks with zero network requests.

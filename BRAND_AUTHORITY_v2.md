@@ -198,7 +198,7 @@ The Final Brand Kit contains illustrative layouts. Do not publish or treat as fa
 - Discovery calls identify pain points and deliverables first, then quote. Pricing is scoped and set to the client's budget, never a fixed package price. No packages, pricing or sliders on the main site.
 - Engagements: brand intelligence and audit; brand strategy development; complete brand transformation.
 - Process: Discovery, Strategy, Execution, Refinement.
-- Projects: Emplowise (in progress), Brandvegen (cohort in preparation), AWS Community Day Karachi 2026 (completed community project), next project open.
+- Projects: Emplowise (in progress), Brandvegen (cohort in preparation), next project open.
 - Team: Muhammad Ali (Founder), Tooba Sheikh (Team Manager, leads SEO), Abdul Hadi (Content Strategist, contract), Arsal Haider Jaffri and Saad (Co-Founders, honorable mentions).
 - Contact: +92 316 2821983, WhatsApp `wa.me/923162821983`, LinkedIn `linkedin.com/company/advegen`, Pakistan, remote.
 - Email and public URL remain `[CONFIRM]` until approved.

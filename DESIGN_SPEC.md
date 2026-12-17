@@ -148,7 +148,7 @@ All pages follow the Decision Ledger pattern: a role-tinted hero with kicker, Bo
 | `/` | Deep Plum hero ("Brands built on strategy."), Decision Ledger proof card with Discovery basis, services strip; core service pillar list rows (summary, "Three pillars" label, three bullets); dark on-demand block with transparent quote; connected four-stage roadmap with arrows and colour bleed; on-going projects rectangle; compact checklist CTA band; footer |
 | `/why-work-with-us/` | Paper hero "Reasons that hold up."; reason cards; standards/decision ledger; process context; CTA |
 | `/services/` | Hero; core service pillar list rows (Branding, SEO, Content) with "Three pillars" bullets; dark on-demand block with transparent quote (content creation, creative work, UI/UX, graphics, video editing); engagement bands; compact connected roadmap; FAQ; CTA |
-| `/brands-built-on-strategy/` | Hero; status ledger with exact terms In progress (Emplowise), Cohort in preparation (Brandvegen), Completed community project (AWS Community Day Karachi 2026), Open (Next project); publication rules; CTA |
+| `/brands-built-on-strategy/` | Hero; status ledger with exact terms In progress (Emplowise), Cohort in preparation (Brandvegen), Open (Next project); publication rules; CTA |
 | `/team/` | Hero; team cards for Muhammad Ali, Tooba Sheikh, Abdul Hadi, with honourable mentions Arsal Haider Jaffri and Saad; profile links; CTA |
 | `/team/<member>/` | Profile hero; facts and role; strengths; connect links; CTA. Member pages are indexable and listed in the sitemap |
 | `/brandvegen/` | Hero with Cohort in preparation chip; programme facts; three-stage visual and step cards; enrolment/date/price not published; FAQ; CTA |

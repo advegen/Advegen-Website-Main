@@ -78,7 +78,6 @@ Brands page entries:
 | :--- | :--- |
 | Emplowise | In progress |
 | Brandvegen | Cohort in preparation |
-| AWS Community Day Karachi 2026 | Completed community project |
 | Next project | Open |
 
 Further client names, logos, results, or testimonials are published only after permission is confirmed. No mockup statistics, invented proof, or unverified claims are used on the site.
