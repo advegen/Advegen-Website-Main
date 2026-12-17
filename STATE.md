@@ -1,5 +1,5 @@
-# ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.3
-LOCK_VERSION: v4.3
+# ADVEGEN CLEAN-SLATE REBUILD LEDGER v4.5
+LOCK_VERSION: v4.5
 ACTIVE_PHASE: 8
 ACTIVE_STEP: 8.3
 STEPS_IN_SESSION: 19
@@ -275,3 +275,25 @@ Each step records its exact verification command and result under the step befor
   - Verify: entity description matches `BRAND_AUTHORITY_v2.md`; AI answer check log recorded; zero guarantees.
 - [ ] **9.5 Monitor & Improve:** Produce monthly reporting on traffic, rankings, enquiries and conversions against the recorded starting figures; fix technical issues; refresh older content; check AI search visibility; define next priorities using real data only.
   - Verify: baseline and monthly report recorded in `STATE.md`; zero fabricated metrics or trends.
+
+## BACKEND LOCK, QA MODE AND FIGMA LANDING PREP (17 Dec 2026)
+- [x] **0.1 Lock hygiene:** Archived `ADVEGEN_REBUILD_LOCK_v4.1.md`, `v4.2.md` and `v4.3.md` into `docs/archive/`; copied active `ADVEGEN_REBUILD_LOCK_v4.5.md` into repo root. Verified only v4.5 remains at root. Commit `53b85bd`.
+- [x] **0.2 Bootstrap prompt:** Updated `BOOTSTRAP_PROMPT.txt` to lock v4.5 and replace retired font names with Boldonse and Plus Jakarta Sans. Commit `53b85bd`.
+- [x] **0.3 Baseline verification:** `npm run check` 0 errors, 0 warnings, 0 hints (86 files); `check:brand`, `check:design`, `test:backend` passed; `npm run build` built 20 prerendered HTML routes, 2 server-rendered pages, sitemap, robots, security.txt and server function.
+- [x] **1.1 to 1.3 Backend audit:** Reviewed `src/lib/forms.ts`, `rate-limit.ts`, `form-token.ts`, `env.ts` and all `src/pages/api/*.ts` routes plus `src/pages/admin*.ts`. Confirmed strict Origin or Referer checks, no-store, nosniff, noindex, referrer no-referrer, Zod validation, 32,000 byte body cap, honeypot, signed single-use nonce token, 6 second AbortController timeout, one 5xx or network retry (two attempts), origin rejection, rate limiting, and no personal data, provider token or signing secret in logs.
+- [x] **1.3 Provider and admin behaviour:** Confirmed `/api/contact` and `/api/waitlist` return HTTP 503 with `provider` code and direct-contact fallback when `FORM_PROVIDER_URL` is unset; `/admin`, `/admin/` and `/admin/anything` return HTTP 410 with no-store and noindex.
+- [x] **1.4 Backend test patch:** Extended `scripts/check-backend.mjs` with invalid Zod input rejection (`errors.name`, no provider call), second dev server with provider unset returning HTTP 503 JSON fallback, and secret redaction assertions for logs. `npm run test:backend` passed. Commit `62a47d4`.
+- [x] **1.5 Gates logged, no packages added:** RG-01 (`FORM_PROVIDER_URL` provider and CRM details), RG-02 (persistent distributed rate limiting choice) and RG-05 (file upload limits and object storage) remain pending owner decisions. No Upstash, webhook or upload route added.
+- [x] **2.1 to 2.2 QA mode:** Added `scripts/qa-smoke.mjs`, `npm run test:qa` and `npm run check:all` in `package.json` with zero new packages. QA smoke checks 20 prerendered routes (18 return 200; `/404` returns 404 and `/500` returns 500 as designed), 2 server routes and 3 API endpoints return 200, `/admin` paths return 410, one H1, title, meta description, img alt, icon-only button aria-label, zero retired fonts, zero v1 hex, zero TODO, FIXME or lorem ipsum, zero mockup stats, existing `/assets/...`, zero broken internal links, and CSP, HSTS, nosniff, X-Frame-Options DENY and Referrer-Policy in `vercel.json`.
+- [x] **2.3 Verification chain:** `npm run check` 0 errors, 0 warnings, 0 hints (87 files); `npm run check:brand` passed; `npm run check:design` passed; `npm run test:backend` passed; `npm run test:qa` passed (20 prerendered routes, 2 server routes, 3 APIs, sitemap, robots, metadata, assets, internal links and security headers); `npm run build` passed with 20 prerendered HTML routes, 2 server-rendered pages, sitemap, robots, security.txt and server function. Commit `1f137c4`.
+- [x] **2.4 Interactive QA checklist:** Added `docs/audits/INTERACTIVE_QA_CHECKLIST.md` covering os-boot splash clearing under 2 seconds, reveal after `astro:page-load` with `ClientRouter`, dark mode toggle and reload persistence, and contact inline Zod error states. Browser results are recorded as Not run; no interactive fix is claimed. Commit `1f137c4`.
+- [x] **3.1 to 3.3 Figma landing slot:** Left `src/pages/index.astro` unchanged and did not create `src/components/VideoShowcase.astro`. Added `docs/FIGMA_LANDING_HANDOFF.md` with extract-once rules, section map placeholder, RG-03 video gate and acceptance gates. Commit `8690425`.
+
+### OPEN GATES FOR OWNER
+- RG-01: live form delivery and CRM provider, destination, confirmation or team alert and latency.
+- RG-02: persistent distributed rate limiter choice, Upstash or Vercel option, and region.
+- RG-03: video provider choice, aspect ratios and playback behaviour; `VideoShowcase.astro` stays unbuilt.
+- RG-04: CMS choice, publisher roles and permission fields.
+- RG-05: upload file types, size limits and object storage choice.
+- Figma landing file intake and any token override approval.
+- Legal review for `/terms/` and `/privacy/`; analytics and Search Console approval; `vercel --prod` and `advegen.com` DNS cutover approvals.
