@@ -45,12 +45,12 @@
 | **Primary Backup** | Private backup of site history | N/A | [`advegen/advegen-main-backup`](https://github.com/advegen/advegen-main-backup) *(private)* |
 | **Shadow Mirror** | Private secondary mirror of the site repository | N/A | [`advegen/advegen-main-shadow`](https://github.com/advegen/advegen-main-shadow) *(private)* |
 
-### Current Build Sync (16 Dec 2026)
+### Current Build Sync (17 Dec 2026)
 
-- **Build**: local `main` includes commit `5fb702c` adding the 16 Dec 2026 macOS review integrations: quick search, contextual service CTAs, share actions, reading progress and contents lists, proof filters, contact and waitlist status panels, form autosave notices, command palette, inner-route dark appearance, print stylesheet and Brand Analyzer export, on top of the design identity source, seven-link Advegen OS sidebar, service pillar list, transparent on-demand quote, connected process roadmap, flat surfaces and backend hardening.
+- **Build**: local `main` includes the 17 Dec 2026 v4.6 Figma landing and 3-theme rollout: `ADVEGEN_REBUILD_LOCK_v4.6.md` is active with v4.5 archived, the landing is rebuilt to the nine-section Figma flow with approved copy, the shared design language is propagated across all public pages, the theme system cycles `light-yellow` to `light-purple` to `purple-dark` with pre-paint restore and per-button binding across ClientRouter, scroll reveals reinitialise on navigation, icons use 1.75px strokes at 20x20 or 24x24 with zero runtime JavaScript, and the 30 fresh desktop and mobile screenshots sit in `docs/media/v4.6/`. Earlier local work includes commit `5fb702c` with the 16 Dec 2026 macOS review integrations.
 - **Production**: [advegen.vercel.app](https://advegen.vercel.app/), [advegen-rebuild.vercel.app](https://advegen-rebuild.vercel.app/) and [advegen-rebuild-advegen.vercel.app](https://advegen-rebuild-advegen.vercel.app/) follow the latest production deployment in `CONTEXT.md` section 6. Later local commits await explicit production deploy approval.
 - **Preview**: [advegen-preview.vercel.app](https://advegen-preview.vercel.app/) follows the latest preview alias recorded in `CONTEXT.md` section 6.
-- **Verified**: `npm run check` passes with 0 errors, 0 warnings and 0 hints (86 files); `npm run check:brand`, `npm run check:design`, `npm run test:backend` and `npm run build` pass with 22 HTML routes plus sitemap, robots, `security.txt` and the Vercel server function; Playwright checks confirm search, contents lists, share, reading progress, proof filters, autosave restore, command palette, dark and light contrast, print rules, Brand Analyzer export, zero overflow at 320 in both appearances and zero page errors.
+- **Verified**: `npm run check:all` passes with 0 errors, 0 warnings and 0 hints across 89 files; `npm run check:brand`, `npm run check:design`, `npm run test:backend`, `npm run test:qa` and `npm run build` pass with 20 prerendered routes plus 2 server routes and 3 APIs; Playwright QA passes 27 of 27 checks covering light-yellow default, the three-theme cycle, reload and ClientRouter persistence, splash under 1.8s, scroll reveals, FAQ accordion, contact inline Zod errors and zero horizontal overflow at 320px across 15 public routes with zero page errors.
 - **Website breakdown**: see [`WEBSITE_BREAKDOWN.md`](WEBSITE_BREAKDOWN.md) for the full platform document and phased plan.
 - **Next steps**: see [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) for the prioritised forward plan.
 - **GitHub sync**: `advegen/Advegen-Website-Main` `main` is synced with local `main`; the previous remote main was preserved on `archive/pre-rebuild-main-20261216` and tag `v2.0.0-advegen` is pushed.
@@ -61,11 +61,13 @@
 
 ### Desktop (`1440 × 900`)
 
-![Advegen home on desktop](docs/media/desktop.jpg)
+![Advegen home on desktop](docs/media/v4.6/home-desktop.jpg)
 
 ### Mobile (`390 × 844`)
 
-<img src="docs/media/mobile.jpg" width="280" alt="Advegen mobile home">
+<img src="docs/media/v4.6/home-mobile.jpg" width="280" alt="Advegen mobile home">
+
+Full-site desktop and mobile screenshots are compiled in [`docs/media/ADVEGEN_WEBSITE_FULL_SCREENSHOTS_v4.6.pdf`](docs/media/ADVEGEN_WEBSITE_FULL_SCREENSHOTS_v4.6.pdf).
 
 ---
 
@@ -82,7 +84,7 @@
 - **Quick search and command palette**: the sidebar includes a client-side service and resource quick search with a keyboard shortcut, and `Cmd/Ctrl+K` opens a command palette for routes and actions such as copy link, print and appearance toggle. Both use typed local content with no new dependency.
 - **Contextual enquiry path**: each service route carries an enquiry action that opens `/contact/?service=<service>` with the service preselected and deliverables prefilled. Contact and waitlist pages show a static status panel for common questions.
 - **Share, reading and proof tools**: resources and service pages carry copy-link and native share actions; long pages show reading progress and a table of contents; Brands built on strategy can filter projects by status; Brand Analyzer exports the 12-check gap list as a text file locally.
-- **Appearance and print**: inner routes support a persisted dark appearance using locked palette tokens only, with system preference fallback and a pre-paint script under the strict CSP. Print styles keep pages light and hide the sidebar.
+- **Appearance and print**: the 3-theme system cycles `light-yellow` (default), `light-purple` and `purple-dark` using locked palette tokens only, persisted in `localStorage` key `advegen:appearance` with a pre-paint restore script under the strict CSP, per-button binding and no flash across ClientRouter navigation. Print styles keep pages light and hide the sidebar.
 - **Accessible by default**: one H1 per page, skip link, 2px visible focus rings, 44px touch targets, no horizontal scroll from 320 to 1440 and at 200% text. Contrast is checked against the Final Brand Kit 2026 matrix.
 - **Forms with validation and fallback**: `POST /api/contact` and `POST /api/waitlist` use Zod validation, strict same-origin checks, a signed single-use server-rendered timing token, a five-per-minute IP rate limit applied after cheap request checks, a honeypot, a streaming 32KB payload cap, duplicate-field rejection and content checks. Draft text persists in session storage. Provider delivery requires HTTPS outside local development, refuses redirects, retries once on network or 5xx failure, validates the JSON acknowledgement and sends an idempotency key. When `FORM_PROVIDER_URL` is unset, both endpoints return HTTP 503 with direct-contact fallback. `/.well-known/security.txt` and `robots.txt` rules are included.
 - **Brand guard and release checks**: `npm run check:brand` fails on retired colours, retired fonts or banned effects. `astro check` and `astro build` pass with zero errors and zero warnings.

@@ -13,27 +13,68 @@ const REVEAL_TARGETS = [
   '.partner-row',
   '.status-tile',
   '.project-scroll',
+  '.offer-card',
+  '.offer-strip',
+  '.timeline-step',
 ].join(',');
+
+let observer: IntersectionObserver | null = null;
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function revealNow(element: HTMLElement): void {
+  element.setAttribute('data-reveal-visible', '');
+}
+
 function initReveal(): void {
-  const elements = document.querySelectorAll<HTMLElement>(REVEAL_TARGETS);
+  const elements = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_TARGETS));
   if (elements.length === 0 || prefersReducedMotion()) return;
 
-  for (const element of elements) {
-    if (!element.hasAttribute('data-reveal')) element.setAttribute('data-reveal', '');
-  }
   document.documentElement.classList.add('motion-ready');
+  if (!('IntersectionObserver' in window)) {
+    for (const element of elements) revealNow(element);
+    return;
+  }
+
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target as HTMLElement;
+        revealNow(element);
+        observer?.unobserve(element);
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+
+  elements.forEach((element, index) => {
+    if (!element.hasAttribute('data-reveal')) element.setAttribute('data-reveal', '');
+    element.style.setProperty('--reveal-order', String(index % 4));
+    observer?.observe(element);
+  });
+}
+
+function cleanupMotion(): void {
+  observer?.disconnect();
+  observer = null;
+  document.documentElement.classList.remove('motion-ready');
+  for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
+    element.removeAttribute('data-reveal');
+    element.removeAttribute('data-reveal-visible');
+    element.style.removeProperty('--reveal-order');
+  }
 }
 
 function initMotion(): void {
+  cleanupMotion();
   initReveal();
 }
 
 document.addEventListener('astro:page-load', initMotion);
+document.addEventListener('astro:before-swap', cleanupMotion);
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initMotion, { once: true });
 } else {

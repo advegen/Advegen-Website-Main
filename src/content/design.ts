@@ -15,6 +15,9 @@ export function designRootVariables(): Record<string, string> {
   const vars: Record<string, string> = {};
 
   for (const [key, value] of Object.entries(design.colors)) vars[`--${key}`] = value;
+  const themes = design.themes as unknown as Record<string, unknown>;
+  const defaults = themes[String(themes.default)] as Record<string, string>;
+  for (const [key, value] of Object.entries(defaults)) vars[`--${key}`] = value;
   vars[design.fonts.display.var] = design.fonts.display.stack;
   vars[design.fonts.body.var] = design.fonts.body.stack;
 

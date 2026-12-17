@@ -37,6 +37,9 @@ const siteContent = await read('src/content/site.ts');
 function expectedVars() {
   const vars = {};
   for (const [key, value] of Object.entries(design.colors)) vars[`--${key}`] = value;
+  const themeMap = design.themes;
+  const defaultTheme = themeMap[themeMap.default];
+  for (const [key, value] of Object.entries(defaultTheme)) vars[`--${key}`] = value;
   vars[design.fonts.display.var] = design.fonts.display.stack;
   vars[design.fonts.body.var] = design.fonts.body.stack;
   for (const [key, value] of Object.entries(design.radii)) vars[`--radius-${key}`] = value;
@@ -59,6 +62,49 @@ const vars = expectedVars();
 for (const [name, value] of Object.entries(design.colors)) {
   if (!/^#[0-9a-f]{6}$/i.test(value)) failures.push(`design.json: colour ${name} is not a 6-digit hex`);
 }
+const themeNames = design.themes.order;
+if (design.themes.default !== themeNames[0] || themeNames.length !== 3) {
+  failures.push('design.json: themes must list three names with the default first');
+}
+for (const name of themeNames) {
+  const theme = design.themes[name];
+  if (!theme) {
+    failures.push(`design.json: missing theme ${name}`);
+    continue;
+  }
+  for (const key of ['bg', 'surface', 'ink', 'muted', 'accent', 'accent-ink', 'accent-2', 'line']) {
+    const value = theme[key];
+    if (!value || !/^#[0-9a-f]{6}$/i.test(value)) {
+      failures.push(`design.json: theme ${name} colour ${key} is not a 6-digit hex`);
+      continue;
+    }
+    const selector = `html[data-theme="${name}"]`;
+    let search = 0;
+    let block = '';
+    let found = false;
+    while (true) {
+      const start = css.indexOf(selector, search);
+      if (start === -1) break;
+      const open = css.indexOf('{', start);
+      const close = css.indexOf('}', open);
+      const candidate = css.slice(open, close);
+      if (candidate.includes('--bg:')) {
+        block = candidate;
+        found = true;
+        break;
+      }
+      search = close + 1;
+    }
+    if (!found) {
+      failures.push(`global.css: missing theme variable block for ${selector}`);
+      break;
+    }
+    if (!new RegExp(`--${key}\\s*:\\s*${value}\\s*;`, 'i').test(block)) {
+      failures.push(`global.css: theme ${name} does not map --${key} to ${value}`);
+    }
+  }
+}
+
 for (const [name, value] of Object.entries(vars)) {
   if (!value || typeof value !== 'string') failures.push(`design.json: variable ${name} has no value`);
 }
@@ -166,6 +212,10 @@ const srcText = new Map();
 for (const file of srcFiles) srcText.set(file, await read(file));
 const allSrc = [...srcText.values()].join('\n');
 const astroSrc = [...srcText.entries()].filter(([file]) => file.endsWith('.astro')).map(([, text]) => text).join('\n');
+for (const name of design.sharedClasses ?? []) {
+  if (!new RegExp(`\\.${name}\\b`).test(css)) failures.push(`global.css: shared class .${name} is not defined`);
+  if (!new RegExp(`\\b${name}\\b`).test(allSrc)) failures.push(`src: shared class .${name} is not used`);
+}
 
 const definedClasses = new Set([...css.matchAll(/\.([a-z0-9-]+)/gi)].map((m) => m[1]));
 const btnClasses = new Set([...allSrc.matchAll(/\b(btn(?:-[a-z]+)?)\b/g)].map((m) => m[1]));

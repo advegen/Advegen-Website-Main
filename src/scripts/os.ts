@@ -42,6 +42,7 @@ function finishBoot(): void {
   root.dataset.osBootFinished = 'true';
   const overlay = document.querySelector<HTMLElement>('[data-os-boot]');
   root.dataset.osBoot = 'done';
+  root.dataset.bootState = 'done';
   overlay?.classList.add('is-leaving');
   window.setTimeout(() => {
     root.removeAttribute('data-os-boot');
@@ -51,7 +52,7 @@ function finishBoot(): void {
 
 function startBoot(): void {
   const root = document.documentElement;
-  if (root.dataset.osBoot !== 'show') return;
+  if (root.dataset.osBoot !== 'show' || root.dataset.bootState !== 'show') return;
   const statusEl = document.querySelector<HTMLElement>('[data-os-boot-status]');
   let finished = false;
   const done = () => {

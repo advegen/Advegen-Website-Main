@@ -28,10 +28,12 @@ export const filterUi = {
 
 export const themeUi = {
   label: 'Appearance',
-  toDark: 'Switch to dark appearance',
-  toLight: 'Switch to light appearance',
-  dark: 'Dark',
-  light: 'Light',
+  toLightYellow: 'Switch to light yellow appearance',
+  toLightPurple: 'Switch to light purple appearance',
+  toPurpleDark: 'Switch to purple dark appearance',
+  lightYellow: 'Light yellow',
+  lightPurple: 'Light purple',
+  purpleDark: 'Purple dark',
 } as const;
 
 export const commandUi = {

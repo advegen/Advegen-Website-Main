@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { home, ongoingProjects } from '../content/home';
-import ServiceList from '../components/ServiceList.astro';
-import OnDemandBlock from '../components/OnDemandBlock.astro';
-import ProcessRoadmap from '../components/ProcessRoadmap.astro';
+import { home } from '../content/home';
+import { site } from '../content/site';
+import { serviceCards, onDemand, servicesPage } from '../content/services';
+import { processSteps } from '../content/process';
+import { contact } from '../content/contact';
+
+const hero = home.landing.hero;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
 <BaseLayout
@@ -11,149 +15,145 @@ import ProcessRoadmap from '../components/ProcessRoadmap.astro';
   description={home.meta.description}
   canonical={home.meta.canonical}
 >
-  <section class="hero hero-dark">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>Creative marketing agency doing branding</div>
-        <h1 class="xl">Brands built on <span class="text-saff">strategy.</span></h1>
-        <p class="lede">
-          Advegen is a creative marketing agency doing branding in Pakistan, working remotely.
-          Discovery sets the work, scope fits the budget, and every claim has a basis.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-saff" href="/brand-analyzer/">
-            Check your brand
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
-            </svg>
-          </a>
-          <a class="link-underline" href="/services/">What we do</a>
-        </div>
-        <div class="hero-meta">
-          <span>Branding</span>
-          <span>SEO</span>
-          <span>Content</span>
-          <span>On demand: content creation, creative work, UI/UX, graphics, video editing</span>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="proof-stack">
-          <div class="proof-card">
-            <div class="proof-head">
-              <span class="mini-label">Decision ledger / 01</span>
-              <span class="chip chip-open">Basis attached</span>
-            </div>
-            <p class="claim">Discovery comes before the quote.</p>
-            <div class="claim-rule"></div>
-            <span class="basis-label">Basis</span>
-            <p class="basis">
-              Pain points and deliverables are identified first. The scope and quote follow that
-              conversation.
-            </p>
-            <div class="proof-foot">
-              <div class="mini-step"><span>01</span> Discovery</div>
-              <img
-                class="proof-logo"
-                src="/assets/logos/advegen-primary-64.jpg"
-                alt=""
-                width="36"
-                height="36"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="hero-caption">
-          <span class="caption-note">show the basis.</span>
-          <span class="caption-label">Every claim carries its basis</span>
-        </div>
+  <section class="landing-hero" aria-labelledby="home-hero-heading">
+    <div class="landing-inner">
+      <div class="kicker"><span class="sq"></span>{hero.kicker}</div>
+      <h1 class="landing-hero-title" id="home-hero-heading">
+        <span>{hero.questionLead}</span>
+        <span class="hero-highlight">{hero.questionAccent}</span>
+      </h1>
+      <p class="landing-lede">{site.description}</p>
+      <div class="hero-actions">
+        <a class="btn btn-saff" href={hero.primaryCta.href}>
+          {hero.primaryCta.label} <Fragment set:html={arrow} />
+        </a>
+        <a class="link-underline" href={hero.secondaryLink.href}>{hero.secondaryLink.label}</a>
       </div>
     </div>
   </section>
 
-  <section class="section section-soft" aria-labelledby="core-services-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">01 / Core services</div>
-        <h2 id="core-services-heading">Three services. Clear scope.</h2>
-        <p class="sub">
-          Branding, SEO and content lead the work. Scope is set after discovery and quoted to your
-          budget.
-        </p>
-      </div>
-      <a class="section-link" href="/services/">
-        What we do
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
-        </svg>
-      </a>
-    </div>
-
-    <ServiceList />
-    <OnDemandBlock />
-  </section>
-
-  <section class="section section-white" aria-labelledby="method-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">02 / Method</div>
-        <h2 id="method-heading">The roadmap, stage by stage.</h2>
-        <p class="sub">
-          Four stages connected from Discovery to Refinement, built around the process behind
-          every engagement.
-        </p>
-      </div>
-      <span class="note-chip">Four stages / one road</span>
-    </div>
-    <ProcessRoadmap />
-  </section>
-
-  <section class="section section-paper" aria-labelledby="status-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">03 / Projects</div>
-        <h2 id="status-heading">On-going projects.</h2>
-        <p class="sub">Names of current on-going projects. Results are shared only when confirmed.</p>
-      </div>
-      <a class="section-link" href="/brands-built-on-strategy/">
-        View brands
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
-        </svg>
-      </a>
-    </div>
-    <div class="project-scroll" tabindex="0" aria-label="On-going projects">
-      <ul class="project-list">
-        {
-          ongoingProjects.map((name, index) => (
-            <li class="project-row">
-              <span class="num">{String(index + 1).padStart(2, '0')}</span>
-              <strong>{name}</strong>
-              <span class="chip chip-progress">On-going</span>
-            </li>
-          ))
-        }
+  <section class="band-dark manifesto-band" aria-labelledby="manifesto-heading">
+    <div class="landing-inner">
+      <span class="accent-bar" aria-hidden="true"></span>
+      <p class="manifesto-kicker">Manifesto</p>
+      <h2 id="manifesto-heading">Brands built on strategy.</h2>
+      <p class="manifesto-body">{site.description}</p>
+      <ul class="manifesto-points">
+        <li>Discovery comes first.</li>
+        <li>Scope fits the budget.</li>
+        <li>Strategy leads the work.</li>
       </ul>
     </div>
   </section>
 
-  <section class="cta-band compact">
-    <div>
-      <div class="eyebrow">Next step</div>
-      <h2>Start with the checklist.</h2>
-      <p>Twelve checks on logo and marketing. Nothing is uploaded, stored or sent.</p>
+  <section class="section landing-section" id="what-we-offer" aria-labelledby="offer-heading">
+    <div class="landing-inner">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">What we do</div>
+          <h2 id="offer-heading">What We Offer</h2>
+          <p class="sub">{servicesPage.hero.lede}</p>
+        </div>
+        <a class="section-link" href="/services/">View all services <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="offer-grid">
+        {
+          serviceCards.map((service) => (
+            <article class="card-hairline offer-card" id={`service-${service.slug}`}>
+              <span class="step-badge">{service.index}</span>
+              <h3>{service.name}</h3>
+              <p>{service.summary}</p>
+              <ul class="pillar-list">
+                {service.points.map((point) => <li>{point}</li>)}
+              </ul>
+              <a
+                class="inline-link"
+                href={`/contact/?service=${encodeURIComponent(service.name)}#contact-form-heading`}
+              >
+                Enquire about {service.name}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <div class="card-hairline offer-strip" id="service-on-demand">
+        <div>
+          <span class="mini-label">{onDemand.label}</span>
+          <h3>{onDemand.heading}</h3>
+          <p>{onDemand.body}</p>
+        </div>
+        <div class="offer-strip-side">
+          <ul class="offer-chips">
+            {onDemand.items.map((item) => <li class="chip chip-dark">{item}</li>)}
+          </ul>
+          <a
+            class="inline-link"
+            href="/contact/?service=On%20demand#contact-form-heading"
+          >
+            Enquire about on-demand work
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="cta-actions">
-      <a class="btn btn-plum" href="/brand-analyzer/">
-        Check your brand
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
-        </svg>
-      </a>
-      <a class="link-underline" href="/contact/">Or start a conversation</a>
+  </section>
+
+  <section class="section landing-section landing-section-soft" id="our-process" aria-labelledby="process-heading">
+    <div class="landing-inner">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Method</div>
+          <h2 id="process-heading">Our Process</h2>
+          <p class="sub">
+            Four stages move the work from first conversation to refinement. Each stage builds on
+            the one before it.
+          </p>
+        </div>
+        <a class="section-link" href="/process/">View the process <Fragment set:html={arrow} /></a>
+      </div>
+      <ol class="timeline">
+        {
+          processSteps.map((step) => (
+            <li class="timeline-step">
+              <span class="step-badge">{step.index}</span>
+              <div class="timeline-body">
+                <h3>{step.name}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section landing-section" id="common-questions" aria-labelledby="faq-heading">
+    <div class="landing-inner landing-inner-narrow">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">{contact.faq.label}</div>
+          <h2 id="faq-heading">Common Questions</h2>
+        </div>
+      </div>
+      <div class="faq">
+        {
+          contact.faq.items.map((item, index) => (
+            <div class="faq-row">
+              <details open={index === 0}>
+                <summary>
+                  <h3>{item.question}</h3>
+                  <span class="plus" aria-hidden="true">+</span>
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            </div>
+          ))
+        }
+      </div>
+      <div class="faq-more">
+        <a class="btn btn-purple" href="/contact/">
+          Start a conversation <Fragment set:html={arrow} />
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -142,5 +142,49 @@
     "analyzer",
     "resources",
     "contact"
+  ],
+  "themes": {
+    "default": "light-yellow",
+    "order": [
+      "light-yellow",
+      "light-purple",
+      "purple-dark"
+    ],
+    "light-yellow": {
+      "bg": "#ffffff",
+      "surface": "#fff9ec",
+      "ink": "#1a1622",
+      "muted": "#3d1a54",
+      "accent": "#f5b82e",
+      "accent-ink": "#1a1622",
+      "accent-2": "#3d1a54",
+      "line": "#e4e2e7"
+    },
+    "light-purple": {
+      "bg": "#ffffff",
+      "surface": "#faf8fc",
+      "ink": "#1a1622",
+      "muted": "#5a2b7a",
+      "accent": "#3d1a54",
+      "accent-ink": "#ffffff",
+      "accent-2": "#f5b82e",
+      "line": "#e4e2e7"
+    },
+    "purple-dark": {
+      "bg": "#240e33",
+      "surface": "#3d1a54",
+      "ink": "#ffffff",
+      "muted": "#e4e2e7",
+      "accent": "#f5b82e",
+      "accent-ink": "#1a1622",
+      "accent-2": "#1e6b6b",
+      "line": "#5a2b7a"
+    }
+  },
+  "sharedClasses": [
+    "band-dark",
+    "accent-bar",
+    "card-hairline",
+    "step-badge"
   ]
 }
