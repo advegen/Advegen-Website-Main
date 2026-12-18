@@ -1,6 +1,6 @@
 # Advegen Deploy and Rollback Runbook
 
-Operational procedure for preview, production, DNS cutover and rollback. Governed by `ADVEGEN_REBUILD_LOCK_v4.3.md`, `GOVERNANCE_POLICIES.md`, `STATE.md` and `CONTEXT.md`. Follow the gates exactly; approval does not carry across turns or expand beyond the approved action.
+Operational procedure for preview, production, DNS cutover and rollback. Governed by `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md` (superseded locks v4.1 to v4.6 archived in `docs/archive/`), `GOVERNANCE_POLICIES.md`, `STATE.md` and `CONTEXT.md`. Follow the gates exactly; approval does not carry across turns or expand beyond the approved action.
 
 ## 1. Current state and gates
 
@@ -15,7 +15,7 @@ Current repository and hosting state at runbook update:
 - Environment: `FORM_SIGNING_SECRET` is set as a hidden Secret in Vercel for Production and Preview; `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` are unset
 - No analytics, tracking, Search Console, Bing Webmaster Tools or third-party scripts are enabled without explicit current-turn approval and any required privacy review
 
-Required gates from `ADVEGEN_REBUILD_LOCK_v4.3.md` section 14 and `STATE.md`:
+Required gates from `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`, `GOVERNANCE_POLICIES.md` (GV-08) and `STATE.md`:
 
 | Gate | Requirement |
 | --- | --- |
@@ -44,7 +44,7 @@ Expected results:
 - `npm run check` reports zero errors, warnings and hints
 - `npm run check:brand` reports `Brand guard passed.`
 - `npm run test:backend` passes all assertions
-- `npm run build` exits 0 and emits 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/scripts/os-boot.js` and the Vercel server function in `.vercel/output/`
+- `npm run build` exits 0 and emits 22 prerendered HTML routes plus 2 server-rendered routes, `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/scripts/os-boot.js` and the Vercel server function in `.vercel/output/`
 - `git status --short` is clean
 
 For a clean compile, use the exact ledger command:
@@ -110,7 +110,7 @@ Smoke test every route on the preview URL.
 
 ### Route checks
 
-Confirm HTTP 200 on the 15 public routes:
+Confirm HTTP 200 on the 17 public routes:
 
 ```text
 /
@@ -118,9 +118,11 @@ Confirm HTTP 200 on the 15 public routes:
 /services/
 /brands-built-on-strategy/
 /team/
-/team/muhammad-ali/
-/team/tooba-sheikh/
-/team/abdul-hadi/
+/team/fatima/
+/team/kanza/
+/team/awais-fahad/
+/team/uzair-ahmad/
+/team/syed-imad-alam/
 /brandvegen/
 /process/
 /who-we-work-with/
@@ -157,7 +159,7 @@ Status expectations for special routes:
 - `/500` serves the custom server error page
 - `/admin`, `/admin/` and `/admin/anything` return HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex`
 
-Confirm the JSON-LD, canonical URLs and titles load on public routes, and that `/sitemap.xml` lists exactly the 15 public URLs. Confirm `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`. Confirm `/contact/` and `/waitlist/` return `Cache-Control: no-store` with signed `v1` timing tokens, and the form endpoints return the fallback error state when `FORM_PROVIDER_URL` is unset, or deliver to the provider when configured.
+Confirm the JSON-LD, canonical URLs and titles load on public routes, and that `/sitemap.xml` lists exactly the 17 public URLs. Confirm `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`. Confirm `/contact/` and `/waitlist/` return `Cache-Control: no-store` with signed `v1` timing tokens, and the form endpoints return the fallback error state when `FORM_PROVIDER_URL` is unset, or deliver to the provider when configured.
 
 Record preview status checks in `STATE.md` under Step 8.2 and record the preview URL in `CONTEXT.md` section 6. Do not run production deployment until the preview passes and production approval is given in the current turn.
 
@@ -201,11 +203,8 @@ The full legacy redirect map from `vercel.json` must return HTTP 301 to the dest
 | --- | --- |
 | `/about/` and `/about` | `/team/` |
 | `/meet-advegen/` and `/meet-advegen` | `/team/` |
-| `/meet-advegen/muhammad-ali/` and its non-slash form | `/team/muhammad-ali/` |
-| `/meet-advegen/tooba-sheikh/` and its non-slash form | `/team/tooba-sheikh/` |
-| `/meet-advegen/abdul-hadi/` and its non-slash form | `/team/abdul-hadi/` |
-| `/ali-nisar/` and `/ali-nisar` | `/team/muhammad-ali/` |
-| `/abdul-hadi/` and `/abdul-hadi` | `/team/abdul-hadi/` |
+| `/meet-advegen/<legacy-member>/` and its non-slash form | `/team/` |
+| legacy member aliases and their non-slash forms | `/team/` |
 | `/work/`, `/work/brand-breakdowns/`, `/work/advegen-website/`, `/work/advegen-method/`, `/work/extreme-commerce/` and their non-slash forms | `/brands-built-on-strategy/` |
 | `/services/branding/`, `/services/seo/`, `/services/content/`, `/what-we-do/` and their non-slash forms | `/services/` |
 
@@ -262,7 +261,7 @@ Record DNS, HTTPS, canonical redirect and full redirect map results in `CONTEXT.
 
 ## 8. Post-launch watch (Step 8.5)
 
-Monitor core routes for a 24-hour post-launch window after cutover. Core routes are the 15 public routes plus `/sitemap.xml` and `/robots.txt`. Check status codes, TLS validity and the critical headers at regular intervals. Record the watch start time, checks and result in `STATE.md`.
+Monitor core routes for a 24-hour post-launch window after cutover. Core routes are the 17 public routes plus `/sitemap.xml` and `/robots.txt`. Check status codes, TLS validity and the critical headers at regular intervals. Record the watch start time, checks and result in `STATE.md`.
 
 Rollback trigger:
 

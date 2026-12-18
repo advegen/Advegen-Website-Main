@@ -13,9 +13,11 @@ const retired = [
   '#1C1A1F',
   '#E4DFEA',
   '#5F5866',
+  '#1E6B6B',
+  '#FF9900',
 ];
 
-const bannedType = ['League Spartan', 'Manrope'];
+const bannedType = ['League Spartan', 'Manrope', 'Playwrite'];
 const bannedEffects = ['linear-gradient', 'radial-gradient', 'box-shadow', 'text-shadow', 'backdrop-filter'];
 
 const failures = [];

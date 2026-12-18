@@ -12,7 +12,7 @@ const profiles = page.members.map(
   (member) => teamProfiles[member.slug as keyof typeof teamProfiles],
 );
 const schema = [teamProfilePageSchema(page.meta.description, profiles)];
-const accents = ['', 'teal', 'saff'];
+const accents = ['', 'teal', 'saff', '', 'teal'];
 const initials = page.members.map((member) =>
   member.name
     .split(' ')
@@ -83,6 +83,9 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
                     <h3>{member.name}</h3>
                     <p class="fatima-role">{profile.role}</p>
                     <div class="fatima-tags">
+                      {profile.archetype && (
+                        <span class="fatima-tag fatima-tag-accent">{profile.archetype}</span>
+                      )}
                       {profile.card.focus.map((item) => (
                         <span class="fatima-tag-soft">{item}</span>
                       ))}
@@ -91,6 +94,7 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
                       {page.section.profileLabel}
                       <Fragment set:html={arrow} />
                     </a>
+                    {profile.tagline && <p class="team-tagline">{profile.tagline}</p>}
                   </div>
                 </article>
               );
@@ -112,3 +116,22 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     />
   </FatimaPage>
 </BaseLayout>
+
+<style>
+  .fatima-team-body {
+    flex: 1;
+  }
+
+  .fatima-card .team-tagline {
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--ochre);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  :global(html[data-theme="purple-dark"] .fatima-card .team-tagline) {
+    color: var(--saffron);
+  }
+</style>

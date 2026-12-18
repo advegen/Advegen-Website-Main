@@ -1,9 +1,9 @@
 # Advegen Website Breakdown and Plan
 
-Status: Current production release v2.0.0-advegen plus local Decision Ledger refinements and later 16 December 2026 UI passes on `main`
-Date: 16 December 2026
+Status: Current production release v2.0.0-advegen plus 18 December 2026 Fatima and team profile passes on `main`
+Date: 18 December 2026
 Site: https://advegen.vercel.app
-Production deployment: recorded in `CONTEXT.md` section 6 (macOS sidebar pass `4696376` at `https://advegen-rebuild-1hva4gdpr-advegen.vercel.app`)
+Production deployment: recorded in `CONTEXT.md` section 6
 Repository: https://github.com/advegen/Advegen-Website-Main
 Primary domain target: https://advegen.com (DNS unchanged pending approval)
 
@@ -13,7 +13,7 @@ This document explains everything about the Advegen website: brand foundations, 
 
 ## 1. Executive Summary
 
-Advegen is a creative marketing agency doing branding in Pakistan, working remotely. The website is a content-led marketing site built with Astro 5, Tailwind CSS v4, and TypeScript, served through Vercel. It has 15 public routes, seven utility routes, five API endpoints (contact, waitlist, OS status, navigation and design identity), a static sitemap, robots rules, redirects for retired routes, and a local-only Brand Analyzer tool.
+Advegen is a creative marketing agency doing branding in Pakistan, working remotely. The website is a content-led marketing site built with Astro 5, Tailwind CSS v4, and TypeScript, served through Vercel. It has 17 public routes, seven utility routes, five API endpoints (contact, waitlist, OS status, navigation and design identity), a static sitemap, robots rules, redirects for retired routes, and a local-only Brand Analyzer tool.
 
 Current state at a glance:
 
@@ -21,19 +21,19 @@ Current state at a glance:
 | :--- | :--- |
 | Framework | Astro 5.18.2, strict TypeScript 5.7.2, Tailwind CSS 4.3.5 |
 | Hosting | Vercel project `advegen/advegen-rebuild` |
-| Production deployment | `https://advegen-rebuild-1hva4gdpr-advegen.vercel.app` (recorded in `CONTEXT.md` section 6) |
+| Production deployment | Recorded in `CONTEXT.md` section 6 |
 | Production aliases | `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app`, `https://advegen-rebuild-advegen.vercel.app` |
 | Preview alias | `https://advegen-preview.vercel.app` |
-| Public routes | 15 |
+| Public routes | 17 |
 | Utility routes | 7, all `noindex` |
-| HTML routes built | 22 plus `sitemap.xml` and `robots.txt` |
+| HTML routes built | 22 prerendered plus 2 server-rendered routes, `sitemap.xml` and `robots.txt` |
 | API endpoints | `POST /api/contact`, `POST /api/waitlist`, `GET /api/os`, `GET /api/nav`, `GET /api/design` |
 | Forms backend | `POST /api/contact`, `POST /api/waitlist` with Zod validation and security controls |
 | Form delivery provider | Not configured; endpoints return HTTP 503 with direct-contact fallback |
 | Database | None, by design; no accounts or stored profile data |
 | Analytics | None approved or installed |
 | Legal pages | Draft-safe summaries with `noindex` pending legal review |
-| Local branch | `main` with Decision Ledger port, 16 December 2026 UI passes and documentation refresh |
+| Local branch | `main` with Decision Ledger port, 18 December 2026 Fatima and team profile passes |
 | GitHub remote | Synced with local `main`; old remote main preserved on `archive/pre-rebuild-main-20261216` |
 | Backup guardrail | Local archive and bundle verified; Google Drive remote not configured |
 
@@ -56,9 +56,12 @@ Current state at a glance:
 
 ### 2.2 Team and Programme Facts
 
-- Muhammad Ali: Founder.
-- Tooba Sheikh: Team Manager, leads SEO.
-- Abdul Hadi: Content Strategist, on contract.
+- Fatima: UI/UX and Research; The Doer. Tagline "Ideas only count once they work." Biography supplied; portrait `[NEED: owner inputs]`.
+- Kanza: UI/UX, SEO and Web Developer (pending final owner confirmation); The All-Rounder. Tagline "Pretty, fast, and discoverable." Biography supplied; portrait `[NEED: owner inputs]`.
+- Awais Fahad: Brand Designer; The Disruptor. Tagline "If it looks familiar, I start over." Biography supplied; LinkedIn and Behance links; portrait `[NEED: owner inputs]`.
+- Uzair Ahmad: AI Automation Expert; The Leader. Tagline "I carry the message and automate the drag." Biography supplied; portrait `[NEED: owner inputs]`.
+- Syed Imad Alam: Social Media Strategist; The Scribe. Tagline "Others talk in circles; I write the verdict and deliver." Biography supplied; portrait `[NEED: owner inputs]`.
+- Queued profiles in commented source only, not rendered: Muhammad Ali (The Visionary, Founder), Tooba Sheikh (The Manager, Team Manager and SEO Lead), Abdul Hadi (The Strategist, Content Strategist).
 - Arsal Haider Jaffri and Saad: Co-Founders, named as honourable mentions.
 - Brandvegen: education programme built by Abdul Hadi with the Advegen team, with three stages. Enrolment status, dates, and price are not confirmed and are not published.
 - Partners: Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art.
@@ -84,24 +87,29 @@ Further client names, logos, results, or testimonials are published only after p
 
 ### 2.4 Colour Tokens
 
-All colours are defined as Decision Ledger CSS custom properties (`--royal`, `--plum`, `--saffron`, `--ochre`, `--charcoal`, `--soft`, `--paper`, `--violet`, `--teal`, `--brick`, `--white`, `--line`) in `src/styles/global.css`. No gradients, shadows, glow, blur, glass, or 3D effects are used.
+All colours are defined as Decision Ledger CSS custom properties (`--royal`, `--plum`, `--saffron`, `--ochre`, `--charcoal`, `--soft`, `--paper`, `--violet`, `--cream`, `--gray-muted`, `--gray-dark`, `--ink-black`, `--brick`, `--white`, `--line`) in `src/styles/global.css`. Deep Teal is removed and banned, and `#FF9900` is banned. No gradients, shadows, glow, blur, glass, or 3D effects are used.
 
 | Token | Hex | Role |
 | :--- | :--- | :--- |
 | Royal Purple | `#3D1A54` | Primary brand colour and headings |
 | Deep Plum | `#240E33` | Dark surfaces and landing tokens |
 | Saffron | `#F5B82E` | Signal, highlight, and call to action fill |
-| Ochre | `#9A6B00` | Accessible label colour on White |
+| Ochre | `#8A5E00` | Accessible label colour on light and tinted surfaces (at least 4.5:1) |
 | Charcoal | `#1A1622` | Body text on light surfaces |
 | Soft Lilac | `#F4EFF8` | Soft panels and landing band |
 | Lilac Paper | `#FAF8FC` | Paper surface |
 | Velvet Violet | `#5A2B7A` | Secondary accent where contrast passes |
-| Deep Teal | `#1E6B6B` | Charts and success states only |
+| Cream | `#FFF9EC` | Light-yellow theme surface |
+| Gray Muted | `#5F5B66` | Muted secondary text |
+| Gray Dark | `#322E3B` | Strong secondary text |
+| Ink Black | `#0F0D14` | Deepest text and ink surfaces |
 | Brick Red | `#B83A3A` | Alert colour |
 | White | `#FFFFFF` | Cards and panels |
 | Hairline | `#E4E2E7` | Borders and dividers |
 
-Contrast rules follow the Final Brand Kit 2026 matrix. Saffron is used as a fill or on dark surfaces, never as small text on White.
+Theme canvases: `light-yellow` uses `--bg: #FFFFFF` and `--surface: #FFF9EC`; `light-purple` uses `--bg: #FAF8FC` and `--surface: #FFFFFF` (distinct tinted canvas); `purple-dark` uses `--bg: #240E33`, `--surface: #3D1A54` and `--accent-2: #5A2B7A` with line `#5A2B7A`.
+
+Contrast rules follow the Final Brand Kit 2026 matrix. Ochre on White, Cream and tinted light surfaces is at least 4.5:1. Saffron is used as a fill or on dark surfaces, never as small text on White.
 
 ### 2.5 Typography
 
@@ -110,7 +118,7 @@ Contrast rules follow the Final Brand Kit 2026 matrix. Saffron is used as a fill
 | Boldonse | Display and bold headings | OFL 1.1 |
 | Plus Jakarta Sans | Body, interface, and labels | OFL 1.1 |
 
-Fonts are self-hosted WOFF2 subsets in `public/assets/fonts/` with `font-display: swap`. Boldonse and Plus Jakarta Sans are preloaded. Font source files and licence evidence are in `assets/fonts/`. Playwrite US Trad was retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped.
+Fonts are self-hosted WOFF2 subsets in `public/assets/fonts/` with `font-display: swap`. Boldonse and Plus Jakarta Sans are preloaded. Font source files and licence evidence are in `assets/fonts/`. Playwrite US Trad was retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped. Retired typefaces League Spartan, Manrope and Playwrite US Trad are banned.
 
 ### 2.6 Logo and Imagery
 
@@ -187,7 +195,7 @@ All client-facing copy is held in typed files under `src/content/`:
 | `pages.ts` | Content blocks for Why us, Brands, Who we work with, Partners, Resources, and brand analyzer copy |
 | `services.ts` | Service pillar list, on-demand block and quote, engagement copy, FAQ |
 | `process.ts` | Four process stages: Discovery, Strategy, Execution, Refinement, plus roadmap labels and outputs |
-| `teamProfiles.ts` | Team listing and three member profiles with facts, biography, strengths, links |
+| `teamProfiles.ts` | Team listing and five member profiles with roles, focus areas, archetypes, one-line taglines, supplied biographies, links and metadata; queued profiles commented and not rendered; portraits `[NEED: owner inputs]` |
 | `contact.ts` | Contact intro, steps, direct contact data, FAQ |
 | `brandvegen.ts` | Programme intro, facts, three stages, FAQ, CTA |
 | `legal.ts` | Draft-safe Terms and Privacy summaries and notices |
@@ -203,7 +211,7 @@ Copy changes happen in these files. Components read typed data and do not hold l
 
 ## 4. Route and Page Inventory
 
-### 4.1 Public Routes (15, indexed)
+### 4.1 Public Routes (17, indexed)
 
 | Route | Source | Purpose and key content |
 | :--- | :--- | :--- |
@@ -211,10 +219,12 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `/why-work-with-us/` | `src/pages/why-work-with-us/index.astro` | Reasons to work with Advegen, standards, and contact prompt |
 | `/services/` | `src/pages/services/index.astro` | Branding, SEO, Content pillar rows, on-demand block with transparent quote, process roadmap, FAQ, CTA |
 | `/brands-built-on-strategy/` | `src/pages/brands-built-on-strategy/index.astro` | Current work and status entries, publication principles, CTA |
-| `/team/` | `src/pages/team/index.astro` | Team overview and links to member profiles |
-| `/team/muhammad-ali/` | `src/pages/team/muhammad-ali.astro` | Founder profile with facts, biography, strengths, links |
-| `/team/tooba-sheikh/` | `src/pages/team/tooba-sheikh.astro` | Team Manager and SEO lead profile |
-| `/team/abdul-hadi/` | `src/pages/team/abdul-hadi.astro` | Content Strategist profile |
+| `/team/` | `src/pages/team/index.astro` | Team overview with role, archetype, focus tags and one-line tagline cards linking to profiles |
+| `/team/fatima/` | `src/pages/team/fatima.astro` | Team profile: UI/UX and Research; The Doer; biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/kanza/` | `src/pages/team/kanza.astro` | Team profile: UI/UX, SEO and Web Developer (pending final owner confirmation); The All-Rounder; biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/awais-fahad/` | `src/pages/team/awais-fahad.astro` | Team profile: Brand Designer; The Disruptor; biography, tagline, LinkedIn and Behance links; portrait `[NEED: owner inputs]` |
+| `/team/uzair-ahmad/` | `src/pages/team/uzair-ahmad.astro` | Team profile: AI Automation Expert; The Leader; biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/syed-imad-alam/` | `src/pages/team/syed-imad-alam.astro` | Team profile: Social Media Strategist; The Scribe; biography and tagline; portrait `[NEED: owner inputs]` |
 | `/brandvegen/` | `src/pages/brandvegen/index.astro` | Education programme facts, stages, FAQ, contact prompt |
 | `/process/` | `src/pages/process/index.astro` | Four stages: Discovery, Strategy, Execution, Refinement with connected roadmap |
 | `/who-we-work-with/` | `src/pages/who-we-work-with/index.astro` | Engagement fit and working approach |
@@ -245,7 +255,7 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `GET /api/nav` | `src/pages/api/nav.ts` | Primary and secondary navigation JSON; 405 for other methods |
 | `GET /api/design` | `src/pages/api/design.ts` | Design identity and generated root variables JSON; 405 for other methods |
 | `/admin` and `/admin/*` | `src/pages/admin.ts`, `src/pages/admin/[...path].ts` | Returns HTTP 410 Gone with no-store and noindex headers |
-| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Lists the 15 public URLs |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Lists the 17 public URLs |
 | `/robots.txt` | `src/pages/robots.txt.ts` | Allows `/`, disallows utility routes and `/api/`, references sitemap |
 | `/.well-known/security.txt` | `public/.well-known/security.txt` | Security contact and expiry metadata |
 
@@ -256,9 +266,8 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | Legacy route | Destination |
 | :--- | :--- |
 | `/about/`, `/meet-advegen/` | `/team/` |
-| `/meet-advegen/muhammad-ali/`, `/ali-nisar/` | `/team/muhammad-ali/` |
-| `/meet-advegen/tooba-sheikh/` | `/team/tooba-sheikh/` |
-| `/meet-advegen/abdul-hadi/`, `/abdul-hadi/` | `/team/abdul-hadi/` |
+| `/meet-advegen/<legacy-member>/` | `/team/` |
+| Legacy member aliases | `/team/` |
 | `/work/`, `/work/*` legacy paths | `/brands-built-on-strategy/` |
 | `/services/branding/`, `/services/seo/`, `/services/content/`, `/what-we-do/` | `/services/` |
 
@@ -402,11 +411,11 @@ Values are never stored in the repository. Names only:
 - Titles for public pages measure roughly 50 to 60 characters and descriptions roughly 140 to 160 characters.
 - One H1 per page. Utility pages carry `noindex`.
 - JSON-LD is generated by `src/lib/schema.ts`:
-  - Organization sitewide, with founder URL `/team/muhammad-ali/`.
+  - Organization sitewide.
   - Service on `/services/`.
   - Person and ProfilePage on `/team/` and member pages.
   - BreadcrumbList on team detail and service pages where applicable.
-- `sitemap.xml` lists the 15 public URLs.
+- `sitemap.xml` lists the 17 public URLs.
 - `robots.txt` allows crawling, disallows `/waitlist/`, `/thanks/`, `/easter-egg/`, and `/api/`, and references `https://advegen.com/sitemap.xml`.
 - Legacy paths use 301 redirects in `vercel.json`.
 - No analytics, tracking pixels, Search Console, Bing Webmaster Tools, or Google Business Profile setup is active. Each requires approval before launch.
@@ -416,7 +425,7 @@ Values are never stored in the repository. Names only:
 ## 8. Accessibility and Performance
 
 - WCAG 2.2 AA checks were completed on the earlier 19-route build, with findings fixed: Ochre labels moved to Royal Purple on tinted surfaces, consent links underlined, touch target sizes increased, focus rings verified, landmarks and heading order verified.
-- Current verification: Playwright checks the 15 public routes at widths 320, 390, 768, 1024, 1440 and 1920 with exactly one H1 and zero horizontal overflow, compact sidebar width and spacing, keyboard and copy flow in the Brand Analyzer with zero API requests and zero console errors. The 16 December 2026 service list, quote, roadmap and texture pass was checked at 320, 390, 768, 1024 and 1440 across `/`, `/services/` and `/process/` with zero overflow or console errors, three service rows with three pillars each, one transparent quote block, three or six roadmap arrows, single-line stage names and no removed scroll classes.
+- Current verification: Playwright checks the 17 public routes at widths 320, 390, 768, 1024, 1440 and 1920 with exactly one H1 and zero horizontal overflow, compact sidebar width and spacing, keyboard and copy flow in the Brand Analyzer with zero API requests and zero console errors. The 16 December 2026 service list, quote, roadmap and texture pass was checked at 320, 390, 768, 1024 and 1440 across `/`, `/services/` and `/process/` with zero overflow or console errors, three service rows with three pillars each, one transparent quote block, three or six roadmap arrows, single-line stage names and no removed scroll classes.
 - A Lighthouse and 200% text re-audit on the current Decision Ledger build is tracked in `docs/NEXT_STEPS.md`. The last recorded Lighthouse audit on the earlier build returned Performance 100, Accessibility 100, Best Practices 96 and SEO 100 on public routes, with CLS 0.00 and LCP around 0.90s to 1.11s.
 - Performance budgets: LCP 2.0s or less, CLS 0.1 or less, JS 80KB gzip or less, CSS 40KB gzip or less.
 - JS on static routes covers the shell, boot, sidebar and reveal scripts within the 80KB budget; contact and waitlist also include the form enhancement module. Fonts are self-hosted WOFF2 subsets.
@@ -461,7 +470,7 @@ Additional verification performed in audits:
 1. Run `npm run check`, `npm run check:brand`, `npm run check:design`, `npm run test:backend`, and `npm run build`.
 2. Deploy a preview with `vercel deploy` and verify routes, forms, headers, and redirects.
 3. Production release requires explicit owner approval for that turn: `vercel --prod`.
-4. Verify production HTTP 200 on all 15 public routes, utility pages, sitemap, robots, and `security.txt`.
+4. Verify production HTTP 200 on all 17 public routes, utility pages, sitemap, robots, and `security.txt`.
 5. Confirm 404 on an unknown route, 410 on `/admin/`, 301 on legacy redirects, 405 on unsupported API methods, and `Cache-Control: no-store` on contact and waitlist pages.
 6. Record deployment URL and build commit in `CONTEXT.md` and `STATE.md`.
 
@@ -534,7 +543,7 @@ Exit check: live forms deliver to an approved inbox; legal pages are approved; o
 Actions:
 
 1. Review the implemented Decision Ledger layout, macOS sidebar, service pillar list, transparent quote, roadmap process, flat surfaces, streamlined footer and fluid scaling against the 15-page mockups and record accepted differences.
-2. Rerun Lighthouse, 200% text, contrast, keyboard, no-JavaScript and reduced-motion audits on the current build across all 15 public routes.
+2. Rerun Lighthouse, 200% text, contrast, keyboard, no-JavaScript and reduced-motion audits on the current build across all 17 public routes.
 3. Fix any regressions found and keep accessibility, performance and copy rails intact.
 4. Refresh media and docs after any further owner-directed design change.
 

@@ -31,7 +31,7 @@ export const whyWorkWithUs = {
     },
     {
       title: 'A small, direct team.',
-      text: 'Work with Muhammad Ali, Tooba Sheikh and Abdul Hadi. The team is based in Pakistan and works remotely.',
+      text: 'Work with Fatima, Kanza, Awais Fahad, Uzair Ahmad and Syed Imad Alam. The team is based in Pakistan and works remotely.',
     },
   ],
   cta: {
@@ -94,7 +94,7 @@ export const teamPage = {
   meta: {
     title: 'Meet the Advegen team | Branding, SEO and content work',
     description:
-      'Meet the Advegen team: Muhammad Ali, Founder, Tooba Sheikh, Team Manager who leads SEO, and Abdul Hadi, Content Strategist on contract in Pakistan.',
+      'Meet the Advegen team: Fatima, Kanza, Awais Fahad, Uzair Ahmad and Syed Imad Alam, based in Pakistan and working remotely.',
     canonical: '/team/',
   },
   hero: {

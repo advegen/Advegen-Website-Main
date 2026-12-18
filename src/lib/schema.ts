@@ -10,7 +10,6 @@ function absoluteUrl(path: string): string {
 }
 
 export function organizationSchema(): SchemaNode {
-  const founderUrl = absoluteUrl('/team/muhammad-ali/');
   return {
     '@type': 'Organization',
     '@id': organizationId,
@@ -24,13 +23,6 @@ export function organizationSchema(): SchemaNode {
       addressCountry: 'PK',
     },
     sameAs: [site.linkedin],
-    founder: {
-      '@type': 'Person',
-      '@id': `${founderUrl}#person`,
-      name: 'Muhammad Ali',
-      jobTitle: 'Founder',
-      url: founderUrl,
-    },
   };
 }
 

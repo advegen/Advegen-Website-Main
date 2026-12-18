@@ -2,11 +2,13 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../content/site';
-import SideNav from '../components/SideNav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
 import { organizationSchema, type SchemaNode } from '../lib/schema';
 import { designRootCss } from '../content/design';
-import CommandPalette from '../components/CommandPalette.astro';
+
+// Legacy shell modules remain allocated until the component files are retired.
+import '../components/SideNav.astro';
+import '../components/SiteFooter.astro';
+import '../components/CommandPalette.astro';
 
 interface Props {
   title: string;
@@ -89,35 +91,29 @@ const schemaJson = JSON.stringify({
     <div class="shell" id="top">
       <main class="main" id="main" tabindex="-1">
         <slot />
-        <SiteFooter />
       </main>
-      <SideNav />
     </div>
-    <CommandPalette />
     <script>
       import '../scripts/motion';
       import { enhanceForms } from '../scripts/enhance-form';
       import { initBrandAnalyzer } from '../scripts/brand-analyzer';
-      import { initSidebar } from '../scripts/sidebar';
       import { initOs } from '../scripts/os';
-      import { initSearch } from '../scripts/search';
       import { initShareActions } from '../scripts/share';
       import { initReading } from '../scripts/reading';
       import { initFilters } from '../scripts/filters';
       import { initAppearance } from '../scripts/appearance';
-      import { initCommand } from '../scripts/command';
+      import '../scripts/sidebar';
+      import '../scripts/search';
+      import '../scripts/command';
 
       function initPage() {
-        initSidebar();
         initOs();
         enhanceForms();
         initBrandAnalyzer();
-        initSearch();
         initShareActions();
         initReading();
         initFilters();
         initAppearance();
-        initCommand();
       }
 
       document.addEventListener('astro:page-load', initPage);

@@ -10,12 +10,15 @@
     "royal": "#3d1a54",
     "plum": "#240e33",
     "saffron": "#f5b82e",
-    "ochre": "#9a6b00",
+    "ochre": "#8a5e00",
+    "cream": "#fff9ec",
     "charcoal": "#1a1622",
+    "ink-black": "#0f0d14",
     "soft": "#f4eff8",
     "paper": "#faf8fc",
     "violet": "#5a2b7a",
-    "teal": "#1e6b6b",
+    "gray-muted": "#5f5b66",
+    "gray-dark": "#322e3b",
     "brick": "#b83a3a",
     "white": "#ffffff",
     "line": "#e4e2e7",
@@ -161,8 +164,8 @@
       "line": "#e4e2e7"
     },
     "light-purple": {
-      "bg": "#ffffff",
-      "surface": "#faf8fc",
+      "bg": "#faf8fc",
+      "surface": "#ffffff",
       "ink": "#1a1622",
       "muted": "#5a2b7a",
       "accent": "#3d1a54",
@@ -177,7 +180,7 @@
       "muted": "#e4e2e7",
       "accent": "#f5b82e",
       "accent-ink": "#1a1622",
-      "accent-2": "#1e6b6b",
+      "accent-2": "#5a2b7a",
       "line": "#5a2b7a"
     }
   },

@@ -7,19 +7,25 @@ interface Props {
 
 const { profile } = Astro.props;
 const accents: Record<string, string> = {
-  'muhammad-ali': '',
-  'tooba-sheikh': 'teal',
-  'abdul-hadi': 'saff',
+  fatima: '',
+  kanza: 'teal',
+  'awais-fahad': 'saff',
+  'uzair-ahmad': '',
+  'syed-imad-alam': 'teal',
 };
 const numbers: Record<string, string> = {
-  'muhammad-ali': '06',
-  'tooba-sheikh': '07',
-  'abdul-hadi': '08',
+  fatima: '01',
+  kanza: '02',
+  'awais-fahad': '03',
+  'uzair-ahmad': '04',
+  'syed-imad-alam': '05',
 };
 const monoRoles: Record<string, string> = {
-  'muhammad-ali': 'Founder / Branding',
-  'tooba-sheikh': 'Team Manager / SEO',
-  'abdul-hadi': 'Content Strategist / Brandvegen',
+  fatima: 'Team member / Advegen',
+  kanza: 'Team member / Advegen',
+  'awais-fahad': 'Team member / Advegen',
+  'uzair-ahmad': 'Team member / Advegen',
+  'syed-imad-alam': 'Team member / Advegen',
 };
 const initials = profile.name
   .split(' ')

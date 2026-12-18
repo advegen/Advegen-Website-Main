@@ -3,13 +3,13 @@
 **Status:** Internal working document v1.0, 15 December 2026
 **Visibility:** Internal. Do not publish. Keep personal data, contracts, credentials and commercial terms out of this file and out of public repos.
 **Owner:** Advegen. Final approval sits with Muhammad Ali, Founder, unless delegated in writing.
-**Framework:** `ADVEGEN_REBUILD_LOCK_v4.3.md`, `BRAND_AUTHORITY_v2.md`, `.qoder/rules/advegen-copy.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`, `PACKAGE_PLAN.md`, `CONTEXT.md`.
+**Framework:** `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md` (active single source of truth; superseded locks v4.1 to v4.6 archived in `docs/archive/`), `BRAND_AUTHORITY_v2.md`, `.qoder/rules/advegen-copy.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`, `PACKAGE_PLAN.md`, `CONTEXT.md`.
 
 ---
 
 ## 0. How these policies work
 
-These policies collect every decision, gate and rule that governs Advegen's website, brand, content, data and releases. Where a policy conflicts with `ADVEGEN_REBUILD_LOCK_v4.3.md`, the lock wins until the lock is amended by an approved CHANGE. Precedence follows the lock: compliant current user instruction, then LOCK v4.3, then Final Brand Kit 2026 v2.0 and Brand Personality v2.0 with the Copy Playbook and Copy System, then Website and SEO Plan v1, then approved `DESIGN_SPEC.md`, then legacy reference, then AI assumptions.
+These policies collect every decision, gate and rule that governs Advegen's website, brand, content, data and releases. Where a policy conflicts with `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`, the active authority wins until it is amended by an approved CHANGE. Precedence follows the authority: compliant current user instruction, then LOCK v4.7.1, then Final Brand Kit 2026 v2.0 and Brand Personality v2.0 with the Copy Playbook and Copy System, then Website and SEO Plan v1, then approved `DESIGN_SPEC.md`, then legacy reference, then AI assumptions.
 
 | ID | Policy | Applies to |
 |---|---|---|
@@ -28,12 +28,13 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 ## GV-01 Brand governance
 
 1. **Source of truth.** `BRAND_AUTHORITY_v2.md` is the working text of Final Brand Kit 2026 v2.0 and Brand Personality v2.0. Nothing in the site, social, ads or proposals may contradict it.
-2. **Category and voice.** Advegen is a creative marketing agency doing branding. Tagline: "Branding built on strategy." Philosophy: The Pillar Doctrine. Retired: "strategy-first branding company", "studio, not agency", "Understand before creating."
-3. **Palette.** Only the v2.0 tokens: Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron Yellow `#F5B82E`, Ochre Gold `#9A6B00`, Charcoal Ink `#1A1622`, Soft Lilac Tint `#F4EFF8`, Lilac Paper Ground `#FAF8FC`, Velvet Violet `#5A2B7A`, Deep Teal `#1E6B6B` (charts and success only), Brick Red `#B83A3A` (error only), White `#FFFFFF`. No v1 hex values.
-4. **Surface.** Flat and editorial. No gradients, shadows, glow, blur, glass, 3D or bevels. Rounded containers use the locked radius scale `4 / 7 / 11 / 18 / 29px` plus pill; the hairline token is `#E4E2E7`.
-5. **Logo.** Official artwork only, three official lockups, 50 per cent inner delta clear space, 16 px digital or 6 mm print minimum. Never redraw, retype, recolour, stretch, skew, outline or rotate.
-6. **Motion.** Animates only `transform`, `opacity` and colour, with a reduced-motion fallback. No custom cursor, no scroll-jacking.
-7. **Amendment rule.** Any change to palette, logo, philosophy or tagline needs explicit current-turn owner approval, then a recorded entry in the approvals log in `CONTEXT.md`. No silent edits.
+2. **Category and voice.** Advegen is a creative marketing agency doing branding. Tagline: "Branding built on strategy." is the sole permanent signature. Philosophy: The Pillar Doctrine. Retired: "strategy-first branding company", "studio, not agency", "Understand before creating."
+3. **Palette.** Only the v4.7.1 tokens: Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron Yellow `#F5B82E`, Ochre `#8A5E00` (>=4.5:1 on light tinted `#FFF9EC` and `#FAF8FC`), Cream `#FFF9EC`, Charcoal Ink `#1A1622`, Ink Black `#0F0D14`, Soft Lilac Tint `#F4EFF8`, Lilac Paper `#FAF8FC`, Velvet Violet `#5A2B7A`, Gray Muted `#5F5B66`, Gray Dark `#322E3B`, Brick Red `#B83A3A` (error only), White `#FFFFFF`. Deep Teal is removed and banned; `#FF9900` is banned; no v1 hex values.
+4. **Themes.** `light-yellow` default uses `--bg: #FFFFFF` and `--surface: #FFF9EC`; `light-purple` uses `--bg: #FAF8FC` and `--surface: #FFFFFF`; `purple-dark` uses `--bg: #240E33`, `--surface: #3D1A54` and `--accent-2: #5A2B7A`.
+5. **Surface.** Flat and editorial. No gradients, shadows, glow, blur, glass, 3D or bevels. Rounded containers use the locked radius scale `4 / 7 / 11 / 18 / 29px` plus pill; the hairline token is `#E4E2E7`.
+6. **Logo.** Official artwork only, three official lockups, 50 per cent inner delta clear space, 16 px digital or 6 mm print minimum. Never redraw, retype, recolour, stretch, skew, outline or rotate. SVG vector logo artwork remains `[NEED: vector logo artwork]` as an open launch gate.
+7. **Motion.** Animates only `transform`, `opacity` and colour, with a reduced-motion fallback. No custom cursor, no scroll-jacking.
+8. **Amendment rule.** Any change to palette, logo, philosophy or tagline needs explicit current-turn owner approval, then a recorded entry in the approvals log in `CONTEXT.md`. No silent edits.
 
 ## GV-02 Content and copy governance
 
@@ -51,15 +52,15 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 4. **Expert tips.** Do not attribute tips to named real experts without their consent. Use original in-house notes.
 5. **Stats.** Never publish invented live stats, including team scorecards. Only manually maintained, true facts approved by the owner.
 6. **Brandvegen.** Do not publish enrolment claims, dates, prices or outcomes until Abdul Hadi confirms them. Stage descriptions as agreed on 15 December 2026 are approved; delivery claims are not.
-7. **Team pages.** Individual member pages are paths under `/team/<name>/`. Only approved facts from the brand authority may appear.
+7. **Team pages.** Individual member pages are the active five-profile roster at `/team/fatima/`, `/team/kanza/`, `/team/awais-fahad/`, `/team/uzair-ahmad/` and `/team/syed-imad-alam/`. Retired three-member routes are removed. Members carry owner-supplied roles, focus areas, archetypes, one-line taglines and biographies; Kanza's role is pending final owner confirmation. Portraits remain `[NEED: owner inputs]`. Profiles for Muhammad Ali, Tooba Sheikh and Abdul Hadi are queued in commented source in `src/content/teamProfiles.ts` and are not rendered until approved.
 
 ## GV-04 Website, code and release governance
 
-1. **Stack.** Astro, TypeScript strict, Tailwind with Decision Ledger design tokens and vanilla TypeScript modules. Any stack or dependency change requires explicit approval (LOCK section 17).
+1. **Stack.** Astro, TypeScript strict, Tailwind with Decision Ledger design tokens and vanilla TypeScript modules. Any stack or dependency change requires explicit approval (GV-08).
 2. **Hosting.** Vercel. The site runs on Hobby (`$0`) during build and pre-launch. Moving to Vercel Pro is a launch gate: before any payment, consult booking or commercial launch, the project must be on Pro (`±$20 per month plus seats`). Hobby must not be used for commercial production.
 3. **Routes and SEO.** Adding, deleting or renaming a route, or approving the sitemap, page list or keyword map, requires approval. Follow `SEO_PLAN_v1.md` sequencing. Every old live route gets a 301.
 4. **Previews and production.** Core routes return HTTP 200 on a preview before production. Production deploy and DNS cutover each require explicit approval in the current turn. Keep the legacy site reachable until cutover.
-5. **Secrets.** No secret in the repo, docs or client bundle. Environment variable keys only in `CONTEXT.md`; values only in Vercel.
+5. **Secrets.** No secret in the repo, docs or client bundle. Environment variable keys only in `CONTEXT.md`; values only in Vercel. Form delivery remains open as RG-01 (`FORM_PROVIDER_URL`); endpoints return HTTP 503 with a direct-contact fallback until an approved provider is configured, and provider values are never invented.
 6. **Quality gates.** Accessibility (axe, keyboard, contrast), performance budgets and reduced-motion checks pass before release.
 7. **Analytics.** No analytics, tracking, Search Console, conversion tracking or third-party script without documented approval and a Privacy Policy update.
 
@@ -70,7 +71,7 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 3. **Custody.** Personal data stays in the approved tools, never in public repos, issue threads or public docs.
 4. **Retention.** Follow the retention table in the Privacy Policy once its `[NEED]` values are confirmed. Delete or anonymise data when no longer needed.
 5. **Access.** Give access by role only and remove it when the role ends.
-6. **Local law.** Confirm the governing data protection law and regulator for Pakistan and any market served before launch: `[NEED: legal review]`.
+6. **Local law.** Confirm the governing data protection law and regulator for Pakistan and any market served before launch: `[NEED: legal review]`. Legal review and placeholder clearance remain open launch gates; `/terms/` and `/privacy/` stay draft-safe summaries with a visible notice and `noindex` until approved.
 
 ## GV-06 Pricing and promotion governance
 
@@ -82,7 +83,7 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 ## GV-07 Third-party, licence and AI governance
 
 1. **Providers.** Record each provider's purpose and data handling in `CONTEXT.md` and in the Privacy Policy provider list before launch.
-2. **Licences.** Use only licensed assets. Boldonse and Plus Jakarta Sans are SIL Open Font License 1.1 with licence files saved in `assets/fonts/source/`. Playwrite US Trad was retired from the site on 16 December 2026 and its archive files remain under `assets/fonts/`. Vector logo artwork remains `[NEED]`. Keep an asset manifest with source and licence.
+2. **Licences.** Use only licensed assets. Boldonse and Plus Jakarta Sans are SIL Open Font License 1.1 with licence files saved in `assets/fonts/source/`. Playwrite US Trad was retired from the site on 16 December 2026 and its archive files remain under `assets/fonts/`. League Spartan, Manrope and Playwrite US Trad are explicitly banned. SVG vector logo artwork remains `[NEED: vector logo artwork]` as an open launch gate. Keep an asset manifest with source and licence.
 3. **Open-source.** Respect licences and attribution requirements.
 4. **AI drafts.** AI may draft, but a human approves every published word, image and claim. AI output is checked against the copy rails, brand facts and the no-invented-proof rule. Never paste secrets, personal data or client confidential material into prompts.
 

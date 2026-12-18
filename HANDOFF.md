@@ -1,11 +1,11 @@
 # Advegen Handoff Lock
 
-Handoff record for the clean-slate rebuild release `v2.0.0-advegen` plus the 16 December 2026 Decision Ledger refinements, design identity, macOS sidebar, service list, quote, roadmap and later UI passes. Governed by `ADVEGEN_REBUILD_LOCK_v4.3.md` (lock v4.3), `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `GOVERNANCE_POLICIES.md` and `STATE.md`. Read `STATE.md`, `CONTEXT.md` and `docs/NEXT_STEPS.md` for the latest step state, open blockers and forward plan before any change.
+Handoff record for the clean-slate rebuild release `v2.0.0-advegen` plus the 16 December 2026 Decision Ledger refinements, design identity, macOS sidebar, service list, quote, roadmap and later UI passes. Governed by `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md` (lock v4.7.1; superseded locks v4.1 to v4.6 archived in `docs/archive/`), `BRAND_AUTHORITY_v2.md`, `DESIGN_SPEC.md`, `TYPOGRAPHY_SPEC.md`, `SEO_PLAN_v1.md`, `GOVERNANCE_POLICIES.md` and `STATE.md`. Read `STATE.md`, `CONTEXT.md` and `docs/NEXT_STEPS.md` for the latest step state, open blockers and forward plan before any change.
 
 ## 1. Release identity
 
 - Release identifier: `v2.0.0-advegen`
-- Lock: `ADVEGEN_REBUILD_LOCK_v4.3.md`, version `v4.3`
+- Lock: `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`, version `v4.7.1`
 - Rebrand level: `RB-2`
 - Active brand kit: Final Brand Kit 2026 v2.0
 - Active personality: Brand Personality v2.0
@@ -19,11 +19,12 @@ Release tag `v2.0.0-advegen` exists on `main`. Production has been redeployed si
 
 ## 2. Design specification compliance
 
-- Route map matches `DESIGN_SPEC.md` v2.0 section 2: 15 public routes and seven unlisted utility routes, 22 HTML routes in total.
-- Public routes: `/`, `/why-work-with-us/`, `/services/`, `/brands-built-on-strategy/`, `/team/`, `/team/muhammad-ali/`, `/team/tooba-sheikh/`, `/team/abdul-hadi/`, `/brandvegen/`, `/process/`, `/who-we-work-with/`, `/partners/`, `/brand-analyzer/`, `/resources/`, `/contact/`. Team detail pages are indexable and listed in the sitemap.
+- Route map matches `DESIGN_SPEC.md` v2.0 section 2: 17 public routes and seven unlisted utility routes, 22 prerendered HTML routes plus 2 server-rendered routes.
+- Public routes: `/`, `/why-work-with-us/`, `/services/`, `/brands-built-on-strategy/`, `/team/`, `/team/fatima/`, `/team/kanza/`, `/team/awais-fahad/`, `/team/uzair-ahmad/`, `/team/syed-imad-alam/`, `/brandvegen/`, `/process/`, `/who-we-work-with/`, `/partners/`, `/brand-analyzer/`, `/resources/`, `/contact/`. Team detail pages are indexable and listed in the sitemap.
+- Team roster: five profiles at `/team/fatima/`, `/team/kanza/`, `/team/awais-fahad/`, `/team/uzair-ahmad/` and `/team/syed-imad-alam/`. Each profile carries an owner-supplied role, focus areas, archetype, one-line tagline and biography; Awais Fahad links to LinkedIn and Behance. Portraits remain `[NEED: owner inputs]` and Kanza's role is pending final owner confirmation. Profiles for Muhammad Ali (The Visionary, Founder), Tooba Sheikh (The Manager, Team Manager and SEO Lead) and Abdul Hadi (The Strategist, Content Strategist) are queued in commented source in `src/content/teamProfiles.ts` and are not rendered on live routes.
 - Unlisted routes: `/terms/`, `/privacy/`, `/waitlist/`, `/thanks/`, `/404`, `/500`, `/easter-egg/`. All carry `noindex`.
 - Server routes: `POST /api/contact`, `POST /api/waitlist`, `GET /api/os`, `GET /api/nav`, `GET /api/design`, and `/admin` returning HTTP 410.
-- Generated endpoints: `/sitemap.xml` lists the 15 public URLs; `/robots.txt` allows `/` and disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`.
+- Generated endpoints: `/sitemap.xml` lists the 17 public URLs; `/robots.txt` allows `/` and disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`.
 - Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, generated design root variables, skip link, the external `/scripts/os-boot.js` script, boot overlay, `SideNav`, `main#main` and `SiteFooter`.
 - Shell: Decision Ledger `.shell` with right-hand compact `SideNav` on desktop and sticky top bar at 1024px and below. The sidebar has a brand link, a flat 7-link primary navigation list with 6px spacing, no window controls and no studio status card. An OS boot overlay shows once per tab session with reduced-motion and no-JavaScript guards.
 - Footer: streamlined `.footer-main` with brand tagline, compact six-link nav, grouped More pages directory for secondary routes and inline contact links, plus `.footer-fine` with copyright, legal links and back to top.
@@ -38,20 +39,21 @@ Release tag `v2.0.0-advegen` exists on `main`. Production has been redeployed si
 
 ## 3. Final Brand Kit v2.0 compliance
 
-- Palette tokens in `src/styles/global.css` match `BRAND_AUTHORITY_v2.md`: Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron Yellow `#F5B82E`, Ochre Gold `#9A6B00`, Charcoal Ink `#1A1622`, Soft Lilac Tint `#F4EFF8`, Lilac Paper Ground `#FAF8FC`, Velvet Violet `#5A2B7A`, Deep Teal `#1E6B6B`, Brick Red `#B83A3A`, White `#FFFFFF`, plus hairline `#E4E2E7`.
-- CSS custom properties are `--royal`, `--plum`, `--saffron`, `--ochre`, `--charcoal`, `--soft`, `--paper`, `--violet`, `--teal`, `--brick`, `--white`, `--line`, plus `--saffron-hover` and `--saffron-pressed`.
-- Contrast pairs follow the kit matrix: Charcoal on Saffron 10.0:1, Saffron on Deep Plum 10.1:1, Royal Purple on Saffron 7.8:1, Ochre on White 5.5:1, Saffron on White fill only.
+- Palette tokens in `src/styles/global.css` and `src/content/design.json` follow `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`: Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron Yellow `#F5B82E`, Ochre `#8A5E00`, Cream `#FFF9EC`, Charcoal Ink `#1A1622`, Ink Black `#0F0D14`, Soft Lilac Tint `#F4EFF8`, Lilac Paper `#FAF8FC`, Velvet Violet `#5A2B7A`, Gray Muted `#5F5B66`, Gray Dark `#322E3B`, Brick Red `#B83A3A`, White `#FFFFFF`, plus hairline `#E4E2E7`. Deep Teal is removed and banned; `#FF9900` is banned; no v1 hex values.
+- CSS custom properties are `--royal`, `--plum`, `--saffron`, `--ochre`, `--cream`, `--charcoal`, `--ink-black`, `--soft`, `--paper`, `--violet`, `--gray-muted`, `--gray-dark`, `--brick`, `--white`, `--line`, plus `--saffron-hover` and `--saffron-pressed`.
+- Theme canvases: `light-yellow` default uses `--bg: #FFFFFF` and `--surface: #FFF9EC`; `light-purple` uses `--bg: #FAF8FC` and `--surface: #FFFFFF` (distinct tinted paper canvas); `purple-dark` uses `--bg: #240E33`, `--surface: #3D1A54` and `--accent-2: #5A2B7A`.
+- Contrast pairs follow the v4.7.1 matrix: Charcoal on Saffron 10.0:1, Saffron on Deep Plum 10.1:1, Royal Purple on Saffron 7.8:1, Ochre `#8A5E00` on White, Cream `#FFF9EC` and Paper `#FAF8FC` >=4.5:1, Saffron on White fill only.
 - Radius scale is `4 / 7 / 11 / 18 / 29px` plus pill.
-- Typography uses self-hosted WOFF2 subsets with `font-display: swap`: Boldonse display and bold headings, Plus Jakarta Sans body, UI and labels. No other typeface is shipped. Playwrite US Trad was retired from the site on 16 December 2026; archive files remain under `assets/fonts/`.
+- Typography uses self-hosted WOFF2 subsets with `font-display: swap`: Boldonse display and bold headings, Plus Jakarta Sans body, UI and labels. No other typeface is shipped. Playwrite US Trad was retired from the site on 16 December 2026; archive files remain under `assets/fonts/`. League Spartan, Manrope and Playwrite US Trad are explicitly banned.
 - Surface rules: flat editorial layout with no gradients, shadows, glow, blur, glass, 3D or bevels. Motion animates only `transform`, `opacity` and colour and has a reduced-motion fallback.
 - Logo: supplied artwork only. The supplied dark-surface raster derivatives `public/assets/logos/advegen-primary-256.jpg` and `-64.jpg` are used in the sidebar brand and footer mark on a rounded tile with kit colour tokens and clear space. Vector artwork remains open as `[NEED: vector logo artwork]`. Monochrome PNG variants are not used without confirmation. The logo is never retyped, traced, stretched, skewed, outlined, rotated, shadowed or recoloured.
-- The supplied raster logos sample `#411F5B` and `#FF9900`; kit tokens `#3D1A54` and `#F5B82E` remain canonical until the owner confirms the logo colour source of truth.
+- The supplied raster logos sample `#411F5B` and `#FF9900`; `#FF9900` is banned as a UI colour. Kit tokens `#3D1A54` and `#F5B82E` remain canonical until the owner confirms the logo colour source of truth.
 - Brand Kit mockup stats, services, category labels, calls to action and illustrative layouts are not published.
 
 ## 4. Brand Personality v2.0 and copy compliance
 
-- Category: creative marketing agency doing branding. Pakistan, remote.
-- Signature: "Branding built on strategy."
+- Category: creative marketing agency doing branding. Pakistan, remote. "strategy-first branding company" and "studio, not agency" are retired.
+- Signature: "Branding built on strategy." is the sole permanent signature.
 - Guiding philosophy: The Pillar Doctrine. The five filters are filters, not business pillars in public copy. "Understand before creating." is retired and must not appear.
 - Voice: Confident, Insightful, Clear, Approachable, Professional. Decision filter applied to all published copy.
 - Copy rails: en-GB spelling, no em dashes, no exclamation marks, no emojis, no clickbait, no rhetorical question headlines, one H1 per page, one primary action per page, meta title 50 to 60 characters, meta description 140 to 160 characters, exact status terms, banned hype words excluded.
@@ -108,12 +110,12 @@ Rules:
 - Production requires a passing preview, clean checks and explicit current-turn approval for `deploy-prod`. Record the preview URL and production URL in `CONTEXT.md` section 6.
 - Production deploy is not DNS cutover. DNS cutover is Step 8.4 with separate explicit current-turn approval, TTL lowering, legacy site still reachable, and full redirect and HTTPS verification.
 - Commercial launch requires Vercel Pro. Hobby is for build and pre-launch only.
-- Form provider remains open as `[NEED: form provider and endpoint]`. Do not invent a URL or commit a token.
-- Vercel CLI 69.2.0 is installed and authenticated as `advegen`; `.vercel/` is linked to `advegen/advegen-rebuild`. Production currently serves deployment `https://advegen-rebuild-1hva4gdpr-advegen.vercel.app` via `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app`. The later 16 December 2026 passes including design identity and the service list, quote and roadmap work are committed locally and not yet deployed to production.
+- Form provider remains open as RG-01 (`[NEED: form provider and endpoint]`, `FORM_PROVIDER_URL` and optional `FORM_PROVIDER_TOKEN`). Do not invent a URL or commit a token.
+- Vercel CLI 69.2.0 is installed and authenticated as `advegen`; `.vercel/` is linked to `advegen/advegen-rebuild`. Current preview and production deployments and verified host checks are recorded in `CONTEXT.md` section 6. No DNS change has been made.
 
 ## 6. Post-launch rules
 
-Operational rules from lock v4.3 section 14, section 14A and `SEO_PLAN_v1.md`:
+Operational rules from lock v4.7.1 and `SEO_PLAN_v1.md`:
 
 - Monitor core routes for a 24-hour post-launch window after DNS cutover.
 - Rollback rule: if any core route returns 5xx or fails for more than 15 minutes after cutover, restore the previous DNS target and redeploy the last known good tag. Record the incident in `STATE.md` and `CONTEXT.md`.
@@ -148,7 +150,7 @@ Operational rules from lock v4.3 section 14, section 14A and `SEO_PLAN_v1.md`:
 - `SEO_PLAN_v1.md`: nine-stage SEO programme
 - `GOVERNANCE_POLICIES.md`, `PACKAGE_PLAN.md`, `TERMS_OF_SERVICE.md`, `PRIVACY_POLICY.md`: governance and legal drafts
 - `.env.example`: blank env template
-- `ADVEGEN_REBUILD_LOCK_v4.3.md`: governing lock v4.3
+- `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`: active brand kit, theme, UI specification and QC authority v4.7.1; superseded locks v4.1 to v4.6 archived in `docs/archive/`
 
 ## 8. Handoff status
 

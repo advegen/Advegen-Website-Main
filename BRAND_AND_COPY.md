@@ -1,6 +1,6 @@
 # Advegen Brand and Copy Reference
 
-Active brand and copy authority for the rebuilt site. Governed by `ADVEGEN_REBUILD_LOCK_v4.3.md`, `BRAND_AUTHORITY_v2.md`, `CONTEXT.md`, `.qoder/rules/advegen-copy.md` and `.qoder/rules/advegen-ui.md`. Where this document and `BRAND_AUTHORITY_v2.md` differ, `BRAND_AUTHORITY_v2.md` wins and this document must be corrected.
+Active brand and copy authority for the rebuilt site. Governed by `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md` (superseded locks v4.1 to v4.6 archived in `docs/archive/`), `BRAND_AUTHORITY_v2.md`, `CONTEXT.md`, `.qoder/rules/advegen-copy.md` and `.qoder/rules/advegen-ui.md`. Where this document, `BRAND_AUTHORITY_v2.md` and the v4.7.1 colour, theme and UI authority differ, v4.7.1 wins and this document must be corrected.
 
 ## 1. Active brand authority
 
@@ -22,14 +22,21 @@ Brand Kit mockup content is not approved copy. Retired v1 palette and retired id
 | Royal Purple | `#3D1A54` | Primary brand; primary mark on Royal Purple; headings on light; links |
 | Deep Plum | `#240E33` | Dark anchor; dark surfaces; hero backgrounds; footer |
 | Saffron Yellow | `#F5B82E` | Finalised accent; emphasis, shapes, fills; primary CTA fill with Charcoal text |
-| Ochre Gold | `#9A6B00` | Accessible twin; small text on light |
+| Ochre | `#8A5E00` | Accessible small text on light (>=4.5:1 on tinted `#FFF9EC` and `#FAF8FC`) |
+| Cream | `#FFF9EC` | Warm yellow-tinted card and surface fill on `light-yellow` |
 | Charcoal Ink | `#1A1622` | Body text on light; text on Saffron |
+| Ink Black | `#0F0D14` | Deepest neutral black for dark-mode insets and high-contrast fills |
 | Soft Lilac Tint | `#F4EFF8` | Quiet surfaces, cards, panels |
-| Lilac Paper Ground | `#FAF8FC` | Page background |
-| Velvet Violet | `#5A2B7A` | Secondary token; only where contrast passes |
-| Deep Teal | `#1E6B6B` | Charts and success states only |
+| Lilac Paper Ground | `#FAF8FC` | Page background and `light-purple` canvas |
+| Velvet Violet | `#5A2B7A` | Secondary purple accent; `purple-dark` `--accent-2` and borders |
+| Gray Muted | `#5F5B66` | Neutral secondary metadata and caption ink on light |
+| Gray Dark | `#322E3B` | Dark-mode neutral divider and secondary structural surface |
 | Brick Red | `#B83A3A` | Error states only |
 | White | `#FFFFFF` | Primary light surface |
+
+Deep Teal is removed and banned; `#FF9900` is banned as a UI colour; no v1 hex values.
+
+Theme canvases: `light-yellow` default uses `--bg: #FFFFFF` and `--surface: #FFF9EC`; `light-purple` uses `--bg: #FAF8FC` and `--surface: #FFFFFF` (distinct tinted paper canvas); `purple-dark` uses `--bg: #240E33`, `--surface: #3D1A54`, `--accent-2: #5A2B7A` and `--line: #5A2B7A`.
 
 Supporting tokens: 1px hairline `#E4E2E7` (owner direction 15 December 2026), radius scale `4 / 7 / 11 / 18 / 29px` plus pill, and derived CTA luminance steps in `src/styles/global.css`.
 
@@ -42,7 +49,7 @@ Retired v1 palette, legacy reference only: `#43225E`, `#2D133D`, `#4F2B62`, `#C1
 | Charcoal on Saffron Yellow | 10.0:1 | AAA, primary CTA buttons |
 | Saffron Yellow on Deep Plum | 10.1:1 | AAA, hero kickers and KPIs |
 | Royal Purple on Saffron Yellow | 7.8:1 | AAA, badges and subheaders |
-| Ochre Gold on White | 5.5:1 | AA, small text on light |
+| Ochre `#8A5E00` on White, Cream `#FFF9EC` and Paper `#FAF8FC` | >=4.5:1 | AA, small text on light tinted surfaces |
 | Saffron Yellow on White | 1.8:1 | Fill only, shapes and bars only, never text |
 
 No text may fall below WCAG 2.2 AA contrast. Saffron is never used as small text on white. Charcoal is the text colour on Saffron primary calls to action. No new hue beyond the palette and semantic tokens.
@@ -67,7 +74,7 @@ Protection rules:
 
 Current implementation: the supplied dark-surface raster derivatives `public/assets/logos/advegen-primary-256.jpg` and `public/assets/logos/advegen-primary-64.jpg` are used in the sidebar brand and footer mark on a rounded tile with kit colour tokens and clear space. Vector artwork remains open packaging work.
 
-Source file caveat: the supplied raster logos sample `#411F5B` and `#FF9900`, which differ from kit tokens `#3D1A54` and `#F5B82E`. Kit tokens are canonical until the owner confirms the logo colour source of truth, and the raster files are not used as UI colour samples.
+Source file caveat: the supplied raster logos sample `#411F5B` and `#FF9900`; `#FF9900` is banned as a UI colour. Kit tokens `#3D1A54` and `#F5B82E` remain canonical until the owner confirms the logo colour source of truth, and the raster files are not used as UI colour samples.
 
 ### Surface, motion and UI states
 
@@ -78,7 +85,7 @@ Source file caveat: the supplied raster logos sample `#411F5B` and `#FF9900`, wh
 - Reduced-motion fallback required
 - No custom cursor and no scroll-jacking
 - Button states: default, hover 10% darker, pressed 20% darker, 2px Royal Purple focus ring
-- Semantic alerts: Success Deep Teal, Warning Ochre, Error Brick Red
+- Semantic alerts: Warning Ochre `#8A5E00` on light, Error Brick Red `#B83A3A`. Deep Teal is removed and banned; success states use Royal Purple and Saffron accents only.
 
 ### Typography
 
@@ -87,7 +94,7 @@ Source file caveat: the supplied raster logos sample `#411F5B` and `#FF9900`, wh
 | Display and bold headings | Boldonse | Single weight 400, `font-synthesis: none` |
 | Body, UI and labels | Plus Jakarta Sans | Variable weight 200 to 800 |
 
-Both active faces are SIL Open Font License 1.1 with licence evidence in `assets/fonts/source/` and self-hosted WOFF2 subsets in `public/assets/fonts/`. Playwrite US Trad was added on 15 December 2026 and retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped. League Spartan and Manrope are retired. No other typeface may be added. Full rules live in `TYPOGRAPHY_SPEC.md`.
+Both active faces are SIL Open Font License 1.1 with licence evidence in `assets/fonts/source/` and self-hosted WOFF2 subsets in `public/assets/fonts/`. Playwrite US Trad was added on 15 December 2026 and retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped. League Spartan, Manrope and Playwrite US Trad are explicitly banned. No other typeface may be added. Full rules live in `TYPOGRAPHY_SPEC.md`.
 
 ## 3. Brand Personality v2.0
 
@@ -199,7 +206,7 @@ These are the only permitted facts unless the owner approves a change.
 - Engagements: brand intelligence and audit; brand strategy development; complete brand transformation
 - Process: Discovery, Strategy, Execution, Refinement
 - Projects: Emplowise (In progress), Brandvegen (Cohort in preparation), next project Open
-- Team: Muhammad Ali (Founder); Tooba Sheikh (Team Manager, leads SEO); Abdul Hadi (Content Strategist, contract); Arsal Haider Jaffri and Saad (Co-Founders, honourable mentions)
+- Team: Fatima (UI/UX and Research; The Doer), Kanza (UI/UX, SEO and Web Developer, pending final owner confirmation; The All-Rounder), Awais Fahad (Brand Designer; The Disruptor), Uzair Ahmad (AI Automation Expert; The Leader) and Syed Imad Alam (Social Media Strategist; The Scribe). Focus areas, one-line taglines and biographies are supplied in `src/content/teamProfiles.ts`; portraits remain `[NEED: owner inputs]`. Active profile routes are `/team/fatima/`, `/team/kanza/`, `/team/awais-fahad/`, `/team/uzair-ahmad/` and `/team/syed-imad-alam/`; the retired three-member routes are removed. Muhammad Ali (The Visionary, Founder), Tooba Sheikh (The Manager, Team Manager and SEO Lead) and Abdul Hadi (The Strategist, Content Strategist) are queued in commented source only and are not rendered.
 - Contact: +92 316 2821983; WhatsApp `wa.me/923162821983`; LinkedIn `linkedin.com/company/advegen`; Pakistan, remote
 - Email and public URL remain `[CONFIRM]` in `BRAND_AUTHORITY_v2.md` section 9 until approved
 
@@ -230,7 +237,7 @@ All page copy lives in typed content files under `src/content/`. Components cons
 | `src/content/process.ts` | Four process steps |
 | `src/content/services.ts` | Service cards, on-demand line, services overview metadata, engagement copy and FAQ |
 | `src/content/pages.ts` | Why us, Brands, Who we work with, Partners, Resources and Brand Analyzer metadata, copy and labels |
-| `src/content/teamProfiles.ts` | Three team profile records, honourable mentions and metadata |
+| `src/content/teamProfiles.ts` | Five team profile records with owner-supplied roles, focus areas, archetypes, one-line taglines, biographies and links; queued profiles commented and not rendered; portraits `[NEED: owner inputs]` |
 | `src/content/contact.ts` | Contact metadata, form copy, steps, direct contact data and FAQ |
 | `src/content/brandvegen.ts` | Brandvegen metadata, hero status, facts, three stages, FAQ and CTA |
 | `src/content/legal.ts` | Terms and Privacy draft-safe documents and metadata |
@@ -251,14 +258,15 @@ Metadata contract:
 ### Brand and assets
 
 - `[NEED: vector logo artwork]`
-- `[NEED: logo colour source of truth: raster logos sample #411F5B and #FF9900 vs kit tokens #3D1A54 and #F5B82E]`
+- `[NEED: owner inputs for team portraits and final confirmation of Kanza's role]`
+- `[NEED: logo colour source of truth: raster logos sample #411F5B and #FF9900 vs kit tokens #3D1A54 and #F5B82E; #FF9900 is banned as a UI colour]`
 - `[CONFIRM: use of supplied monochrome logo PNG variants]`
 - `[CONFIRM: owner sign-off on the implemented Decision Ledger shell, 1680px max width and fluid scaling]`
 - `[CONFIRM: whether team detail pages are indexable or noindex; current sitemap lists them in the 15 public pages]`
 
 ### Contacts and forms
 
-- `[NEED: form provider and endpoint; set FORM_PROVIDER_URL and optional FORM_PROVIDER_TOKEN before launch]`
+- `[NEED: form provider and endpoint (RG-01); set FORM_PROVIDER_URL and optional FORM_PROVIDER_TOKEN before launch]`
 - `[CONFIRM: email and public URL]`
 
 ### Brandvegen, work and legal
@@ -301,3 +309,5 @@ All entries dated 15 December 2026 unless stated otherwise.
 - Vercel CLI 69.2.0 is installed and authenticated as `advegen`; project `advegen/advegen-rebuild` is linked; preview smoke test passed. Production release and DNS remain gated for Phase 8.
 - 16 December 2026: Owner directed the Decision Ledger redesign port across all public routes and components, preserving routes, approved facts, SEO and form security. The port was committed as `d27d922` and deployed to production `https://advegen-rebuild-p43kr561z-advegen.vercel.app` aliased to `https://advegen.vercel.app`. No copy facts, team data, status terms or claim boundaries changed.
 - 16 December 2026: Owner directed the collapsible sidebar, collapsible studio status, streamlined footer, fluid scaling and Brand Analyzer gap-check redesign (links, logo and brand kit with 12 checks, local only). Implemented and verified locally; production deploy pending explicit approval. `DESIGN_SPEC.md` updated to v2.0.
+- 18 December 2026: Root governance and doc sync to `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`: Deep Teal removed and banned, Ochre updated to `#8A5E00`, neutral and black tokens (`cream`, `gray-muted`, `gray-dark`, `ink-black`) documented, `light-purple` canvas and `purple-dark` `--accent-2` `#5A2B7A` documented, active five-member team roster synced with roles and biographies marked `[NEED: owner inputs]`, retired phrases and `#FF9900` and retired fonts kept explicitly banned. No code, route, API, legal, DNS or deployment change.
+- 18 December 2026: Pass 7 team profiles: supplied roles, focus areas, archetypes, one-line taglines and biographies for Fatima, Kanza, Awais Fahad, Uzair Ahmad and Syed Imad Alam, with Awais Fahad linking to LinkedIn and Behance. `/team/` cards render role, archetype chip, focus tags and one-line tagline, with a Saffron tagline on `purple-dark`. Kanza's role is pending final owner confirmation and portraits remain `[NEED: owner inputs]`. Muhammad Ali, Tooba Sheikh and Abdul Hadi are queued as commented profiles in `src/content/teamProfiles.ts` and are not rendered. No route, API, library, legal, SEO, DNS or deployment change.

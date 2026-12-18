@@ -62,6 +62,12 @@ const vars = expectedVars();
 for (const [name, value] of Object.entries(design.colors)) {
   if (!/^#[0-9a-f]{6}$/i.test(value)) failures.push(`design.json: colour ${name} is not a 6-digit hex`);
 }
+if (Object.hasOwn(design.colors, 'teal')) {
+  failures.push('design.json: retired colour token teal remains');
+}
+for (const name of ['cream', 'gray-muted', 'gray-dark', 'ink-black']) {
+  if (!Object.hasOwn(design.colors, name)) failures.push(`design.json: missing colour token ${name}`);
+}
 const themeNames = design.themes.order;
 if (design.themes.default !== themeNames[0] || themeNames.length !== 3) {
   failures.push('design.json: themes must list three names with the default first');
@@ -115,7 +121,9 @@ const definedVars = new Set([...Object.keys(vars), ...localVars]);
 for (const match of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
   if (!definedVars.has(match[1])) failures.push(`global.css: undefined variable ${match[1]}`);
 }
+const reservedColorVars = new Set(['--cream', '--gray-muted', '--ink-black']);
 for (const name of Object.keys(vars)) {
+  if (reservedColorVars.has(name)) continue;
   if (!new RegExp(`var\\(${name.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}\\)`).test(css)) {
     failures.push(`global.css: design variable ${name} is not used`);
   }

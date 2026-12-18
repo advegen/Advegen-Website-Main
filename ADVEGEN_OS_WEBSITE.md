@@ -6,6 +6,8 @@ Repository: `/data/outputs/advegen-rebuild` (local `main` branch)
 
 This document is the single reference for the current website: its purpose, brand rules, Advegen OS shell, routes, content model, backend endpoints, security, SEO, accessibility, performance, tooling, verification, deployment state and open approvals. It records the repository as it exists after the 16 December 2026 backend hardening pass `767bc47`, the simplified compact sidebar pass and later documentation on `main`.
 
+*Active authority: `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`. Superseded locks v4.1 to v4.6 are archived in `docs/archive/`.*
+
 ## 1. What the website is
 
 Advegen is a creative marketing agency doing branding in Pakistan, working remotely. The site presents the agency's method (the Pillar Doctrine), services, team, selected work status, Brandvegen programme, partners, a local-only Brand Analyzer and contact channels.
@@ -58,24 +60,31 @@ Defined in `:root` in `src/styles/global.css`:
 | `--royal` | `#3d1a54` | Royal Purple, primary brand surface and dark accents |
 | `--plum` | `#240e33` | Deep Plum, darkest surface |
 | `--saffron` | `#f5b82e` | Saffron accent, fill and dark-surface text |
-| `--ochre` | `#9a6b00` | Ochre labels on white only |
+| `--ochre` | `#8a5e00` | Accessible labels on light and tinted surfaces (at least 4.5:1) |
 | `--charcoal` | `#1a1622` | Charcoal body text and text on Saffron |
 | `--soft` | `#f4eff8` | Soft Lilac page background |
 | `--paper` | `#faf8fc` | Lilac Paper cards |
 | `--violet` | `#5a2b7a` | Violet secondary accents and borders |
-| `--teal` | `#1e6b6b` | Teal semantic accent |
+| `--cream` | `#fff9ec` | Cream theme surface |
+| `--gray-muted` | `#5f5b66` | Muted secondary text |
+| `--gray-dark` | `#322e3b` | Strong secondary text |
+| `--ink-black` | `#0f0d14` | Deepest text and ink surfaces |
 | `--brick` | `#b83a3a` | Brick semantic accent |
 | `--white` | `#ffffff` | White surfaces |
 | `--line` | `#e4e2e7` | Hairline borders |
 | `--saffron-hover` | `#dda629` | Saffron button hover |
 | `--saffron-pressed` | `#c49325` | Saffron button pressed |
 
-Contrast pairs follow the Final Brand Kit 2026 v2.0 matrix: Charcoal on Saffron 10.0:1, Saffron on Deep Plum 10.1:1, Royal Purple on Saffron 7.8:1, Ochre on White 5.5:1. Saffron is never used as text on white.
+Deep Teal is removed and banned, and `#FF9900` is banned.
+
+Theme canvases: `light-yellow` uses `--bg: #FFFFFF` and `--surface: #FFF9EC`; `light-purple` uses `--bg: #FAF8FC` and `--surface: #FFFFFF`; `purple-dark` uses `--bg: #240E33`, `--surface: #3D1A54` and `--accent-2: #5A2B7A` with line `#5A2B7A`.
+
+Contrast pairs follow the Final Brand Kit 2026 v2.0 matrix: Charcoal on Saffron 10.0:1, Saffron on Deep Plum 10.1:1, Royal Purple on Saffron 7.8:1, Ochre on White 5.5:1 and Ochre on tinted light surfaces at least 4.5:1. Saffron is never used as text on white.
 
 ### 3.3 Typography
 
 - Active fonts: Boldonse 400 (`--display`) and Plus Jakarta Sans variable 200 to 800 (`--body`).
-- Playwrite US Trad was retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped. Short caption notes use Plus Jakarta Sans.
+- Playwrite US Trad was retired from the site on 16 December 2026; archive files remain under `assets/fonts/` and are not shipped. Retired typefaces League Spartan, Manrope and Playwrite US Trad are banned. Short caption notes use Plus Jakarta Sans.
 - Self-hosted WOFF2 subsets in `public/assets/fonts/` (four files: Latin and Latin Extended for each active family), with `font-display: swap`. Licence files live in `assets/fonts/source/` under SIL OFL 1.1.
 - Boldonse and Plus Jakarta Sans are preloaded; no other typeface is loaded.
 
@@ -140,7 +149,7 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 
 ## 5. Route map
 
-### 5.1 Public routes in sitemap (15)
+### 5.1 Public routes in sitemap (17)
 
 | Route | Purpose |
 | --- | --- |
@@ -148,10 +157,12 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 | `/why-work-with-us/` | Reasons to work with Advegen, twelve checks, FAQ and CTA |
 | `/services/` | Services overview: Branding, SEO, Content pillar rows, on-demand block with transparent quote, process roadmap, FAQ, CTA |
 | `/brands-built-on-strategy/` | Brand status list: Emplowise In progress, Brandvegen Cohort in preparation, Next project Open; publication principles |
-| `/team/` | Team index with three listed profiles |
-| `/team/muhammad-ali/` | Founder profile (also referenced as Organization founder in schema) |
-| `/team/tooba-sheikh/` | Team Manager, leads SEO profile |
-| `/team/abdul-hadi/` | Team profile |
+| `/team/` | Team index with five profile cards showing role, archetype, focus tags and one-line tagline |
+| `/team/fatima/` | Team profile: UI/UX and Research; The Doer; supplied biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/kanza/` | Team profile: UI/UX, SEO and Web Developer (pending final owner confirmation); The All-Rounder; supplied biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/awais-fahad/` | Team profile: Brand Designer; The Disruptor; supplied biography and tagline; LinkedIn and Behance links; portrait `[NEED: owner inputs]` |
+| `/team/uzair-ahmad/` | Team profile: AI Automation Expert; The Leader; supplied biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/syed-imad-alam/` | Team profile: Social Media Strategist; The Scribe; supplied biography and tagline; portrait `[NEED: owner inputs]` |
 | `/brandvegen/` | Brandvegen education programme: three stages, confirmed facts, FAQ, waitlist action. Enrolment, dates and price are not published |
 | `/process/` | Four-step process: Discovery, Strategy, Execution, Refinement with connected roadmap |
 | `/who-we-work-with/` | Client fit and working relationship guidance |
@@ -176,7 +187,7 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 
 | Route | Type | Notes |
 | --- | --- | --- |
-| `/sitemap.xml` | Static generated | Lists the 15 public routes |
+| `/sitemap.xml` | Static generated | Lists the 17 public routes |
 | `/robots.txt` | Static generated | Allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/`, `/api/`; points to `https://advegen.com/sitemap.xml` |
 | `/.well-known/security.txt` | Static | Contact page URL, preferred language `en`, canonical URL, expiry 2027-12-16 |
 | `/api/contact` | Server (`prerender = false`) | POST form handler |
@@ -190,7 +201,7 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 
 `vercel.json` defines 32 permanent 301 redirects, covering both trailing and non-trailing forms:
 
-- `/about`, `/meet-advegen` to `/team/`; member paths to `/team/<member>/`; `/ali-nisar` to `/team/muhammad-ali/`; `/abdul-hadi` to `/team/abdul-hadi/`.
+- `/about`, `/meet-advegen` to `/team/`; legacy member paths and aliases to `/team/`.
 - `/work` and old work subpaths to `/brands-built-on-strategy/`.
 - `/services/branding`, `/services/seo`, `/services/content` and `/what-we-do` to `/services/`.
 
@@ -283,9 +294,9 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 ## 8. SEO and structured data
 
-- `src/lib/schema.ts` builds JSON-LD: `Organization` sitewide (name, URL, description, slogan, telephone, Pakistan address, LinkedIn, founder Muhammad Ali), `Service` on services pages, `Person` and `ProfilePage` for team pages, `BreadcrumbList` on team detail pages.
+- `src/lib/schema.ts` builds JSON-LD: `Organization` sitewide (name, URL, description, slogan, telephone, Pakistan address, LinkedIn), `Service` on services pages, `Person` and `ProfilePage` for team pages, `BreadcrumbList` on team detail pages.
 - `BaseLayout.astro` outputs one JSON-LD block per page, canonical URL, title, meta description, Open Graph and Twitter title/description, theme colour and favicon from the 64px logo derivative.
-- `src/pages/sitemap.xml.ts` lists the 15 public routes.
+- `src/pages/sitemap.xml.ts` lists the 17 public routes.
 - `src/pages/robots.txt.ts` sets crawl rules and sitemap URL.
 - Unlisted utility routes and API/admin responses are `noindex`.
 - Metadata lengths were audited at 50 to 57 character titles and 142 to 159 character descriptions on public pages (pre-OS audit); the OS pass did not change route metadata.
@@ -300,7 +311,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `home.ts` | Home page sections: hero, doctrine, services overview, process, FAQ, CTA copy |
 | `pages.ts` | Shared secondary page copy, including Brand Analyzer groups and checks |
 | `services.ts` | Branding, SEO and Content pillar rows, on-demand block and quote, process and FAQ |
-| `teamProfiles.ts` | Three team profiles with meta, roles, hero lede, sections |
+| `teamProfiles.ts` | Five team profiles with meta, roles, focus areas, archetypes, one-line taglines, supplied biographies, links and sections; queued profiles commented and not rendered; portraits `[NEED: owner inputs]` |
 | `process.ts` | Shared four-step process content plus roadmap labels and outputs |
 | `brandvegen.ts` | Programme stages, facts panel, FAQ and waitlist copy |
 | `contact.ts` | Contact page copy and steps |
@@ -416,7 +427,7 @@ Ignored and excluded from deploy: `_legacy/` (removed after backup), `_design_re
 | Command | Action |
 | --- | --- |
 | `npm run dev` | Start Astro dev server |
-| `npm run build` | Build 22 HTML routes plus sitemap, robots, security.txt and the Vercel server function |
+| `npm run build` | Build 22 prerendered HTML routes plus 2 server-rendered routes, sitemap, robots, security.txt and the Vercel server function |
 | `npm run preview` | Preview the build |
 | `npm run check` | `astro check`, strict diagnostics |
 | `npm run check:brand` | Brand guard for retired colours, typefaces and banned effects |

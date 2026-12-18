@@ -22,8 +22,6 @@ const REVEAL_TARGETS = [
   '.landing-page .landing-section',
   '.landing-page .landing-works',
   '.landing-page .landing-testimonials',
-  '.landing-page .offer-card',
-  '.landing-page .offer-strip',
   '.landing-page .landing-work-tile',
   '.landing-page .landing-timeline-step',
   '.landing-page .landing-faq-item',
@@ -31,7 +29,6 @@ const REVEAL_TARGETS = [
   '.landing-page .fatima-card',
   '.landing-page .fatima-row',
   '.landing-page .fatima-cta-card',
-  '.landing-page .fatima-faq-item',
 ].join(',');
 
 let observer: IntersectionObserver | null = null;
@@ -45,8 +42,16 @@ function revealNow(element: HTMLElement): void {
 }
 
 function initReveal(): void {
-  const elements = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_TARGETS));
-  if (elements.length === 0 || prefersReducedMotion()) return;
+  const candidates = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_TARGETS));
+  const elements = candidates.filter(
+    (element) => !candidates.some((other) => other !== element && element.contains(other)),
+  );
+  if (elements.length === 0) return;
+
+  if (prefersReducedMotion()) {
+    document.documentElement.classList.remove('motion-ready');
+    return;
+  }
 
   document.documentElement.classList.add('motion-ready');
   if (!('IntersectionObserver' in window)) {

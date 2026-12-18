@@ -123,17 +123,9 @@ export const partners = [
 ] as const;
 
 export const team: TeamMember[] = [
-  { slug: 'muhammad-ali', name: 'Muhammad Ali', role: 'Founder', listed: true },
-  {
-    slug: 'tooba-sheikh',
-    name: 'Tooba Sheikh',
-    role: 'Team Manager, leads SEO',
-    listed: true,
-  },
-  {
-    slug: 'abdul-hadi',
-    name: 'Abdul Hadi',
-    role: 'Content Strategist, contract',
-    listed: true,
-  },
+  { slug: 'fatima', name: 'Fatima', role: 'Team member', listed: true },
+  { slug: 'kanza', name: 'Kanza', role: 'Team member', listed: true },
+  { slug: 'awais-fahad', name: 'Awais Fahad', role: 'Team member', listed: true },
+  { slug: 'uzair-ahmad', name: 'Uzair Ahmad', role: 'Team member', listed: true },
+  { slug: 'syed-imad-alam', name: 'Syed Imad Alam', role: 'Team member', listed: true },
 ];

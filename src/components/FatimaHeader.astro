@@ -9,6 +9,11 @@ interface Props {
 
 const { current } = Astro.props;
 const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const themeState = {
+  lightYellow: `${themeUi.lightYellow} appearance active. Switch to ${themeUi.lightPurple.toLowerCase()} appearance.`,
+  lightPurple: `${themeUi.lightPurple} appearance active. Switch to ${themeUi.purpleDark.toLowerCase()} appearance.`,
+  purpleDark: `${themeUi.purpleDark} appearance active. Switch to ${themeUi.lightYellow.toLowerCase()} appearance.`,
+};
 ---
 
 <header class="landing-header fatima-header">
@@ -40,14 +45,18 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         class="landing-theme"
         type="button"
         data-theme-toggle
-        data-label-light-yellow={themeUi.toLightYellow}
-        data-label-light-purple={themeUi.toLightPurple}
-        data-label-purple-dark={themeUi.toPurpleDark}
-        aria-label={themeUi.toLightPurple}
+        data-label-light-yellow={themeState.purpleDark}
+        data-label-light-purple={themeState.lightYellow}
+        data-label-purple-dark={themeState.lightPurple}
+        aria-label={themeState.lightYellow}
         aria-pressed="false"
       >
         <span class="theme-icon" aria-hidden="true"></span>
-        <span class="sr-only">{themeUi.label}</span>
+        <span class="theme-label" aria-hidden="true">
+          <span class="theme-label-yellow">Yellow</span>
+          <span class="theme-label-purple">Purple</span>
+          <span class="theme-label-dark">Dark</span>
+        </span>
       </button>
       <a class="landing-header-cta" href={home.landing.header.cta.href}>
         {home.landing.header.cta.label}

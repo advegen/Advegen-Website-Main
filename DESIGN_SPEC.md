@@ -2,12 +2,14 @@
 
 *Status: v2.0, 16 December 2026. Extracted from Final Brand Kit 2026 v2.0, Brand Personality v2.0, `TYPOGRAPHY_SPEC.md` and the approved 15-page Decision Ledger mockups in `/data/outputs/advegen-design/mockups/full/`. The Decision Ledger layout is implemented across all public routes. Owner-directed refinements on 16 December 2026 added the seven-link Advegen OS sidebar, streamlined footer, fluid scaling, the Brand Analyzer gap-check redesign, single-source design identity, service pillar list rows, transparent on-demand quote, connected process roadmap with colour bleed, flat surfaces and motion with reduced-motion fallback. A later 16 December pass removed the sidebar window controls, narrowed the sidebar and increased navigation spacing.*
 
+*Active authority: `ADVEGEN_BRAND_KIT_AND_UI_QC_v4.7.1.md`. Superseded locks v4.1 to v4.6 are archived in `docs/archive/`.*
+
 ## 0. LOCKED BRAND BASELINE
 
-- **Colours:** Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron `#F5B82E`, Ochre `#9A6B00`, Charcoal `#1A1622`, Soft Lilac `#F4EFF8`, Lilac Paper `#FAF8FC`, Velvet Violet `#5A2B7A`, Deep Teal `#1E6B6B` (charts and success only), Brick Red `#B83A3A` (error only), White `#FFFFFF`, hairline `#E4E2E7`.
+- **Colours:** Royal Purple `#3D1A54`, Deep Plum `#240E33`, Saffron `#F5B82E`, Ochre `#8A5E00`, Charcoal `#1A1622`, Soft Lilac `#F4EFF8`, Lilac Paper `#FAF8FC`, Velvet Violet `#5A2B7A`, Cream `#FFF9EC`, Gray Muted `#5F5B66`, Gray Dark `#322E3B`, Ink Black `#0F0D14`, Brick Red `#B83A3A` (error only), White `#FFFFFF`, hairline `#E4E2E7`. Deep Teal is removed and banned, and `#FF9900` is banned.
 - **Retired v1 palette:** `#43225E`, `#2D133D`, `#4F2B62`, `#C1A4D2`, `#F3F0F6`, `#1C1A1F`, `#E4DFEA`, `#5F5866` are legacy reference only; never use them.
-- **Contrast:** Charcoal on Saffron 10.0:1; Saffron on Deep Plum 10.1:1; Royal Purple on Saffron 7.8:1; Ochre on White 5.5:1; Saffron on White 1.8:1 is fill only, never text.
-- **Type:** Boldonse display and bold headings (400 only); Plus Jakarta Sans body, UI and labels (variable 200 to 800). Self-hosted WOFF2 subsets with `font-display: swap`. The extra cursive accent face was removed from the site on 16 December 2026.
+- **Contrast:** Charcoal on Saffron 10.0:1; Saffron on Deep Plum 10.1:1; Royal Purple on Saffron 7.8:1; Ochre on White 5.5:1; Ochre on Cream, Lilac Paper and tinted paper at least 4.5:1; Saffron on White 1.8:1 is fill only, never text.
+- **Type:** Boldonse 400 display and bold headings (uppercase, `overflow-wrap: normal`); Plus Jakarta Sans body, UI and labels (variable 200 to 800). Self-hosted WOFF2 subsets with `font-display: swap`. Retired typefaces League Spartan, Manrope and Playwrite US Trad are banned. The extra cursive accent face was removed from the site on 16 December 2026.
 - **Logo:** supplied artwork only; 50% inner delta clear space; 16px digital / 6mm print minimum; no rotation, shadow, outline, skew, retype or recolouring. Raster only until vector artwork arrives. The supplied dark-surface raster is used in the sidebar brand and footer mark on a rounded tile.
 - **Surface:** flat, editorial, hairline-ruled panels. No gradients, shadows, glow, blur, glass, 3D or bevels.
 - **Motion:** `transform`, `opacity` and colour only; reduced-motion fallback; no scroll-jacking or custom cursor.
@@ -24,17 +26,28 @@
 | `--royal` | `#3D1A54` | Primary brand, links, active states, focus rings on light |
 | `--plum` | `#240E33` | Dark surfaces, hero, footer, result card |
 | `--saffron` | `#F5B82E` | Accent, fills, primary CTA fill |
-| `--ochre` | `#9A6B00` | Accessible small text on light |
+| `--ochre` | `#8A5E00` | Accessible small text on light and tinted surfaces (at least 4.5:1) |
 | `--charcoal` | `#1A1622` | Body text on light, text on Saffron |
 | `--soft` | `#F4EFF8` | Quiet surfaces, page ground |
 | `--paper` | `#FAF8FC` | Panel and card ground |
 | `--violet` | `#5A2B7A` | Secondary text and borders where contrast passes |
-| `--teal` | `#1E6B6B` | Charts and success only |
+| `--cream` | `#FFF9EC` | Light-yellow theme surface |
+| `--gray-muted` | `#5F5B66` | Muted secondary text |
+| `--gray-dark` | `#322E3B` | Strong secondary text |
+| `--ink-black` | `#0F0D14` | Deepest text and ink surfaces |
 | `--brick` | `#B83A3A` | Errors only |
 | `--white` | `#FFFFFF` | Cards, panels, sidebar |
 | `--line` | `#E4E2E7` | 1px hairline borders |
 | `--saffron-hover` | `#DDA629` | Saffron button hover step |
 | `--saffron-pressed` | `#C49325` | Saffron button pressed step |
+
+### Themes
+
+| Theme | `--bg` | `--surface` | Notes |
+|---|---|---|---|
+| `light-yellow` | `#FFFFFF` | `#FFF9EC` | Default light canvas with cream surfaces |
+| `light-purple` | `#FAF8FC` | `#FFFFFF` | Distinct tinted Lilac Paper canvas with white surfaces |
+| `purple-dark` | `#240E33` | `#3D1A54` | `--accent-2: #5A2B7A`, line `#5A2B7A` |
 
 ### Radii and fonts
 
@@ -55,9 +68,9 @@ The site scales between compact desktop and large screens without a fixed pixel 
 
 ## 2. ROUTE MAP
 
-15 public routes plus 7 unlisted utility routes and 2 form API endpoints. No route was added, renamed or deleted in the Decision Ledger pass.
+17 public routes plus 7 unlisted utility routes and 2 form API endpoints. No route was added, renamed or deleted in the Decision Ledger pass.
 
-### Public routes (15)
+### Public routes (17)
 
 | # | Route | Page |
 |---|---|---|
@@ -66,16 +79,18 @@ The site scales between compact desktop and large screens without a fixed pixel 
 | 3 | `/services/` | Services: Branding, SEO, Content, on-demand panel |
 | 4 | `/brands-built-on-strategy/` | Brands and status ledger |
 | 5 | `/team/` | Team overview |
-| 6 | `/team/muhammad-ali/` | Founder profile |
-| 7 | `/team/tooba-sheikh/` | Team Manager, leads SEO |
-| 8 | `/team/abdul-hadi/` | Content Strategist, contract |
-| 9 | `/brandvegen/` | Brandvegen programme |
-| 10 | `/process/` | Discovery, Strategy, Execution, Refinement |
-| 11 | `/who-we-work-with/` | Engagement fit |
-| 12 | `/partners/` | Partners: Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art |
-| 13 | `/brand-analyzer/` | Local Brand Analyzer gap check |
-| 14 | `/resources/` | Resources |
-| 15 | `/contact/` | Contact form and direct contact details |
+| 6 | `/team/fatima/` | Team profile |
+| 7 | `/team/kanza/` | Team profile |
+| 8 | `/team/awais-fahad/` | Team profile |
+| 9 | `/team/uzair-ahmad/` | Team profile |
+| 10 | `/team/syed-imad-alam/` | Team profile |
+| 11 | `/brandvegen/` | Brandvegen programme |
+| 12 | `/process/` | Discovery, Strategy, Execution, Refinement |
+| 13 | `/who-we-work-with/` | Engagement fit |
+| 14 | `/partners/` | Partners: Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art |
+| 15 | `/brand-analyzer/` | Local Brand Analyzer gap check |
+| 16 | `/resources/` | Resources |
+| 17 | `/contact/` | Contact form and direct contact details |
 
 ### Unlisted utility routes (noindex)
 
@@ -86,7 +101,7 @@ The site scales between compact desktop and large screens without a fixed pixel 
 - `POST /api/contact`, `POST /api/waitlist` (server routes, `prerender = false`).
 - `/contact/` and `/waitlist/` render on demand with `Cache-Control: no-store` and signed timing tokens.
 - `/admin` and `/admin/*` return HTTP 410 with `no-store` and `noindex`.
-- `/sitemap.xml` lists the 15 public URLs; `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`.
+- `/sitemap.xml` lists the 17 public URLs; `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`.
 - `/.well-known/security.txt` is static.
 
 ### Legacy redirects
@@ -97,11 +112,9 @@ The site scales between compact desktop and large screens without a fixed pixel 
 |---|---|
 | `/about/` | `/team/` |
 | `/meet-advegen/` | `/team/` |
-| `/meet-advegen/muhammad-ali/` | `/team/muhammad-ali/` |
-| `/meet-advegen/tooba-sheikh/` | `/team/tooba-sheikh/` |
-| `/meet-advegen/abdul-hadi/` | `/team/abdul-hadi/` |
-| `/ali-nisar/` | `/team/muhammad-ali/` |
-| `/abdul-hadi/` | `/team/abdul-hadi/` |
+| `/meet-advegen/<legacy-member>/` | `/team/` |
+| `/ali-nisar/` | `/team/` |
+| Legacy member aliases | `/team/` |
 | `/work/`, `/work/brand-breakdowns/`, `/work/advegen-website/`, `/work/advegen-method/`, `/work/extreme-commerce/` | `/brands-built-on-strategy/` |
 | `/services/branding/`, `/services/seo/`, `/services/content/`, `/what-we-do/` | `/services/` |
 
@@ -149,8 +162,8 @@ All pages follow the Decision Ledger pattern: a role-tinted hero with kicker, Bo
 | `/why-work-with-us/` | Paper hero "Reasons that hold up."; reason cards; standards/decision ledger; process context; CTA |
 | `/services/` | Hero; core service pillar list rows (Branding, SEO, Content) with "Three pillars" bullets; dark on-demand block with transparent quote (content creation, creative work, UI/UX, graphics, video editing); engagement bands; compact connected roadmap; FAQ; CTA |
 | `/brands-built-on-strategy/` | Hero; status ledger with exact terms In progress (Emplowise), Cohort in preparation (Brandvegen), Open (Next project); publication rules; CTA |
-| `/team/` | Hero; team cards for Muhammad Ali, Tooba Sheikh, Abdul Hadi, with honourable mentions Arsal Haider Jaffri and Saad; profile links; CTA |
-| `/team/<member>/` | Profile hero; facts and role; strengths; connect links; CTA. Member pages are indexable and listed in the sitemap |
+| `/team/` | Hero; team cards for Fatima, Kanza, Awais Fahad, Uzair Ahmad and Syed Imad Alam with role, archetype chip, focus tags and one-line tagline; profile links; CTA |
+| `/team/<member>/` | Profile hero; facts (role, archetype, team); supplied biography; focus cards; connect links; CTA. Member pages are indexable and listed in the sitemap; portraits remain `[NEED: owner inputs]` and Kanza's role is pending final owner confirmation. Queued Muhammad Ali, Tooba Sheikh and Abdul Hadi profiles are not rendered |
 | `/brandvegen/` | Hero with Cohort in preparation chip; programme facts; three-stage visual and step cards; enrolment/date/price not published; FAQ; CTA |
 | `/process/` | Dark hero with compact vertical connected roadmap; full connected roadmap with arrows and colour bleed; four stage block rows (Discovery, Strategy, Execution, Refinement); deliverable notes; CTA |
 | `/who-we-work-with/` | Hero; fit cards; what a discovery call covers; CTA |
@@ -216,5 +229,6 @@ Implemented in `src/scripts/brand-analyzer.ts`:
 
 - `[NEED: vector logo artwork]`
 - `[NEED: logo colour source of truth: raster logos sample #411F5B and #FF9900 vs kit tokens #3D1A54 and #F5B82E]`
+- `[NEED: owner inputs for team portraits and final confirmation of Kanza's role for the five active team routes]`
 - `[CONFIRM: use of supplied monochrome logo PNG variants]`
 - Screenshot and Lighthouse audits for the Decision Ledger build are scheduled in `docs/NEXT_STEPS.md`.
