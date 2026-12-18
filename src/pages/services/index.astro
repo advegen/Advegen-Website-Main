@@ -1,17 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { serviceCards, servicesPage } from '../../content/services';
+import { serviceCards, onDemand, servicesPage } from '../../content/services';
+import { processSteps, processStageLabels } from '../../content/process';
+import { home } from '../../content/home';
+import { site, sideNav, footerLegal } from '../../content/site';
+import { themeUi } from '../../content/tools';
+import { contact } from '../../content/contact';
 import { serviceSchema } from '../../lib/schema';
 import ServiceList from '../../components/ServiceList.astro';
 import OnDemandBlock from '../../components/OnDemandBlock.astro';
-import ProcessRoadmap from '../../components/ProcessRoadmap.astro';
-import ReadingProgress from '../../components/ReadingProgress.astro';
-import ShareActions from '../../components/ShareActions.astro';
 
 const schema = serviceCards.map((item) =>
   serviceSchema({ name: item.name, description: item.summary, path: '/services/' }),
 );
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+
+const landing = home.landing;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrowUp = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
+
+const heroHeading = servicesPage.hero.heading;
+const heroSplit = heroHeading.lastIndexOf(' ');
+const heroHeadingLead = heroSplit > 0 ? heroHeading.slice(0, heroSplit) : heroHeading;
+const heroHeadingTail = heroSplit > 0 ? heroHeading.slice(heroSplit + 1) : '';
 ---
 
 <BaseLayout
@@ -20,97 +30,1038 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   canonical={servicesPage.meta.canonical}
   schema={schema}
 >
-  <section class="hero hero-paper">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit small"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>03 / Services / What we do</div>
-        <h1 class="lg">Three services.<br />Scoped <span class="text-purple">clearly.</span></h1>
-        <p class="lede">
-          Branding, SEO and Content are the three core services. Every engagement starts with a
-          discovery call and a scope priced to your budget.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-purple" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="/process/">See how the work moves</a>
+  <div class="landing-page">
+    <header class="landing-header svc-header">
+      <div class="landing-header-inner">
+        <a class="landing-brand" href="/" aria-label="Advegen home">
+          <img
+            src="/assets/logos/advegen-primary-64.jpg"
+            alt=""
+            width="52"
+            height="52"
+            decoding="async"
+          />
+        </a>
+        <nav class="landing-nav svc-nav" aria-label="Primary">
+          <ul>
+            {
+              sideNav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.href === '/services/' ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <div class="landing-header-actions">
+          <button
+            class="landing-theme"
+            type="button"
+            data-theme-toggle
+            data-label-light-yellow={themeUi.toLightYellow}
+            data-label-light-purple={themeUi.toLightPurple}
+            data-label-purple-dark={themeUi.toPurpleDark}
+            aria-label={themeUi.toLightPurple}
+            aria-pressed="false"
+          >
+            <span class="theme-icon" aria-hidden="true"></span>
+            <span class="sr-only">{themeUi.label}</span>
+          </button>
+          <a class="landing-header-cta" href={landing.header.cta.href}>
+            {landing.header.cta.label}
+            <span class="landing-cta-arrow" aria-hidden="true">
+              <Fragment set:html={arrow} />
+            </span>
+          </a>
+          <details class="svc-menu">
+            <summary aria-label="Open menu">
+              <span class="svc-menu-icon" aria-hidden="true"><span></span></span>
+            </summary>
+            <nav class="svc-drawer" aria-label="Primary">
+              <ul>
+                {
+                  sideNav.map((item) => (
+                    <li>
+                      <a href={item.href} aria-current={item.href === '/services/' ? 'page' : undefined}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+              <a class="svc-drawer-cta" href={landing.header.cta.href}>
+                {landing.header.cta.label}
+                <Fragment set:html={arrow} />
+              </a>
+            </nav>
+          </details>
         </div>
-        <ShareActions />
       </div>
-      <div class="hero-visual">
-        <div class="proof-stack purple">
-          <div class="proof-card dark">
-            <div class="proof-head">
-              <span class="mini-label">Engagement path</span>
-              <span class="chip chip-prep">No package grid</span>
+    </header>
+
+    <section class="landing-hero svc-hero" aria-labelledby="services-hero-heading">
+      <div class="landing-inner">
+        <div class="svc-hero-label">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span>{servicesPage.hero.label}</span>
+        </div>
+        <h1 class="landing-hero-title svc-hero-title" id="services-hero-heading">
+          {heroHeadingLead}{' '}{heroHeadingTail && <span class="landing-hl">{heroHeadingTail}</span>}
+        </h1>
+        <p class="landing-lede svc-hero-lede">{servicesPage.hero.lede}</p>
+        <div class="svc-hero-strip" aria-label={servicesPage.list.label}>
+          {
+            serviceCards.map((service) => (
+              <a class="svc-hero-frame" href={`#service-${service.slug}`}>
+                <span class="svc-hero-frame-index">{service.index}</span>
+                <span class="svc-hero-frame-name">{service.name}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section svc-list" id="services-list" aria-labelledby="services-list-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head svc-section-head">
+          <div class="svc-eyebrow">{servicesPage.list.label}</div>
+          <h2 id="services-list-heading">{servicesPage.list.heading}</h2>
+        </div>
+        <div class="offer-grid">
+          {
+            serviceCards.map((service) => (
+              <article class="card-hairline offer-card svc-card" id={`service-${service.slug}`}>
+                <span class="step-badge">{service.index}</span>
+                <h3>{service.name}</h3>
+                <p>{service.summary}</p>
+                <ul class="pillar-list">
+                  {service.points.map((point) => <li>{point}</li>)}
+                </ul>
+                <a
+                  class="landing-card-link"
+                  href={`/contact/?service=${encodeURIComponent(service.name)}#contact-form-heading`}
+                >
+                  Enquire about {service.name}
+                  <Fragment set:html={arrow} />
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="band-dark svc-ondemand" id="service-on-demand" aria-labelledby="ondemand-heading">
+      <svg class="svc-ondemand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path fill="currentColor" fill-rule="evenodd" d="M50 6 94 94H6Z M50 42 69 94H31Z" />
+      </svg>
+      <div class="landing-inner">
+        <div class="svc-ondemand-grid">
+          <div class="svc-ondemand-main">
+            <div class="svc-eyebrow svc-eyebrow-dark">
+              <span class="accent-bar" aria-hidden="true"></span>
+              {onDemand.label}
             </div>
-            <div class="start-rows">
-              <div class="start-row">
-                <span class="no">01</span>
-                <div><strong>Discovery call</strong><p>Pain points and deliverables are identified first.</p></div>
-              </div>
-              <div class="start-row">
-                <span class="no">02</span>
-                <div><strong>Scope and quote</strong><p>A scope is quoted and priced to your budget.</p></div>
-              </div>
-              <div class="start-row">
-                <span class="no">03</span>
-                <div><strong>Work begins</strong><p>Discovery, Strategy, Execution, Refinement.</p></div>
-              </div>
-            </div>
+            <h2 id="ondemand-heading">{onDemand.heading}</h2>
+            <p class="svc-ondemand-body">{onDemand.body}</p>
+            <ul class="svc-demand-items">
+              {onDemand.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <a
+              class="landing-card-link svc-demand-link"
+              href="/contact/?service=On%20demand#contact-form-heading"
+            >
+              Enquire about on-demand work
+              <Fragment set:html={arrow} />
+            </a>
           </div>
+          <blockquote class="svc-demand-quote">
+            <p>&ldquo;{onDemand.quote.text}&rdquo;</p>
+            <footer><cite>{onDemand.quote.author}</cite></footer>
+          </blockquote>
         </div>
-        <div class="hero-caption">
-          <span class="caption-note">scope after the call.</span>
-          <span class="caption-label">No packages or pricing sliders on the site</span>
+      </div>
+    </section>
+
+    <section class="landing-section svc-process" id="services-process" aria-labelledby="services-process-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head svc-section-head">
+          <div class="svc-eyebrow">Process</div>
+          <h2 id="services-process-heading">One process behind every service.</h2>
+          <p class="landing-sub">
+            Discovery, Strategy, Execution, Refinement. Each stage builds on the one before it.
+          </p>
+        </div>
+        <ol class="svc-process-bar">
+          {
+            processSteps.map((step, index) => (
+              <li class="svc-process-step">
+                <span class="step-badge">{step.index}</span>
+                <div>
+                  <h3>{step.name}</h3>
+                  <p>{processStageLabels[index]}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="svc-process-foot">
+          <a class="landing-card-link" href="/process/">
+            View the process
+            <Fragment set:html={arrow} />
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <ReadingProgress
-    toc={[
-      { href: '#services-list', label: 'Core services' },
-      { href: '#service-on-demand', label: 'On demand' },
-      { href: '#services-process', label: 'Process' },
-      { href: '#services-next', label: 'Next step' },
-    ]}
-  />
-
-  <section class="section section-white" id="services-list" aria-labelledby="services-list-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{servicesPage.list.label}</div>
-        <h2 id="services-list-heading">{servicesPage.list.heading}</h2>
-        <p class="sub">Branding, SEO and Content. On-demand work covers content creation, creative work, UI/UX, graphics and video editing.</p>
+    <section class="landing-section svc-next" id="services-next" aria-labelledby="services-next-heading">
+      <div class="landing-inner">
+        <div class="svc-cta-card card-hairline">
+          <div>
+            <div class="svc-eyebrow">{servicesPage.cta.label}</div>
+            <h2 id="services-next-heading">{servicesPage.cta.heading}</h2>
+            <p>{servicesPage.cta.body}</p>
+          </div>
+          <a class="svc-cta-btn" href={servicesPage.cta.action.href}>
+            {servicesPage.cta.action.label}
+            <Fragment set:html={arrow} />
+          </a>
+        </div>
       </div>
-    </div>
-    <ServiceList />
-    <OnDemandBlock />
-  </section>
+    </section>
 
-  <section class="section section-soft" id="services-process">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Process</div>
-        <h2>One process behind every service.</h2>
-        <p class="sub">Discovery, Strategy, Execution, Refinement. Each stage builds on the one before it.</p>
+    <section class="landing-section svc-faq-section" id="services-faq" aria-labelledby="services-faq-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head svc-section-head">
+          <div class="svc-eyebrow">{contact.faq.label}</div>
+          <h2 id="services-faq-heading">{contact.faq.heading}</h2>
+        </div>
+        <div class="svc-faq">
+          {
+            contact.faq.items.map((item, index) => (
+              <article class="svc-faq-item">
+                <h3 class="svc-faq-heading">
+                  <button
+                    class="svc-faq-button"
+                    type="button"
+                    id={`svc-faq-button-${index}`}
+                    aria-expanded="false"
+                    aria-controls={`svc-faq-panel-${index}`}
+                  >
+                    <span>{item.question}</span>
+                    <span class="svc-faq-toggle" aria-hidden="true">
+                      <span class="svc-faq-plus"></span>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  class="svc-faq-panel"
+                  id={`svc-faq-panel-${index}`}
+                  role="region"
+                  aria-labelledby={`svc-faq-button-${index}`}
+                  hidden
+                >
+                  <p>{item.answer}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
       </div>
-      <a class="section-link" href="/process/">View the process <Fragment set:html={arrow} /></a>
-    </div>
-    <ProcessRoadmap compact />
-  </section>
+    </section>
 
-  <section class="cta-band" id="services-next">
-    <div>
-      <div class="eyebrow">{servicesPage.cta.label}</div>
-      <h2>{servicesPage.cta.heading}</h2>
-      <p>{servicesPage.cta.body}</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-plum" href={servicesPage.cta.action.href}>
-        {servicesPage.cta.action.label} <Fragment set:html={arrow} />
-      </a>
-    </div>
-  </section>
+    <footer class="landing-footer band-dark">
+      <div class="landing-inner">
+        <div class="landing-footer-top">
+          <div class="landing-footer-lead">
+            <h2>{landing.footer.heading}</h2>
+            <a class="landing-footer-cta" href={landing.footer.cta.href}>
+              {landing.footer.cta.label}
+              <span class="landing-cta-arrow" aria-hidden="true">
+                <Fragment set:html={arrow} />
+              </span>
+            </a>
+          </div>
+          <div class="landing-footer-contact">
+            <ul class="landing-social">
+              <li>
+                <a
+                  href={site.whatsapp}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  aria-label="Advegen on WhatsApp"
+                >
+                  <span aria-hidden="true">WA</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.linkedin}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  aria-label="Advegen on LinkedIn"
+                >
+                  <span aria-hidden="true">in</span>
+                </a>
+              </li>
+            </ul>
+            <a class="landing-footer-phone" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+          </div>
+          <nav class="landing-footer-nav" aria-label="Footer">
+            <ul>
+              {
+                sideNav.map((item) => (
+                  <li>
+                    <a href={item.href}>
+                      {item.label} <Fragment set:html={arrowUp} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+        <div class="landing-wordmark" aria-hidden="true">{site.name}</div>
+        <div class="landing-footer-fine">
+          <span class="landing-legal">
+            {footerLegal.map((item) => <a href={item.href}>{item.label}</a>)}
+          </span>
+          <span>© 2026 {site.name}. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
 </BaseLayout>
+
+<script>
+  function initServicesFaq() {
+    const items = document.querySelectorAll<HTMLElement>('.svc-faq-item');
+    items.forEach((item) => {
+      const button = item.querySelector<HTMLButtonElement>('.svc-faq-button');
+      const panel = item.querySelector<HTMLElement>('.svc-faq-panel');
+      if (!button || !panel || button.dataset.bound === 'true') return;
+      button.dataset.bound = 'true';
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        panel.hidden = expanded;
+        item.classList.toggle('is-open', !expanded);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initServicesFaq);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initServicesFaq, { once: true });
+  } else {
+    initServicesFaq();
+  }
+</script>
+
+<style>
+  :global(body:has(.landing-page) .os-boot),
+  :global(body:has(.landing-page) .cmd-layer) {
+    display: none;
+  }
+
+  :global(.landing-page .landing-card-link svg),
+  :global(.landing-page .landing-cta-arrow svg),
+  :global(.landing-page .landing-footer-nav svg),
+  :global(.landing-page .svc-cta-btn svg),
+  :global(.landing-page .svc-drawer-cta svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  :global(html[data-theme="purple-dark"] .svc-eyebrow) {
+    color: var(--soft);
+  }
+
+  .svc-header {
+    height: 72px;
+  }
+
+  .svc-header .landing-header-inner {
+    height: 100%;
+    min-height: 0;
+    padding: 8px var(--gutter);
+  }
+
+  .svc-header .landing-header-cta {
+    background-color: var(--saffron);
+    color: var(--charcoal);
+  }
+
+  .svc-header .landing-header-cta:hover {
+    background-color: var(--saffron-hover);
+  }
+
+  .svc-header .landing-cta-arrow {
+    background-color: var(--charcoal);
+    color: var(--saffron);
+  }
+
+  .svc-menu {
+    display: none;
+  }
+
+  .svc-hero {
+    padding: clamp(52px, 6.6vw, 96px) 0 clamp(42px, 4.6vw, 72px);
+  }
+
+  .svc-hero-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(22px, 2.4vw, 34px);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .svc-hero-label .accent-bar {
+    width: 48px;
+    height: 5px;
+  }
+
+  .svc-hero-title {
+    max-width: 1120px;
+    margin: 0;
+    font-size: clamp(38px, 4.6vw, 68px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .svc-hero-lede {
+    max-width: 720px;
+    margin-top: clamp(24px, 2.8vw, 40px);
+  }
+
+  .svc-hero-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.6vw, 20px);
+    margin-top: clamp(26px, 3vw, 40px);
+  }
+
+  .svc-hero-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    aspect-ratio: 16 / 10;
+    padding: clamp(12px, 1.6vw, 20px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  .svc-hero-frame:hover {
+    border-color: var(--saffron);
+  }
+
+  .svc-hero-frame-index {
+    font-family: var(--display);
+    font-size: clamp(10px, 1.1vw, 13px);
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+
+  .svc-hero-frame-name {
+    font-family: var(--display);
+    font-size: clamp(10px, 2vw, 26px);
+    font-weight: 400;
+    line-height: 1.08;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .svc-section-head {
+    max-width: 860px;
+  }
+
+  .svc-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: var(--ochre);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .svc-eyebrow-dark {
+    color: var(--soft);
+  }
+
+  .svc-eyebrow-dark .accent-bar {
+    width: 36px;
+    height: 5px;
+  }
+
+  .svc-card {
+    --accent: var(--royal);
+    padding: 20px;
+  }
+
+  .svc-card .step-badge {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    background-color: var(--saffron);
+    color: var(--charcoal);
+    font-family: var(--display);
+    font-size: 11px;
+  }
+
+  .svc-card h3 {
+    font-family: var(--display);
+    font-weight: 400;
+  }
+
+  .svc-card .pillar-list {
+    margin: 2px 0 0;
+    padding: 0;
+  }
+
+  .svc-ondemand {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(64px, 8vw, 120px) 0;
+  }
+
+  .svc-ondemand > .landing-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .svc-ondemand-mark {
+    position: absolute;
+    right: -48px;
+    bottom: -80px;
+    z-index: 0;
+    width: clamp(280px, 44vw, 620px);
+    height: auto;
+    color: var(--white);
+    opacity: 0.05;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .svc-ondemand-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+    gap: clamp(32px, 5vw, 84px);
+    align-items: start;
+  }
+
+  .svc-ondemand-main h2 {
+    max-width: 760px;
+    margin: 0;
+    color: var(--white);
+    font-family: var(--display);
+    font-size: clamp(30px, 4.2vw, 54px);
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .svc-ondemand-body {
+    max-width: 680px;
+    margin: 20px 0 0;
+    color: var(--soft);
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.65;
+  }
+
+  .svc-demand-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-demand-items li {
+    padding: 10px 16px;
+    border: 1px solid var(--violet);
+    border-radius: var(--radius-xs);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .svc-demand-link {
+    margin-top: 18px;
+    padding-top: 0;
+  }
+
+  .svc-demand-quote {
+    margin: 0;
+    padding: 6px 0 6px clamp(20px, 2.4vw, 32px);
+    border-left: 4px solid var(--saffron);
+  }
+
+  .svc-demand-quote p {
+    margin: 0;
+    color: var(--white);
+    font-family: var(--display);
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 400;
+    line-height: 1.32;
+  }
+
+  .svc-demand-quote footer {
+    margin-top: 16px;
+  }
+
+  .svc-demand-quote cite {
+    color: var(--soft);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .svc-process-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 20px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-process-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg);
+  }
+
+  .svc-process-step .step-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    background-color: var(--saffron);
+    color: var(--charcoal);
+    font-family: var(--display);
+    font-size: 11px;
+  }
+
+  .svc-process-step h3 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .svc-process-step p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .svc-process-foot {
+    margin-top: 12px;
+  }
+
+  .svc-process-foot .landing-card-link {
+    margin-top: 0;
+  }
+
+  .svc-next {
+    display: block;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .svc-cta-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 4vw, 64px);
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  .svc-cta-card h2 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 400;
+    line-height: 1.24;
+    text-transform: uppercase;
+  }
+
+  .svc-cta-card p {
+    max-width: 640px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .svc-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    background-color: var(--royal);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .svc-cta-btn:hover {
+    background-color: var(--plum);
+  }
+
+  .svc-cta-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .svc-faq-section {
+    padding-top: 0;
+  }
+
+  .svc-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .svc-faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  .svc-faq-heading {
+    margin: 0;
+  }
+
+  .svc-faq-button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 64px;
+    padding: 16px 20px;
+    border: 0;
+    background-color: transparent;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(18px, 1.9vw, 24px);
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .svc-faq-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--saffron);
+    color: var(--charcoal);
+  }
+
+  .svc-faq-plus {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 2px;
+    background-color: currentColor;
+  }
+
+  .svc-faq-plus::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    transform: rotate(90deg);
+    transition: transform var(--motion-fast);
+  }
+
+  .svc-faq-button[aria-expanded="true"] .svc-faq-plus::after {
+    transform: rotate(0deg);
+  }
+
+  .svc-faq-panel {
+    padding: 0 20px 20px;
+  }
+
+  .svc-faq-panel p {
+    max-width: 70ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .svc-menu summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background-color: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .svc-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .svc-menu-icon {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+  }
+
+  .svc-menu-icon::before,
+  .svc-menu-icon::after,
+  .svc-menu-icon span {
+    content: "";
+    position: absolute;
+    left: 0;
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: currentColor;
+  }
+
+  .svc-menu-icon::before {
+    top: 0;
+  }
+
+  .svc-menu-icon span {
+    top: 5px;
+  }
+
+  .svc-menu-icon::after {
+    top: 10px;
+  }
+
+  .svc-drawer {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    left: 0;
+    z-index: 130;
+    max-height: calc(100vh - 60px);
+    padding: 14px var(--gutter) 24px;
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  .svc-drawer ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-drawer li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .svc-drawer li a {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .svc-drawer li a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--saffron);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  .svc-drawer-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 16px;
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    background-color: var(--saffron);
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .svc-drawer-cta svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 1024px) {
+    .svc-header .landing-header-inner {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      row-gap: 0;
+      height: 100%;
+      min-height: 0;
+      padding: 8px var(--gutter);
+    }
+
+    .svc-header .svc-nav {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    .svc-header .svc-nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-bottom: 0;
+      overflow: visible;
+    }
+
+    .svc-header .landing-header-actions {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .svc-header {
+      height: 60px;
+    }
+
+    .svc-header .landing-header-inner {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      height: 100%;
+      min-height: 0;
+      padding: 6px var(--gutter);
+    }
+
+    .svc-header .landing-brand,
+    .svc-header .landing-brand img {
+      width: 44px;
+      height: 44px;
+    }
+
+    .svc-header .svc-nav,
+    .svc-header .landing-header-cta {
+      display: none;
+    }
+
+    .svc-header .landing-header-actions {
+      gap: 8px;
+    }
+
+    .svc-menu {
+      display: block;
+    }
+
+    .svc-ondemand-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .svc-process-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .svc-cta-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .svc-hero {
+      padding: 40px 0 36px;
+    }
+
+    .svc-hero-strip {
+      gap: 8px;
+    }
+
+    .svc-hero-frame {
+      padding: 10px;
+      border-radius: var(--radius-md);
+    }
+
+    .svc-process-bar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .svc-cta-btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .svc-faq-button {
+      grid-template-columns: minmax(0, 1fr) 36px;
+      padding: 14px 16px;
+      font-size: 17px;
+    }
+
+    .svc-faq-toggle {
+      width: 36px;
+      height: 36px;
+    }
+
+    .svc-faq-panel {
+      padding: 0 16px 16px;
+    }
+  }
+</style>
