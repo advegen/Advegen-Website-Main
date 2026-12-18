@@ -7,34 +7,43 @@ interface Props {
 }
 
 const { label, heading, body, links } = Astro.props;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<section class="hero hero-soft">
-  <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-  <div class="orbit small"></div>
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <div class="kicker"><span class="sq"></span>{label}</div>
-      <h1 class="md">{heading}</h1>
-      <p class="lede">{body}</p>
+<section class="landing-hero fatima-hero" aria-labelledby="message-hero-heading">
+  <div class="landing-inner">
+    <div class="fatima-hero-label">
+      <span class="accent-bar" aria-hidden="true"></span>
+      <span>{label}</span>
     </div>
+    <h1 class="landing-hero-title fatima-title" id="message-hero-heading">{heading}</h1>
+    <p class="landing-lede fatima-lede">{body}</p>
   </div>
 </section>
 
-<section class="section section-white">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">Where to go next</div>
+<section class="landing-section">
+  <div class="landing-inner">
+    <div class="landing-section-head fatima-section-head">
+      <div class="fatima-eyebrow">
+        <span class="accent-bar" aria-hidden="true"></span>
+        Where to go next
+      </div>
       <h2>Useful links.</h2>
     </div>
-  </div>
-  <div class="stack">
-    {
-      links.map((link) => (
-        <a class="card card-pad" href={link.href} style="display:block">
-          <h3 style="margin-top:0">{link.label}</h3>
-        </a>
-      ))
-    }
+    <div class="fatima-rows">
+      {
+        links.map((link, index) => (
+          <a class="fatima-row" href={link.href}>
+            <span class="fatima-row-index">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{link.label}</h3>
+            </div>
+            <span class="fatima-tag" aria-hidden="true">
+              <Fragment set:html={arrow} />
+            </span>
+          </a>
+        ))
+      }
+    </div>
   </div>
 </section>

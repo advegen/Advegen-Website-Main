@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
 import LegalDocument from '../../components/LegalDocument.astro';
 import { terms } from '../../content/legal';
 ---
@@ -9,6 +10,9 @@ import { terms } from '../../content/legal';
   description={terms.meta.description}
   canonical={terms.meta.canonical}
   noindex
+  boot={false}
 >
-  <LegalDocument doc={terms} />
+  <FatimaPage>
+    <LegalDocument doc={terms} />
+  </FatimaPage>
 </BaseLayout>

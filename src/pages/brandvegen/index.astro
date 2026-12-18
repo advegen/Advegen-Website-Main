@@ -1,141 +1,123 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaFaq from '../../components/FatimaFaq.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import { brandvegen } from '../../content/brandvegen';
 
-const stageAccents = ['saff', 'purple', 'plum'];
-const stageNames = ['Study and apply', 'Launch a studio or brand', 'Join Advegen'];
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
 <BaseLayout
   title={brandvegen.meta.title}
   description={brandvegen.meta.description}
   canonical={brandvegen.meta.canonical}
+  boot={false}
 >
-  <section class="hero hero-saffron">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>09 / Education programme</div>
-        <h1 class="md">The Brandvegen <span class="text-plum">education</span> programme.</h1>
-        <p class="lede">
-          An education programme built by Abdul Hadi with the Advegen team. It moves through three
-          stages, from study to launch.
-        </p>
-        <div class="band-inline mt-18">
-          <span class="chip chip-open">{brandvegen.hero.status}</span>
-          <span class="chip chip-outline">Three stages</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-plum" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="#stages">Read the stages</a>
-        </div>
+  <FatimaPage current="/brandvegen/">
+    <FatimaHero
+      label="Education programme"
+      title="The Brandvegen"
+      highlight="education"
+      post="programme."
+      lede="An education programme built by Abdul Hadi with the Advegen team. It moves through three stages, from study to launch."
+      id="brandvegen-hero-heading"
+    >
+      <div class="fatima-tags">
+        <span class="fatima-tag fatima-tag-accent">{brandvegen.hero.status}</span>
+        <span class="fatima-tag">Three stages</span>
       </div>
-      <div class="hero-visual">
-        <div class="vb-steps">
-          <div class="vb-step s1"><span class="n">01</span><span class="nm">{stageNames[0]}</span></div>
-          <div class="vb-step s2"><span class="n">02</span><span class="nm">{stageNames[1]}</span></div>
-          <div class="vb-step s3"><span class="n">03</span><span class="nm">{stageNames[2]}</span></div>
-        </div>
-        <div class="hero-caption" style="padding:0">
-          <span class="caption-note">built with the Advegen team.</span>
-          <span class="caption-label">Three stages / one path</span>
-        </div>
+      <div class="fatima-actions">
+        <a class="fatima-action" href="/contact/">
+          Start a conversation
+          <Fragment set:html={arrow} />
+        </a>
+        <a class="fatima-action fatima-action-ghost" href="#stages">Read the stages</a>
       </div>
-    </div>
-  </section>
+      <div class="fatima-hero-strip" aria-label="Three stages">
+        {
+          brandvegen.stages.items.map((stage) => (
+            <div class="fatima-hero-frame">
+              <span class="fatima-frame-index">{stage.index}</span>
+              <span class="fatima-frame-name">{stage.name}</span>
+              <span class="fatima-frame-meta">Stage {stage.index}</span>
+            </div>
+          ))
+        }
+      </div>
+    </FatimaHero>
 
-  <section class="section section-white">
-    <div class="two-col">
-      <div class="intro-copy">
-        <div class="eyebrow">{brandvegen.intro.label}</div>
-        <h2 class="plain-h2">{brandvegen.intro.heading}</h2>
-        <div class="mt-18">
-          {brandvegen.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <section class="landing-section" aria-labelledby="programme-heading">
+      <div class="landing-inner">
+        <div class="fatima-split">
+          <div class="fatima-prose">
+            <div class="fatima-eyebrow">
+              <span class="accent-bar" aria-hidden="true"></span>
+              {brandvegen.intro.label}
+            </div>
+            <h2 id="programme-heading">{brandvegen.intro.heading}</h2>
+            <p>{brandvegen.intro.paragraphs[0]}</p>
+            <p>{brandvegen.intro.paragraphs[1]}</p>
+          </div>
+          <div class="fatima-card">
+            <span class="fatima-eyebrow">{brandvegen.facts.label}</span>
+            <h2>Programme facts.</h2>
+            <div class="fatima-facts">
+              {
+                brandvegen.facts.items.map((fact) => (
+                  <div class="fatima-fact">
+                    <span>{fact.label}</span>
+                    <strong>{fact.value}</strong>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
         </div>
       </div>
-      <div class="rule-card">
-        <span class="mini-label">{brandvegen.facts.label}</span>
-        <h3>Programme facts.</h3>
-        <div class="status-terms" style="margin-top:14px">
+    </section>
+
+    <section class="landing-section" id="stages" aria-labelledby="stages-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            {brandvegen.stages.label}
+          </div>
+          <h2 id="stages-heading">{brandvegen.stages.heading}</h2>
+          <p class="landing-sub">
+            From mentor-led study to launch and brand marketing. Each stage builds on the one before
+            it.
+          </p>
+        </div>
+        <div class="fatima-grid-3">
           {
-            brandvegen.facts.items.map((fact, index) => (
-              <div class="status-term" style={index === brandvegen.facts.items.length - 1 ? 'border-bottom:0;padding-bottom:0' : undefined}>
-                <p>{fact.label}</p>
-                {index === 0 ? (
-                  <span class="chip chip-prep">{fact.value}</span>
-                ) : (
-                  <strong style="font-size:11px;color:var(--white)">{fact.value}</strong>
-                )}
-              </div>
+            brandvegen.stages.items.map((stage) => (
+              <article class="fatima-card">
+                <span class="step-badge">{stage.index}</span>
+                <h3>{stage.name}</h3>
+                <p>{stage.text}</p>
+              </article>
             ))
           }
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-soft" id="stages">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{brandvegen.stages.label}</div>
-        <h2>{brandvegen.stages.heading}</h2>
-        <p class="sub">From mentor-led study to launch and brand marketing. Each stage builds on the one before it.</p>
-      </div>
-    </div>
-    <div class="stage-grid">
-      {
-        brandvegen.stages.items.map((stage, index) => (
-          <article class="stage-card">
-            <div class={`stage-top ${stageAccents[index]}`}>
-              <span class="tag">Stage {stage.index}</span>
-              <span class="n">{stage.index}</span>
-            </div>
-            <div class="stage-body">
-              <h3>{stage.name}</h3>
-              <p>{stage.text}</p>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+    <FatimaFaq
+      label={brandvegen.faq.label}
+      heading={brandvegen.faq.heading}
+      items={brandvegen.faq.items}
+      id="brandvegen-faq"
+    />
 
-  <section class="section section-white" aria-labelledby="brandvegen-faq">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{brandvegen.faq.label}</div>
-        <h2 id="brandvegen-faq">{brandvegen.faq.heading}</h2>
-      </div>
-    </div>
-    <div class="faq">
-      {
-        brandvegen.faq.items.map((item, index) => (
-          <div class="faq-row">
-            <details open={index === 0}>
-              <summary>
-                <h3>{item.question}</h3>
-                <span class="plus" aria-hidden="true">+</span>
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">{brandvegen.cta.label}</div>
-      <h2>{brandvegen.cta.heading}</h2>
-      <p>{brandvegen.cta.body}</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-saff" href={brandvegen.cta.action.href}>
-        {brandvegen.cta.action.label} <Fragment set:html={arrow} />
-      </a>
-    </div>
-  </section>
+    <FatimaCta
+      label={brandvegen.cta.label}
+      heading={brandvegen.cta.heading}
+      body={brandvegen.cta.body}
+      action={brandvegen.cta.action}
+      id="brandvegen-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

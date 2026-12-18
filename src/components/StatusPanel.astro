@@ -15,8 +15,8 @@ interface Props {
 const { label, heading, items, id } = Astro.props;
 ---
 
-<aside class="card card-pad status-panel" aria-labelledby={`${id}-heading`}>
-  <span class="mini-label status-panel-label">{label}</span>
+<aside class="fatima-card status-panel" aria-labelledby={`${id}-heading`}>
+  <span class="fatima-eyebrow status-panel-label">{label}</span>
   <h3 id={`${id}-heading`}>{heading}</h3>
   <div class="status-panel-list">
     {
@@ -24,7 +24,7 @@ const { label, heading, items, id } = Astro.props;
         <div class="status-panel-row">
           <div class="status-panel-head">
             <span class="status-panel-label">{item.label}</span>
-            {item.chip && <span class="chip chip-open">{item.chip}</span>}
+            {item.chip && <span class="fatima-tag fatima-tag-accent">{item.chip}</span>}
           </div>
           <p>{item.text}</p>
         </div>

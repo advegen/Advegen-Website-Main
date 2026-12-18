@@ -1,142 +1,126 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import { partnersPage } from '../../content/pages';
 
 const page = partnersPage;
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const cta = {
+  label: 'Next step',
+  heading: 'Tell us about the business.',
+  body: 'A discovery call identifies pain points and deliverables first. We then quote a scope priced to your budget.',
+  action: { label: 'Start a conversation', href: '/contact/' },
+};
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
-  <section class="hero hero-purple">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>12 / Partners</div>
-        <h1 class="lg">Names we work <span class="text-saff">alongside.</span></h1>
-        <p class="lede">
-          The partners listed with Advegen are Arch Design, Ark Media, Abdul Hadi Lakhpatwala and
-          Alfaaz Art. These are the names the agency works alongside.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="/who-we-work-with/">Who it's for</a>
-        </div>
-        <div class="partner-ticker">
-          {page.items.map((name) => <span>{name}</span>)}
-        </div>
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+  boot={false}
+>
+  <FatimaPage>
+    <FatimaHero
+      label="Partners"
+      title="Names we work"
+      highlight="alongside."
+      lede="The partners listed with Advegen are Arch Design, Ark Media, Abdul Hadi Lakhpatwala and Alfaaz Art. These are the names the agency works alongside."
+      id="partners-hero-heading"
+    >
+      <div class="fatima-actions">
+        <a class="fatima-action" href="/contact/">
+          Start a conversation
+          <Fragment set:html={arrow} />
+        </a>
+        <a class="fatima-action fatima-action-ghost" href="/who-we-work-with/">Who it's for</a>
       </div>
-      <div class="hero-visual">
-        <div class="proof-stack">
-          <div class="proof-card dark">
-            <div class="proof-head">
-              <span class="mini-label">Partner list / 04 names</span>
-              <span class="chip chip-outline">Current partners</span>
+      <div class="fatima-hero-strip" aria-label={page.listLabel}>
+        {
+          page.items.map((name, index) => (
+            <div class="fatima-hero-frame">
+              <span class="fatima-frame-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="fatima-frame-name">{name}</span>
+              <span class="fatima-frame-meta">Listed partner</span>
             </div>
-            <div class="status-mini">
-              {
-                page.items.map((name) => (
-                  <div class="status-mini-row">
-                    <strong>{name}</strong>
-                    <span class="mini-label">Listed</span>
-                  </div>
-                ))
-              }
-            </div>
-            <div class="proof-foot">
-              <div class="mini-step"><span>04</span> Names on record</div>
-              <img
-                class="proof-logo"
-                src="/assets/logos/advegen-primary-64.jpg"
-                alt=""
-                width="36"
-                height="36"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="hero-caption">
-          <span class="caption-note">names, nothing invented.</span>
-          <span class="caption-label">Only recorded partner names are listed</span>
-        </div>
+          ))
+        }
       </div>
-    </div>
-  </section>
+    </FatimaHero>
 
-  <section class="section section-paper" aria-labelledby="partners-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{page.listLabel}</div>
-        <h2 id="partners-heading">{page.listHeading}</h2>
-        <p class="sub">
-          The four partners recorded with Advegen. No descriptions, logos or outcomes are attached
-          without approval.
-        </p>
-      </div>
-    </div>
-    <div class="row-list">
-      {
-        page.items.map((name, index) => (
-          <div
-            class={`partner-row${index === 0 ? ' hot' : ''}`}
-            style="grid-template-columns:64px minmax(0,1fr) auto"
-          >
-            <span class="num">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{name}</h3>
-            <span class="chip chip-outline">Listed partner</span>
+    <section class="landing-section" aria-labelledby="partners-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            {page.listLabel}
           </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="two-col">
-      <div class="rule-card">
-        <span class="mini-label">Publication rule</span>
-        <h3>What is listed here.</h3>
-        <p>The four names recorded as partners. Anything beyond a name waits for clearance.</p>
-        <ul class="rule-list">
-          <li>Names are shown as recorded.</li>
-          <li>Partner logos are not shown.</li>
-          <li>No outcomes or testimonials are attached.</li>
-          <li>No services are attributed to partners here.</li>
-        </ul>
-      </div>
-      <div class="stack">
-        <div class="card card-pad">
-          <span class="mini-label" style="color:var(--ochre)">Education</span>
-          <h3 style="margin-top:6px">Where the names connect.</h3>
-          <p>
-            Brandvegen is the education programme built by Abdul Hadi with the Advegen team.
+          <h2 id="partners-heading">{page.listHeading}</h2>
+          <p class="landing-sub">
+            The four partners recorded with Advegen. No descriptions, logos or outcomes are attached
+            without approval.
           </p>
         </div>
-        <div class="card card-pad">
-          <span class="mini-label" style="color:var(--ochre)">Work with Advegen</span>
-          <h3 style="margin-top:6px">Start with a conversation.</h3>
-          <p>
-            A discovery call identifies pain points and deliverables first. The scope and quote
-            follow that conversation.
-          </p>
-          <a class="inline-link" href="/contact/" style="display:inline-block;margin-top:8px">Contact Advegen</a>
+        <div class="fatima-rows">
+          {
+            page.items.map((name, index) => (
+              <article class="fatima-row">
+                <span class="fatima-row-index">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{name}</h3>
+                </div>
+                <span class="fatima-tag">Listed partner</span>
+              </article>
+            ))
+          }
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">Next step</div>
-      <h2>Tell us about the business.</h2>
-      <p>
-        A discovery call identifies pain points and deliverables first. We then quote a scope
-        priced to your budget.
-      </p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-    </div>
-  </section>
+    <section class="landing-section" aria-labelledby="partners-rule-heading">
+      <div class="landing-inner">
+        <div class="fatima-split">
+          <div class="fatima-card">
+            <span class="fatima-eyebrow">Publication rule</span>
+            <h2 id="partners-rule-heading">What is listed here.</h2>
+            <p>The four names recorded as partners. Anything beyond a name waits for clearance.</p>
+            <ul class="pillar-list">
+              <li>Names are shown as recorded.</li>
+              <li>Partner logos are not shown.</li>
+              <li>No outcomes or testimonials are attached.</li>
+              <li>No services are attributed to partners here.</li>
+            </ul>
+          </div>
+          <div class="fatima-rows">
+            <article class="fatima-card">
+              <span class="fatima-eyebrow">Education</span>
+              <h3>Where the names connect.</h3>
+              <p>Brandvegen is the education programme built by Abdul Hadi with the Advegen team.</p>
+            </article>
+            <article class="fatima-card">
+              <span class="fatima-eyebrow">Work with Advegen</span>
+              <h3>Start with a conversation.</h3>
+              <p>
+                A discovery call identifies pain points and deliverables first. The scope and quote
+                follow that conversation.
+              </p>
+              <a class="landing-card-link" href="/contact/">
+                Contact Advegen
+                <Fragment set:html={arrow} />
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FatimaCta
+      label={cta.label}
+      heading={cta.heading}
+      body={cta.body}
+      action={cta.action}
+      id="partners-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

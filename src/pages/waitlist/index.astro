@@ -1,15 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import StatusPanel from '../../components/StatusPanel.astro';
 import { waitlist } from '../../content/system';
 import { formMessages } from '../../content/forms';
 import { createFormTimestampToken } from '../../lib/form-token';
-import StatusPanel from '../../components/StatusPanel.astro';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
 
 const { form } = waitlist;
 const timestampToken = await createFormTimestampToken('waitlist');
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
 <BaseLayout
@@ -17,131 +20,137 @@ const timestampToken = await createFormTimestampToken('waitlist');
   description={waitlist.meta.description}
   canonical={waitlist.meta.canonical}
   noindex
+  boot={false}
 >
-  <section class="hero hero-soft">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit small"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>{waitlist.hero.label}</div>
-        <h1 class="md">{waitlist.hero.heading}</h1>
-        <p class="lede">{waitlist.hero.lede}</p>
-        <div class="hero-actions">
-          <a class="btn btn-purple" href="#waitlist">Join the waitlist</a>
-          <a class="link-underline" href="/contact/">Start a conversation</a>
+  <FatimaPage>
+    <FatimaHero
+      label={waitlist.hero.label}
+      title={waitlist.hero.heading}
+      lede={waitlist.hero.lede}
+      id="waitlist-hero-heading"
+    >
+      <div class="fatima-actions">
+        <a class="fatima-action" href="#waitlist">
+          Join the waitlist
+          <Fragment set:html={arrow} />
+        </a>
+        <a class="fatima-action fatima-action-ghost" href="/contact/">Start a conversation</a>
+      </div>
+    </FatimaHero>
+
+    <section class="landing-section" id="waitlist" aria-labelledby="waitlist-form-heading">
+      <div class="landing-inner">
+        <div class="fatima-split">
+          <div class="form-card">
+            <div class="form-head">
+              <div>
+                <h2 id="waitlist-form-heading">{form.heading}</h2>
+                <p>{form.intro}</p>
+              </div>
+              <span class="chip chip-open">Waitlist</span>
+            </div>
+
+            <form
+              class="contact-form"
+              action={form.action}
+              method="post"
+              data-enhance
+              data-form-kind="waitlist"
+            >
+              <div class="form-honeypot waitlist-honeypot" aria-hidden="true">
+                <label for="waitlist-fax">Fax</label>
+                <input id="waitlist-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <input type="hidden" name="startedAt" value={timestampToken} />
+
+              <div class="form-grid">
+                <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden>
+                </div>
+                <div class="form-fallback" data-form-fallback hidden>
+                  <p>{formMessages.fallback.intro}</p>
+                  <ul>
+                    {
+                      formMessages.fallback.links.map((link) => (
+                        <li><a href={link.href}>{link.label}</a></li>
+                      ))
+                    }
+                  </ul>
+                </div>
+
+                <div class="field">
+                  <label for="waitlist-name">{form.fields.name} <em>*</em></label>
+                  <input
+                    class="input"
+                    id="waitlist-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="waitlist-email">{form.fields.email} <em>*</em></label>
+                  <input
+                    class="input"
+                    id="waitlist-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="field full">
+                  <label for="waitlist-business">{form.fields.business} <em>*</em></label>
+                  <input
+                    class="input"
+                    id="waitlist-business"
+                    name="business"
+                    type="text"
+                    autocomplete="organization"
+                    required
+                  />
+                </div>
+                <p class="form-draft-status" data-form-draft role="status" aria-live="polite"></p>
+              </div>
+
+              <label class="consent" for="waitlist-consent">
+                <span class="check-box-wrap">
+                  <input
+                    class="check-input"
+                    id="waitlist-consent"
+                    name="consent"
+                    type="checkbox"
+                    value="yes"
+                    required
+                  />
+                  <span class="box" aria-hidden="true"></span>
+                </span>
+                <span>
+                  {form.fields.consent} Read the <a href={form.privacy.href}>{form.privacy.label}</a> and
+                  <a href={form.terms.href}>{form.terms.label}</a>.
+                </span>
+              </label>
+
+              <div class="form-actions">
+                <button class="btn btn-purple" type="submit">{form.submitLabel}</button>
+                <a class="privacy" href={form.privacy.href}>{form.privacy.label}</a>
+              </div>
+            </form>
+          </div>
+
+          <div class="fatima-contact-aside waitlist-status">
+            <StatusPanel
+              id="waitlist-status"
+              label={waitlist.statusPanel.label}
+              heading={waitlist.statusPanel.heading}
+              items={waitlist.statusPanel.items}
+            />
+            <p class="fatima-note">{waitlist.note}</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-white" id="waitlist">
-    <div class="form-card" style="max-width:760px">
-      <div class="form-head">
-        <div>
-          <h2 id="waitlist-form-heading">{form.heading}</h2>
-          <p>{form.intro}</p>
-        </div>
-        <span class="chip chip-open">Waitlist</span>
-      </div>
-
-      <form
-        class="contact-form"
-        action={form.action}
-        method="post"
-        data-enhance
-        data-form-kind="waitlist"
-      >
-        <div class="form-honeypot waitlist-honeypot" aria-hidden="true">
-          <label for="waitlist-fax">Fax</label>
-          <input id="waitlist-fax" name="companyFax" type="text" tabindex="-1" autocomplete="off" />
-        </div>
-        <input type="hidden" name="startedAt" value={timestampToken} />
-
-        <div class="form-grid">
-          <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden>
-          </div>
-          <div class="form-fallback" data-form-fallback hidden>
-            <p>{formMessages.fallback.intro}</p>
-            <ul>
-              {
-                formMessages.fallback.links.map((link) => (
-                  <li><a href={link.href}>{link.label}</a></li>
-                ))
-              }
-            </ul>
-          </div>
-
-          <div class="field">
-            <label for="waitlist-name">{form.fields.name} <em>*</em></label>
-            <input
-              class="input"
-              id="waitlist-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-            />
-          </div>
-          <div class="field">
-            <label for="waitlist-email">{form.fields.email} <em>*</em></label>
-            <input
-              class="input"
-              id="waitlist-email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-            />
-          </div>
-          <div class="field full">
-            <label for="waitlist-business">{form.fields.business} <em>*</em></label>
-            <input
-              class="input"
-              id="waitlist-business"
-              name="business"
-              type="text"
-              autocomplete="organization"
-              required
-            />
-          </div>
-          <p class="form-draft-status" data-form-draft role="status" aria-live="polite"></p>
-        </div>
-
-        <label class="consent" for="waitlist-consent">
-          <span class="check-box-wrap">
-            <input
-              class="check-input"
-              id="waitlist-consent"
-              name="consent"
-              type="checkbox"
-              value="yes"
-              required
-            />
-            <span class="box" aria-hidden="true"></span>
-          </span>
-          <span>
-            {form.fields.consent} Read the <a href={form.privacy.href}>{form.privacy.label}</a> and
-            <a href={form.terms.href}>{form.terms.label}</a>.
-          </span>
-        </label>
-
-        <div class="form-actions">
-          <button class="btn btn-purple" type="submit">{form.submitLabel}</button>
-          <a class="privacy" href={form.privacy.href}>{form.privacy.label}</a>
-        </div>
-      </form>
-
-      <p class="soft-note mt-14">{waitlist.note}</p>
-    </div>
-    <div class="waitlist-status">
-      <StatusPanel
-        id="waitlist-status"
-        label={waitlist.statusPanel.label}
-        heading={waitlist.statusPanel.heading}
-        items={waitlist.statusPanel.items}
-      />
-    </div>
-  </section>
+    </section>
+  </FatimaPage>
 </BaseLayout>
 
 <style>

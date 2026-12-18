@@ -1,177 +1,171 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import { brandsPage } from '../../content/pages';
 
 const page = brandsPage;
 const chipClass = (status: string) => {
-  if (status === 'In progress') return 'chip-progress';
-  if (status === 'Cohort in preparation') return 'chip-prep';
-  if (status === 'Completed community project') return 'chip-complete';
-  return 'chip-open';
+  if (status === 'In progress') return 'tag-progress';
+  if (status === 'Cohort in preparation') return 'tag-prep';
+  if (status === 'Completed community project') return 'tag-complete';
+  return 'tag-open';
 };
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
-  <section class="hero hero-purple">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>04 / Brands</div>
-        <h1 class="lg">Work with <span class="text-saff">status</span> attached.</h1>
-        <p class="lede">
-          Projects appear here with their current status. More work is published only when
-          publication permission is confirmed.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="#rule">Read the publication rule</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="proof-stack">
-          <div class="proof-card">
-            <div class="proof-head">
-              <span class="mini-label">Status ledger / live</span>
-              <span class="chip chip-outline">{page.projects.length} entries</span>
-            </div>
-            <div class="status-mini">
-              {
-                page.projects.map((project) => (
-                  <div class="status-mini-row">
-                    <strong>{project.name}</strong>
-                    <span class={`chip ${chipClass(project.status)}`}>{project.status}</span>
-                  </div>
-                ))
-              }
-            </div>
-            <div class="proof-foot">
-              <div class="mini-step"><span>04</span> Status first</div>
-              <img
-                class="proof-logo"
-                src="/assets/logos/advegen-primary-64.jpg"
-                alt=""
-                width="36"
-                height="36"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="hero-caption">
-          <span class="caption-note">status first.</span>
-          <span class="caption-label">Names, logos and results wait for permission</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-paper" aria-labelledby="brands-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{page.section.label}</div>
-        <h2 id="brands-heading">{page.section.heading}</h2>
-        <p class="sub">Each entry carries the exact status recorded for it.</p>
-      </div>
-    </div>
-    <div
-      class="filter-root"
-      data-filter-root
-      data-status-template={page.filter.statusTemplate}
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+  boot={false}
+>
+  <FatimaPage current="/brands-built-on-strategy/">
+    <FatimaHero
+      label="Brands"
+      title="Work with"
+      highlight="status"
+      post="attached."
+      lede="Projects appear here with their current status. More work is published only when publication permission is confirmed."
+      id="brands-hero-heading"
     >
-      <div class="filter-bar" role="group" aria-label={page.filter.label}>
-        <button class="filter-control" type="button" data-filter="all" aria-pressed="true">
-          {page.filter.all}
-        </button>
+      <div class="fatima-actions">
+        <a class="fatima-action" href="/contact/">
+          Start a conversation
+          <Fragment set:html={arrow} />
+        </a>
+        <a class="fatima-action fatima-action-ghost" href="#rule">Read the publication rule</a>
+      </div>
+      <div class="fatima-hero-strip" aria-label="Project status">
         {
-          page.projects.map((project) => (
-            <button
-              class="filter-control"
-              type="button"
-              data-filter={project.status}
-              aria-pressed="false"
-            >
-              {project.status}
-            </button>
+          page.projects.map((project, index) => (
+            <div class="fatima-hero-frame">
+              <span class="fatima-frame-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="fatima-frame-name">{project.name}</span>
+              <span class="fatima-frame-meta">{project.status}</span>
+            </div>
           ))
         }
       </div>
-      <p class="filter-status" data-filter-status role="status" aria-live="polite"></p>
-      <div class="row-list">
-      {
-        page.projects.map((project, index) => (
-          <div class="list-row" data-project-status={project.status}>
-            <span class="num">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{project.name}</h3>
-            <p>
-              {project.note}
-              {'href' in project && project.href && (
-                <>
-                  {' '}<a class="inline-link" href={project.href}>{project.linkLabel}</a>
-                </>
-              )}
-            </p>
-            <span class={`chip ${chipClass(project.status)}`}>{project.status}</span>
-          </div>
-        ))
-      }
-      </div>
-    </div>
-  </section>
+    </FatimaHero>
 
-  <section class="section section-soft" id="rule">
-    <div class="two-col">
-      <div class="rule-card">
-        <span class="mini-label">Publication rule</span>
-        <h3>Nothing is shown before permission.</h3>
-        <p>
-          No client names, logos or results are shown before publication permission is confirmed.
-        </p>
-        <ul class="rule-list">
-          <li>Status is updated for each listed project.</li>
-          <li>More work is published only when permission is confirmed.</li>
-          <li>Client outcomes and testimonials are never invented.</li>
-        </ul>
-      </div>
-      <div class="card card-pad">
-        <span class="mini-label" style="color:var(--ochre)">Status terms</span>
-        <h3 style="margin:6px 0 14px;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.1">
-          What each status says.
-        </h3>
-        <div class="status-terms">
-          <div class="status-term">
-            <p>Work is ongoing.</p>
-            <span class="chip chip-progress">In progress</span>
+    <section class="landing-section" aria-labelledby="brands-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            {page.section.label}
           </div>
-          <div class="status-term">
-            <p>The cohort is being prepared. Enrolment, dates and price are not published.</p>
-            <span class="chip chip-prep">Cohort in preparation</span>
+          <h2 id="brands-heading">{page.section.heading}</h2>
+          <p class="landing-sub">Each entry carries the exact status recorded for it.</p>
+        </div>
+        <div class="filter-root" data-filter-root data-status-template={page.filter.statusTemplate}>
+          <div class="filter-bar" role="group" aria-label={page.filter.label}>
+            <button class="filter-control" type="button" data-filter="all" aria-pressed="true">
+              {page.filter.all}
+            </button>
+            {
+              page.projects.map((project) => (
+                <button
+                  class="filter-control"
+                  type="button"
+                  data-filter={project.status}
+                  aria-pressed="false"
+                >
+                  {project.status}
+                </button>
+              ))
+            }
           </div>
-          <div class="status-term">
-            <p>A completed community project.</p>
-            <span class="chip chip-complete">Completed community project</span>
-          </div>
-          <div class="status-term">
-            <p>The next project slot is open for a discovery call.</p>
-            <span class="chip chip-open">Open</span>
+          <p class="filter-status" data-filter-status role="status" aria-live="polite"></p>
+          <div class="fatima-rows">
+            {
+              page.projects.map((project, index) => (
+                <article class="fatima-row" data-project-status={project.status}>
+                  <span class="fatima-row-index">{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{project.name}</h3>
+                    <p>
+                      {project.note}
+                      {
+                        'href' in project && project.href && (
+                          <>
+                            {' '}
+                            <a class="landing-card-link" href={project.href}>
+                              {project.linkLabel}
+                              <Fragment set:html={arrow} />
+                            </a>
+                          </>
+                        )
+                      }
+                    </p>
+                  </div>
+                  <span class={`fatima-tag ${chipClass(project.status)}`}>{project.status}</span>
+                </article>
+              ))
+            }
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">{page.cta.label}</div>
-      <h2>The next project is open.</h2>
-      <p>{page.cta.body}</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-saff" href={page.cta.action.href}>
-        {page.cta.action.label} <Fragment set:html={arrow} />
-      </a>
-    </div>
-  </section>
+    <section class="landing-section" id="rule" aria-labelledby="rule-heading">
+      <div class="landing-inner">
+        <div class="fatima-split">
+          <div class="fatima-card">
+            <span class="fatima-eyebrow">Publication rule</span>
+            <h2 id="rule-heading">Nothing is shown before permission.</h2>
+            <p>
+              No client names, logos or results are shown before publication permission is
+              confirmed.
+            </p>
+            <ul class="pillar-list">
+              <li>Status is updated for each listed project.</li>
+              <li>More work is published only when permission is confirmed.</li>
+              <li>Client outcomes and testimonials are never invented.</li>
+            </ul>
+          </div>
+          <div class="fatima-card">
+            <span class="fatima-eyebrow">Status terms</span>
+            <h2>What each status says.</h2>
+            <div class="fatima-rows">
+              <div class="fatima-row">
+                <div>
+                  <p>Work is ongoing.</p>
+                </div>
+                <span class="fatima-tag tag-progress">In progress</span>
+              </div>
+              <div class="fatima-row">
+                <div>
+                  <p>The cohort is being prepared. Enrolment, dates and price are not published.</p>
+                </div>
+                <span class="fatima-tag tag-prep">Cohort in preparation</span>
+              </div>
+              <div class="fatima-row">
+                <div>
+                  <p>A completed community project.</p>
+                </div>
+                <span class="fatima-tag tag-complete">Completed community project</span>
+              </div>
+              <div class="fatima-row">
+                <div>
+                  <p>The next project slot is open for a discovery call.</p>
+                </div>
+                <span class="fatima-tag tag-open">Open</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FatimaCta
+      label={page.cta.label}
+      heading="The next project is open."
+      body={page.cta.body}
+      action={page.cta.action}
+      id="brands-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

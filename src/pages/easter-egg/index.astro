@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
 import MessagePage from '../../components/MessagePage.astro';
 import { easterEgg } from '../../content/system';
 ---
@@ -9,11 +10,14 @@ import { easterEgg } from '../../content/system';
   description={easterEgg.meta.description}
   canonical={easterEgg.meta.canonical}
   noindex
+  boot={false}
 >
-  <MessagePage
-    label={easterEgg.label}
-    heading={easterEgg.heading}
-    body={easterEgg.body}
-    links={easterEgg.links}
-  />
+  <FatimaPage>
+    <MessagePage
+      label={easterEgg.label}
+      heading={easterEgg.heading}
+      body={easterEgg.body}
+      links={easterEgg.links}
+    />
+  </FatimaPage>
 </BaseLayout>

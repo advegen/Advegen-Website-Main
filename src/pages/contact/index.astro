@@ -1,136 +1,133 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaFaq from '../../components/FatimaFaq.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import { contact } from '../../content/contact';
 import StatusPanel from '../../components/StatusPanel.astro';
+import { contact } from '../../content/contact';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
-
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
 <BaseLayout
   title={contact.meta.title}
   description={contact.meta.description}
   canonical={contact.meta.canonical}
+  boot={false}
 >
-  <section class="contact-hero">
-    <div class="contact-grid">
-      <div class="contact-panel">
-        <div class="kicker" style="color:var(--saffron)"><span class="sq"></span>15 / Contact</div>
-        <h1>{contact.hero.heading}</h1>
-        <p class="lede">{contact.hero.lede}</p>
-        <div class="contact-lines">
-          <a class="contact-line" href="tel:+923162821983"><span>Call</span>+92 316 2821983</a>
-          <a class="contact-line" href="https://wa.me/923162821983" rel="noopener noreferrer" target="_blank"><span>WhatsApp</span>Message Advegen</a>
-          <a class="contact-line" href="https://www.linkedin.com/company/advegen" rel="noopener noreferrer" target="_blank"><span>LinkedIn</span>Advegen on LinkedIn</a>
-        </div>
-        <div class="loc">Pakistan, remote</div>
+  <FatimaPage current="/contact/">
+    <FatimaHero
+      label={contact.hero.label}
+      title={contact.hero.heading}
+      lede={contact.hero.lede}
+      id="contact-hero-heading"
+    >
+      <div class="fatima-tags">
+        <span class="fatima-tag">Pakistan, remote</span>
       </div>
-      <ContactForm />
-    </div>
-  </section>
-
-  <section class="section section-white" aria-labelledby="contact-steps-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{contact.steps.label}</div>
-        <h2 id="contact-steps-heading">{contact.steps.heading}</h2>
-        <p class="sub">Three steps between sending the details and starting the work.</p>
+      <div class="fatima-contact-list">
+        <a href="tel:+923162821983">
+          <span>Call</span>
+          +92 316 2821983
+        </a>
+        <a href="https://wa.me/923162821983" rel="noopener noreferrer" target="_blank">
+          <span>WhatsApp</span>
+          Message Advegen
+        </a>
+        <a href="https://www.linkedin.com/company/advegen" rel="noopener noreferrer" target="_blank">
+          <span>LinkedIn</span>
+          Advegen on LinkedIn
+        </a>
       </div>
-    </div>
-    <div class="steps-grid">
-      {
-        contact.steps.items.map((item) => (
-          <article class="step-card">
-            <span class="n">{item.index}</span>
-            <h3>{item.name}</h3>
-            <p>{item.text}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+    </FatimaHero>
 
-  <section class="section section-soft">
-    <div class="two-col">
-      <div>
-        <div class="eyebrow">{contact.faq.label}</div>
-        <h2 class="plain-h2">{contact.faq.heading}</h2>
-        <div class="faq mt-18">
-          {
-            contact.faq.items.map((item, index) => (
-              <div class="faq-row">
-                <details open={index === 0}>
-                  <summary>
-                    <h3>{item.question}</h3>
-                    <span class="plus" aria-hidden="true">+</span>
-                  </summary>
-                  <p>{item.answer}</p>
-                </details>
+    <section class="landing-section" aria-labelledby="contact-form-heading">
+      <div class="landing-inner">
+        <div class="fatima-contact-grid">
+          <div class="fatima-contact-aside">
+            <StatusPanel
+              id="contact-status"
+              label={contact.statusPanel.label}
+              heading={contact.statusPanel.heading}
+              items={contact.statusPanel.items}
+            />
+            <div class="fatima-card">
+              <span class="fatima-eyebrow">{contact.social.label}</span>
+              <h3>{contact.social.heading}</h3>
+              <p>{contact.social.intro}</p>
+              <div class="fatima-contact-list">
+                <a href="tel:+923162821983">
+                  <span>Call</span>
+                  +92 316 2821983
+                </a>
+                <a href="https://wa.me/923162821983" rel="noopener noreferrer" target="_blank">
+                  <span>WhatsApp</span>
+                  Message Advegen
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/advegen"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>LinkedIn</span>
+                  Advegen on LinkedIn
+                </a>
               </div>
+            </div>
+            <a class="fatima-card" href="/brand-analyzer/">
+              <span class="fatima-eyebrow">Before you write</span>
+              <h3>Check your brand first.</h3>
+              <p>Twelve checks on logo and marketing. Nothing is uploaded, stored or sent.</p>
+            </a>
+          </div>
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="contact-steps-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            {contact.steps.label}
+          </div>
+          <h2 id="contact-steps-heading">{contact.steps.heading}</h2>
+          <p class="landing-sub">
+            Three steps between sending the details and starting the work.
+          </p>
+        </div>
+        <div class="fatima-grid-3">
+          {
+            contact.steps.items.map((item) => (
+              <article class="fatima-card">
+                <span class="step-badge">{item.index}</span>
+                <h3>{item.name}</h3>
+                <p>{item.text}</p>
+              </article>
             ))
           }
         </div>
       </div>
-      <div class="stack">
-        <StatusPanel
-          id="contact-status"
-          label={contact.statusPanel.label}
-          heading={contact.statusPanel.heading}
-          items={contact.statusPanel.items}
-        />
-        <div class="card card-pad">
-          <span class="mini-label" style="color:var(--ochre)">{contact.social.label}</span>
-          <h3 style="margin-top:6px">{contact.social.heading}</h3>
-          <p>{contact.social.intro}</p>
-          <div class="contact-lines" style="margin-top:14px">
-            <a
-              class="contact-line on-light"
-              href="tel:+923162821983"
-            >
-              <span>Call</span>+92 316 2821983
-            </a>
-            <a
-              class="contact-line on-light"
-              href="https://wa.me/923162821983"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <span>WhatsApp</span>Message Advegen
-            </a>
-            <a
-              class="contact-line on-light"
-              href="https://www.linkedin.com/company/advegen"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <span>LinkedIn</span>Advegen on LinkedIn
-            </a>
-          </div>
-        </div>
-        <a class="card card-pad" href="/brand-analyzer/" style="display:block">
-          <span class="mini-label" style="color:var(--ochre)">Before you write</span>
-          <h3 style="margin-top:6px">Check your brand first.</h3>
-          <p>Twelve checks on logo and marketing. Nothing is uploaded, stored or sent.</p>
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">Next step</div>
-      <h2>Start with discovery.</h2>
-      <p>
-        A discovery call identifies pain points and deliverables first. We then quote a scope
-        priced to your budget.
-      </p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-saff" href="/brand-analyzer/">Check your brand <Fragment set:html={arrow} /></a>
-      <a class="link-underline" href="https://wa.me/923162821983">Message on WhatsApp</a>
-    </div>
-  </section>
+    <FatimaFaq
+      label={contact.faq.label}
+      heading={contact.faq.heading}
+      items={contact.faq.items}
+      id="contact-faq-heading"
+    />
+
+    <FatimaCta
+      label="Next step"
+      heading="Start with discovery."
+      body="A discovery call identifies pain points and deliverables first. We then quote a scope priced to your budget."
+      action={{ label: 'Check your brand', href: '/brand-analyzer/' }}
+      secondary={{ label: 'Message on WhatsApp', href: 'https://wa.me/923162821983' }}
+      id="contact-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

@@ -16,6 +16,22 @@ const REVEAL_TARGETS = [
   '.offer-card',
   '.offer-strip',
   '.timeline-step',
+  '.landing-page .landing-hero',
+  '.landing-page .landing-strip',
+  '.landing-page .landing-manifesto',
+  '.landing-page .landing-section',
+  '.landing-page .landing-works',
+  '.landing-page .landing-testimonials',
+  '.landing-page .offer-card',
+  '.landing-page .offer-strip',
+  '.landing-page .landing-work-tile',
+  '.landing-page .landing-timeline-step',
+  '.landing-page .landing-faq-item',
+  '.landing-page .fatima-hero-frame',
+  '.landing-page .fatima-card',
+  '.landing-page .fatima-row',
+  '.landing-page .fatima-cta-card',
+  '.landing-page .fatima-faq-item',
 ].join(',');
 
 let observer: IntersectionObserver | null = null;

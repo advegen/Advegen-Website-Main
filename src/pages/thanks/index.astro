@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
 import MessagePage from '../../components/MessagePage.astro';
 import { thanks } from '../../content/system';
 ---
@@ -9,11 +10,14 @@ import { thanks } from '../../content/system';
   description={thanks.meta.description}
   canonical={thanks.meta.canonical}
   noindex
+  boot={false}
 >
-  <MessagePage
-    label={thanks.label}
-    heading={thanks.heading}
-    body={thanks.body}
-    links={thanks.links}
-  />
+  <FatimaPage>
+    <MessagePage
+      label={thanks.label}
+      heading={thanks.heading}
+      body={thanks.body}
+      links={thanks.links}
+    />
+  </FatimaPage>
 </BaseLayout>

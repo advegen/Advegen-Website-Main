@@ -1,0 +1,34 @@
+---
+interface Props {
+  id?: string;
+  label: string;
+  title: string;
+  highlight?: string;
+  post?: string;
+  lede: string;
+}
+
+const { id = 'page-hero-heading', label, title, highlight, post, lede } = Astro.props;
+---
+
+<section class="landing-hero fatima-hero" aria-labelledby={id}>
+  <div class="landing-inner">
+    <div class="fatima-hero-label">
+      <span class="accent-bar" aria-hidden="true"></span>
+      <span>{label}</span>
+    </div>
+    <h1 class="landing-hero-title fatima-title" id={id}>
+      {
+        highlight ? (
+          <>
+            {title} <span class="landing-hl">{highlight}</span>{post && <> {post}</>}
+          </>
+        ) : (
+          <>{title}{post && <> {post}</>}</>
+        )
+      }
+    </h1>
+    <p class="landing-lede fatima-lede">{lede}</p>
+    <slot />
+  </div>
+</section>

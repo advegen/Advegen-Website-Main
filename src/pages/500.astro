@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FatimaPage from '../components/FatimaPage.astro';
 import MessagePage from '../components/MessagePage.astro';
 import { serverError } from '../content/system';
 ---
@@ -9,11 +10,14 @@ import { serverError } from '../content/system';
   description={serverError.meta.description}
   canonical={serverError.meta.canonical}
   noindex
+  boot={false}
 >
-  <MessagePage
-    label={serverError.label}
-    heading={serverError.heading}
-    body={serverError.body}
-    links={serverError.links}
-  />
+  <FatimaPage>
+    <MessagePage
+      label={serverError.label}
+      heading={serverError.heading}
+      body={serverError.body}
+      links={serverError.links}
+    />
+  </FatimaPage>
 </BaseLayout>

@@ -1,0 +1,34 @@
+---
+interface Props {
+  id?: string;
+  label: string;
+  heading: string;
+  items: readonly { question: string; answer: string }[];
+}
+
+const { id = 'page-faq-heading', label, heading, items } = Astro.props;
+---
+
+<section class="landing-section fatima-faq-section" aria-labelledby={id}>
+  <div class="landing-inner">
+    <div class="landing-section-head fatima-section-head">
+      <div class="fatima-eyebrow">{label}</div>
+      <h2 id={id}>{heading}</h2>
+    </div>
+    <div class="landing-faq fatima-faq">
+      {
+        items.map((item, index) => (
+          <details class="landing-faq-item fatima-faq-item" open={index === 0}>
+            <summary>
+              <span class="landing-faq-question">{item.question}</span>
+              <span class="landing-faq-toggle" aria-hidden="true">
+                <span />
+              </span>
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

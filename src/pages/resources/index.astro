@@ -1,128 +1,137 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { resourcesPage } from '../../content/pages';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import ShareActions from '../../components/ShareActions.astro';
+import { resourcesPage } from '../../content/pages';
 
 const page = resourcesPage;
-const accents = ['plum', 'white', 'saff', 'white'];
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const cta = {
+  label: 'Start here',
+  heading: 'Start with the checklist.',
+  body: 'Twelve checks on logo and marketing. Nothing is uploaded, stored or sent.',
+  action: { label: 'Check your brand', href: '/brand-analyzer/' },
+};
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
-  <section class="hero hero-soft">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit small"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>14 / Resources / Library</div>
-        <h1 class="lg">Playbooks, tools and <span class="mark">frameworks.</span></h1>
-        <p class="lede">
-          Resources from Advegen include playbooks, internal documents, tools and frameworks. They
-          are shared to help clients, other agencies and other people.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-purple" href="/brand-analyzer/">Use the Brand Analyzer <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="/contact/">Start a conversation</a>
-        </div>
-        <ShareActions />
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+  boot={false}
+>
+  <FatimaPage>
+    <FatimaHero
+      label="Resources / Library"
+      title="Playbooks, tools and"
+      highlight="frameworks."
+      lede="Resources from Advegen include playbooks, internal documents, tools and frameworks. They are shared to help clients, other agencies and other people."
+      id="resources-hero-heading"
+    >
+      <div class="fatima-actions">
+        <a class="fatima-action" href="/brand-analyzer/">
+          Use the Brand Analyzer
+          <Fragment set:html={arrow} />
+        </a>
+        <a class="fatima-action fatima-action-ghost" href="/contact/">Start a conversation</a>
       </div>
-      <div class="hero-visual">
-        <div class="stack-visual">
-          <div class="doc d1"><div class="tab"></div><div class="line"></div><div class="line"></div><div class="line short"></div></div>
-          <div class="doc d2"><div class="tab"></div><div class="line"></div><div class="line"></div><div class="line short"></div></div>
-          <div class="doc d3"><div class="tab"></div><div class="line"></div><div class="line"></div><div class="line short"></div></div>
-        </div>
-        <div class="hero-caption" style="padding:0">
-          <span class="caption-note">shared when cleared.</span>
-          <span class="caption-label">Files are added when cleared for publication</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <ReadingProgress
-    toc={[
-      { href: '#resources-library', label: 'Library' },
-      { href: '#resources-rule', label: 'Publication rule' },
-      { href: '#resources-start', label: 'Start here' },
-    ]}
-  />
-
-  <section class="section section-white" id="resources-library" aria-labelledby="resources-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{page.section.label}</div>
-        <h2 id="resources-heading">{page.section.heading}</h2>
-        <p class="sub">Four categories. Resource files are added when they are cleared for publication.</p>
-      </div>
-      <span class="note-chip">Cleared files only</span>
-    </div>
-    <div class="shelf-grid">
-      <article class={`shelf-card ${accents[0]}`} id={`resource-${page.categories[0].slug}`}>
-        <span class="num">01</span>
-        <div style="display:flex;flex-direction:column;flex:1">
-          <h3>{page.categories[0].title}.</h3>
-          <p>{page.categories[0].text}</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:22px">
-            <span class="chip chip-dark">Branding</span>
-            <span class="chip chip-dark">SEO</span>
-            <span class="chip chip-dark">Content</span>
-          </div>
-        </div>
-      </article>
-      <div class="col">
+      <ShareActions />
+      <div class="fatima-hero-strip" aria-label="Resource categories">
         {
-          page.categories.slice(1).map((category, index) => (
-            <article class={`shelf-card${accents[index + 1] === 'saff' ? ' saff' : ''}`} id={`resource-${category.slug}`}>
-              <span class="num">{String(index + 2).padStart(2, '0')}</span>
-              <h3>{category.title}.</h3>
-              <p>{category.text}</p>
-            </article>
+          page.categories.map((category, index) => (
+            <div class="fatima-hero-frame">
+              <span class="fatima-frame-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="fatima-frame-name">{category.title}</span>
+              <span class="fatima-frame-meta">Category</span>
+            </div>
           ))
         }
       </div>
-    </div>
-  </section>
+    </FatimaHero>
 
-  <section class="section section-soft" id="resources-rule">
-    <div class="two-col">
-      <div class="rule-card">
-        <span class="mini-label">Publication rule</span>
-        <h3>Cleared before it is shared.</h3>
-        <p>
-          Resource files are added when they are cleared for publication. Nothing is listed before
-          it is ready.
-        </p>
-        <ul class="rule-list">
-          <li>Only cleared files are added.</li>
-          <li>Each file sits under one of four categories.</li>
-          <li>No file counts or dates are claimed before upload.</li>
-        </ul>
-      </div>
-      <div class="stack">
-        <a class="card card-pad" href="/brand-analyzer/" style="display:block">
-          <span class="mini-label" style="color:var(--ochre)">Available now</span>
-          <h3 style="margin-top:6px">Brand Analyzer.</h3>
-          <p>Twelve checks on logo and marketing. The checklist builds on your device and is not sent anywhere.</p>
-        </a>
-        <div class="card card-pad">
-          <span class="mini-label" style="color:var(--ochre)">Sharing</span>
-          <h3 style="margin-top:6px">Built for more than clients.</h3>
-          <p>Resources are shared to help clients, other agencies and other people.</p>
+    <ReadingProgress
+      toc={[
+        { href: '#resources-library', label: 'Library' },
+        { href: '#resources-rule', label: 'Publication rule' },
+        { href: '#resources-start', label: 'Start here' },
+      ]}
+    />
+
+    <section class="landing-section" id="resources-library" aria-labelledby="resources-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            {page.section.label}
+          </div>
+          <h2 id="resources-heading">{page.section.heading}</h2>
+          <p class="landing-sub">
+            Four categories. Resource files are added when they are cleared for publication.
+          </p>
+        </div>
+        <div class="fatima-grid-2">
+          {
+            page.categories.map((category, index) => (
+              <article class="fatima-card" id={`resource-${category.slug}`}>
+                <span class="step-badge">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{category.title}.</h3>
+                <p>{category.text}</p>
+                {index === 0 && (
+                  <div class="fatima-tags">
+                    <span class="fatima-tag">Branding</span>
+                    <span class="fatima-tag">SEO</span>
+                    <span class="fatima-tag">Content</span>
+                  </div>
+                )}
+              </article>
+            ))
+          }
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-band" id="resources-start">
-    <div>
-      <div class="eyebrow">Start here</div>
-      <h2>Start with the checklist.</h2>
-      <p>Twelve checks on logo and marketing. Nothing is uploaded, stored or sent.</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-plum" href="/brand-analyzer/">Check your brand <Fragment set:html={arrow} /></a>
-    </div>
-  </section>
+    <section class="landing-section" id="resources-rule" aria-labelledby="resources-rule-heading">
+      <div class="landing-inner">
+        <div class="fatima-split">
+          <div class="fatima-card">
+            <span class="fatima-eyebrow">Publication rule</span>
+            <h2 id="resources-rule-heading">Cleared before it is shared.</h2>
+            <p>
+              Resource files are added when they are cleared for publication. Nothing is listed
+              before it is ready.
+            </p>
+            <ul class="pillar-list">
+              <li>Only cleared files are added.</li>
+              <li>Each file sits under one of four categories.</li>
+              <li>No file counts or dates are claimed before upload.</li>
+            </ul>
+          </div>
+          <div class="fatima-rows">
+            <a class="fatima-card" href="/brand-analyzer/">
+              <span class="fatima-eyebrow">Available now</span>
+              <h3>Brand Analyzer.</h3>
+              <p>Twelve checks on logo and marketing. The checklist builds on your device and is not sent anywhere.</p>
+            </a>
+            <article class="fatima-card">
+              <span class="fatima-eyebrow">Sharing</span>
+              <h3>Built for more than clients.</h3>
+              <p>Resources are shared to help clients, other agencies and other people.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FatimaCta
+      label={cta.label}
+      heading={cta.heading}
+      body={cta.body}
+      action={cta.action}
+      id="resources-cta-heading"
+      sectionId="resources-start"
+    />
+  </FatimaPage>
 </BaseLayout>

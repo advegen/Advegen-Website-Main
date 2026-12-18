@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import { teamPage } from '../../content/pages';
 import { teamProfiles } from '../../content/teamProfiles';
 import { teamProfilePageSchema } from '../../lib/schema';
@@ -9,7 +12,7 @@ const profiles = page.members.map(
   (member) => teamProfiles[member.slug as keyof typeof teamProfiles],
 );
 const schema = [teamProfilePageSchema(page.meta.description, profiles)];
-const accents = ['purple', 'teal', 'saff'];
+const accents = ['', 'teal', 'saff'];
 const initials = page.members.map((member) =>
   member.name
     .split(' ')
@@ -17,7 +20,7 @@ const initials = page.members.map((member) =>
     .join('')
     .slice(0, 2),
 );
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
 <BaseLayout
@@ -25,96 +28,87 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   description={page.meta.description}
   canonical={page.meta.canonical}
   schema={schema}
+  boot={false}
 >
-  <section class="hero hero-soft">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit small"></div>
-    <div class="hero-grid wide-left">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>05 / Team</div>
-        <h1 class="lg">Small team,<br /><span class="mark">named roles.</span></h1>
-        <p class="lede">
-          The core team leads branding, SEO and content at Advegen. Advegen is based in Pakistan
-          and works remotely.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-purple" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="/process/">See how we work</a>
-        </div>
+  <FatimaPage current="/team/">
+    <FatimaHero
+      label="Team"
+      title="Small team,"
+      highlight="named roles."
+      lede="The core team leads branding, SEO and content at Advegen. Advegen is based in Pakistan and works remotely."
+      id="team-hero-heading"
+    >
+      <div class="fatima-actions">
+        <a class="fatima-action" href="/contact/">
+          Start a conversation
+          <Fragment set:html={arrow} />
+        </a>
+        <a class="fatima-action fatima-action-ghost" href="/process/">See how we work</a>
       </div>
-      <div class="hero-visual">
-        <div class="org-diagram">
-          <div class="org-row">
-            {
-              page.members.map((member, index) => (
-                <div class={`org-node${index === 0 ? ' active' : ''}`}>
-                  <div class="role">{member.role}</div>
-                  <strong>{member.name}</strong>
-                  <span>{['Branding', 'Leads SEO', 'Content Strategist'][index]}</span>
-                </div>
-              ))
-            }
+      <div class="fatima-hero-strip" aria-label="Core team">
+        {
+          page.members.map((member, index) => (
+            <div class="fatima-hero-frame">
+              <span class="fatima-frame-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="fatima-frame-name">{member.name}</span>
+              <span class="fatima-frame-meta">{member.role}</span>
+            </div>
+          ))
+        }
+      </div>
+    </FatimaHero>
+
+    <section class="landing-section" aria-labelledby="team-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            {page.section.label}
           </div>
-          <div class="org-line"></div>
-          <div class="org-caption">Branding, SEO and Content under one roof. Pakistan, remote.</div>
+          <h2 id="team-heading">{page.section.heading}</h2>
+          <p class="landing-sub">
+            Each profile lists the role, the focus and what the person brings to an engagement.
+          </p>
         </div>
-        <div class="hero-caption">
-          <span class="caption-note">names on the work.</span>
-          <span class="caption-label">Three core profiles</span>
+        <div class="fatima-grid-3">
+          {
+            page.members.map((member, index) => {
+              const profile = teamProfiles[member.slug as keyof typeof teamProfiles];
+              return (
+                <article class="fatima-card">
+                  <div class={`fatima-team-visual ${accents[index]}`} aria-hidden="true">
+                    {initials[index]}
+                  </div>
+                  <div class="fatima-team-body">
+                    <h3>{member.name}</h3>
+                    <p class="fatima-role">{profile.role}</p>
+                    <div class="fatima-tags">
+                      {profile.card.focus.map((item) => (
+                        <span class="fatima-tag-soft">{item}</span>
+                      ))}
+                    </div>
+                    <a class="landing-card-link" href={`/team/${member.slug}/`}>
+                      {page.section.profileLabel}
+                      <Fragment set:html={arrow} />
+                    </a>
+                  </div>
+                </article>
+              );
+            })
+          }
         </div>
+        <p class="fatima-note">
+          <strong>Honourable mentions:</strong> {page.section.note}
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-white" aria-labelledby="team-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">{page.section.label}</div>
-        <h2 id="team-heading">{page.section.heading}</h2>
-        <p class="sub">Each profile lists the role, the focus and what the person brings to an engagement.</p>
-      </div>
-      <a class="section-link" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-    </div>
-    <div class="team-grid">
-      {
-        page.members.map((member, index) => {
-          const profile = teamProfiles[member.slug as keyof typeof teamProfiles];
-          return (
-            <article class="team-card">
-              <div class={`team-color ${accents[index]}`}>
-                <span class="initials">{initials[index]}</span>
-                <span class="ring"></span><span class="ring two"></span>
-              </div>
-              <div class="team-body">
-                <h3>{member.name}</h3>
-                <p class="role">{profile.role}</p>
-                <div class="focus">
-                  {profile.card.focus.map((item) => <span>{item}</span>)}
-                </div>
-                <a class="team-link" href={`/team/${member.slug}/`}>
-                  {page.section.profileLabel} <Fragment set:html={arrow} />
-                </a>
-              </div>
-            </article>
-          );
-        })
-      }
-    </div>
-    <div class="honour">
-      <strong>Honourable mentions:</strong> Arsal Haider Jaffri and Saad are Co-Founders and listed as honourable mentions.
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">{page.cta.label}</div>
-      <h2>{page.cta.heading}</h2>
-      <p>{page.cta.body}</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-plum" href={page.cta.action.href}>
-        {page.cta.action.label} <Fragment set:html={arrow} />
-      </a>
-    </div>
-  </section>
+    <FatimaCta
+      label={page.cta.label}
+      heading={page.cta.heading}
+      body={page.cta.body}
+      action={page.cta.action}
+      id="team-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

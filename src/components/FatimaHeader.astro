@@ -1,0 +1,82 @@
+---
+import { sideNav } from '../content/site';
+import { home } from '../content/home';
+import { themeUi } from '../content/tools';
+
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+---
+
+<header class="landing-header fatima-header">
+  <div class="landing-header-inner">
+    <a class="landing-brand" href="/" aria-label="Advegen home">
+      <img
+        src="/assets/logos/advegen-primary-64.jpg"
+        alt=""
+        width="52"
+        height="52"
+        decoding="async"
+      />
+    </a>
+    <nav class="landing-nav fatima-nav" aria-label="Primary">
+      <ul>
+        {
+          sideNav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="landing-header-actions">
+      <button
+        class="landing-theme"
+        type="button"
+        data-theme-toggle
+        data-label-light-yellow={themeUi.toLightYellow}
+        data-label-light-purple={themeUi.toLightPurple}
+        data-label-purple-dark={themeUi.toPurpleDark}
+        aria-label={themeUi.toLightPurple}
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="sr-only">{themeUi.label}</span>
+      </button>
+      <a class="landing-header-cta" href={home.landing.header.cta.href}>
+        {home.landing.header.cta.label}
+        <span class="landing-cta-arrow" aria-hidden="true">
+          <Fragment set:html={arrow} />
+        </span>
+      </a>
+      <details class="fatima-menu">
+        <summary aria-label="Open menu">
+          <span class="fatima-menu-icon" aria-hidden="true"><span></span></span>
+        </summary>
+        <nav class="fatima-drawer" aria-label="Primary">
+          <ul>
+            {
+              sideNav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="fatima-drawer-cta" href={home.landing.header.cta.href}>
+            {home.landing.header.cta.label}
+            <Fragment set:html={arrow} />
+          </a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

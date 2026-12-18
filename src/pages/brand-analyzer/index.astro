@@ -1,270 +1,286 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import { analyzerPage } from '../../content/pages';
 
 const page = analyzerPage;
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 const lock = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`;
 const total = page.tool.groups.reduce((sum, group) => sum + group.total, 0);
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
-  <section class="hero hero-paper">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit small"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>13 / Brand Analyzer / Local tool</div>
-        <h1 class="lg">Brand gap <span class="text-purple">check.</span></h1>
-        <p class="lede">{page.hero.lede}</p>
-        <div class="hero-actions">
-          <a class="btn btn-purple" href="#analyzer">Start the check <Fragment set:html={arrow} /></a>
-          <span class="note-chip">Nothing uploaded or stored</span>
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+  boot={false}
+>
+  <FatimaPage current="/brand-analyzer/">
+    <FatimaHero
+      label={`13 / ${page.hero.label} / Local tool`}
+      title="Brand gap"
+      highlight="check."
+      lede={page.hero.lede}
+      id="analyzer-hero-heading"
+    >
+      <div class="fatima-hero-grid">
+        <div>
+          <div class="fatima-actions">
+            <a class="fatima-action" href="#analyzer">
+              Start the check
+              <Fragment set:html={arrow} />
+            </a>
+          </div>
+          <div class="fatima-tags">
+            <span class="fatima-tag fatima-tag-accent">Nothing uploaded or stored</span>
+            {page.tool.groups.map((group) => (
+              <span class="fatima-tag">{`${group.title} / ${group.total} items`}</span>
+            ))}
+            <span class="fatima-tag">Runs on your device</span>
+          </div>
         </div>
-        <div class="hero-meta">
-          {page.tool.groups.map((group) => <span>{`${group.title} / ${group.total} items`}</span>)}
-          <span>Runs on your device</span>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-gauge">
-          <div class="gauge-top">
-            <div>
-              <span class="mini-label" style="color:var(--ochre)">Your check</span>
-              <strong data-analyzer-gauge-total>{`0/${total}`}</strong>
+        <div class="fatima-hero-side">
+          <div class="hero-gauge">
+            <div class="gauge-top">
+              <div>
+                <span class="mini-label" style="color:var(--ochre)">Your check</span>
+                <strong data-analyzer-gauge-total>{`0/${total}`}</strong>
+              </div>
+              <span class="chip chip-outline">Checks covered</span>
             </div>
-            <span class="chip chip-outline">Checks covered</span>
-          </div>
-          <div class="gauge-bars">
-            {
-              page.tool.groups.map((group, index) => (
-                <div class="gauge-bar">
-                  <div class="lbl">
-                    <span>{group.title}</span>
-                    <span data-analyzer-gauge-group={group.id}>{`0 of ${group.total}`}</span>
+            <div class="gauge-bars">
+              {
+                page.tool.groups.map((group, index) => (
+                  <div class="gauge-bar">
+                    <div class="lbl">
+                      <span>{group.title}</span>
+                      <span data-analyzer-gauge-group={group.id}>{`0 of ${group.total}`}</span>
+                    </div>
+                    <div class="track">
+                      <div
+                        class={`fill${index === 1 ? ' saff' : ''}`}
+                        data-analyzer-gauge-fill={group.id}
+                        style="width:0%"
+                      />
+                    </div>
                   </div>
-                  <div class="track">
-                    <div
-                      class={`fill${index === 1 ? ' saff' : ''}`}
-                      data-analyzer-gauge-fill={group.id}
-                      style="width:0%"
-                    ></div>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-          <div class="privacy-note" style="border-top-color:var(--line);color:var(--ochre)">
-            <Fragment set:html={lock} /> {page.tool.privacyNote}
+                ))
+              }
+            </div>
+            <div class="privacy-note" style="border-top-color:var(--line);color:var(--ochre)">
+              <Fragment set:html={lock} /> {page.tool.privacyNote}
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </FatimaHero>
 
-  <section class="section section-white" id="analyzer">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">The analyzer</div>
-        <h2>Links, logo and brand kit.</h2>
-        <p class="sub">{page.tool.intro}</p>
+    <section class="landing-section" id="analyzer" aria-labelledby="analyzer-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            The analyzer
+          </div>
+          <h2 id="analyzer-heading">Links, logo and brand kit.</h2>
+          <p class="landing-sub">{page.tool.intro}</p>
+        </div>
+
+        <form class="analyzer-grid" data-analyzer novalidate>
+          <div class="tool-card">
+            <div class="tool-head">
+              <div>
+                <h3>Add your brand materials.</h3>
+                <p class="tool-sub">The gaps update as you add or clear each item.</p>
+              </div>
+              <div
+                class="tool-count"
+                data-analyzer-count
+                data-count-template={page.tool.countTemplate}
+                aria-live="polite"
+              >
+                {page.tool.countTemplate.replace('{covered}', '0').replace('{total}', String(total))}
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-track"><div class="progress-fill" data-analyzer-progress style="width:0%"></div></div>
+              <span class="progress-pct" data-analyzer-pct>0%</span>
+            </div>
+
+            <div class="check-group" role="group" aria-labelledby="group-links">
+              <div class="check-group-head">
+                <h4 id="group-links">Links</h4>
+                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="links">
+                  {`0 of ${page.tool.groups[0].total}`}
+                </span>
+              </div>
+              <div class="field">
+                <label for="analyzer-website">Website link</label>
+                <input
+                  class="input analyzer-input"
+                  id="analyzer-website"
+                  name="website"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="url"
+                  placeholder="https://"
+                  data-analyzer-link="website"
+                />
+              </div>
+              <div class="field">
+                <label for="analyzer-socials">Social profile links (one per line)</label>
+                <textarea
+                  class="textarea analyzer-input"
+                  id="analyzer-socials"
+                  name="socials"
+                  rows="3"
+                  placeholder="https://"
+                  data-analyzer-link="socials"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="check-group" role="group" aria-labelledby="group-logo">
+              <div class="check-group-head">
+                <h4 id="group-logo">Logo</h4>
+                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="logo">
+                  {`0 of ${page.tool.groups[1].total}`}
+                </span>
+              </div>
+              <div class="field">
+                <label for="analyzer-logo">Logo file (SVG, PNG, JPG or WebP)</label>
+                <input
+                  class="input analyzer-file"
+                  id="analyzer-logo"
+                  name="logo"
+                  type="file"
+                  accept=".svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp"
+                  data-analyzer-logo
+                />
+                <span class="field-hint">Read on this device only.</span>
+              </div>
+              <p class="analyzer-file-meta" data-analyzer-logo-meta hidden></p>
+            </div>
+
+            <div class="check-group" role="group" aria-labelledby="group-kit">
+              <div class="check-group-head">
+                <h4 id="group-kit">Brand kit</h4>
+                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="kit">
+                  {`0 of ${page.tool.groups[2].total}`}
+                </span>
+              </div>
+              <div class="field">
+                <label for="analyzer-kit">
+                  Brand kit files (guidelines, logo, fonts, colour or templates)
+                </label>
+                <input
+                  class="input analyzer-file"
+                  id="analyzer-kit"
+                  name="kit"
+                  type="file"
+                  multiple
+                  accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.svg,.png,.jpg,.jpeg,.webp,.ai,.eps,.fig,.sketch,.zip,.ttf,.otf,.woff,.woff2"
+                  data-analyzer-kit
+                />
+                <span class="field-hint">File names and formats are read on this device only.</span>
+              </div>
+              <ul class="analyzer-file-list" data-analyzer-kit-list aria-live="polite"></ul>
+            </div>
+
+            <div class="analyzer-actions">
+              <button class="btn btn-purple" type="submit">Check for gaps <Fragment set:html={arrow} /></button>
+              <p class="field-hint">{page.tool.limitNote}</p>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <span class="mini-label">{page.tool.resultLabel}</span>
+            <h3>{page.tool.resultHeading}</h3>
+            <p class="result-intro" data-analyzer-intro hidden>{page.tool.resultIntro}</p>
+            <p
+              class="analyzer-result-empty"
+              data-analyzer-empty
+              data-start={page.tool.resultStart}
+              data-empty={page.tool.resultEmpty}
+            >
+              {page.tool.resultStart}
+            </p>
+            <ul class="missing-list" data-analyzer-result aria-live="polite" hidden></ul>
+            <div class="result-actions">
+              <button
+                class="reset-btn copy-btn"
+                type="button"
+                data-analyzer-copy
+                data-copy-title={page.tool.copyTitle}
+                data-copy-done={page.tool.copyDone}
+                data-copy-fail={page.tool.copyFail}
+                hidden
+              >
+                {page.tool.copyLabel}
+              </button>
+              <button
+                class="reset-btn"
+                type="button"
+                data-analyzer-export
+                data-export-title={page.tool.exportTitle}
+                data-export-done={page.tool.exportDone}
+                data-export-fail={page.tool.exportFail}
+                hidden
+              >
+                {page.tool.exportLabel}
+              </button>
+              <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
+            </div>
+            <p class="copy-status" data-analyzer-copy-status role="status" aria-live="polite"></p>
+            <div class="privacy-note" style="margin-top:14px">
+              <Fragment set:html={lock} /> {page.tool.privacyNote}
+            </div>
+          </div>
+        </form>
+        <div class="soft-note mt-14">
+          The check runs on this device and can be cleared. Nothing is uploaded, stored or sent.
+        </div>
       </div>
-      <span class="note-chip">Runs on your device</span>
-    </div>
+    </section>
 
-    <form class="analyzer-grid" data-analyzer novalidate>
-      <div class="tool-card">
-        <div class="tool-head">
-          <div>
-            <h3>Add your brand materials.</h3>
-            <p class="tool-sub">The gaps update as you add or clear each item.</p>
+    <section class="landing-section" aria-labelledby="analyzer-steps-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            How it works
           </div>
-          <div
-            class="tool-count"
-            data-analyzer-count
-            data-count-template={page.tool.countTemplate}
-            aria-live="polite"
-          >
-            {page.tool.countTemplate.replace('{covered}', '0').replace('{total}', String(total))}
-          </div>
+          <h2 id="analyzer-steps-heading">Three steps on your device.</h2>
+          <p class="landing-sub">The check reads your materials locally and is not sent anywhere.</p>
         </div>
-        <div class="progress-row">
-          <div class="progress-track"><div class="progress-fill" data-analyzer-progress style="width:0%"></div></div>
-          <span class="progress-pct" data-analyzer-pct>0%</span>
-        </div>
-
-        <div class="check-group" role="group" aria-labelledby="group-links">
-          <div class="check-group-head">
-            <h4 id="group-links">Links</h4>
-            <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="links">
-              {`0 of ${page.tool.groups[0].total}`}
-            </span>
-          </div>
-          <div class="field">
-            <label for="analyzer-website">Website link</label>
-            <input
-              class="input analyzer-input"
-              id="analyzer-website"
-              name="website"
-              type="url"
-              inputmode="url"
-              autocomplete="url"
-              placeholder="https://"
-              data-analyzer-link="website"
-            />
-          </div>
-          <div class="field">
-            <label for="analyzer-socials">Social profile links (one per line)</label>
-            <textarea
-              class="textarea analyzer-input"
-              id="analyzer-socials"
-              name="socials"
-              rows="3"
-              placeholder="https://"
-              data-analyzer-link="socials"
-            ></textarea>
-          </div>
-        </div>
-
-        <div class="check-group" role="group" aria-labelledby="group-logo">
-          <div class="check-group-head">
-            <h4 id="group-logo">Logo</h4>
-            <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="logo">
-              {`0 of ${page.tool.groups[1].total}`}
-            </span>
-          </div>
-          <div class="field">
-            <label for="analyzer-logo">Logo file (SVG, PNG, JPG or WebP)</label>
-            <input
-              class="input analyzer-file"
-              id="analyzer-logo"
-              name="logo"
-              type="file"
-              accept=".svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp"
-              data-analyzer-logo
-            />
-            <span class="field-hint">Read on this device only.</span>
-          </div>
-          <p class="analyzer-file-meta" data-analyzer-logo-meta hidden></p>
-        </div>
-
-        <div class="check-group" role="group" aria-labelledby="group-kit">
-          <div class="check-group-head">
-            <h4 id="group-kit">Brand kit</h4>
-            <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="kit">
-              {`0 of ${page.tool.groups[2].total}`}
-            </span>
-          </div>
-          <div class="field">
-            <label for="analyzer-kit">
-              Brand kit files (guidelines, logo, fonts, colour or templates)
-            </label>
-            <input
-              class="input analyzer-file"
-              id="analyzer-kit"
-              name="kit"
-              type="file"
-              multiple
-              accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.svg,.png,.jpg,.jpeg,.webp,.ai,.eps,.fig,.sketch,.zip,.ttf,.otf,.woff,.woff2"
-              data-analyzer-kit
-            />
-            <span class="field-hint">File names and formats are read on this device only.</span>
-          </div>
-          <ul class="analyzer-file-list" data-analyzer-kit-list aria-live="polite"></ul>
-        </div>
-
-        <div class="analyzer-actions">
-          <button class="btn btn-purple" type="submit">Check for gaps <Fragment set:html={arrow} /></button>
-          <p class="field-hint">{page.tool.limitNote}</p>
+        <div class="fatima-grid-3">
+          <article class="fatima-card">
+            <span class="step-badge">01</span>
+            <h3>Add your materials.</h3>
+            <p>Add links, a logo file and brand kit files such as guidelines, fonts or templates.</p>
+          </article>
+          <article class="fatima-card">
+            <span class="step-badge">02</span>
+            <h3>See the gaps.</h3>
+            <p>The result lists what is missing from the supplied links, logo and brand kit.</p>
+          </article>
+          <article class="fatima-card">
+            <span class="step-badge">03</span>
+            <h3>Bring gaps to discovery.</h3>
+            <p>Use the gaps as a starting point for a discovery call about deliverables.</p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="result-card">
-        <span class="mini-label">{page.tool.resultLabel}</span>
-        <h3>{page.tool.resultHeading}</h3>
-        <p class="result-intro" data-analyzer-intro hidden>{page.tool.resultIntro}</p>
-        <p
-          class="analyzer-result-empty"
-          data-analyzer-empty
-          data-start={page.tool.resultStart}
-          data-empty={page.tool.resultEmpty}
-        >
-          {page.tool.resultStart}
-        </p>
-        <ul class="missing-list" data-analyzer-result aria-live="polite" hidden></ul>
-        <div class="result-actions">
-          <button
-            class="reset-btn copy-btn"
-            type="button"
-            data-analyzer-copy
-            data-copy-title={page.tool.copyTitle}
-            data-copy-done={page.tool.copyDone}
-            data-copy-fail={page.tool.copyFail}
-            hidden
-          >
-            {page.tool.copyLabel}
-          </button>
-          <button
-            class="reset-btn"
-            type="button"
-            data-analyzer-export
-            data-export-title={page.tool.exportTitle}
-            data-export-done={page.tool.exportDone}
-            data-export-fail={page.tool.exportFail}
-            hidden
-          >
-            {page.tool.exportLabel}
-          </button>
-          <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
-        </div>
-        <p class="copy-status" data-analyzer-copy-status role="status" aria-live="polite"></p>
-        <div class="privacy-note" style="margin-top:14px">
-          <Fragment set:html={lock} /> {page.tool.privacyNote}
-        </div>
-      </div>
-    </form>
-    <div class="soft-note mt-14">
-      The check runs on this device and can be cleared. Nothing is uploaded, stored or sent.
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">How it works</div>
-        <h2>Three steps on your device.</h2>
-        <p class="sub">The check reads your materials locally and is not sent anywhere.</p>
-      </div>
-    </div>
-    <div class="steps-grid">
-      <article class="step-card">
-        <span class="n">01</span>
-        <h3>Add your materials.</h3>
-        <p>Add links, a logo file and brand kit files such as guidelines, fonts or templates.</p>
-      </article>
-      <article class="step-card">
-        <span class="n">02</span>
-        <h3>See the gaps.</h3>
-        <p>The result lists what is missing from the supplied links, logo and brand kit.</p>
-      </article>
-      <article class="step-card">
-        <span class="n">03</span>
-        <h3>Bring gaps to discovery.</h3>
-        <p>Use the gaps as a starting point for a discovery call about deliverables.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">{page.cta.label}</div>
-      <h2>{page.cta.heading}</h2>
-      <p>{page.cta.body}</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-plum" href={page.cta.action.href}>
-        {page.cta.action.label} <Fragment set:html={arrow} />
-      </a>
-    </div>
-  </section>
+    <FatimaCta
+      label={page.cta.label}
+      heading={page.cta.heading}
+      body={page.cta.body}
+      action={page.cta.action}
+      id="analyzer-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

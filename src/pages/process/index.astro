@@ -1,100 +1,111 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { processPage } from '../../content/pages';
-import { processSteps, processOutputs } from '../../content/process';
-import ProcessRoadmap from '../../components/ProcessRoadmap.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
+import ProcessRoadmap from '../../components/ProcessRoadmap.astro';
+import { processPage } from '../../content/pages';
+import { processSteps, processStageLabels, processOutputs } from '../../content/process';
 
 const page = processPage;
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
-  <section class="hero hero-dark">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>10 / Process</div>
-        <h1 class="lg">How the work <span class="text-saff">moves.</span></h1>
-        <p class="lede">
-          Four stages move the work from first conversation to refinement. Each stage builds on
-          the one before it.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-saff" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="#player">View the method</a>
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+  boot={false}
+>
+  <FatimaPage>
+    <FatimaHero
+      label="Process"
+      title="How the work"
+      highlight="moves."
+      lede="Four stages move the work from first conversation to refinement. Each stage builds on the one before it."
+      id="process-hero-heading"
+    >
+      <div class="fatima-actions">
+        <a class="fatima-action" href="/contact/">
+          Start a conversation
+          <Fragment set:html={arrow} />
+        </a>
+        <a class="fatima-action fatima-action-ghost" href="#player">View the method</a>
+      </div>
+      <div class="fatima-hero-strip" aria-label="Four stages">
+        {
+          processSteps.map((step, index) => (
+            <div class="fatima-hero-frame">
+              <span class="fatima-frame-index">{step.index}</span>
+              <span class="fatima-frame-name">{step.name}</span>
+              <span class="fatima-frame-meta">{processStageLabels[index]}</span>
+            </div>
+          ))
+        }
+      </div>
+    </FatimaHero>
+
+    <ReadingProgress
+      toc={[
+        { href: '#player', label: 'Process overview' },
+        { href: '#stages', label: 'Four stages' },
+      ]}
+    />
+
+    <section class="landing-section" id="player" aria-labelledby="player-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            Process overview
+          </div>
+          <h2 id="player-heading">The method, as a roadmap.</h2>
+          <p class="landing-sub">
+            Four stages connected by arrows from first conversation to refinement. Read each stage
+            in order.
+          </p>
+        </div>
+        <ProcessRoadmap />
+      </div>
+    </section>
+
+    <section class="landing-section" id="stages" aria-labelledby="stages-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            Four stages
+          </div>
+          <h2 id="stages-heading">From discovery to refinement.</h2>
+          <p class="landing-sub">
+            Each stage has a clear job and a clear output before the next one starts.
+          </p>
+        </div>
+        <div class="fatima-grid-4">
+          {
+            processSteps.map((step, index) => (
+              <article class="fatima-card">
+                <span class="step-badge">{step.index}</span>
+                <h3>{step.name}</h3>
+                <p>{step.text}</p>
+                <div class="fatima-prose">
+                  <span class="fatima-eyebrow">Output</span>
+                  <p>{processOutputs[index]}</p>
+                </div>
+              </article>
+            ))
+          }
         </div>
       </div>
-      <div class="hero-visual">
-        <ProcessRoadmap compact />
-        <div class="hero-caption">
-          <span class="caption-note">four stages, one road.</span>
-          <span class="caption-label">Follow the arrows in order</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <ReadingProgress
-    toc={[
-      { href: '#player', label: 'Process overview' },
-      { href: '#stages', label: 'Four stages' },
-    ]}
-  />
-
-  <section class="section section-white" id="player">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Process overview</div>
-        <h2>The method, as a roadmap.</h2>
-        <p class="sub">
-          Four stages connected by arrows from first conversation to refinement. Read each stage
-          in order.
-        </p>
-      </div>
-      <span class="note-chip">Four stages / one road</span>
-    </div>
-    <ProcessRoadmap />
-  </section>
-
-  <section class="section section-soft" id="stages">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Four stages</div>
-        <h2>From discovery to refinement.</h2>
-        <p class="sub">Each stage has a clear job and a clear output before the next one starts.</p>
-      </div>
-    </div>
-    <div class="step-blocks">
-      {
-        processSteps.map((step, index) => (
-          <article class="step-block">
-            <div>
-              <div class="big">{step.index}</div>
-              <h3 class="step-name">{step.name}</h3>
-            </div>
-            <p>{step.text}</p>
-            <div class="out">
-              <span class="mini-label">Output</span>
-              <strong>{processOutputs[index]}</strong>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">{page.cta.label}</div>
-      <h2>Start with discovery.</h2>
-      <p>{page.cta.body}</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-plum" href={page.cta.action.href}>
-        {page.cta.action.label} <Fragment set:html={arrow} />
-      </a>
-    </div>
-  </section>
+    <FatimaCta
+      label={page.cta.label}
+      heading="Start with discovery."
+      body={page.cta.body}
+      action={page.cta.action}
+      id="process-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

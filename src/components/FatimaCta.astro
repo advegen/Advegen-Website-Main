@@ -1,0 +1,39 @@
+---
+interface Props {
+  id?: string;
+  sectionId?: string;
+  label: string;
+  heading: string;
+  body: string;
+  action: { label: string; href: string };
+  secondary?: { label: string; href: string };
+}
+
+const { id = 'page-cta-heading', sectionId, label, heading, body, action, secondary } = Astro.props;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+---
+
+<section class="landing-section fatima-next" id={sectionId} aria-labelledby={id}>
+  <div class="landing-inner">
+    <div class="fatima-cta-card card-hairline">
+      <div>
+        <div class="fatima-eyebrow">{label}</div>
+        <h2 id={id}>{heading}</h2>
+        <p>{body}</p>
+      </div>
+      <div class="fatima-cta-actions">
+        <a class="fatima-action" href={action.href}>
+          {action.label}
+          <Fragment set:html={arrow} />
+        </a>
+        {
+          secondary && (
+            <a class="fatima-action fatima-action-ghost" href={secondary.href}>
+              {secondary.label}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

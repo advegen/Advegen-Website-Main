@@ -11,71 +11,91 @@ const toc = doc.sections.map((section, index) => ({
   href: `#legal-section-${index}`,
   label: section.heading,
 }));
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<section class="hero hero-soft">
-  <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-  <div class="orbit small"></div>
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <div class="kicker"><span class="sq"></span>{doc.label}</div>
-      <h1 class="md">{doc.heading}</h1>
-      <p class="lede">{doc.lastUpdated}</p>
-      <div class="hero-actions">
-        <a class="btn btn-purple" href="/contact/">Start a conversation</a>
-        <a class="link-underline" href="/">Back to home</a>
-      </div>
+<section class="landing-hero fatima-hero" aria-labelledby="legal-hero-heading">
+  <div class="landing-inner">
+    <div class="fatima-hero-label">
+      <span class="accent-bar" aria-hidden="true"></span>
+      <span>{doc.label}</span>
+    </div>
+    <h1 class="landing-hero-title fatima-title" id="legal-hero-heading">{doc.heading}</h1>
+    <p class="landing-lede fatima-lede">{doc.lastUpdated}</p>
+    <div class="fatima-actions">
+      <a class="fatima-action" href="/contact/">
+        Start a conversation
+        <Fragment set:html={arrow} />
+      </a>
+      <a class="fatima-action fatima-action-ghost" href="/">Back to home</a>
     </div>
   </div>
 </section>
 
 <ReadingProgress toc={toc} />
 
-<section class="section section-white">
-  <div class="two-col wide-left">
-    <div class="legal-body">
-      <div class="soft-note">{doc.notice}</div>
-      {
-        doc.sections.map((section, index) => (
-          <section class="legal-section" aria-labelledby={`legal-section-${index}`}>
-            <h2 id={`legal-section-${index}`}>{index + 1}. {section.heading}</h2>
-            {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-            {section.items && (
-              <ul class="legal-list">
-                {section.items.map((item) => <li>{item}</li>)}
-              </ul>
-            )}
-          </section>
-        ))
-      }
+<section class="landing-section">
+  <div class="landing-inner">
+    <div class="fatima-card legal-notice">
+      <p>{doc.notice}</p>
     </div>
-    <div class="stack">
-      <div class="card card-pad">
-        <span class="mini-label" style="color:var(--ochre)">Contact</span>
-        <h3 style="margin-top:6px">{doc.contact.heading}</h3>
+    <div class="fatima-split legal-layout">
+      <div class="legal-body">
+        {
+          doc.sections.map((section, index) => (
+            <section class="legal-section" aria-labelledby={`legal-section-${index}`}>
+              <h2 id={`legal-section-${index}`}>{index + 1}. {section.heading}</h2>
+              {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              {section.items && (
+                <ul class="legal-list">
+                  {section.items.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+      <div class="fatima-card">
+        <span class="fatima-eyebrow">Contact</span>
+        <h2>{doc.contact.heading}</h2>
         <p>{doc.contact.text}</p>
-        <ul class="legal-links">
+        <div class="legal-links">
           {
             doc.contact.links.map((link) => (
-              <li>
-                <a
-                  class="inline-link"
-                  href={link.href}
-                  rel={link.external ? 'noopener noreferrer' : undefined}
-                  target={link.external ? '_blank' : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
+              <a
+                class="landing-card-link"
+                href={link.href}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                target={link.external ? '_blank' : undefined}
+              >
+                {link.label}
+                <Fragment set:html={arrow} />
+              </a>
             ))
           }
-        </ul>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
+  .legal-notice {
+    margin-bottom: clamp(20px, 2.4vw, 32px);
+    border-color: var(--saffron);
+  }
+
+  .legal-notice p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .legal-layout {
+    align-items: start;
+  }
+
   .legal-body {
     min-width: 0;
   }
@@ -86,21 +106,27 @@ const toc = doc.sections.map((section, index) => ({
     border-top: 1px solid var(--line);
   }
 
+  .legal-section:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
   .legal-section h2 {
     margin-bottom: 10px;
-    color: var(--plum);
+    color: var(--ink);
     font-family: var(--display);
-    font-size: 24px;
+    font-size: clamp(22px, 2.2vw, 30px);
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 1.2;
   }
 
   .legal-body p {
     max-width: 720px;
     margin-bottom: 11px;
-    color: var(--violet);
-    font-size: 13px;
-    line-height: 1.65;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
   }
 
   .legal-list {
@@ -108,21 +134,23 @@ const toc = doc.sections.map((section, index) => ({
     gap: 8px;
     margin: 12px 0 4px;
     padding-left: 20px;
-    color: var(--violet);
-    font-size: 13px;
-    line-height: 1.6;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
     list-style: disc;
   }
 
   .legal-links {
-    display: grid;
-    gap: 6px;
-    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-top: 8px;
   }
 
-  .legal-links a {
-    display: inline-flex;
-    min-height: 36px;
-    align-items: center;
+  @media (max-width: 900px) {
+    .legal-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

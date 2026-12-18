@@ -1,146 +1,134 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FatimaPage from '../../components/FatimaPage.astro';
+import FatimaHero from '../../components/FatimaHero.astro';
+import FatimaCta from '../../components/FatimaCta.astro';
 import { whyWorkWithUs } from '../../content/pages';
 
 const page = whyWorkWithUs;
 const chips = ['Scope', 'Budget', 'Method', 'Team'];
-const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<BaseLayout title={page.meta.title} description={page.meta.description} canonical={page.meta.canonical}>
-  <section class="hero hero-soft">
-    <div class="gridlines"><span></span><span></span><span></span><span></span></div>
-    <div class="orbit small"></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker"><span class="sq"></span>02 / Why us</div>
-        <h1 class="lg">Reasons that <span class="mark">hold up.</span></h1>
-        <p class="lede">
-          Four reasons to work with Advegen. Each one is tied to how the work is scoped, delivered
-          and staffed.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-purple" href="/contact/">Start a conversation <Fragment set:html={arrow} /></a>
-          <a class="link-underline" href="/process/">See the process</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="proof-stack">
-          <div class="proof-card">
-            <div class="proof-head">
-              <span class="mini-label">Decision ledger / 02</span>
-              <span class="chip chip-open">Basis attached</span>
-            </div>
-            <p class="claim">Strategy leads the work.</p>
-            <div class="claim-rule"></div>
-            <span class="basis-label">Basis</span>
-            <p class="basis">
-              Branding, SEO and Content are built around the business, its market and its evidence.
-              The image follows the strategy.
-            </p>
-            <div class="proof-foot">
-              <div class="mini-step"><span>03</span> Reason 03</div>
-              <img
-                class="proof-logo"
-                src="/assets/logos/advegen-primary-64.jpg"
-                alt=""
-                width="36"
-                height="36"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="hero-caption">
-          <span class="caption-note">each reason has a source.</span>
-          <span class="caption-label">Read the basis, not just the claim</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-white" aria-labelledby="reasons-heading">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">The four reasons</div>
-        <h2 id="reasons-heading">Four reasons. One standard.</h2>
-        <p class="sub">
-          Each reason is paired with what backs it, so the decision does not rest on a slogan.
-        </p>
-      </div>
-    </div>
-    <div class="reason-grid">
-      {
-        page.reasons.map((item, index) => (
-          <article class="reason">
-            <div class="top">
-              <span class="n">{String(index + 1).padStart(2, '0')}</span>
-              <span class="chip chip-outline">{chips[index]}</span>
-            </div>
-            <h3>{item.title}</h3>
-            <span class="basis-label">Basis</span>
-            <p>{item.text}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="two-col">
-      <div class="rule-card">
-        <span class="mini-label">Publication rule</span>
-        <h3>We publish what we can stand behind.</h3>
-        <p>
-          Method and status are open for inspection. Client names, logos and results appear only
-          when publication permission is confirmed.
-        </p>
-        <ul class="rule-list">
-          <li>No invented proof, results or testimonials.</li>
-          <li>No fixed packages or prices on the site.</li>
-          <li>No ranking, traffic or conversion guarantees.</li>
-          <li>No client work before permission is confirmed.</li>
-        </ul>
-      </div>
-      <div class="stack">
-        <div class="section-head" style="margin-bottom:4px">
-          <div>
-            <div class="eyebrow">Check for yourself</div>
-            <h2>Three places to look.</h2>
-          </div>
-        </div>
-        <a class="card card-pad" href="/process/" style="display:block">
-          <span class="mini-label" style="color:var(--ochre)">Method</span>
-          <h3 style="margin-top:6px">See how the work moves.</h3>
-          <p>Discovery, Strategy, Execution, Refinement. Each stage builds on the one before it.</p>
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  canonical={page.meta.canonical}
+  boot={false}
+>
+  <FatimaPage>
+    <FatimaHero
+      label="Why us"
+      title="Reasons that"
+      highlight="hold up."
+      lede="Four reasons to work with Advegen. Each one is tied to how the work is scoped, delivered and staffed."
+      id="why-hero-heading"
+    >
+      <div class="fatima-actions">
+        <a class="fatima-action" href="/contact/">
+          Start a conversation
+          <Fragment set:html={arrow} />
         </a>
-        <a class="card card-pad" href="/brand-analyzer/" style="display:block">
-          <span class="mini-label" style="color:var(--ochre)">Tool</span>
-          <h3 style="margin-top:6px">Run the brand health check.</h3>
-          <p>Twelve checks on logo and marketing. The checklist builds on your device and is not sent anywhere.</p>
-        </a>
-        <a class="card card-pad" href="/brands-built-on-strategy/" style="display:block">
-          <span class="mini-label" style="color:var(--ochre)">Status</span>
-          <h3 style="margin-top:6px">Read the status board.</h3>
-          <p>
-            Emplowise, Brandvegen and the next project, each with its current status.
+        <a class="fatima-action fatima-action-ghost" href="/process/">See the process</a>
+      </div>
+      <div class="fatima-hero-strip" aria-label="The four reasons">
+        {
+          page.reasons.map((item, index) => (
+            <div class="fatima-hero-frame">
+              <span class="fatima-frame-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="fatima-frame-name">{item.title}</span>
+              <span class="fatima-frame-meta">{chips[index]}</span>
+            </div>
+          ))
+        }
+      </div>
+    </FatimaHero>
+
+    <section class="landing-section" aria-labelledby="reasons-heading">
+      <div class="landing-inner">
+        <div class="landing-section-head fatima-section-head">
+          <div class="fatima-eyebrow">
+            <span class="accent-bar" aria-hidden="true"></span>
+            The four reasons
+          </div>
+          <h2 id="reasons-heading">{page.section.heading}</h2>
+          <p class="landing-sub">
+            Each reason is paired with what backs it, so the decision does not rest on a slogan.
           </p>
-        </a>
+        </div>
+        <div class="fatima-grid-2">
+          {
+            page.reasons.map((item, index) => (
+              <article class="fatima-card">
+                <span class="step-badge">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{item.title}</h3>
+                <div class="fatima-eyebrow">Basis</div>
+                <p>{item.text}</p>
+                <span class="fatima-tag">{chips[index]}</span>
+              </article>
+            ))
+          }
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-band">
-    <div>
-      <div class="eyebrow">{page.cta.label}</div>
-      <h2>{page.cta.heading}</h2>
-      <p>{page.cta.body}</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-plum" href={page.cta.action.href}>
-        {page.cta.action.label} <Fragment set:html={arrow} />
-      </a>
-    </div>
-  </section>
+    <section class="landing-section" aria-labelledby="standard-heading">
+      <div class="landing-inner">
+        <div class="fatima-split">
+          <div class="fatima-card">
+            <span class="fatima-eyebrow">Publication rule</span>
+            <h2 id="standard-heading">We publish what we can stand behind.</h2>
+            <p>
+              Method and status are open for inspection. Client names, logos and results appear only
+              when publication permission is confirmed.
+            </p>
+            <ul class="pillar-list">
+              <li>No invented proof, results or testimonials.</li>
+              <li>No fixed packages or prices on the site.</li>
+              <li>No ranking, traffic or conversion guarantees.</li>
+              <li>No client work before permission is confirmed.</li>
+            </ul>
+          </div>
+          <div class="fatima-prose">
+            <div class="fatima-eyebrow">Check for yourself</div>
+            <h2>Three places to look.</h2>
+            <div class="fatima-rows">
+              <a class="fatima-row" href="/process/">
+                <span class="fatima-row-index">01</span>
+                <div>
+                  <h3>See how the work moves.</h3>
+                  <p>Discovery, Strategy, Execution, Refinement. Each stage builds on the one before it.</p>
+                </div>
+                <span class="fatima-tag">Method</span>
+              </a>
+              <a class="fatima-row" href="/brand-analyzer/">
+                <span class="fatima-row-index">02</span>
+                <div>
+                  <h3>Run the brand health check.</h3>
+                  <p>Twelve checks on logo and marketing. The checklist builds on your device and is not sent anywhere.</p>
+                </div>
+                <span class="fatima-tag">Tool</span>
+              </a>
+              <a class="fatima-row" href="/brands-built-on-strategy/">
+                <span class="fatima-row-index">03</span>
+                <div>
+                  <h3>Read the status board.</h3>
+                  <p>Emplowise, Brandvegen and the next project, each with its current status.</p>
+                </div>
+                <span class="fatima-tag">Status</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FatimaCta
+      label={page.cta.label}
+      heading={page.cta.heading}
+      body={page.cta.body}
+      action={page.cta.action}
+      id="why-cta-heading"
+    />
+  </FatimaPage>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FatimaPage from '../components/FatimaPage.astro';
 import MessagePage from '../components/MessagePage.astro';
 import { notFound } from '../content/system';
 ---
@@ -9,11 +10,14 @@ import { notFound } from '../content/system';
   description={notFound.meta.description}
   canonical={notFound.meta.canonical}
   noindex
+  boot={false}
 >
-  <MessagePage
-    label={notFound.label}
-    heading={notFound.heading}
-    body={notFound.body}
-    links={notFound.links}
-  />
+  <FatimaPage>
+    <MessagePage
+      label={notFound.label}
+      heading={notFound.heading}
+      body={notFound.body}
+      links={notFound.links}
+    />
+  </FatimaPage>
 </BaseLayout>
