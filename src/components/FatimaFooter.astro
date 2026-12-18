@@ -1,9 +1,16 @@
 ---
-import { site, sideNav, secondaryNavGroups, footerLegal } from '../content/site';
+import { site } from '../content/site';
 import { home } from '../content/home';
 
 const arrowUp = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
-const navItems = [...sideNav, ...secondaryNavGroups.flatMap((group) => group.items)];
+const footerNav = [
+  { label: 'HOME', href: '/' },
+  { label: 'ABOUT', href: '/team/' },
+  { label: 'SERVICES', href: '/services/' },
+  { label: 'WORKS', href: '/brands-built-on-strategy/' },
+  { label: 'BLOGS', href: '/resources/' },
+  { label: 'CONTACT', href: '/contact/' },
+];
 ---
 
 <footer class="landing-footer band-dark">
@@ -46,7 +53,7 @@ const navItems = [...sideNav, ...secondaryNavGroups.flatMap((group) => group.ite
       <nav class="landing-footer-nav" aria-label="Footer">
         <ul>
           {
-            navItems.map((item) => (
+            footerNav.map((item) => (
               <li>
                 <a href={item.href}>
                   {item.label} <Fragment set:html={arrowUp} />
@@ -59,10 +66,12 @@ const navItems = [...sideNav, ...secondaryNavGroups.flatMap((group) => group.ite
     </div>
     <div class="landing-wordmark" aria-hidden="true">{site.name}</div>
     <div class="landing-footer-fine">
+      <span class="landing-footer-copy">© 2026 {site.name}</span>
       <span class="landing-legal">
-        {footerLegal.map((item) => <a href={item.href}>{item.label}</a>)}
+        <a href="/terms/">Terms &amp; Conditions</a>
+        <span class="landing-legal-sep" aria-hidden="true">|</span>
+        <a href="/privacy/">Privacy Policy</a>
       </span>
-      <span>© 2026 {site.name}. All rights reserved.</span>
     </div>
   </div>
 </footer>
