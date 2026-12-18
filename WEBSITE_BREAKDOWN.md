@@ -463,12 +463,12 @@ Additional verification performed in audits:
 ### 10.1 Vercel Setup
 
 - Project: `advegen/advegen-rebuild`.
-- Current production deployment: `https://advegen-rebuild-pnxbd5nmy-advegen.vercel.app` (Pass 8 eight-member team hotfix, commit `9223640`), aliased to `https://advegen.vercel.app` on 18 December 2026.
+- Current production deployment: `https://advegen-rebuild-3ag6pxp19-advegen.vercel.app` (footer compliance fix, commit `e99fac0`), aliased to `https://advegen.vercel.app` on 18 December 2026.
 - Production aliases: `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app`.
-- Last preview alias: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-3wn4zwstd-advegen.vercel.app`, Pass 8 eight-member team hotfix, commit `9223640`).
+- Last preview alias: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-9q9huhq0c-advegen.vercel.app`, footer compliance fix, commit `e99fac0`).
 - Custom domain `advegen.com` remains on the legacy target until DNS cutover is approved.
 - Environment: `FORM_SIGNING_SECRET` set for Production and Preview as a hidden Secret. `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` remain unset.
-- Local `main` is clean at `9223640`, pushed to `github/main`; preview and production hosts were verified on 18 December 2026. No DNS change has been made.
+- Local `main` is clean at `e99fac0`, pushed to `github/main`; preview and production hosts were verified on 18 December 2026. No DNS change has been made.
 
 ### 10.2 Deployment Flow
 
