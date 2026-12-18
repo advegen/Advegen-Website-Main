@@ -157,7 +157,10 @@ The earlier Jump to menu, OS tip card, balloon tooltips, `/` shortcut, analyzer 
 | `/why-work-with-us/` | Reasons to work with Advegen, twelve checks, FAQ and CTA |
 | `/services/` | Services overview: Branding, SEO, Content pillar rows, on-demand block with transparent quote, process roadmap, FAQ, CTA |
 | `/brands-built-on-strategy/` | Brand status list: Emplowise In progress, Brandvegen Cohort in preparation, Next project Open; publication principles |
-| `/team/` | Team index with five profile cards showing role, archetype, focus tags and one-line tagline |
+| `/team/` | Team index with eight profile cards in a balanced 4x2 desktop, 2x4 tablet and single-column mobile grid showing role, archetype, focus tags and one-line tagline |
+| `/team/muhammad-ali/` | Team profile: Founder; The Visionary; supplied biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/tooba-sheikh/` | Team profile: Team Manager and SEO Lead; The Manager; supplied biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/abdul-hadi/` | Team profile: Content Strategist; The Strategist; supplied biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/fatima/` | Team profile: UI/UX and Research; The Doer; supplied biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/kanza/` | Team profile: UI/UX, SEO and Web Developer (pending final owner confirmation); The All-Rounder; supplied biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/awais-fahad/` | Team profile: Brand Designer; The Disruptor; supplied biography and tagline; LinkedIn and Behance links; portrait `[NEED: owner inputs]` |
@@ -296,7 +299,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 
 - `src/lib/schema.ts` builds JSON-LD: `Organization` sitewide (name, URL, description, slogan, telephone, Pakistan address, LinkedIn), `Service` on services pages, `Person` and `ProfilePage` for team pages, `BreadcrumbList` on team detail pages.
 - `BaseLayout.astro` outputs one JSON-LD block per page, canonical URL, title, meta description, Open Graph and Twitter title/description, theme colour and favicon from the 64px logo derivative.
-- `src/pages/sitemap.xml.ts` lists the 17 public routes.
+- `src/pages/sitemap.xml.ts` currently lists 17 URLs (the earlier public set including five team profiles; the three additional live profiles await a separate approved SEO sitemap update).
 - `src/pages/robots.txt.ts` sets crawl rules and sitemap URL.
 - Unlisted utility routes and API/admin responses are `noindex`.
 - Metadata lengths were audited at 50 to 57 character titles and 142 to 159 character descriptions on public pages (pre-OS audit); the OS pass did not change route metadata.
@@ -311,7 +314,7 @@ Immutable one-year caching applies to `/assets/*` and `/_astro/*`. Astro scripts
 | `home.ts` | Home page sections: hero, doctrine, services overview, process, FAQ, CTA copy |
 | `pages.ts` | Shared secondary page copy, including Brand Analyzer groups and checks |
 | `services.ts` | Branding, SEO and Content pillar rows, on-demand block and quote, process and FAQ |
-| `teamProfiles.ts` | Five team profiles with meta, roles, focus areas, archetypes, one-line taglines, supplied biographies, links and sections; queued profiles commented and not rendered; portraits `[NEED: owner inputs]` |
+| `teamProfiles.ts` | Eight live team profiles with meta, roles, focus areas, archetypes, one-line taglines, supplied biographies, links and sections; portraits `[NEED: owner inputs]` |
 | `process.ts` | Shared four-step process content plus roadmap labels and outputs |
 | `brandvegen.ts` | Programme stages, facts panel, FAQ and waitlist copy |
 | `contact.ts` | Contact page copy and steps |
@@ -427,7 +430,7 @@ Ignored and excluded from deploy: `_legacy/` (removed after backup), `_design_re
 | Command | Action |
 | --- | --- |
 | `npm run dev` | Start Astro dev server |
-| `npm run build` | Build 22 prerendered HTML routes plus 2 server-rendered routes, sitemap, robots, security.txt and the Vercel server function |
+| `npm run build` | Build 25 prerendered HTML routes plus 2 server-rendered routes, sitemap, robots, security.txt and the Vercel server function |
 | `npm run preview` | Preview the build |
 | `npm run check` | `astro check`, strict diagnostics |
 | `npm run check:brand` | Brand guard for retired colours, typefaces and banned effects |
@@ -443,7 +446,7 @@ Latest checks after the 16 December 2026 UI passes:
 - `npm run check:brand`: Brand guard passed.
 - `npm run check:design`: Design identity guard passed.
 - `npm run test:backend`: Backend checks passed: forms, security, OS status, navigation, design identity and rate limits.
-- `npm run build`: 22 HTML routes plus sitemap, robots and server function.
+- `npm run build`: 25 HTML routes plus sitemap, robots and server function.
 - Playwright on Chromium against the local dev server:
   - At 320, 390, 768, 1024 and 1440 across `/`, `/services/` and `/process/`: zero horizontal overflow, zero console errors, three service rows with three pillars each, one transparent quote block, three or six roadmap arrows, single-line stage names and no removed scroll classes.
   - First visit shows the boot overlay with "Starting Advegen OS", then removes it. Reload in the same tab and client-side navigation to `/services/` skip it. Reduced motion shows no overlay. No-JS shows no overlay and all seven primary nav links remain usable.

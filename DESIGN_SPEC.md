@@ -68,9 +68,9 @@ The site scales between compact desktop and large screens without a fixed pixel 
 
 ## 2. ROUTE MAP
 
-17 public routes plus 7 unlisted utility routes and 2 form API endpoints. No route was added, renamed or deleted in the Decision Ledger pass.
+20 public routes plus 7 unlisted utility routes and 2 form API endpoints. No route was added, renamed or deleted in the Decision Ledger pass.
 
-### Public routes (17)
+### Public routes (20)
 
 | # | Route | Page |
 |---|---|---|
@@ -79,18 +79,21 @@ The site scales between compact desktop and large screens without a fixed pixel 
 | 3 | `/services/` | Services: Branding, SEO, Content, on-demand panel |
 | 4 | `/brands-built-on-strategy/` | Brands and status ledger |
 | 5 | `/team/` | Team overview |
-| 6 | `/team/fatima/` | Team profile |
-| 7 | `/team/kanza/` | Team profile |
-| 8 | `/team/awais-fahad/` | Team profile |
-| 9 | `/team/uzair-ahmad/` | Team profile |
-| 10 | `/team/syed-imad-alam/` | Team profile |
-| 11 | `/brandvegen/` | Brandvegen programme |
-| 12 | `/process/` | Discovery, Strategy, Execution, Refinement |
-| 13 | `/who-we-work-with/` | Engagement fit |
-| 14 | `/partners/` | Partners: Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art |
-| 15 | `/brand-analyzer/` | Local Brand Analyzer gap check |
-| 16 | `/resources/` | Resources |
-| 17 | `/contact/` | Contact form and direct contact details |
+| 6 | `/team/muhammad-ali/` | Team profile |
+| 7 | `/team/tooba-sheikh/` | Team profile |
+| 8 | `/team/abdul-hadi/` | Team profile |
+| 9 | `/team/fatima/` | Team profile |
+| 10 | `/team/kanza/` | Team profile |
+| 11 | `/team/awais-fahad/` | Team profile |
+| 12 | `/team/uzair-ahmad/` | Team profile |
+| 13 | `/team/syed-imad-alam/` | Team profile |
+| 14 | `/brandvegen/` | Brandvegen programme |
+| 15 | `/process/` | Discovery, Strategy, Execution, Refinement |
+| 16 | `/who-we-work-with/` | Engagement fit |
+| 17 | `/partners/` | Partners: Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art |
+| 18 | `/brand-analyzer/` | Local Brand Analyzer gap check |
+| 19 | `/resources/` | Resources |
+| 20 | `/contact/` | Contact form and direct contact details |
 
 ### Unlisted utility routes (noindex)
 
@@ -101,7 +104,7 @@ The site scales between compact desktop and large screens without a fixed pixel 
 - `POST /api/contact`, `POST /api/waitlist` (server routes, `prerender = false`).
 - `/contact/` and `/waitlist/` render on demand with `Cache-Control: no-store` and signed timing tokens.
 - `/admin` and `/admin/*` return HTTP 410 with `no-store` and `noindex`.
-- `/sitemap.xml` lists the 17 public URLs; `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`.
+- `/sitemap.xml` currently lists 17 URLs (the earlier public set including five team profiles; the three additional live profiles await a separate approved SEO sitemap update); `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`.
 - `/.well-known/security.txt` is static.
 
 ### Legacy redirects
@@ -162,8 +165,8 @@ All pages follow the Decision Ledger pattern: a role-tinted hero with kicker, Bo
 | `/why-work-with-us/` | Paper hero "Reasons that hold up."; reason cards; standards/decision ledger; process context; CTA |
 | `/services/` | Hero; core service pillar list rows (Branding, SEO, Content) with "Three pillars" bullets; dark on-demand block with transparent quote (content creation, creative work, UI/UX, graphics, video editing); engagement bands; compact connected roadmap; FAQ; CTA |
 | `/brands-built-on-strategy/` | Hero; status ledger with exact terms In progress (Emplowise), Cohort in preparation (Brandvegen), Open (Next project); publication rules; CTA |
-| `/team/` | Hero; team cards for Fatima, Kanza, Awais Fahad, Uzair Ahmad and Syed Imad Alam with role, archetype chip, focus tags and one-line tagline; profile links; CTA |
-| `/team/<member>/` | Profile hero; facts (role, archetype, team); supplied biography; focus cards; connect links; CTA. Member pages are indexable and listed in the sitemap; portraits remain `[NEED: owner inputs]` and Kanza's role is pending final owner confirmation. Queued Muhammad Ali, Tooba Sheikh and Abdul Hadi profiles are not rendered |
+| `/team/` | Hero; eight team cards for Muhammad Ali, Tooba Sheikh, Abdul Hadi, Fatima, Kanza, Awais Fahad, Uzair Ahmad and Syed Imad Alam with role, archetype chip, focus tags and one-line tagline in a balanced 4x2 desktop, 2x4 tablet and single-column mobile grid; profile links; CTA |
+| `/team/<member>/` | Profile hero; facts (role, archetype, team); supplied biography; focus cards; connect links; CTA. Member pages are indexable and live; portraits remain `[NEED: owner inputs]` and Kanza's role is pending final owner confirmation |
 | `/brandvegen/` | Hero with Cohort in preparation chip; programme facts; three-stage visual and step cards; enrolment/date/price not published; FAQ; CTA |
 | `/process/` | Dark hero with compact vertical connected roadmap; full connected roadmap with arrows and colour bleed; four stage block rows (Discovery, Strategy, Execution, Refinement); deliverable notes; CTA |
 | `/who-we-work-with/` | Hero; fit cards; what a discovery call covers; CTA |

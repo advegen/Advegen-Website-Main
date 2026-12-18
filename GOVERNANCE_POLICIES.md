@@ -52,7 +52,7 @@ These policies collect every decision, gate and rule that governs Advegen's webs
 4. **Expert tips.** Do not attribute tips to named real experts without their consent. Use original in-house notes.
 5. **Stats.** Never publish invented live stats, including team scorecards. Only manually maintained, true facts approved by the owner.
 6. **Brandvegen.** Do not publish enrolment claims, dates, prices or outcomes until Abdul Hadi confirms them. Stage descriptions as agreed on 15 December 2026 are approved; delivery claims are not.
-7. **Team pages.** Individual member pages are the active five-profile roster at `/team/fatima/`, `/team/kanza/`, `/team/awais-fahad/`, `/team/uzair-ahmad/` and `/team/syed-imad-alam/`. Retired three-member routes are removed. Members carry owner-supplied roles, focus areas, archetypes, one-line taglines and biographies; Kanza's role is pending final owner confirmation. Portraits remain `[NEED: owner inputs]`. Profiles for Muhammad Ali, Tooba Sheikh and Abdul Hadi are queued in commented source in `src/content/teamProfiles.ts` and are not rendered until approved.
+7. **Team pages.** Individual member pages are the active eight-profile roster at `/team/muhammad-ali/`, `/team/tooba-sheikh/`, `/team/abdul-hadi/`, `/team/fatima/`, `/team/kanza/`, `/team/awais-fahad/`, `/team/uzair-ahmad/` and `/team/syed-imad-alam/`. Members carry owner-supplied roles, archetypes, one-line taglines and biographies; Kanza's role is pending final owner confirmation. Portraits remain `[NEED: owner inputs]`. All eight profiles are live and rendered on `/team/`.
 
 ## GV-04 Website, code and release governance
 

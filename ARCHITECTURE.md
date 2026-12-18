@@ -206,7 +206,7 @@ Package scripts:
 
 ## Route tree
 
-### Public routes, indexable (15)
+### Public routes, indexable (20)
 
 | Route | File |
 | --- | --- |
@@ -218,6 +218,11 @@ Package scripts:
 | `/team/muhammad-ali/` | `src/pages/team/muhammad-ali.astro` |
 | `/team/tooba-sheikh/` | `src/pages/team/tooba-sheikh.astro` |
 | `/team/abdul-hadi/` | `src/pages/team/abdul-hadi.astro` |
+| `/team/fatima/` | `src/pages/team/fatima.astro` |
+| `/team/kanza/` | `src/pages/team/kanza.astro` |
+| `/team/awais-fahad/` | `src/pages/team/awais-fahad.astro` |
+| `/team/uzair-ahmad/` | `src/pages/team/uzair-ahmad.astro` |
+| `/team/syed-imad-alam/` | `src/pages/team/syed-imad-alam.astro` |
 | `/brandvegen/` | `src/pages/brandvegen/index.astro` |
 | `/process/` | `src/pages/process/index.astro` |
 | `/who-we-work-with/` | `src/pages/who-we-work-with/index.astro` |
@@ -242,7 +247,7 @@ Package scripts:
 
 | Endpoint | File | Behaviour |
 | --- | --- | --- |
-| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Prerendered XML listing the 15 public routes |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Prerendered XML listing 17 URLs (three additional live team profiles await a separate approved SEO update) |
 | `/robots.txt` | `src/pages/robots.txt.ts` | Prerendered text; allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, references `https://advegen.com/sitemap.xml` |
 | `/.well-known/security.txt` | `public/.well-known/security.txt` | Static security contact file with canonical URL, English language and 2027-12-16 expiry |
 | `/contact/` | `src/pages/contact/index.astro` | Server-rendered page, `prerender = false`, `Cache-Control: no-store`, signed form token |
@@ -254,7 +259,7 @@ Package scripts:
 | `GET /api/nav` | `src/pages/api/nav.ts` | Server route, returns primary and secondary navigation with `no-store`, `noindex`; non-GET returns 405 |
 | `GET /api/os` | `src/pages/api/os.ts` | Server route, returns Advegen OS config and boot steps with `no-store`, `nosniff`, `noindex` and `no-referrer`; non-GET returns 405 |
 
-Built output contains 22 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt` and the Vercel server function. Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, skip link, `SideNav`, `main#main` and `SiteFooter`. Structured data builders live in `src/lib/schema.ts`.
+Built output contains 25 HTML routes plus `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt` and the Vercel server function. Shared layout `src/layouts/BaseLayout.astro` renders metadata, canonical URL, Open Graph and Twitter tags, `Organization` JSON-LD, `<ClientRouter />`, font preloads, skip link, `SideNav`, `main#main` and `SiteFooter`. Structured data builders live in `src/lib/schema.ts`.
 
 ## Client scripts
 
@@ -374,7 +379,7 @@ The endpoint sends `POST` with `Content-Type: application/json` and body:
 
 ## Operational notes
 
-- `npm run build` emits `dist/` and `.vercel/output/`; 22 HTML routes are pre-rendered and `/contact/`, `/waitlist/`, the API routes and the admin routes are bundled into the Vercel server function.
+- `npm run build` emits `dist/` and `.vercel/output/`; 25 HTML routes are pre-rendered and `/contact/`, `/waitlist/`, the API routes and the admin routes are bundled into the Vercel server function.
 - `npm run check` runs Astro and TypeScript checks with zero errors, warnings and hints.
 - `npm run check:brand` validates locked brand tokens, fonts and banned effects.
 - `npm run check:design` validates design identity tokens, fonts, motion, controls, regions, imports, libraries and assets.

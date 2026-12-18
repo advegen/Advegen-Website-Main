@@ -13,7 +13,7 @@ This document explains everything about the Advegen website: brand foundations, 
 
 ## 1. Executive Summary
 
-Advegen is a creative marketing agency doing branding in Pakistan, working remotely. The website is a content-led marketing site built with Astro 5, Tailwind CSS v4, and TypeScript, served through Vercel. It has 17 public routes, seven utility routes, five API endpoints (contact, waitlist, OS status, navigation and design identity), a static sitemap, robots rules, redirects for retired routes, and a local-only Brand Analyzer tool.
+Advegen is a creative marketing agency doing branding in Pakistan, working remotely. The website is a content-led marketing site built with Astro 5, Tailwind CSS v4, and TypeScript, served through Vercel. It has 20 public routes, seven utility routes, five API endpoints (contact, waitlist, OS status, navigation and design identity), a static sitemap, robots rules, redirects for retired routes, and a local-only Brand Analyzer tool.
 
 Current state at a glance:
 
@@ -26,7 +26,7 @@ Current state at a glance:
 | Preview alias | `https://advegen-preview.vercel.app` |
 | Public routes | 17 |
 | Utility routes | 7, all `noindex` |
-| HTML routes built | 22 prerendered plus 2 server-rendered routes, `sitemap.xml` and `robots.txt` |
+| HTML routes built | 25 prerendered plus 2 server-rendered routes, `sitemap.xml` and `robots.txt` |
 | API endpoints | `POST /api/contact`, `POST /api/waitlist`, `GET /api/os`, `GET /api/nav`, `GET /api/design` |
 | Forms backend | `POST /api/contact`, `POST /api/waitlist` with Zod validation and security controls |
 | Form delivery provider | Not configured; endpoints return HTTP 503 with direct-contact fallback |
@@ -56,12 +56,14 @@ Current state at a glance:
 
 ### 2.2 Team and Programme Facts
 
+- Muhammad Ali: Founder; The Visionary. Tagline "If the brief feels safe, I break it first." Biography supplied; portrait `[NEED: owner inputs]`.
+- Tooba Sheikh: Team Manager and SEO Lead; The Manager. Tagline "Chaos stays on the board; work ships on time." Biography supplied; portrait `[NEED: owner inputs]`.
+- Abdul Hadi: Content Strategist; The Strategist. Tagline "Clever fades; clear strategy wins." Biography supplied; portrait `[NEED: owner inputs]`.
 - Fatima: UI/UX and Research; The Doer. Tagline "Ideas only count once they work." Biography supplied; portrait `[NEED: owner inputs]`.
 - Kanza: UI/UX, SEO and Web Developer (pending final owner confirmation); The All-Rounder. Tagline "Pretty, fast, and discoverable." Biography supplied; portrait `[NEED: owner inputs]`.
 - Awais Fahad: Brand Designer; The Disruptor. Tagline "If it looks familiar, I start over." Biography supplied; LinkedIn and Behance links; portrait `[NEED: owner inputs]`.
 - Uzair Ahmad: AI Automation Expert; The Leader. Tagline "I carry the message and automate the drag." Biography supplied; portrait `[NEED: owner inputs]`.
 - Syed Imad Alam: Social Media Strategist; The Scribe. Tagline "Others talk in circles; I write the verdict and deliver." Biography supplied; portrait `[NEED: owner inputs]`.
-- Queued profiles in commented source only, not rendered: Muhammad Ali (The Visionary, Founder), Tooba Sheikh (The Manager, Team Manager and SEO Lead), Abdul Hadi (The Strategist, Content Strategist).
 - Arsal Haider Jaffri and Saad: Co-Founders, named as honourable mentions.
 - Brandvegen: education programme built by Abdul Hadi with the Advegen team, with three stages. Enrolment status, dates, and price are not confirmed and are not published.
 - Partners: Arch Design, Ark Media, Abdul Hadi Lakhpatwala, Alfaaz Art.
@@ -195,7 +197,7 @@ All client-facing copy is held in typed files under `src/content/`:
 | `pages.ts` | Content blocks for Why us, Brands, Who we work with, Partners, Resources, and brand analyzer copy |
 | `services.ts` | Service pillar list, on-demand block and quote, engagement copy, FAQ |
 | `process.ts` | Four process stages: Discovery, Strategy, Execution, Refinement, plus roadmap labels and outputs |
-| `teamProfiles.ts` | Team listing and five member profiles with roles, focus areas, archetypes, one-line taglines, supplied biographies, links and metadata; queued profiles commented and not rendered; portraits `[NEED: owner inputs]` |
+| `teamProfiles.ts` | Eight live team profiles with roles, focus areas, archetypes, one-line taglines, supplied biographies, links and metadata; portraits `[NEED: owner inputs]` |
 | `contact.ts` | Contact intro, steps, direct contact data, FAQ |
 | `brandvegen.ts` | Programme intro, facts, three stages, FAQ, CTA |
 | `legal.ts` | Draft-safe Terms and Privacy summaries and notices |
@@ -219,7 +221,10 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `/why-work-with-us/` | `src/pages/why-work-with-us/index.astro` | Reasons to work with Advegen, standards, and contact prompt |
 | `/services/` | `src/pages/services/index.astro` | Branding, SEO, Content pillar rows, on-demand block with transparent quote, process roadmap, FAQ, CTA |
 | `/brands-built-on-strategy/` | `src/pages/brands-built-on-strategy/index.astro` | Current work and status entries, publication principles, CTA |
-| `/team/` | `src/pages/team/index.astro` | Team overview with role, archetype, focus tags and one-line tagline cards linking to profiles |
+| `/team/` | `src/pages/team/index.astro` | Team overview with eight role, archetype, focus tag and one-line tagline cards in a balanced 4x2 desktop, 2x4 tablet and single-column mobile grid linking to profiles |
+| `/team/muhammad-ali/` | `src/pages/team/muhammad-ali.astro` | Team profile: Founder; The Visionary; biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/tooba-sheikh/` | `src/pages/team/tooba-sheikh.astro` | Team profile: Team Manager and SEO Lead; The Manager; biography and tagline; portrait `[NEED: owner inputs]` |
+| `/team/abdul-hadi/` | `src/pages/team/abdul-hadi.astro` | Team profile: Content Strategist; The Strategist; biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/fatima/` | `src/pages/team/fatima.astro` | Team profile: UI/UX and Research; The Doer; biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/kanza/` | `src/pages/team/kanza.astro` | Team profile: UI/UX, SEO and Web Developer (pending final owner confirmation); The All-Rounder; biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/awais-fahad/` | `src/pages/team/awais-fahad.astro` | Team profile: Brand Designer; The Disruptor; biography, tagline, LinkedIn and Behance links; portrait `[NEED: owner inputs]` |
@@ -255,7 +260,7 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `GET /api/nav` | `src/pages/api/nav.ts` | Primary and secondary navigation JSON; 405 for other methods |
 | `GET /api/design` | `src/pages/api/design.ts` | Design identity and generated root variables JSON; 405 for other methods |
 | `/admin` and `/admin/*` | `src/pages/admin.ts`, `src/pages/admin/[...path].ts` | Returns HTTP 410 Gone with no-store and noindex headers |
-| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Lists the 17 public URLs |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Lists 17 URLs; the three additional live team profiles await a separate approved SEO sitemap update |
 | `/robots.txt` | `src/pages/robots.txt.ts` | Allows `/`, disallows utility routes and `/api/`, references sitemap |
 | `/.well-known/security.txt` | `public/.well-known/security.txt` | Security contact and expiry metadata |
 

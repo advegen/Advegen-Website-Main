@@ -44,7 +44,7 @@ Expected results:
 - `npm run check` reports zero errors, warnings and hints
 - `npm run check:brand` reports `Brand guard passed.`
 - `npm run test:backend` passes all assertions
-- `npm run build` exits 0 and emits 22 prerendered HTML routes plus 2 server-rendered routes, `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/scripts/os-boot.js` and the Vercel server function in `.vercel/output/`
+- `npm run build` exits 0 and emits 25 prerendered HTML routes plus 2 server-rendered routes, `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/scripts/os-boot.js` and the Vercel server function in `.vercel/output/`
 - `git status --short` is clean
 
 For a clean compile, use the exact ledger command:
@@ -110,7 +110,7 @@ Smoke test every route on the preview URL.
 
 ### Route checks
 
-Confirm HTTP 200 on the 17 public routes:
+Confirm HTTP 200 on the 20 public routes:
 
 ```text
 /
@@ -118,6 +118,9 @@ Confirm HTTP 200 on the 17 public routes:
 /services/
 /brands-built-on-strategy/
 /team/
+/team/muhammad-ali/
+/team/tooba-sheikh/
+/team/abdul-hadi/
 /team/fatima/
 /team/kanza/
 /team/awais-fahad/
@@ -159,7 +162,7 @@ Status expectations for special routes:
 - `/500` serves the custom server error page
 - `/admin`, `/admin/` and `/admin/anything` return HTTP 410 with `Cache-Control: no-store` and `X-Robots-Tag: noindex`
 
-Confirm the JSON-LD, canonical URLs and titles load on public routes, and that `/sitemap.xml` lists exactly the 17 public URLs. Confirm `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`. Confirm `/contact/` and `/waitlist/` return `Cache-Control: no-store` with signed `v1` timing tokens, and the form endpoints return the fallback error state when `FORM_PROVIDER_URL` is unset, or deliver to the provider when configured.
+Confirm the JSON-LD, canonical URLs and titles load on public routes, and that `/sitemap.xml` lists exactly the 17 current URLs (the three additional live team profiles await a separate approved SEO sitemap update). Confirm `/robots.txt` allows `/`, disallows `/waitlist/`, `/thanks/`, `/easter-egg/` and `/api/`, and references `https://advegen.com/sitemap.xml`. Confirm `/contact/` and `/waitlist/` return `Cache-Control: no-store` with signed `v1` timing tokens, and the form endpoints return the fallback error state when `FORM_PROVIDER_URL` is unset, or deliver to the provider when configured.
 
 Record preview status checks in `STATE.md` under Step 8.2 and record the preview URL in `CONTEXT.md` section 6. Do not run production deployment until the preview passes and production approval is given in the current turn.
 

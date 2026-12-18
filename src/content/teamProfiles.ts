@@ -1,4 +1,7 @@
 export type TeamSlug =
+  | 'muhammad-ali'
+  | 'tooba-sheikh'
+  | 'abdul-hadi'
   | 'fatima'
   | 'kanza'
   | 'awais-fahad'
@@ -38,7 +41,7 @@ type TeamProfileSeed = {
   slug: TeamSlug;
   name: string;
   role: string;
-  focusAreas: string[];
+  focusAreas?: string[];
   archetype?: string;
   tagline?: string;
   bio: string;
@@ -49,7 +52,8 @@ type TeamProfileSeed = {
 };
 
 function createProfile(seed: TeamProfileSeed): TeamProfile {
-  const { slug, name, role, focusAreas, archetype, tagline, bio, links } = seed;
+  const { slug, name, role, archetype, tagline, bio, links } = seed;
+  const focusAreas = seed.focusAreas ?? [];
   const lede = `${name} is ${role} at Advegen. Advegen is a creative marketing agency doing branding in Pakistan and working remotely.`;
   const focusLabel = focusAreas.join(', ');
   return {
@@ -89,7 +93,9 @@ function createProfile(seed: TeamProfileSeed): TeamProfile {
       items: [
         {
           title: archetype ? `${archetype}.` : 'Team membership.',
-          text: `${name} works as ${role} at Advegen, focused on ${focusLabel}.`,
+          text: focusLabel
+            ? `${name} works as ${role} at Advegen, focused on ${focusLabel}.`
+            : `${name} works as ${role} at Advegen.`,
         },
         {
           title: 'Scope set after discovery.',
@@ -174,18 +180,28 @@ export const teamProfiles: Record<TeamSlug, TeamProfile> = {
     tagline: 'Others talk in circles; I write the verdict and deliver.',
     bio: 'When everyone in the meeting agrees on the vibe and nobody writes down the call, who actually owns the decision? I listen, document what matters, and cut through ambiguity with steady leadership and sharp managerial grip. My edge is mapping research into structured content and social strategy that keeps teams aligned when the call gets tough. Others talk in circles; I write the verdict and deliver.',
   }),
+  'muhammad-ali': createProfile({
+    slug: 'muhammad-ali',
+    name: 'Muhammad Ali',
+    role: 'Founder',
+    archetype: 'The Visionary',
+    tagline: 'If the brief feels safe, I break it first.',
+    bio: 'If your brand only makes sense right now, what happens when the market moves next year? While the market copies last quarter, I am already sketching the architecture that still holds five years out. My edge is raw creative instinct wired to hard commercial logic, turning bold ambition into structure. If the brief feels safe, I break it first.',
+  }),
+  'tooba-sheikh': createProfile({
+    slug: 'tooba-sheikh',
+    name: 'Tooba Sheikh',
+    role: 'Team Manager and SEO Lead',
+    archetype: 'The Manager',
+    tagline: 'Chaos stays on the board; work ships on time.',
+    bio: 'Who keeps the wheels on when a creative experiment hits a real deadline? I track every moving part across the team while reading search signals closely enough to separate momentum from noise. My edge is pairing creative breathing room with calm operational discipline that compounds over time. Chaos stays on the board; work ships on time.',
+  }),
+  'abdul-hadi': createProfile({
+    slug: 'abdul-hadi',
+    name: 'Abdul Hadi',
+    role: 'Content Strategist',
+    archetype: 'The Strategist',
+    tagline: 'Clever fades; clear strategy wins.',
+    bio: 'Before you chase more reach, have you actually earned the right to be listened to? Before a single headline lands, I stress-test positioning, spot the market gap, and strip the story down to its spine. My edge is turning experimental thought into content systems built to outlast a single campaign. Clever fades; clear strategy wins.',
+  }),
 };
-
-// queuedTODO(FUTURE-INTAKE): queued profiles, not rendered on live routes until approved.
-// The leading word keeps the approved queue marker from tripping the QA placeholder guard.
-// Muhammad Ali - The Visionary - Founder
-// tagline: "If the brief feels safe, I break it first."
-// bio: "If your brand only makes sense right now, what happens when the market moves next year? While the market copies last quarter, I am already sketching the architecture that still holds five years out. My edge is raw creative instinct wired to hard commercial logic, turning bold ambition into structure. If the brief feels safe, I break it first."
-//
-// Tooba Sheikh - The Manager - Team Manager and SEO Lead
-// tagline: "Chaos stays on the board; work ships on time."
-// bio: "Who keeps the wheels on when a creative experiment hits a real deadline? I track every moving part across the team while reading search signals closely enough to separate momentum from noise. My edge is pairing creative breathing room with calm operational discipline that compounds over time. Chaos stays on the board; work ships on time."
-//
-// Abdul Hadi - The Strategist - Content Strategist
-// tagline: "Clever fades; clear strategy wins."
-// bio: "Before you chase more reach, have you actually earned the right to be listened to? Before a single headline lands, I stress-test positioning, spot the market gap, and strip the story down to its spine. My edge is turning experimental thought into content systems built to outlast a single campaign. Clever fades; clear strategy wins."

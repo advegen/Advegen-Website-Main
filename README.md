@@ -75,7 +75,7 @@ Full-site desktop and mobile screenshots are compiled in [`docs/media/ADVEGEN_WE
 ## Website Features
 
 - **Advegen OS shell with the Decision Ledger**: every route uses the right-hand `SideNav` with the brand mark, a compact 192px to 216px width, and one flat seven-link navigation list (Home, Services, Brands, Team, Brandvegen, Brand Analyzer, Contact) with 6px spacing and no sidebar scrollbar. Secondary pages sit in the grouped More pages footer directory. A first-visit boot screen runs once per tab session with reduced-motion and no-JS fallbacks. Fluid scaling spans 320px to 1920px with a 1680px shell cap.
-- **15 public routes plus utility surfaces**: Why work with us, Services, Brands built on strategy, Team and three member profiles, Brandvegen, Process, Who we work with, Partners, Brand Analyzer, Resources and Contact, plus noindex legal, waitlist, thanks, 404, 500 and easter-egg pages.
+- **20 public routes plus utility surfaces**: Why work with us, Services, Brands built on strategy, Team and eight member profiles, Brandvegen, Process, Who we work with, Partners, Brand Analyzer, Resources and Contact, plus noindex legal, waitlist, thanks, 404, 500 and easter-egg pages.
 - **Design identity from one source**: `src/content/design.json` and `src/content/design.ts` define the colour, font, radius, spacing, layout, motion and control tokens, generate the root CSS variables injected by `BaseLayout`, and power `GET /api/design` and `npm run check:design`.
 - **Service pillars, quote and roadmap**: core services are three flat list rows, each with summary, a visible "Three pillars" label and three bullets. The on-demand panel pairs a dark block with a transparent quote block. The process uses a connected roadmap with arrows, dots and colour bleed blobs on home, services and process.
 - **Brand Analyzer, local only**: a 12-check gap check covering links (4), logo (3) and brand kit categories (5) that updates the covered count, progress, gauge and gap list; files are read on the device only and nothing is uploaded, stored or sent; reset clears the materials.
@@ -89,7 +89,7 @@ Full-site desktop and mobile screenshots are compiled in [`docs/media/ADVEGEN_WE
 - **Accessible by default**: one H1 per page, skip link, 2px visible focus rings, 44px touch targets, no horizontal scroll from 320 to 1440 and at 200% text. Contrast is checked against the Final Brand Kit 2026 matrix.
 - **Forms with validation and fallback**: `POST /api/contact` and `POST /api/waitlist` use Zod validation, strict same-origin checks, a signed single-use server-rendered timing token, a five-per-minute IP rate limit applied after cheap request checks, a honeypot, a streaming 32KB payload cap, duplicate-field rejection and content checks. Draft text persists in session storage. Provider delivery requires HTTPS outside local development, refuses redirects, retries once on network or 5xx failure, validates the JSON acknowledgement and sends an idempotency key. When `FORM_PROVIDER_URL` is unset, both endpoints return HTTP 503 with direct-contact fallback. `/.well-known/security.txt` and `robots.txt` rules are included.
 - **Brand guard and release checks**: `npm run check:brand` fails on retired colours, retired fonts or banned effects. `astro check` and `astro build` pass with zero errors and zero warnings.
-- **Structured metadata**: canonical, Open Graph, Twitter cards and JSON-LD (`Organization`, `Service`, `Person`, `ProfilePage`, `BreadcrumbList`). The sitemap lists the 15 public URLs; `robots.txt` disallows the utility pages; 301 redirects cover the legacy routes.
+- **Structured metadata**: canonical, Open Graph, Twitter cards and JSON-LD (`Organization`, `Service`, `Person`, `ProfilePage`, `BreadcrumbList`). The sitemap currently lists 17 URLs; `robots.txt` disallows the utility pages; 301 redirects cover the legacy routes.
 - **Performance budget**: LCP 2.0s or less, CLS 0.1 or less, JS 80KB gzip or less. The last recorded audit returned Lighthouse Performance 100 and Accessibility 100 across all audited routes, with CLS 0.00.
 
 ---
@@ -121,7 +121,7 @@ flowchart TD
 | Section | Live Routes | Legacy Redirects (`301`) |
 | :--- | :--- | :--- |
 | **Core pages** | `/`, `/why-work-with-us/`, `/services/`, `/brands-built-on-strategy/`, `/process/` | `/work/`, `/work/*` -> `/brands-built-on-strategy/`; `/services/branding/`, `/services/seo/`, `/services/content/`, `/what-we-do/` -> `/services/` |
-| **Team and programmes** | `/team/`, `/team/muhammad-ali/`, `/team/tooba-sheikh/`, `/team/abdul-hadi/`, `/brandvegen/`, `/partners/`, `/who-we-work-with/` | `/about/`, `/meet-advegen/` -> `/team/`; `/meet-advegen/<member>/`, `/ali-nisar/`, `/abdul-hadi/` -> member profiles |
+| **Team and programmes** | `/team/`, `/team/muhammad-ali/`, `/team/tooba-sheikh/`, `/team/abdul-hadi/`, `/team/fatima/`, `/team/kanza/`, `/team/awais-fahad/`, `/team/uzair-ahmad/`, `/team/syed-imad-alam/`, `/brandvegen/`, `/partners/`, `/who-we-work-with/` | `/about/`, `/meet-advegen/` -> `/team/`; `/meet-advegen/<member>/`, `/ali-nisar/`, `/abdul-hadi/` -> `/team/` |
 | **Tools and contact** | `/brand-analyzer/`, `/resources/`, `/contact/` | N/A |
 | **Utility and system (noindex)** | `/terms/`, `/privacy/`, `/waitlist/`, `/thanks/`, `/404`, `/500`, `/easter-egg/`, `/admin` (HTTP 410), `/api/contact`, `/api/waitlist`, `/sitemap.xml`, `/robots.txt` | N/A |
 
@@ -208,14 +208,14 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 
 | Layer | Technology / Mechanism | Role on the Site |
 | :--- | :--- | :--- |
-| **Application Core** | Astro 5.18 static output, strict TypeScript | Pre-renders 22 HTML routes plus `sitemap.xml` and `robots.txt`, renders `/contact/` and `/waitlist/` on demand with signed tokens, and bundles the Vercel server function for the form and admin routes |
+| **Application Core** | Astro 5.18 static output, strict TypeScript | Pre-renders 25 HTML routes plus `sitemap.xml` and `robots.txt`, renders `/contact/` and `/waitlist/` on demand with signed tokens, and bundles the Vercel server function for the form and admin routes |
 | **Templates & Copy** | Typed `src/content/*.ts` files | Single source of truth for page copy, metadata, team profiles, statuses and form labels |
 | **Styling System** | Tailwind CSS v4 reset and utilities, Decision Ledger CSS custom properties from `src/content/design.json`, self-hosted WOFF2 fonts, flat surfaces | Enforces the Final Brand Kit 2026 palette, fluid type scale, radius scale and hairline; no gradients, shadows, glow, blur, glass or 3D |
 | **Layout Shell** | `BaseLayout.astro`, `SideNav.astro`, `SiteFooter.astro`, `sidebar.ts`, `os.ts`, `os-boot.js` | Compact right-hand Advegen OS sidebar with seven flat nav links, first-visit boot screen, streamlined footer, skip link and reduced-motion support |
 | **Page Components** | `ServiceList.astro`, `OnDemandBlock.astro`, `ProcessRoadmap.astro` | Service pillar rows, dark on-demand block with transparent quote and connected process roadmap with colour bleed |
 | **Interactivity & Motion** | Vanilla TypeScript modules and `<ClientRouter />` | Brand Analyzer counts, gauge and gap list, form draft and submit states, load-time reveal motion, active nav centring and link prefetch |
 | **Static Delivery** | `@astrojs/vercel` 9.0.5 and `vercel.json` | Clean URLs, 301 redirects, `/admin` rewrites, CSP and security headers, immutable asset caching |
-| **SEO & Schema** | `src/lib/schema.ts`, `sitemap.xml.ts`, `robots.txt.ts` | Canonical, Open Graph, Twitter cards, JSON-LD and the 15-URL sitemap |
+| **SEO & Schema** | `src/lib/schema.ts`, `sitemap.xml.ts`, `robots.txt.ts` | Canonical, Open Graph, Twitter cards, JSON-LD and the 17-URL sitemap |
 | **Forms & Data** | `src/lib/forms.ts`, Zod, `/api/contact`, `/api/waitlist` | Server-side validation, spam checks and provider forwarding; no database, accounts or stored profile data |
 
 ---

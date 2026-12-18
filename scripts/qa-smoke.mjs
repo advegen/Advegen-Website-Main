@@ -25,10 +25,13 @@ const PRERENDERED_ROUTES = [
   { path: '/resources/', status: 200 },
   { path: '/services/', status: 200 },
   { path: '/team/', status: 200 },
+  { path: '/team/abdul-hadi/', status: 200 },
   { path: '/team/awais-fahad/', status: 200 },
   { path: '/team/fatima/', status: 200 },
   { path: '/team/kanza/', status: 200 },
+  { path: '/team/muhammad-ali/', status: 200 },
   { path: '/team/syed-imad-alam/', status: 200 },
+  { path: '/team/tooba-sheikh/', status: 200 },
   { path: '/team/uzair-ahmad/', status: 200 },
   { path: '/terms/', status: 200 },
   { path: '/thanks/', status: 200 },
@@ -184,7 +187,7 @@ try {
       pages.set(route.path, await res.text());
     }
   }
-  assert.equal(prerenderedCount, 22, 'twenty-two prerendered HTML routes checked');
+  assert.equal(prerenderedCount, 25, 'twenty-five prerendered HTML routes checked');
 
   for (const route of SERVER_ROUTES) {
     const res = await fetch(`${BASE}${route}`, { redirect: 'manual' });
