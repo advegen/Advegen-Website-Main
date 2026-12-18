@@ -221,7 +221,7 @@ Copy changes happen in these files. Components read typed data and do not hold l
 | `/why-work-with-us/` | `src/pages/why-work-with-us/index.astro` | Reasons to work with Advegen, standards, and contact prompt |
 | `/services/` | `src/pages/services/index.astro` | Branding, SEO, Content pillar rows, on-demand block with transparent quote, process roadmap, FAQ, CTA |
 | `/brands-built-on-strategy/` | `src/pages/brands-built-on-strategy/index.astro` | Current work and status entries, publication principles, CTA |
-| `/team/` | `src/pages/team/index.astro` | Team overview with eight role, archetype, focus tag and one-line tagline cards in a balanced 4x2 desktop, 2x4 tablet and single-column mobile grid linking to profiles |
+| `/team/` | `src/pages/team/index.astro` | Team overview reimagined as a four-tier cricket squad hierarchy: Captain & Management, Top Order · Strategy, Middle Order · Brand & Voice, Finishers · Build & UX. Each of the eight cards shows a jersey number, position tag, linked full name, role, archetype and bottom tagline; two cards per centred row at 920px, two-column tablet grid, single-column mobile |
 | `/team/muhammad-ali/` | `src/pages/team/muhammad-ali.astro` | Team profile: Founder; The Visionary; biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/tooba-sheikh/` | `src/pages/team/tooba-sheikh.astro` | Team profile: Team Manager and SEO Lead; The Manager; biography and tagline; portrait `[NEED: owner inputs]` |
 | `/team/abdul-hadi/` | `src/pages/team/abdul-hadi.astro` | Team profile: Content Strategist; The Strategist; biography and tagline; portrait `[NEED: owner inputs]` |

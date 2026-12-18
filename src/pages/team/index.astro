@@ -4,21 +4,47 @@ import FatimaPage from '../../components/FatimaPage.astro';
 import FatimaHero from '../../components/FatimaHero.astro';
 import FatimaCta from '../../components/FatimaCta.astro';
 import { teamPage } from '../../content/pages';
-import { teamProfiles } from '../../content/teamProfiles';
+import { teamProfiles, type TeamSlug } from '../../content/teamProfiles';
 import { teamProfilePageSchema } from '../../lib/schema';
 
 const page = teamPage;
 const members = Object.values(teamProfiles);
 const schema = [teamProfilePageSchema(page.meta.description, members)];
-const accents = ['', 'teal', 'saff', '', 'teal', 'saff', '', 'teal'];
-const initials = members.map((member) =>
-  member.name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2),
-);
 const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+
+const positions: Record<TeamSlug, { number: string; tag: string; label: string }> = {
+  fatima: { number: '01', tag: 'WK', label: 'Wicketkeeper' },
+  kanza: { number: '02', tag: 'AR', label: 'All-Rounder' },
+  'awais-fahad': { number: '03', tag: 'IMP', label: 'Power Hitter' },
+  'uzair-ahmad': { number: '04', tag: 'VOICE', label: 'Opener and Voice' },
+  'syed-imad-alam': { number: '05', tag: 'NO.3', label: 'Anchor at number three' },
+  'muhammad-ali': { number: '06', tag: 'C', label: 'Captain' },
+  'tooba-sheikh': { number: '07', tag: 'MGR', label: 'Team Manager' },
+  'abdul-hadi': { number: '08', tag: 'VC', label: 'Vice-Captain' },
+};
+
+const squads: { key: string; title: string; members: TeamSlug[] }[] = [
+  {
+    key: 'leadership',
+    title: 'Tier 1 · Captain & Management',
+    members: ['muhammad-ali', 'tooba-sheikh'],
+  },
+  {
+    key: 'top-order',
+    title: 'Tier 2 · Top Order · Strategy',
+    members: ['abdul-hadi', 'syed-imad-alam'],
+  },
+  {
+    key: 'middle-order',
+    title: 'Tier 3 · Middle Order · Brand & Voice',
+    members: ['awais-fahad', 'uzair-ahmad'],
+  },
+  {
+    key: 'finishers',
+    title: 'Tier 4 · Finishers · Build & UX',
+    members: ['kanza', 'fatima'],
+  },
+];
 ---
 
 <BaseLayout
@@ -43,17 +69,6 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         </a>
         <a class="fatima-action fatima-action-ghost" href="/process/">See how we work</a>
       </div>
-      <div class="fatima-hero-strip" aria-label="Core team">
-        {
-          members.map((member, index) => (
-            <div class="fatima-hero-frame">
-              <span class="fatima-frame-index">{String(index + 1).padStart(2, '0')}</span>
-              <span class="fatima-frame-name">{member.name}</span>
-              <span class="fatima-frame-meta">{member.role}</span>
-            </div>
-          ))
-        }
-      </div>
     </FatimaHero>
 
     <section class="landing-section" aria-labelledby="team-heading">
@@ -68,34 +83,43 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             Each profile lists the role, the focus and what the person brings to an engagement.
           </p>
         </div>
-        <div class="fatima-grid-3 team-grid">
+
+        <div class="squad-map" aria-label="Advegen team hierarchy">
           {
-            members.map((profile, index) => (
-              <article class="fatima-card">
-                <div class={`fatima-team-visual ${accents[index]}`} aria-hidden="true">
-                  {initials[index]}
+            squads.map((squad) => (
+              <section class={`squad-tier squad-tier--${squad.key}`} aria-labelledby={`squad-${squad.key}`}>
+                <h3 class="squad-tier-label" id={`squad-${squad.key}`}>
+                  {squad.title}
+                </h3>
+                <div class="squad-tier-grid">
+                  {squad.members.map((slug) => {
+                    const profile = teamProfiles[slug];
+                    const position = positions[slug];
+                    return (
+                      <article class="squad-card">
+                        <div class="squad-card-top">
+                          <span class="squad-number" aria-label={`Jersey number ${position.number}`}>
+                            {position.number}
+                          </span>
+                          <span class="squad-pos-badge" aria-label={position.label}>
+                            {position.tag}
+                          </span>
+                        </div>
+                        <h4 class="squad-name">
+                          <a href={`/team/${profile.slug}/`}>{profile.name}</a>
+                        </h4>
+                        <p class="squad-role">{profile.role}</p>
+                        {profile.archetype && <p class="squad-archetype">{profile.archetype}</p>}
+                        {profile.tagline && <p class="squad-tagline">{profile.tagline}</p>}
+                      </article>
+                    );
+                  })}
                 </div>
-                <div class="fatima-team-body">
-                  <h3>{profile.name}</h3>
-                  <p class="fatima-role">{profile.role}</p>
-                  <div class="fatima-tags">
-                    {profile.archetype && (
-                      <span class="fatima-tag fatima-tag-accent">{profile.archetype}</span>
-                    )}
-                    {profile.card.focus.map((item) => (
-                      <span class="fatima-tag-soft">{item}</span>
-                    ))}
-                  </div>
-                  <a class="landing-card-link" href={`/team/${profile.slug}/`}>
-                    {page.section.profileLabel}
-                    <Fragment set:html={arrow} />
-                  </a>
-                  {profile.tagline && <p class="team-tagline">{profile.tagline}</p>}
-                </div>
-              </article>
+              </section>
             ))
           }
         </div>
+
         <p class="fatima-note">
           <strong>Honourable mentions:</strong> {page.section.note}
         </p>
@@ -111,42 +135,3 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     />
   </FatimaPage>
 </BaseLayout>
-
-<style>
-  .fatima-grid-3.team-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .fatima-team-body {
-    flex: 1;
-  }
-
-  .fatima-card .landing-card-link {
-    margin-top: 0;
-  }
-
-  .fatima-card .team-tagline {
-    margin-top: auto;
-    padding-top: 12px;
-    color: var(--ochre);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  :global(html[data-theme="purple-dark"] .fatima-card .team-tagline) {
-    color: var(--saffron);
-  }
-
-  @media (max-width: 900px) {
-    .fatima-grid-3.team-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 620px) {
-    .fatima-grid-3.team-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>

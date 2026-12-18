@@ -8009,3 +8009,226 @@ html[data-theme="purple-dark"] .landing-page .fatima-hero-frame:hover {
   }
 }
 
+/* Cricket squad hierarchy (/team/) */
+
+.squad-map {
+  display: flex;
+  flex-direction: column;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.squad-tier {
+  position: relative;
+}
+
+.squad-tier + .squad-tier {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.squad-tier-label {
+  position: relative;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.squad-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+}
+
+.squad-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--motion-fast);
+}
+
+.squad-card:hover,
+.squad-card:focus-within {
+  border-color: var(--royal);
+}
+
+html[data-theme="purple-dark"] .squad-card:hover,
+html[data-theme="purple-dark"] .squad-card:focus-within {
+  border-color: var(--saffron);
+}
+
+.squad-tier--leadership .squad-card {
+  border-left: 2px solid var(--royal);
+}
+
+html[data-theme="purple-dark"] .squad-tier--leadership .squad-card {
+  border-left-color: var(--saffron);
+}
+
+.squad-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.squad-number {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.squad-pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.squad-tier--leadership .squad-pos-badge {
+  border-color: var(--saffron);
+  background-color: var(--saffron);
+  color: var(--charcoal);
+}
+
+.squad-name {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-transform: uppercase;
+}
+
+.squad-name a {
+  color: inherit;
+}
+
+.squad-name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--saffron);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.squad-role {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.squad-archetype {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.squad-tagline {
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ochre);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+html[data-theme="purple-dark"] .squad-tagline {
+  color: var(--saffron);
+}
+
+@media (min-width: 960px) {
+  .squad-tier + .squad-tier {
+    margin-top: 0;
+    padding-top: 40px;
+  }
+
+  .squad-tier + .squad-tier::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 14px;
+    background-color: var(--line);
+    transform: translateX(-50%);
+  }
+
+  .squad-tier + .squad-tier::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: 25%;
+    left: 25%;
+    height: 1px;
+    background-color: var(--line);
+  }
+
+  .squad-tier + .squad-tier .squad-tier-label::before {
+    content: "";
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    width: 1px;
+    height: 26px;
+    background-color: var(--line);
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 959px) {
+  .squad-tier + .squad-tier {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 639px) {
+  .squad-tier-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .squad-tier-label {
+    text-align: left;
+  }
+}
