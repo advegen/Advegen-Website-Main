@@ -1,6 +1,6 @@
 # Advegen Website Breakdown and Plan
 
-Status: Current production release v2.0.0-advegen plus 18 December 2026 Fatima and team profile passes on `main`
+Status: Current production release v2.0.0-advegen plus 18 December 2026 Fatima, team profile and four-tier squad hierarchy passes on `main`
 Date: 18 December 2026
 Site: https://advegen.vercel.app
 Production deployment: recorded in `CONTEXT.md` section 6
@@ -33,7 +33,7 @@ Current state at a glance:
 | Database | None, by design; no accounts or stored profile data |
 | Analytics | None approved or installed |
 | Legal pages | Draft-safe summaries with `noindex` pending legal review |
-| Local branch | `main` with Decision Ledger port, 18 December 2026 Fatima and team profile passes |
+| Local branch | `main` with Decision Ledger port, 18 December 2026 Fatima, team profile and squad hierarchy passes |
 | GitHub remote | Synced with local `main`; old remote main preserved on `archive/pre-rebuild-main-20261216` |
 | Backup guardrail | Local archive and bundle verified; Google Drive remote not configured |
 

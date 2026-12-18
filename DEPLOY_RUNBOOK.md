@@ -8,9 +8,9 @@ Current repository and hosting state at runbook update:
 
 - Vercel CLI 69.2.0 is installed and authenticated as `advegen`
 - `.vercel/project.json` links the repo to `advegen/advegen-rebuild` (ignored by git)
-- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-9q9huhq0c-advegen.vercel.app`, 18 Dec 2026 footer compliance fix of commit `e99fac0`)
-- Production URL: `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app` (aliases of `https://advegen-rebuild-3ag6pxp19-advegen.vercel.app`, 18 Dec 2026 footer compliance fix of commit `e99fac0`)
-- Local `main` is clean at `e99fac0`, pushed to `github/main`; preview and production hosts were verified on 18 Dec 2026 and `advegen.com` DNS still awaits separate Step 8.4 approval
+- Last Preview URL: `https://advegen-preview.vercel.app` (alias of `https://advegen-rebuild-j6fvxniwk-advegen.vercel.app`, 18 Dec 2026 cricket squad hierarchy of commit `0d01da4`)
+- Production URL: `https://advegen.vercel.app`, `https://advegen-rebuild.vercel.app` and `https://advegen-rebuild-advegen.vercel.app` (aliases of `https://advegen-rebuild-61znngj6o-advegen.vercel.app`, 18 Dec 2026 cricket squad hierarchy of commit `0d01da4`)
+- Local `main` is clean at `0d01da4`, pushed to `github/main`; preview and production hosts were verified on 18 Dec 2026 for the four-tier squad hierarchy and `advegen.com` DNS still awaits separate Step 8.4 approval
 - Hosting is Vercel Hobby during build and pre-launch. Moving to Vercel Pro is a launch gate before any payment, booking or commercial launch; Hobby must not be used for commercial production
 - Environment: `FORM_SIGNING_SECRET` is set as a hidden Secret in Vercel for Production and Preview; `FORM_PROVIDER_URL` and `FORM_PROVIDER_TOKEN` are unset
 - No analytics, tracking, Search Console, Bing Webmaster Tools or third-party scripts are enabled without explicit current-turn approval and any required privacy review
