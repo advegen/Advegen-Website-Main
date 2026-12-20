@@ -1,6 +1,6 @@
 ---
 import FatimaHeader from './FatimaHeader.astro';
-import FatimaFooter from './FatimaFooter.astro';
+import LandingFooter from './LandingFooter.astro';
 
 interface Props {
   current?: string;
@@ -12,5 +12,5 @@ const { current } = Astro.props;
 <div class="landing-page fatima-page">
   <FatimaHeader current={current} />
   <slot />
-  <FatimaFooter />
+  <LandingFooter />
 </div>
