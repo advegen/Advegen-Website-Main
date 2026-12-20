@@ -10,3 +10,5 @@ _design_refs/
 .astro/
 dist/
 .vercel/
+.vercel
+.env*

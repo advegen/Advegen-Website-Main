@@ -18,9 +18,9 @@ export const serviceCards = [
     summary:
       'SEO work led by the Advegen team. Scope is set on a discovery call and quoted to your budget.',
     points: [
-      'Led by the Advegen team',
-      'Scope set after discovery',
-      'Quote priced to your budget',
+      'Technical and on-page audit',
+      'Keyword and search intent strategy',
+      'Ongoing optimisation and reporting',
     ],
   },
   {
@@ -30,9 +30,9 @@ export const serviceCards = [
     summary:
       'Content work led by the Advegen team. Scope is set on a discovery call and quoted to your budget.',
     points: [
-      'Led by the Advegen team',
-      'Scope set after discovery',
-      'Quote priced to your budget',
+      'Brand voice and messaging direction',
+      'Editorial calendar and campaign copy',
+      'Conversion-focused web and social content',
     ],
   },
 ] as const;

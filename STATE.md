@@ -374,3 +374,11 @@ Each step records its exact verification command and result under the step befor
 - **Dark Theme (`purple-dark`):** Deepened contrast in `src/content/design.json` (`--bg: #0f0d14`, `--surface: #240e33`, `--accent-ink: #0f0d14`, `--line: #3d1a54`).
 - **Naming:** Renamed `src/components/FatimaFooter.astro` to `src/components/LandingFooter.astro` and updated imports in `src/pages/index.astro` and `src/components/FatimaPage.astro`.
 - **Verification:** Verified header and footer live at `http://localhost:4321/` (1440×900 desktop viewport). Pushed commit `91cbaf3` to `origin/main` (`package-lock.json` kept unstaged).
+
+
+## Audit & Fixes — 2026-12-20
+- **Theme sync:** Aligned `html[data-theme="purple-dark"]` tokens in `src/styles/global.css` with `src/content/design.json` (`--bg: #0f0d14`, `--surface: #240e33`, `--accent-ink: #0f0d14`, `--line: #3d1a54`).
+- **Backend test:** Updated `scripts/check-backend.mjs` line 436 to expect 6 primary nav links (`Home`, `Team`, `Brands`, `Future`, `Partners`, `Contact`).
+- **Mobile drawer CTA:** Updated `.fatima-drawer-cta` in `src/styles/global.css` to use `var(--royal)` / `var(--white)` matching desktop.
+- **Services copy:** Replaced duplicate `SEO` and `Content` bullets in `src/content/services.ts` with distinct, deliverable-focused bullets.
+- **Housekeeping:** Moved `.qoder/rules/*.md` (`advegen-copy.md`, `advegen-core.md`, `advegen-ui.md`) into `documents/misc/redundant/`.

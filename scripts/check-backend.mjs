@@ -433,7 +433,7 @@ try {
   assert.equal(navRes.headers.get('x-robots-tag'), 'noindex');
   const navBody = await navRes.json();
   assert.equal(navBody.ok, true);
-  assert.equal(navBody.primary.length, 7, 'seven primary sidebar links returned');
+  assert.equal(navBody.primary.length, 6, 'six primary sidebar links returned');
   assert.equal(navBody.secondary.length, 2, 'two secondary footer groups returned');
   const secondaryHrefs = navBody.secondary.flatMap((group) => group.items.map((item) => item.href));
   assert.deepEqual(

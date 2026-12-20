@@ -239,3 +239,11 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 ## A Note from the Founder
 
 > *(Left empty for now.)*
+
+
+## Recent Updates (2026-12-20)
+- **Navbar:** Streamlined to 6 links (`Home`, `Team`, `Brands`, `Future`, `Partners`, `Contact`); moved `BRANDVEGEN` to the footer.
+- **Footer:** Renamed `FatimaFooter.astro` to `LandingFooter.astro`; placed legal bar above the centered gradient `Advegen` wordmark.
+- **Dark theme:** Deepened `purple-dark` palette contrast and synced `src/content/design.json` with `src/styles/global.css`.
+- **Services & QA:** Replaced duplicate `SEO`/`Content` bullets in `src/content/services.ts`, matched mobile drawer CTA to desktop, and updated `scripts/check-backend.mjs` nav assertion to 6.
+- **Archive:** Moved `.qoder/rules/*.md` into `documents/misc/redundant/`.
