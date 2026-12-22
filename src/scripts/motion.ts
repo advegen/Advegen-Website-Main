@@ -1,3 +1,9 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+
+gsap.registerPlugin(ScrollTrigger);
+
 const REVEAL_TARGETS = [
   'main > section',
   'main > article',
@@ -32,6 +38,8 @@ const REVEAL_TARGETS = [
 ].join(',');
 
 let observer: IntersectionObserver | null = null;
+let lenis: Lenis | null = null;
+let rafCallback: ((time: number) => void) | null = null;
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,6 +47,21 @@ function prefersReducedMotion(): boolean {
 
 function revealNow(element: HTMLElement): void {
   element.setAttribute('data-reveal-visible', '');
+}
+
+function initSmoothScroll(): void {
+  if (prefersReducedMotion()) return;
+  lenis = new Lenis({
+    duration: 1.05,
+    smoothWheel: true,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  rafCallback = (time: number) => {
+    lenis?.raf(time * 1000);
+  };
+  gsap.ticker.add(rafCallback);
+  gsap.ticker.lagSmoothing(0);
 }
 
 function initReveal(): void {
@@ -81,6 +104,13 @@ function initReveal(): void {
 function cleanupMotion(): void {
   observer?.disconnect();
   observer = null;
+  if (rafCallback) {
+    gsap.ticker.remove(rafCallback);
+    rafCallback = null;
+  }
+  lenis?.destroy();
+  lenis = null;
+  ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
   document.documentElement.classList.remove('motion-ready');
   for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
     element.removeAttribute('data-reveal');
@@ -91,6 +121,7 @@ function cleanupMotion(): void {
 
 function initMotion(): void {
   cleanupMotion();
+  initSmoothScroll();
   initReveal();
 }
 
