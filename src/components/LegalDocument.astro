@@ -1,156 +1,159 @@
 ---
 import type { LegalDocument } from '../content/legal';
-import ReadingProgress from './ReadingProgress.astro';
 
 interface Props {
   doc: LegalDocument;
 }
 
 const { doc } = Astro.props;
-const toc = doc.sections.map((section, index) => ({
-  href: `#legal-section-${index}`,
-  label: section.heading,
-}));
-const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 ---
 
-<section class="landing-hero fatima-hero" aria-labelledby="legal-hero-heading">
-  <div class="landing-inner">
-    <div class="fatima-hero-label">
-      <span class="accent-bar" aria-hidden="true"></span>
-      <span>{doc.eyebrow}</span>
-    </div>
-    <h1 class="landing-hero-title fatima-title" id="legal-hero-heading">{doc.heading}</h1>
-    <p class="landing-lede fatima-lede">{doc.updated}</p>
-    <div class="fatima-actions">
-      <a class="fatima-action" href="/contact/">
-        Start a conversation
-        <Fragment set:html={arrow} />
-      </a>
-      <a class="fatima-action fatima-action-ghost" href="/">Back to home</a>
-    </div>
-  </div>
-</section>
+<article class="legal-doc">
+  <header class="legal-doc-head">
+    <p class="legal-doc-eyebrow">{doc.eyebrow}</p>
+    <h1 class="legal-doc-title">{doc.heading}</h1>
+    <p class="legal-doc-updated">{doc.updated}</p>
+    <p class="legal-doc-intro">{doc.intro}</p>
+  </header>
 
-<ReadingProgress toc={toc} />
-
-<section class="landing-section">
-  <div class="landing-inner">
-    <div class="fatima-card legal-notice">
+  {doc.notice && (
+    <div class="legal-doc-notice">
       <p>{doc.notice}</p>
     </div>
-    <div class="fatima-split legal-layout">
-      <div class="legal-body">
-        {
-          doc.sections.map((section, index) => (
-            <section class="legal-section" aria-labelledby={`legal-section-${index}`}>
-              <h2 id={`legal-section-${index}`}>{index + 1}. {section.heading}</h2>
-              {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-              {section.items && (
-                <ul class="legal-list">
-                  {section.items.map((item) => <li>{item}</li>)}
-                </ul>
-              )}
-            </section>
-          ))
-        }
-      </div>
-      <div class="fatima-card">
-        <span class="fatima-eyebrow">Contact</span>
-        <h2>{doc.contact.heading}</h2>
-        <p>{doc.contact.body}</p>
-        <div class="legal-links">
-          {
-            doc.contact.links.map((link) => (
-              <a
-                class="landing-card-link"
-                href={link.href}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-                target={link.external ? '_blank' : undefined}
-              >
-                {link.label}
-                <Fragment set:html={arrow} />
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </div>
+  )}
+
+  <div class="legal-doc-body">
+    {doc.sections.map((section, index) => (
+      <section class="legal-doc-section" id={`legal-section-${index}`}>
+        <h2>{section.heading}</h2>
+        {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+        {section.items && (
+          <ul>
+            {section.items.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+      </section>
+    ))}
   </div>
-</section>
+
+  <footer class="legal-doc-contact">
+    <h2>{doc.contact.heading}</h2>
+    <p>{doc.contact.body}</p>
+    <div class="legal-doc-links">
+      {doc.contact.links.map((link) => (
+        <a
+          href={link.href}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+          target={link.external ? '_blank' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </footer>
+</article>
 
 <style>
-  .legal-notice {
-    margin-bottom: clamp(20px, 2.4vw, 32px);
-    border-color: var(--saffron);
+  .legal-doc {
+    max-width: 780px;
+    background: #ffffff;
+    border: 1px solid #e4e2e7;
+    border-radius: 20px;
+    padding: clamp(28px, 4vw, 52px);
   }
-
-  .legal-notice p {
-    margin: 0;
-    color: var(--ink);
-    font-size: 14px;
-    line-height: 1.65;
+  .legal-doc-eyebrow {
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8a5e00;
+    margin: 0 0 10px;
   }
-
-  .legal-layout {
-    align-items: start;
-  }
-
-  .legal-body {
-    min-width: 0;
-  }
-
-  .legal-section {
-    margin-top: 28px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-  }
-
-  .legal-section:first-child {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .legal-section h2 {
-    margin-bottom: 10px;
-    color: var(--ink);
+  .legal-doc-title {
     font-family: var(--display);
-    font-size: clamp(22px, 2.2vw, 30px);
     font-weight: 400;
-    line-height: 1.2;
+    font-size: clamp(28px, 3.8vw, 44px);
+    line-height: 1.12;
+    color: #1a1622;
+    margin: 0 0 10px;
   }
-
-  .legal-body p {
-    max-width: 720px;
-    margin-bottom: 11px;
-    color: var(--muted);
+  .legal-doc-updated {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 600;
+    color: #5f5b66;
+    margin: 0 0 20px;
+  }
+  .legal-doc-intro {
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.68;
+    color: #322e3b;
+    margin: 0;
+  }
+  .legal-doc-notice {
+    margin-top: 24px;
+    padding: 14px 18px;
+    border-left: 3px solid #f5b82e;
+    background: #faf8fc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1a1622;
+  }
+  .legal-doc-notice p { margin: 0; }
+  .legal-doc-body {
+    margin-top: 32px;
+  }
+  .legal-doc-section {
+    padding-top: 24px;
+    margin-top: 24px;
+    border-top: 1px solid #e4e2e7;
+  }
+  .legal-doc-section h2,
+  .legal-doc-contact h2 {
+    font-family: var(--body);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #3d1a54;
+    margin: 0 0 10px;
+  }
+  .legal-doc-section p,
+  .legal-doc-contact p {
+    font-family: var(--body);
     font-size: 15px;
-    line-height: 1.7;
+    line-height: 1.72;
+    color: #322e3b;
+    margin: 0 0 12px;
   }
-
-  .legal-list {
+  .legal-doc-section ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
     display: grid;
     gap: 8px;
-    margin: 12px 0 4px;
-    padding-left: 20px;
-    color: var(--muted);
+    font-family: var(--body);
     font-size: 15px;
     line-height: 1.65;
-    list-style: disc;
+    color: #322e3b;
   }
-
-  .legal-links {
+  .legal-doc-contact {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid #e4e2e7;
+  }
+  .legal-doc-links {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
     margin-top: 8px;
   }
-
-  @media (max-width: 900px) {
-    .legal-layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .legal-doc-links a {
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 700;
+    color: #3d1a54;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>
