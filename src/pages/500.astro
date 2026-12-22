@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FatimaPage from '../components/FatimaPage.astro';
+import PageShell from '../components/PageShell.astro';
 import MessagePage from '../components/MessagePage.astro';
 import { serverError } from '../content/system';
 ---
@@ -12,12 +12,12 @@ import { serverError } from '../content/system';
   noindex
   boot={false}
 >
-  <FatimaPage>
+  <PageShell>
     <MessagePage
       label={serverError.label}
       heading={serverError.heading}
       body={serverError.body}
       links={serverError.links}
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

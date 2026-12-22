@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
+import PageShell from '../../components/PageShell.astro';
+import PageHero from '../../components/PageHero.astro';
 import StatusPanel from '../../components/StatusPanel.astro';
 import { waitlist } from '../../content/system';
 import { formMessages } from '../../content/forms';
@@ -22,8 +22,8 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
   noindex
   boot={false}
 >
-  <FatimaPage>
-    <FatimaHero
+  <PageShell>
+    <PageHero
       label={waitlist.hero.label}
       title={waitlist.hero.heading}
       lede={waitlist.hero.lede}
@@ -36,7 +36,7 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         </a>
         <a class="fatima-action fatima-action-ghost" href="/contact/">Start a conversation</a>
       </div>
-    </FatimaHero>
+    </PageHero>
 
     <section class="landing-section" id="waitlist" aria-labelledby="waitlist-form-heading">
       <div class="landing-inner">
@@ -150,7 +150,7 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         </div>
       </div>
     </section>
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>
 
 <style>

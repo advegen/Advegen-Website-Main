@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
-import FatimaCta from '../../components/FatimaCta.astro';
+import PageShell from '../../components/PageShell.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageCta from '../../components/PageCta.astro';
 import { whoWeWorkWith } from '../../content/pages';
 
 const page = whoWeWorkWith;
@@ -16,8 +16,8 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
   canonical={page.meta.canonical}
   boot={false}
 >
-  <FatimaPage>
-    <FatimaHero
+  <PageShell>
+    <PageHero
       label="Who it's for"
       title="Where the"
       highlight="fit"
@@ -54,7 +54,7 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
           <span class="fatima-frame-meta">Fit signal</span>
         </div>
       </div>
-    </FatimaHero>
+    </PageHero>
 
     <section class="landing-section" aria-labelledby="fit-heading">
       <div class="landing-inner">
@@ -133,12 +133,12 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
       </div>
     </section>
 
-    <FatimaCta
+    <PageCta
       label={page.cta.label}
       heading={page.cta.heading}
       body={page.cta.body}
       action={page.cta.action}
       id="who-cta-heading"
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

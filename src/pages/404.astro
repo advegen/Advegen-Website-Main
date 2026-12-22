@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FatimaPage from '../components/FatimaPage.astro';
+import PageShell from '../components/PageShell.astro';
 import MessagePage from '../components/MessagePage.astro';
 import { notFound } from '../content/system';
 ---
@@ -12,12 +12,12 @@ import { notFound } from '../content/system';
   noindex
   boot={false}
 >
-  <FatimaPage>
+  <PageShell>
     <MessagePage
       label={notFound.label}
       heading={notFound.heading}
       body={notFound.body}
       links={notFound.links}
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

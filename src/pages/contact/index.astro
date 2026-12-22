@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
-import FatimaFaq from '../../components/FatimaFaq.astro';
-import FatimaCta from '../../components/FatimaCta.astro';
+import PageShell from '../../components/PageShell.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageFaq from '../../components/PageFaq.astro';
+import PageCta from '../../components/PageCta.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import StatusPanel from '../../components/StatusPanel.astro';
 import { contact } from '../../content/contact';
@@ -18,8 +18,8 @@ Astro.response.headers.set('Cache-Control', 'no-store');
   canonical={contact.meta.canonical}
   boot={false}
 >
-  <FatimaPage current="/contact/">
-    <FatimaHero
+  <PageShell current="/contact/">
+    <PageHero
       label={contact.hero.label}
       title={contact.hero.heading}
       lede={contact.hero.lede}
@@ -42,7 +42,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
           Advegen on LinkedIn
         </a>
       </div>
-    </FatimaHero>
+    </PageHero>
 
     <section class="landing-section" aria-labelledby="contact-form-heading">
       <div class="landing-inner">
@@ -114,14 +114,14 @@ Astro.response.headers.set('Cache-Control', 'no-store');
       </div>
     </section>
 
-    <FatimaFaq
+    <PageFaq
       label={contact.faq.label}
       heading={contact.faq.heading}
       items={contact.faq.items}
       id="contact-faq-heading"
     />
 
-    <FatimaCta
+    <PageCta
       label="Next step"
       heading="Start with discovery."
       body="A discovery call identifies pain points and deliverables first. We then quote a scope priced to your budget."
@@ -129,5 +129,5 @@ Astro.response.headers.set('Cache-Control', 'no-store');
       secondary={{ label: 'Message on WhatsApp', href: 'https://wa.me/923162821983' }}
       id="contact-cta-heading"
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

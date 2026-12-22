@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
+import PageShell from '../../components/PageShell.astro';
 import MemberProfile from '../../components/MemberProfile.astro';
 import { teamProfiles } from '../../content/teamProfiles';
 import { personSchema, profilePageSchema, breadcrumbSchema } from '../../lib/schema';
@@ -24,7 +24,7 @@ const schema = [
   schema={schema}
   boot={false}
 >
-  <FatimaPage current="/team/">
+  <PageShell current="/team/">
     <MemberProfile profile={profile} />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

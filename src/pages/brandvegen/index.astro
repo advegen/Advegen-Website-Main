@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
-import FatimaFaq from '../../components/FatimaFaq.astro';
-import FatimaCta from '../../components/FatimaCta.astro';
+import PageShell from '../../components/PageShell.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageFaq from '../../components/PageFaq.astro';
+import PageCta from '../../components/PageCta.astro';
 import { brandvegen } from '../../content/brandvegen';
 
 const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
@@ -15,8 +15,8 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
   canonical={brandvegen.meta.canonical}
   boot={false}
 >
-  <FatimaPage current="/brandvegen/">
-    <FatimaHero
+  <PageShell current="/brandvegen/">
+    <PageHero
       label="Education programme"
       title="The Brandvegen"
       highlight="education"
@@ -46,7 +46,7 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
           ))
         }
       </div>
-    </FatimaHero>
+    </PageHero>
 
     <section class="landing-section" aria-labelledby="programme-heading">
       <div class="landing-inner">
@@ -105,19 +105,19 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
       </div>
     </section>
 
-    <FatimaFaq
+    <PageFaq
       label={brandvegen.faq.label}
       heading={brandvegen.faq.heading}
       items={brandvegen.faq.items}
       id="brandvegen-faq"
     />
 
-    <FatimaCta
+    <PageCta
       label={brandvegen.cta.label}
       heading={brandvegen.cta.heading}
       body={brandvegen.cta.body}
       action={brandvegen.cta.action}
       id="brandvegen-cta-heading"
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
-import FatimaCta from '../../components/FatimaCta.astro';
+import PageShell from '../../components/PageShell.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageCta from '../../components/PageCta.astro';
 import { partnersPage } from '../../content/pages';
 
 const page = partnersPage;
@@ -21,8 +21,8 @@ const cta = {
   canonical={page.meta.canonical}
   boot={false}
 >
-  <FatimaPage>
-    <FatimaHero
+  <PageShell>
+    <PageHero
       label="Partners"
       title="Names we work"
       highlight="alongside."
@@ -47,7 +47,7 @@ const cta = {
           ))
         }
       </div>
-    </FatimaHero>
+    </PageHero>
 
     <section class="landing-section" aria-labelledby="partners-heading">
       <div class="landing-inner">
@@ -115,12 +115,12 @@ const cta = {
       </div>
     </section>
 
-    <FatimaCta
+    <PageCta
       label={cta.label}
       heading={cta.heading}
       body={cta.body}
       action={cta.action}
       id="partners-cta-heading"
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

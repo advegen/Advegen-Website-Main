@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
-import FatimaCta from '../../components/FatimaCta.astro';
+import PageShell from '../../components/PageShell.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageCta from '../../components/PageCta.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import ShareActions from '../../components/ShareActions.astro';
 import { resourcesPage } from '../../content/pages';
@@ -23,8 +23,8 @@ const cta = {
   canonical={page.meta.canonical}
   boot={false}
 >
-  <FatimaPage>
-    <FatimaHero
+  <PageShell>
+    <PageHero
       label="Resources / Library"
       title="Playbooks, tools and"
       highlight="frameworks."
@@ -50,7 +50,7 @@ const cta = {
           ))
         }
       </div>
-    </FatimaHero>
+    </PageHero>
 
     <ReadingProgress
       toc={[
@@ -125,7 +125,7 @@ const cta = {
       </div>
     </section>
 
-    <FatimaCta
+    <PageCta
       label={cta.label}
       heading={cta.heading}
       body={cta.body}
@@ -133,5 +133,5 @@ const cta = {
       id="resources-cta-heading"
       sectionId="resources-start"
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>

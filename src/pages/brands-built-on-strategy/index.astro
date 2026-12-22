@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
-import FatimaCta from '../../components/FatimaCta.astro';
+import PageShell from '../../components/PageShell.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageCta from '../../components/PageCta.astro';
 import { brandsPage } from '../../content/pages';
 
 const page = brandsPage;
@@ -21,8 +21,8 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
   canonical={page.meta.canonical}
   boot={false}
 >
-  <FatimaPage current="/brands-built-on-strategy/">
-    <FatimaHero
+  <PageShell current="/brands-built-on-strategy/">
+    <PageHero
       label="Brands"
       title="Work with"
       highlight="status"
@@ -48,7 +48,7 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
           ))
         }
       </div>
-    </FatimaHero>
+    </PageHero>
 
     <section class="landing-section" aria-labelledby="brands-heading">
       <div class="landing-inner">
@@ -159,12 +159,12 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
       </div>
     </section>
 
-    <FatimaCta
+    <PageCta
       label={page.cta.label}
       heading="The next project is open."
       body={page.cta.body}
       action={page.cta.action}
       id="brands-cta-heading"
     />
-  </FatimaPage>
+  </PageShell>
 </BaseLayout>
