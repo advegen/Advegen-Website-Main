@@ -81,7 +81,7 @@ export const brandsPage = {
     all: 'All',
     statusTemplate: 'Showing {shown} of {total} projects.',
   },
-  note: 'No client names, logos or results are shown before publication permission is confirmed.',
+  note: 'Case studies and client details are published once approved.',
   cta: {
     label: 'Next step',
     heading: 'Tell us about the business.',

@@ -38,12 +38,12 @@ export const waitlist = {
         text: 'The waitlist is free to join.',
       },
       {
-        label: 'Numbers',
-        text: 'No numbers or fixed frequency are published.',
+        label: 'Availability',
+        text: 'Availability is confirmed when we respond.',
       },
     ],
   },
-  note: 'The waitlist is free to join. No numbers or fixed frequency are published.',
+  note: 'The waitlist is free to join. Availability is confirmed when we respond.',
 } as const;
 
 export const thanks = {

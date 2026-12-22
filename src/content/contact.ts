@@ -103,7 +103,7 @@ export const contact = {
       {
         question: 'Do you publish packages?',
         answer:
-          'Fixed packages and prices are not published on the site. A discovery call identifies pain points and deliverables first, then we quote a scope priced to your budget.',
+          'Every engagement is scoped on a discovery call and quoted to your budget.',
       },
       {
         question: 'Where does Advegen work?',

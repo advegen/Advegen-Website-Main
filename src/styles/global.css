@@ -186,7 +186,7 @@ button {
   border: 0;
 }
 
-/* Advegen OS boot */
+/* Boot overlay styles (legacy) */
 
 .os-boot {
   position: fixed;

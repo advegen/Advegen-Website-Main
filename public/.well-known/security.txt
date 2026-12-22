@@ -1,4 +1,4 @@
-Contact: https://advegen.com/contact/
+Contact: https://advegen.vercel.app/contact/
+Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
-Canonical: https://advegen.com/.well-known/security.txt
-Expires: 2027-12-16T00:00:00.000Z
+Canonical: https://advegen.vercel.app/.well-known/security.txt

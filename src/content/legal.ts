@@ -63,7 +63,7 @@ export const terms: LegalDocument = {
     {
       heading: 'Free landing page waitlist',
       paragraphs: [
-        'The free landing page is offered through the waitlist only. No numbers or fixed frequency are published. The full terms for this offer will appear here after legal review.',
+        'The free landing page is offered through the waitlist only. Availability and eligibility are confirmed when we respond.',
       ],
     },
     {
