@@ -18,10 +18,10 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
   <div class="landing-inner">
     <div class="fatima-hero-label">
       <span class="accent-bar" aria-hidden="true"></span>
-      <span>{doc.label}</span>
+      <span>{doc.eyebrow}</span>
     </div>
     <h1 class="landing-hero-title fatima-title" id="legal-hero-heading">{doc.heading}</h1>
-    <p class="landing-lede fatima-lede">{doc.lastUpdated}</p>
+    <p class="landing-lede fatima-lede">{doc.updated}</p>
     <div class="fatima-actions">
       <a class="fatima-action" href="/contact/">
         Start a conversation
@@ -58,7 +58,7 @@ const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
       <div class="fatima-card">
         <span class="fatima-eyebrow">Contact</span>
         <h2>{doc.contact.heading}</h2>
-        <p>{doc.contact.text}</p>
+        <p>{doc.contact.body}</p>
         <div class="legal-links">
           {
             doc.contact.links.map((link) => (
