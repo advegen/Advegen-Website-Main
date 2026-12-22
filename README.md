@@ -247,3 +247,22 @@ Production is gated: run `vercel deploy` first, confirm every route returns HTTP
 - **Dark theme:** Deepened `purple-dark` palette contrast and synced `src/content/design.json` with `src/styles/global.css`.
 - **Services & QA:** Replaced duplicate `SEO`/`Content` bullets in `src/content/services.ts`, matched mobile drawer CTA to desktop, and updated `scripts/check-backend.mjs` nav assertion to 6.
 - **Archive:** Moved `.qoder/rules/*.md` into `documents/misc/redundant/`.
+
+
+## Changelog (2026-12-23)
+
+- **`c8cd6a2`** — Added Layer 0 `audit/CONTEXT-MAP.md` and `scripts/audit/repo.mjs` (`npm run audit:repo`); made `SITE_URL` env-configurable (defaulting to `https://advegen.vercel.app`); removed `Advegen OS` boot preloader overlay; flattened banned footer wordmark gradient (`v4.7.1`); synced all 8 squad members into `src/content/site.ts`.
+- **`e340db0`** — Removed internal policy copy across content and page files (`29 → 2` honeypot-only static scan matches); added `public/.well-known/security.txt`, `AUDIT-FIXES.md`, and `CONTENT-NEEDED.md`.
+- **`6ec09b3`** — Upgraded stack with `gsap` (`ScrollTrigger`) and `lenis` smooth scroll (synced and `prefers-reduced-motion` safe); enabled built-in Astro `sharp` image service; added `TECH_ROADMAP.md`.
+- **`74e3061`** — Renamed `FatimaHeader.astro` → `Header.astro` and `LandingFooter.astro` → `Footer.astro`; removed theme switcher button (theming system kept dormant); added `Start a discovery call` hero and service CTAs; added Fatima's website maker and keeper credit in `src/content/teamProfiles.ts`; synced `STATE.md`.
+- **`adb02c9`** — Removed footer link arrows; added Instagram, TikTok, and Pinterest SVG icons; updated footer links (`HOME`, `ABOUT`, `GET TO KNOW US`, `PROOF OF CONCEPT`, `BRANDVEGEN`, `BRAND ANALYZER`, `FREE BRAND AUDIT`); updated copyright to `© 2027 Advegen. All rights reserved`; added slider hover animation on footer CTA.
+- **`bae7e78`** — Added `What we do` (`/services/`) to top navbar; removed hero `01 / 02 / 03` rail; added rotating purple-on-white Founder's message with Saffron `#F5B82E` highlights; added smooth card hover lifts; hid decorative yellow eyebrow bar; rebuilt `/team/` as unified ICC-style roster with dropdown.
+- **`a908644`** — Fixed Vercel CSP blocking issue by converting inline scripts (`/team/` dropdown and Founder's message) to bundled `/_astro/*.js` modules; styled custom Saffron SVG chevron on `/team/` dropdown; fixed `/brands-built-on-strategy/` (`Brandvegen` removed, `Your Brand` → `/contact/`, overflowing status pills fixed); fixed `import.meta.env.SITE_URL` TS errors.
+- **`c772dda`** — Added 5 missing individual team profile pages (`/team/syed-hassan-askari/`, `/team/junaid-iqbal-siddiqui/`, `/team/waqas-jillani/`, `/team/saad/`, `/team/arsal-haider-jaffri/`); added CSP-safe rotating footer headline; synced `STATE.md`.
+- **`eee333a`** — Renamed remaining `Fatima*` components (`PageCta.astro`, `PageFaq.astro`, `PageHero.astro`, `PageShell.astro`) and updated all 24 importing files.
+- **`9f6c368`** — Replaced off-white yellow surface tint (`#fff9ec`) with clean Lilac Paper (`#faf8fc`); rebuilt `/team/` cards as numbered (`01`–`13`) fully clickable links (removed circle badge and `TEAM PROFILE` button); simplified `/brands-built-on-strategy/` to `Emplowise` + `Your Brand`; enforced single-line navbar links.
+
+### Verification
+- `astro check` (107 files): `0 errors, 0 warnings`
+- `npm run audit:repo`: `2` findings (both intentional hidden `Fax` anti-spam honeypot fields)
+- `https://advegen.vercel.app/brand-analyzer/`: `HTTP 200`, `0` network calls in `brand-analyzer.ts`
