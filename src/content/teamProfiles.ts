@@ -134,10 +134,10 @@ export const teamProfiles: Record<TeamSlug, TeamProfile> = {
     slug: 'fatima',
     name: 'Fatima',
     role: 'UI/UX and Research',
-    focusAreas: ['UI/UX', 'Research'],
+    focusAreas: ['UI/UX', 'Research', 'Website Maker & Keeper'],
     archetype: 'The Doer',
     tagline: 'Ideas only count once they work.',
-    bio: 'How many good insights have to die inside a slide deck before someone actually builds the fix? I watch how real people move, hesitate, and click, then test solutions instead of debating opinions. My edge is closing the gap between insight and interface, shipping digital work with zero dead weight. Ideas only count once they work.',
+    bio: "How many good insights have to die inside a slide deck before someone actually builds the fix? I watch how real people move, hesitate, and click, then test solutions instead of debating opinions. My edge is closing the gap between insight and interface, shipping digital work with zero dead weight. Advegen's website maker and keeper. Ideas only count once they work.",
   }),
   kanza: createProfile({
     slug: 'kanza',

@@ -85,7 +85,7 @@ export const home = {
     },
     footer: {
       heading: "Let's make your brand grow.",
-      cta: { label: 'Get in Touch', href: '/contact/' },
+      cta: { label: 'Start a discovery call', href: '/contact/' },
     },
     theme: {
       group: 'Colour mode',

@@ -382,3 +382,11 @@ Each step records its exact verification command and result under the step befor
 - **Mobile drawer CTA:** Updated `.fatima-drawer-cta` in `src/styles/global.css` to use `var(--royal)` / `var(--white)` matching desktop.
 - **Services copy:** Replaced duplicate `SEO` and `Content` bullets in `src/content/services.ts` with distinct, deliverable-focused bullets.
 - **Housekeeping:** Moved `.qoder/rules/*.md` (`advegen-copy.md`, `advegen-core.md`, `advegen-ui.md`) into `documents/misc/redundant/`.
+
+
+## Update — 2026-12-23 (Header/Footer Rename, Discovery CTAs & Fatima Credit)
+- **Renamed:** `FatimaHeader.astro` -> `Header.astro`, `LandingFooter.astro` -> `Footer.astro` (updated imports in `src/pages/index.astro` and `src/components/FatimaPage.astro`).
+- **Header & Hero:** Removed theme switcher button (theming system kept dormant); added `Start a discovery call` CTA hook directly under the hero lede.
+- **Core Services:** Added `Book discovery call` links (`/contact/?service=...`) alongside `Learn more` on `Branding`, `SEO`, and `Content`.
+- **Footer:** Replaced `WA` / `in` text with inline SVG icons; updated footer CTA to `Start a discovery call`.
+- **Team Credit:** Added `"Advegen's website maker and keeper."` and `'Website Maker & Keeper'` focus tag to Fatima's bio in `src/content/teamProfiles.ts`.
