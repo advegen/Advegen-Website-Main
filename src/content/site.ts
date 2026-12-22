@@ -52,6 +52,7 @@ export const sideNavGroups: readonly SideNavGroup[] = [
     label: 'OS',
     items: [
       { label: 'Home', href: '/', icon: 'home' },
+      { label: 'What we do', href: '/services/', icon: 'services' },
       { label: 'Team', href: '/team/', icon: 'team' },
       { label: 'Brands', href: '/brands-built-on-strategy/', icon: 'brands' },
       { label: 'Future', href: '/who-we-work-with/', icon: 'who' },

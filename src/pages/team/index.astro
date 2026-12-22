@@ -1,137 +1,204 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FatimaPage from '../../components/FatimaPage.astro';
-import FatimaHero from '../../components/FatimaHero.astro';
-import FatimaCta from '../../components/FatimaCta.astro';
-import { teamPage } from '../../content/pages';
-import { teamProfiles, type TeamSlug } from '../../content/teamProfiles';
-import { teamProfilePageSchema } from '../../lib/schema';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
 
-const page = teamPage;
-const members = Object.values(teamProfiles);
-const schema = [teamProfilePageSchema(page.meta.description, members)];
-const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
-
-const positions: Record<TeamSlug, { number: string; tag: string; label: string }> = {
-  fatima: { number: '01', tag: 'WK', label: 'Wicketkeeper' },
-  kanza: { number: '02', tag: 'AR', label: 'All-Rounder' },
-  'awais-fahad': { number: '03', tag: 'IMP', label: 'Power Hitter' },
-  'uzair-ahmad': { number: '04', tag: 'VOICE', label: 'Opener and Voice' },
-  'syed-imad-alam': { number: '05', tag: 'NO.3', label: 'Anchor at number three' },
-  'muhammad-ali': { number: '06', tag: 'C', label: 'Captain' },
-  'tooba-sheikh': { number: '07', tag: 'MGR', label: 'Team Manager' },
-  'abdul-hadi': { number: '08', tag: 'VC', label: 'Vice-Captain' },
-};
-
-const squads: { key: string; title: string; members: TeamSlug[] }[] = [
-  {
-    key: 'leadership',
-    title: 'Tier 1 · Captain & Management',
-    members: ['muhammad-ali', 'tooba-sheikh'],
-  },
-  {
-    key: 'top-order',
-    title: 'Tier 2 · Top Order · Strategy',
-    members: ['abdul-hadi', 'syed-imad-alam'],
-  },
-  {
-    key: 'middle-order',
-    title: 'Tier 3 · Middle Order · Brand & Voice',
-    members: ['awais-fahad', 'uzair-ahmad'],
-  },
-  {
-    key: 'finishers',
-    title: 'Tier 4 · Finishers · Build & UX',
-    members: ['kanza', 'fatima'],
-  },
+const members = [
+  { name: 'Muhammad Ali', role: 'Founder', groups: ['all', 'leadership'], href: '/team/muhammad-ali/' },
+  { name: 'Tooba Sheikh', role: 'Team Lead · SEO', groups: ['all', 'leadership', 'writing-research'], href: '/team/tooba-sheikh/' },
+  { name: 'Abdul Hadi', role: 'Content & PR', groups: ['all', 'content-pr', 'creative'], href: '/team/abdul-hadi/' },
+  { name: 'Syed Imad Alam', role: 'Content & PR', groups: ['all', 'content-pr', 'creative'], href: '/team/syed-imad-alam/' },
+  { name: 'Awais Fahad', role: 'Brand Designer', groups: ['all', 'creative'], href: '/team/awais-fahad/' },
+  { name: 'Kanza', role: 'UI/UX & Web', groups: ['all', 'creative', 'writing-research'], href: '/team/kanza/' },
+  { name: 'Fatima', role: 'UI/UX & Research', groups: ['all', 'leadership', 'creative'], href: '/team/fatima/' },
+  { name: 'Uzair Ahmad', role: 'AI Automation', groups: ['all', 'apprenticeship'], href: '/team/uzair-ahmad/' },
+  { name: 'Syed Hassan Askari', role: 'Writing & Research', groups: ['all', 'writing-research', 'apprenticeship'], href: null },
+  { name: 'Junaid Iqbal Siddiqui', role: 'Apprenticeship', groups: ['all', 'apprenticeship'], href: null },
+  { name: 'Waqas Jillani', role: 'Mentor', groups: ['all', 'mentors'], href: null },
+  { name: 'Saad', role: 'Honorary Co-Founder', groups: ['all', 'honorary'], href: null },
+  { name: 'Arsal Haider Jaffri', role: 'Honorary Co-Founder', groups: ['all', 'honorary'], href: null },
 ];
+
+const filters = [
+  { id: 'all', label: 'Full Squad (13)' },
+  { id: 'leadership', label: 'Founder & Lead' },
+  { id: 'content-pr', label: 'Content & PR' },
+  { id: 'creative', label: 'Creative' },
+  { id: 'writing-research', label: 'Writing & Research' },
+  { id: 'apprenticeship', label: 'Apprenticeship' },
+  { id: 'mentors', label: 'Mentors' },
+  { id: 'honorary', label: 'Honorary Co-Founders' },
+];
+
+function initials(name: string) {
+  return name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+}
 ---
 
 <BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
-  schema={schema}
+  title="Team Roster | Advegen"
+  description="The Advegen squad roster: founder, team lead, creative, content, research, apprenticeship, mentors and honorary co-founders."
+  canonical="/team/"
   boot={false}
 >
-  <FatimaPage current="/team/">
-    <FatimaHero
-      label="Team"
-      title="Small team,"
-      highlight="named roles."
-      lede="The core team leads branding, SEO and content at Advegen. Advegen is based in Pakistan and works remotely."
-      id="team-hero-heading"
-    >
-      <div class="fatima-actions">
-        <a class="fatima-action" href="/contact/">
-          Start a conversation
-          <Fragment set:html={arrow} />
-        </a>
-        <a class="fatima-action fatima-action-ghost" href="/process/">See how we work</a>
+  <Header current="/team/" />
+
+  <section class="roster-section">
+    <div class="landing-inner">
+      <div class="roster-filter-bar">
+        <label class="sr-only" for="squad-filter">Filter squad by department</label>
+        <select id="squad-filter" class="roster-select" data-roster-select>
+          {filters.map((f) => (
+            <option value={f.id}>{f.label}</option>
+          ))}
+        </select>
       </div>
-    </FatimaHero>
 
-    <section class="landing-section" aria-labelledby="team-heading">
-      <div class="landing-inner">
-        <div class="landing-section-head fatima-section-head">
-          <div class="fatima-eyebrow">
-            <span class="accent-bar" aria-hidden="true"></span>
-            {page.section.label}
-          </div>
-          <h2 id="team-heading">{page.section.heading}</h2>
-          <p class="landing-sub">
-            Each profile lists the role, the focus and what the person brings to an engagement.
-          </p>
-        </div>
-
-        <div class="squad-map" aria-label="Advegen team hierarchy">
-          {
-            squads.map((squad) => (
-              <section class={`squad-tier squad-tier--${squad.key}`} aria-labelledby={`squad-${squad.key}`}>
-                <h3 class="squad-tier-label" id={`squad-${squad.key}`}>
-                  {squad.title}
-                </h3>
-                <div class="squad-tier-grid">
-                  {squad.members.map((slug) => {
-                    const profile = teamProfiles[slug];
-                    const position = positions[slug];
-                    return (
-                      <article class="squad-card">
-                        <div class="squad-card-top">
-                          <span class="squad-number" aria-label={`Jersey number ${position.number}`}>
-                            {position.number}
-                          </span>
-                          <span class="squad-pos-badge" aria-label={position.label}>
-                            {position.tag}
-                          </span>
-                        </div>
-                        <h4 class="squad-name">
-                          <a href={`/team/${profile.slug}/`}>{profile.name}</a>
-                        </h4>
-                        <p class="squad-role">{profile.role}</p>
-                        {profile.archetype && <p class="squad-archetype">{profile.archetype}</p>}
-                        {profile.tagline && <p class="squad-tagline">{profile.tagline}</p>}
-                      </article>
-                    );
-                  })}
-                </div>
-              </section>
-            ))
-          }
-        </div>
-
-        <p class="fatima-note">
-          <strong>Honourable mentions:</strong> {page.section.note}
-        </p>
+      <div class="roster-grid" data-roster-grid>
+        {members.map((member) => (
+          <article class="roster-card" data-groups={member.groups.join(' ')}>
+            <div class="roster-badge" aria-hidden="true">{initials(member.name)}</div>
+            <h2 class="roster-name">{member.name}</h2>
+            <p class="roster-role">{member.role}</p>
+            {member.href ? (
+              <a class="roster-pill" href={member.href}>Team Profile</a>
+            ) : (
+              <span class="roster-pill roster-pill-muted">Squad Member</span>
+            )}
+          </article>
+        ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <FatimaCta
-      label={page.cta.label}
-      heading={page.cta.heading}
-      body={page.cta.body}
-      action={page.cta.action}
-      id="team-cta-heading"
-    />
-  </FatimaPage>
+  <Footer />
+
+  <style>
+    .roster-section {
+      background: #faf8fc;
+      padding: clamp(32px, 4vw, 56px) 0 clamp(64px, 7vw, 112px);
+      min-height: 70vh;
+    }
+    .roster-filter-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 28px;
+    }
+    .roster-select {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      border: 1px solid #3d1a54;
+      background: #3d1a54;
+      color: #ffffff;
+      cursor: pointer;
+      outline-offset: 3px;
+    }
+    .roster-select option {
+      background: #ffffff;
+      color: #1a1622;
+    }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+    .roster-card {
+      background: #3d1a54;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 44px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+    }
+    .roster-card:hover {
+      transform: translateY(-6px);
+      background: #240e33;
+    }
+    .roster-card[hidden] {
+      display: none;
+    }
+    .roster-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #3d1a54;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+    .roster-name {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+    .roster-role {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f5b82e;
+      margin: 0 0 24px;
+    }
+    .roster-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #1a1622;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-top: auto;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .roster-pill:hover {
+      background: #f5b82e;
+      color: #1a1622;
+    }
+    .roster-pill-muted {
+      opacity: 0.72;
+      cursor: default;
+    }
+    .roster-pill-muted:hover {
+      background: #ffffff;
+    }
+  </style>
+
+  <script is:inline>
+    function bindRosterSelect() {
+      const select = document.querySelector('[data-roster-select]');
+      const cards = document.querySelectorAll('.roster-card');
+      if (!select) return;
+      select.addEventListener('change', () => {
+        const value = select.value;
+        cards.forEach((card) => {
+          const groups = (card.getAttribute('data-groups') || '').split(' ');
+          card.hidden = !groups.includes(value);
+        });
+      });
+    }
+    bindRosterSelect();
+    document.addEventListener('astro:page-load', bindRosterSelect);
+  </script>
 </BaseLayout>

@@ -8246,3 +8246,61 @@ html[data-theme="purple-dark"] .squad-tagline {
 .footer-cta-slide:hover .landing-cta-arrow {
   transform: translateX(4px);
 }
+
+
+/* Clean light Founder's message band (purple on white, saffron highlight) */
+.landing-manifesto-light {
+  background-color: #FFFFFF;
+  color: var(--royal);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.landing-manifesto-light .landing-manifesto-text {
+  color: var(--royal);
+  font-size: clamp(22px, 2.8vw, 38px);
+}
+.landing-manifesto-light .landing-gold {
+  background-color: var(--saffron);
+  color: var(--charcoal);
+  padding: 0 6px;
+}
+.founder-attribution {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-muted);
+  text-align: center;
+}
+
+/* Smooth hover & cursor-highlight interactions (desktop & mobile friendly) */
+.offer-card,
+.offer-strip,
+.landing-strip-card,
+.landing-timeline-card {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease;
+}
+.offer-card:hover,
+.offer-strip:hover,
+.landing-strip-card:hover,
+.landing-timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--royal);
+}
+::selection {
+  background-color: var(--saffron);
+  color: var(--charcoal);
+}
+.landing-manifesto-light ::selection {
+  background-color: var(--royal);
+  color: #FFFFFF;
+}
+
+
+/* Remove decorative eyebrow bar ("big dash") before labels like BRANDS */
+.fatima-eyebrow::before,
+.eyebrow::before,
+.accent-bar {
+  display: none !important;
+}
