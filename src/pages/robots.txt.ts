@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 export const prerender = true;
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL('https://advegen.com');
+  const base = site ?? new URL(process.env.SITE_URL || 'https://advegen.vercel.app');
   const body = [
     'User-agent: *',
     'Allow: /',

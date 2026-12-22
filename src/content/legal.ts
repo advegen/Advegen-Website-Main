@@ -24,8 +24,8 @@ const contactLinks = [
   },
 ];
 
-const draftNotice =
-  'This page is under legal review and is not yet the final policy. It records confirmed information only.';
+// Legal review is required before final publication sign-off.
+const draftNotice = '';
 
 export const terms: LegalDocument = {
   meta: {

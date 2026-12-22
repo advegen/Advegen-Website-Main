@@ -50,7 +50,6 @@ const schemaJson = JSON.stringify({
     <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={schemaJson} />
     <script is:inline src="/scripts/theme-init.js"></script>
-    {boot && <script is:inline src="/scripts/os-boot.js"></script>}
     <script is:inline src="/scripts/landing-splash.js"></script>
     <ClientRouter />
     <link
@@ -69,24 +68,6 @@ const schemaJson = JSON.stringify({
     />
   </head>
   <body>
-    {
-      boot && (
-        <div class="os-boot" data-os-boot aria-hidden="true">
-          <div class="os-boot-card">
-            <img
-              src="/assets/logos/advegen-primary-64.jpg"
-              alt=""
-              width="64"
-              height="64"
-              decoding="async"
-            />
-            <p class="os-boot-title">Advegen OS</p>
-            <div class="os-boot-track"><span></span></div>
-            <p class="os-boot-status" data-os-boot-status>Starting Advegen OS</p>
-          </div>
-        </div>
-      )
-    }
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="shell" id="top">
       <main class="main" id="main" tabindex="-1">

@@ -3,7 +3,7 @@ import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://advegen.com',
+  site: process.env.SITE_URL || 'https://advegen.vercel.app',
   output: 'static',
   prefetch: {
     prefetchAll: true,

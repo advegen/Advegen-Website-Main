@@ -16,6 +16,7 @@
     "test:backend": "node scripts/check-backend.mjs",
     "test:qa": "node scripts/qa-smoke.mjs",
     "check:design": "node scripts/check-design.mjs",
+    "audit:repo": "node scripts/audit/repo.mjs",
     "check:all": "npm run check && npm run check:brand && npm run check:design && npm run test:backend && npm run test:qa && npm run build"
   },
   "dependencies": {

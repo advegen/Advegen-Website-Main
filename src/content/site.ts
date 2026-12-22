@@ -15,7 +15,7 @@ export const site = {
   tagline: 'Branding built on strategy.',
   description:
     'Advegen is a creative marketing agency doing branding in Pakistan, working remotely. Branding, SEO and Content, with content creation, creative work, UI/UX, graphics and video editing on demand.',
-  url: 'https://advegen.com',
+  url: import.meta.env.SITE_URL || 'https://advegen.vercel.app',
   locale: 'en-GB',
   phone: '+92 316 2821983',
   phoneHref: '+923162821983',
@@ -122,9 +122,12 @@ export const partners = [
 ] as const;
 
 export const team: TeamMember[] = [
-  { slug: 'fatima', name: 'Fatima', role: 'Team member', listed: true },
-  { slug: 'kanza', name: 'Kanza', role: 'Team member', listed: true },
-  { slug: 'awais-fahad', name: 'Awais Fahad', role: 'Team member', listed: true },
-  { slug: 'uzair-ahmad', name: 'Uzair Ahmad', role: 'Team member', listed: true },
-  { slug: 'syed-imad-alam', name: 'Syed Imad Alam', role: 'Team member', listed: true },
+  { slug: 'muhammad-ali', name: 'Muhammad Ali', role: 'Founder', listed: true },
+  { slug: 'tooba-sheikh', name: 'Tooba Sheikh', role: 'Team Manager & SEO Lead', listed: true },
+  { slug: 'abdul-hadi', name: 'Abdul Hadi', role: 'Content Strategist', listed: true },
+  { slug: 'syed-imad-alam', name: 'Syed Imad Alam', role: 'Social Media Strategist', listed: true },
+  { slug: 'awais-fahad', name: 'Awais Fahad', role: 'Brand Designer', listed: true },
+  { slug: 'uzair-ahmad', name: 'Uzair Ahmad', role: 'AI Automation Expert', listed: true },
+  { slug: 'kanza', name: 'Kanza', role: 'UI/UX, SEO & Web Developer', listed: true },
+  { slug: 'fatima', name: 'Fatima', role: 'UI/UX & Research', listed: true },
 ];
