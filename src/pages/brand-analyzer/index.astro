@@ -1,286 +1,303 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageShell from '../../components/PageShell.astro';
-import PageHero from '../../components/PageHero.astro';
-import PageCta from '../../components/PageCta.astro';
-import { analyzerPage } from '../../content/pages';
-
-const page = analyzerPage;
-const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
-const lock = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`;
-const total = page.tool.groups.reduce((sum, group) => sum + group.total, 0);
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
 ---
 
 <BaseLayout
-  title={page.meta.title}
-  description={page.meta.description}
-  canonical={page.meta.canonical}
+  title="Brand Analyzer | Advegen"
+  description="Upload a logo, brand creative or brand kit for an instant guided Advegen brand audit stored locally on your device."
+  canonical="/brand-analyzer/"
   boot={false}
 >
-  <PageShell current="/brand-analyzer/">
-    <PageHero
-      label={`13 / ${page.hero.label} / Local tool`}
-      title="Brand gap"
-      highlight="check."
-      lede={page.hero.lede}
-      id="analyzer-hero-heading"
-    >
-      <div class="fatima-hero-grid">
-        <div>
-          <div class="fatima-actions">
-            <a class="fatima-action" href="#analyzer">
-              Start the check
-              <Fragment set:html={arrow} />
-            </a>
-          </div>
-          <div class="fatima-tags">
-            <span class="fatima-tag fatima-tag-accent">Nothing uploaded or stored</span>
-            {page.tool.groups.map((group) => (
-              <span class="fatima-tag">{`${group.title} / ${group.total} items`}</span>
-            ))}
-            <span class="fatima-tag">Runs on your device</span>
-          </div>
+  <Header current="/brand-analyzer/" />
+
+  <section class="ba-section">
+    <div class="landing-inner">
+      <div class="ba-head">
+        <p class="ba-eyebrow">Working Pilot · Runs Locally</p>
+        <h1 class="ba-title">Brand Analyzer</h1>
+        <p class="ba-lede">
+          Drop a logo, brand creative or brand kit — or any single file — and skip straight to an instant analysis built on Advegen's strategy rubric. Everything stays saved in your browser.
+        </p>
+      </div>
+
+      <div class="ba-steps" aria-label="Guided tour steps">
+        <button type="button" class="ba-step is-active" data-ba-nav="1">1. Upload</button>
+        <button type="button" class="ba-step" data-ba-nav="2">2. Preview</button>
+        <button type="button" class="ba-step" data-ba-nav="3">3. Unlock</button>
+      </div>
+
+      <!-- Step 1: Drag & Drop -->
+      <div class="ba-panel" data-ba-panel="1">
+        <div class="ba-dropzone" data-ba-dropzone tabindex="0" role="button" aria-label="Upload logo, brand creative, or brand kit">
+          <p class="ba-drop-title">Drag and drop your files here</p>
+          <p class="ba-drop-sub">Logos (SVG, PNG, JPG), brand creatives, or brand kits (PDF, TTF, WOFF2, FIG)</p>
+          <input type="file" multiple class="ba-file-input" data-ba-input accept=".svg,.png,.jpg,.jpeg,.webp,.pdf,.doc,.docx,.ppt,.pptx,.ttf,.otf,.woff,.woff2,.ai,.eps,.fig,.txt,.md" />
+          <button type="button" class="ba-btn ba-btn-secondary" data-ba-browse>Choose files</button>
         </div>
-        <div class="fatima-hero-side">
-          <div class="hero-gauge">
-            <div class="gauge-top">
-              <div>
-                <span class="mini-label" style="color:var(--ochre)">Your check</span>
-                <strong data-analyzer-gauge-total>{`0/${total}`}</strong>
-              </div>
-              <span class="chip chip-outline">Checks covered</span>
-            </div>
-            <div class="gauge-bars">
-              {
-                page.tool.groups.map((group, index) => (
-                  <div class="gauge-bar">
-                    <div class="lbl">
-                      <span>{group.title}</span>
-                      <span data-analyzer-gauge-group={group.id}>{`0 of ${group.total}`}</span>
-                    </div>
-                    <div class="track">
-                      <div
-                        class={`fill${index === 1 ? ' saff' : ''}`}
-                        data-analyzer-gauge-fill={group.id}
-                        style="width:0%"
-                      />
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
-            <div class="privacy-note" style="border-top-color:var(--line);color:var(--ochre)">
-              <Fragment set:html={lock} /> {page.tool.privacyNote}
-            </div>
-          </div>
+
+        <ul class="ba-file-list" data-ba-files></ul>
+
+        <div class="ba-actions">
+          <button type="button" class="ba-btn ba-btn-primary" data-ba-analyze>Skip to analysis →</button>
+          <button type="button" class="ba-btn ba-btn-ghost" data-ba-reset>Clear saved session</button>
         </div>
       </div>
-    </PageHero>
 
-    <section class="landing-section" id="analyzer" aria-labelledby="analyzer-heading">
-      <div class="landing-inner">
-        <div class="landing-section-head fatima-section-head">
-          <div class="fatima-eyebrow">
-            <span class="accent-bar" aria-hidden="true"></span>
-            The analyzer
+      <!-- Step 2: Preview Analysis -->
+      <div class="ba-panel" data-ba-panel="2" hidden>
+        <div class="ba-summary-card">
+          <div class="ba-score-row">
+            <div>
+              <p class="ba-label">Readiness Score</p>
+              <p class="ba-score" data-ba-score>—</p>
+            </div>
+            <p class="ba-verdict" data-ba-verdict>Upload at least one asset to generate a full rubric breakdown.</p>
           </div>
-          <h2 id="analyzer-heading">Links, logo and brand kit.</h2>
-          <p class="landing-sub">{page.tool.intro}</p>
+          <div class="ba-filters" data-ba-filters></div>
         </div>
 
-        <form class="analyzer-grid" data-analyzer novalidate>
-          <div class="tool-card">
-            <div class="tool-head">
-              <div>
-                <h3>Add your brand materials.</h3>
-                <p class="tool-sub">The gaps update as you add or clear each item.</p>
-              </div>
-              <div
-                class="tool-count"
-                data-analyzer-count
-                data-count-template={page.tool.countTemplate}
-                aria-live="polite"
-              >
-                {page.tool.countTemplate.replace('{covered}', '0').replace('{total}', String(total))}
-              </div>
-            </div>
-            <div class="progress-row">
-              <div class="progress-track"><div class="progress-fill" data-analyzer-progress style="width:0%"></div></div>
-              <span class="progress-pct" data-analyzer-pct>0%</span>
-            </div>
+        <div class="ba-actions">
+          <button type="button" class="ba-btn ba-btn-ghost" data-ba-back="1">← Back to upload</button>
+          <button type="button" class="ba-btn ba-btn-primary" data-ba-goto="3">Unlock full report →</button>
+        </div>
+      </div>
 
-            <div class="check-group" role="group" aria-labelledby="group-links">
-              <div class="check-group-head">
-                <h4 id="group-links">Links</h4>
-                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="links">
-                  {`0 of ${page.tool.groups[0].total}`}
-                </span>
-              </div>
-              <div class="field">
-                <label for="analyzer-website">Website link</label>
-                <input
-                  class="input analyzer-input"
-                  id="analyzer-website"
-                  name="website"
-                  type="url"
-                  inputmode="url"
-                  autocomplete="url"
-                  placeholder="https://"
-                  data-analyzer-link="website"
-                />
-              </div>
-              <div class="field">
-                <label for="analyzer-socials">Social profile links (one per line)</label>
-                <textarea
-                  class="textarea analyzer-input"
-                  id="analyzer-socials"
-                  name="socials"
-                  rows="3"
-                  placeholder="https://"
-                  data-analyzer-link="socials"
-                ></textarea>
-              </div>
-            </div>
-
-            <div class="check-group" role="group" aria-labelledby="group-logo">
-              <div class="check-group-head">
-                <h4 id="group-logo">Logo</h4>
-                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="logo">
-                  {`0 of ${page.tool.groups[1].total}`}
-                </span>
-              </div>
-              <div class="field">
-                <label for="analyzer-logo">Logo file (SVG, PNG, JPG or WebP)</label>
-                <input
-                  class="input analyzer-file"
-                  id="analyzer-logo"
-                  name="logo"
-                  type="file"
-                  accept=".svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp"
-                  data-analyzer-logo
-                />
-                <span class="field-hint">Read on this device only.</span>
-              </div>
-              <p class="analyzer-file-meta" data-analyzer-logo-meta hidden></p>
-            </div>
-
-            <div class="check-group" role="group" aria-labelledby="group-kit">
-              <div class="check-group-head">
-                <h4 id="group-kit">Brand kit</h4>
-                <span class="mini-label" style="color:var(--violet)" data-analyzer-group-count="kit">
-                  {`0 of ${page.tool.groups[2].total}`}
-                </span>
-              </div>
-              <div class="field">
-                <label for="analyzer-kit">
-                  Brand kit files (guidelines, logo, fonts, colour or templates)
-                </label>
-                <input
-                  class="input analyzer-file"
-                  id="analyzer-kit"
-                  name="kit"
-                  type="file"
-                  multiple
-                  accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.svg,.png,.jpg,.jpeg,.webp,.ai,.eps,.fig,.sketch,.zip,.ttf,.otf,.woff,.woff2"
-                  data-analyzer-kit
-                />
-                <span class="field-hint">File names and formats are read on this device only.</span>
-              </div>
-              <ul class="analyzer-file-list" data-analyzer-kit-list aria-live="polite"></ul>
-            </div>
-
-            <div class="analyzer-actions">
-              <button class="btn btn-purple" type="submit">Check for gaps <Fragment set:html={arrow} /></button>
-              <p class="field-hint">{page.tool.limitNote}</p>
-            </div>
-          </div>
-
-          <div class="result-card">
-            <span class="mini-label">{page.tool.resultLabel}</span>
-            <h3>{page.tool.resultHeading}</h3>
-            <p class="result-intro" data-analyzer-intro hidden>{page.tool.resultIntro}</p>
-            <p
-              class="analyzer-result-empty"
-              data-analyzer-empty
-              data-start={page.tool.resultStart}
-              data-empty={page.tool.resultEmpty}
-            >
-              {page.tool.resultStart}
-            </p>
-            <ul class="missing-list" data-analyzer-result aria-live="polite" hidden></ul>
-            <div class="result-actions">
-              <button
-                class="reset-btn copy-btn"
-                type="button"
-                data-analyzer-copy
-                data-copy-title={page.tool.copyTitle}
-                data-copy-done={page.tool.copyDone}
-                data-copy-fail={page.tool.copyFail}
-                hidden
-              >
-                {page.tool.copyLabel}
-              </button>
-              <button
-                class="reset-btn"
-                type="button"
-                data-analyzer-export
-                data-export-title={page.tool.exportTitle}
-                data-export-done={page.tool.exportDone}
-                data-export-fail={page.tool.exportFail}
-                hidden
-              >
-                {page.tool.exportLabel}
-              </button>
-              <button class="reset-btn" type="reset">{page.tool.resetLabel}</button>
-            </div>
-            <p class="copy-status" data-analyzer-copy-status role="status" aria-live="polite"></p>
-            <div class="privacy-note" style="margin-top:14px">
-              <Fragment set:html={lock} /> {page.tool.privacyNote}
-            </div>
+      <!-- Step 3: Unlock Form -->
+      <div class="ba-panel" data-ba-panel="3" hidden>
+        <form class="ba-form" data-ba-form>
+          <h2>Unlock your full breakdown</h2>
+          <p class="ba-form-sub">Saved persistently in your browser. Zero files leave your device during this pilot.</p>
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" required placeholder="Your name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="you@company.com" />
+          </label>
+          <label>
+            <span>What do you expect from this audit?</span>
+            <textarea name="expectation" rows="3" required placeholder="Tell us what you want to sharpen in your brand..."></textarea>
+          </label>
+          <label>
+            <span>Rate Brand Analyzer (1 to 5)</span>
+            <select name="rating" required>
+              <option value="5">5 — Very helpful</option>
+              <option value="4">4 — Helpful</option>
+              <option value="3">3 — Okay</option>
+              <option value="2">2 — Needs work</option>
+              <option value="1">1 — Not useful</option>
+            </select>
+          </label>
+          <div class="ba-actions">
+            <button type="button" class="ba-btn ba-btn-ghost" data-ba-back="2">← Back</button>
+            <button type="submit" class="ba-btn ba-btn-primary">Unlock &amp; Save Report</button>
           </div>
         </form>
-        <div class="soft-note mt-14">
-          The check runs on this device and can be cleared. Nothing is uploaded, stored or sent.
+
+        <div class="ba-unlocked" data-ba-unlocked hidden>
+          <h2>Full Brand Rubric Report</h2>
+          <p class="ba-form-sub" data-ba-saved-meta></p>
+          <ul class="ba-gaps" data-ba-gaps></ul>
+          <a class="ba-btn ba-btn-primary" href="/contact/?service=Branding">Book a discovery call →</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="landing-section" aria-labelledby="analyzer-steps-heading">
-      <div class="landing-inner">
-        <div class="landing-section-head fatima-section-head">
-          <div class="fatima-eyebrow">
-            <span class="accent-bar" aria-hidden="true"></span>
-            How it works
-          </div>
-          <h2 id="analyzer-steps-heading">Three steps on your device.</h2>
-          <p class="landing-sub">The check reads your materials locally and is not sent anywhere.</p>
-        </div>
-        <div class="fatima-grid-3">
-          <article class="fatima-card">
-            <span class="step-badge">01</span>
-            <h3>Add your materials.</h3>
-            <p>Add links, a logo file and brand kit files such as guidelines, fonts or templates.</p>
-          </article>
-          <article class="fatima-card">
-            <span class="step-badge">02</span>
-            <h3>See the gaps.</h3>
-            <p>The result lists what is missing from the supplied links, logo and brand kit.</p>
-          </article>
-          <article class="fatima-card">
-            <span class="step-badge">03</span>
-            <h3>Bring gaps to discovery.</h3>
-            <p>Use the gaps as a starting point for a discovery call about deliverables.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+  <Footer />
 
-    <PageCta
-      label={page.cta.label}
-      heading={page.cta.heading}
-      body={page.cta.body}
-      action={page.cta.action}
-      id="analyzer-cta-heading"
-    />
-  </PageShell>
+  <style>
+    .ba-section { background: #faf8fc; padding: clamp(44px, 5vw, 80px) 0 clamp(64px, 7vw, 112px); min-height: 75vh; }
+    .ba-head { max-width: 720px; margin-bottom: 32px; }
+    .ba-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a5e00; margin-bottom: 10px; }
+    .ba-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; color: #1a1622; margin: 0 0 12px; line-height: 1.08; }
+    .ba-lede { font-size: 16px; line-height: 1.6; color: #322e3b; }
+    .ba-steps { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .ba-step { padding: 10px 20px; border-radius: 9999px; border: 1px solid #e4e2e7; background: #fff; color: #1a1622; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .ba-step.is-active { background: #3d1a54; border-color: #3d1a54; color: #fff; }
+    .ba-dropzone { border: 2px dashed #5a2b7a; border-radius: 20px; background: #fff; padding: clamp(36px, 5vw, 64px) 24px; text-align: center; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease; }
+    .ba-dropzone.is-drag { background: #f4eff8; border-color: #f5b82e; }
+    .ba-drop-title { font-size: 20px; font-weight: 800; color: #1a1622; margin-bottom: 8px; }
+    .ba-drop-sub { font-size: 14px; color: #5f5b66; margin-bottom: 20px; }
+    .ba-file-input { display: none; }
+    .ba-file-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+    .ba-file-list li { background: #fff; border: 1px solid #e4e2e7; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; font-size: 14px; color: #1a1622; }
+    .ba-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .ba-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 9999px; font-size: 14px; font-weight: 700; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; }
+    .ba-btn-primary { background: #3d1a54; color: #fff; }
+    .ba-btn-primary:hover { background: #240e33; }
+    .ba-btn-secondary { background: #f5b82e; color: #1a1622; }
+    .ba-btn-ghost { background: #fff; border-color: #e4e2e7; color: #1a1622; }
+    .ba-summary-card, .ba-form, .ba-unlocked { background: #fff; border: 1px solid #e4e2e7; border-radius: 20px; padding: clamp(24px, 3vw, 36px); }
+    .ba-score-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .ba-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #8a5e00; margin-bottom: 4px; }
+    .ba-score { font-size: 48px; font-weight: 800; color: #3d1a54; line-height: 1; }
+    .ba-verdict { max-width: 460px; font-size: 15px; color: #322e3b; }
+    .ba-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .ba-filter-card { background: #faf8fc; border: 1px solid #e4e2e7; border-radius: 14px; padding: 14px; }
+    .ba-filter-card strong { display: block; font-size: 14px; color: #1a1622; margin-bottom: 4px; }
+    .ba-filter-card span { font-size: 12px; font-weight: 700; color: #3d1a54; }
+    .ba-form label { display: grid; gap: 6px; margin-top: 16px; font-size: 13px; font-weight: 700; color: #1a1622; }
+    .ba-form input, .ba-form textarea, .ba-form select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #e4e2e7; font: inherit; font-weight: 500; background: #faf8fc; color: #1a1622; }
+    .ba-form-sub { font-size: 14px; color: #5f5b66; margin: 6px 0 18px; }
+    .ba-gaps { margin: 0 0 24px; padding-left: 18px; display: grid; gap: 8px; color: #322e3b; font-size: 14px; }
+    .ba-unlocked { margin-top: 20px; }
+  </style>
+
+  <script>
+    type SavedFile = { name: string; size: number; ext: string };
+    type SavedState = {
+      files: SavedFile[];
+      unlocked?: { name: string; email: string; expectation: string; rating: string; savedAt: string };
+    };
+    const STORAGE_KEY = 'advegen:brand-analyzer-pilot:v1';
+
+    function loadState(): SavedState {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { files: [] };
+    }
+
+    function saveState(state: SavedState) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function evaluate(files: SavedFile[]) {
+      const names = files.map((f) => f.name.toLowerCase()).join(' ');
+      const exts = files.map((f) => f.ext);
+      const hasLogo = /logo|mark|icon|wordmark/.test(names) || exts.some((e) => ['svg', 'png', 'jpg', 'jpeg', 'webp'].includes(e));
+      const hasGuide = /guide|book|brand|manual|kit/.test(names) || exts.some((e) => ['pdf', 'doc', 'docx', 'ppt', 'pptx'].includes(e));
+      const hasFont = /font|type/.test(names) || exts.some((e) => ['ttf', 'otf', 'woff', 'woff2'].includes(e));
+      const hasSvg = exts.includes('svg');
+      const hasCreative = /post|banner|story|deck|social|template/.test(names) || files.length >= 2;
+
+      const checks = [
+        { name: 'Strategy', ok: hasGuide, gap: 'Add a brand guideline or positioning PDF to lock strategic clarity.' },
+        { name: 'Memorability', ok: hasLogo, gap: 'Include a clear logo or mark file for identity review.' },
+        { name: 'Longevity', ok: hasSvg, gap: 'Provide an SVG vector logo so your mark scales cleanly at every size.' },
+        { name: 'Future-oriented', ok: hasFont, gap: 'Include typography files or specs to keep digital systems consistent.' },
+        { name: 'Market-based', ok: hasCreative, gap: 'Add sample social or campaign creatives to evaluate consistency.' },
+      ];
+      const passed = checks.filter((c) => c.ok).length;
+      const score = files.length === 0 ? 0 : Math.round((passed / checks.length) * 100);
+      return { score, passed, checks };
+    }
+
+    function initBrandAnalyzerPilot() {
+      const root = document.querySelector('.ba-section');
+      if (!root || (root as HTMLElement).dataset.pilotBound === 'true') return;
+      (root as HTMLElement).dataset.pilotBound = 'true';
+
+      let state = loadState();
+      const panels = root.querySelectorAll<HTMLElement>('[data-ba-panel]');
+      const stepBtns = root.querySelectorAll<HTMLButtonElement>('[data-ba-nav]');
+      const dropzone = root.querySelector<HTMLElement>('[data-ba-dropzone]');
+      const fileInput = root.querySelector<HTMLInputElement>('[data-ba-input]');
+      const browseBtn = root.querySelector<HTMLButtonElement>('[data-ba-browse]');
+      const fileList = root.querySelector<HTMLElement>('[data-ba-files]');
+      const scoreEl = root.querySelector<HTMLElement>('[data-ba-score]');
+      const verdictEl = root.querySelector<HTMLElement>('[data-ba-verdict]');
+      const filtersEl = root.querySelector<HTMLElement>('[data-ba-filters]');
+      const gapsEl = root.querySelector<HTMLElement>('[data-ba-gaps]');
+      const form = root.querySelector<HTMLFormElement>('[data-ba-form]');
+      const unlockedEl = root.querySelector<HTMLElement>('[data-ba-unlocked]');
+      const metaEl = root.querySelector<HTMLElement>('[data-ba-saved-meta]');
+
+      function showStep(step: string) {
+        panels.forEach((p) => { p.hidden = p.dataset.baPanel !== step; });
+        stepBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.baNav === step));
+        renderAnalysis();
+      }
+
+      function addFiles(list: FileList | null) {
+        if (!list) return;
+        for (const f of Array.from(list)) {
+          const ext = f.name.includes('.') ? f.name.split('.').pop()!.toLowerCase() : '';
+          state.files.push({ name: f.name, size: f.size, ext });
+        }
+        saveState(state);
+        renderFiles();
+      }
+
+      function renderFiles() {
+        if (!fileList) return;
+        fileList.innerHTML = state.files.map((f) => `<li><span>${f.name}</span><span>${Math.max(1, Math.round(f.size / 1024))} KB</span></li>`).join('');
+      }
+
+      function renderAnalysis() {
+        const result = evaluate(state.files);
+        if (scoreEl) scoreEl.textContent = state.files.length ? `${result.score}%` : 'Start';
+        if (verdictEl) {
+          verdictEl.textContent = state.files.length
+            ? `${result.passed} of 5 Advegen rubric signals detected across ${state.files.length} file(s).`
+            : 'No files uploaded yet — you can still preview the rubric or upload any single asset.';
+        }
+        if (filtersEl) {
+          filtersEl.innerHTML = result.checks
+            .map((c) => `<div class="ba-filter-card"><strong>${c.name}</strong><span>${c.ok ? 'Signal found' : 'Gap detected'}</span></div>`)
+            .join('');
+        }
+        if (gapsEl) {
+          const gaps = result.checks.filter((c) => !c.ok);
+          gapsEl.innerHTML = gaps.length
+            ? gaps.map((g) => `<li><strong>${g.name}:</strong> ${g.gap}</li>`).join('')
+            : '<li>All five core brand signals are present. Book a discovery call to review execution quality.</li>';
+        }
+        if (state.unlocked && unlockedEl && metaEl) {
+          unlockedEl.hidden = false;
+          metaEl.textContent = `Saved locally for ${state.unlocked.name} (${state.unlocked.email}) · Rated ${state.unlocked.rating}/5`;
+        }
+      }
+
+      browseBtn?.addEventListener('click', (e) => { e.stopPropagation(); fileInput?.click(); });
+      dropzone?.addEventListener('click', () => fileInput?.click());
+      dropzone?.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); });
+      dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('is-drag'));
+      dropzone?.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-drag');
+        addFiles(e.dataTransfer?.files ?? null);
+      });
+      fileInput?.addEventListener('change', () => addFiles(fileInput.files));
+
+      root.querySelector('[data-ba-analyze]')?.addEventListener('click', () => showStep('2'));
+      root.querySelector('[data-ba-goto="3"]')?.addEventListener('click', () => showStep('3'));
+      root.querySelectorAll<HTMLButtonElement>('[data-ba-back]').forEach((b) => {
+        b.addEventListener('click', () => showStep(b.dataset.baBack || '1'));
+      });
+      stepBtns.forEach((b) => b.addEventListener('click', () => showStep(b.dataset.baNav || '1')));
+      root.querySelector('[data-ba-reset]')?.addEventListener('click', () => {
+        state = { files: [] };
+        saveState(state);
+        if (unlockedEl) unlockedEl.hidden = true;
+        renderFiles();
+        renderAnalysis();
+      });
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        state.unlocked = {
+          name: String(data.get('name') || ''),
+          email: String(data.get('email') || ''),
+          expectation: String(data.get('expectation') || ''),
+          rating: String(data.get('rating') || '5'),
+          savedAt: new Date().toISOString(),
+        };
+        saveState(state);
+        renderAnalysis();
+      });
+
+      renderFiles();
+      renderAnalysis();
+    }
+
+    initBrandAnalyzerPilot();
+    document.addEventListener('astro:page-load', initBrandAnalyzerPilot);
+  </script>
 </BaseLayout>

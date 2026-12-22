@@ -59,3 +59,9 @@ Add these **only when the matching real content or design slice is ready** so th
 2. Add **Keystatic** or **Sanity** if non-developers need visual content editing.
 3. Split **`/brandvegen/`** and **`/brand-analyzer/`** into dedicated Vercel projects and link cleanly.
 4. Add cookie-less analytics (**Vercel Web Analytics** or **Plausible**) after legal sign-off.
+
+
+### Stage 4 — Brand Analyzer Google Drive Sync (Future)
+- Add a server-side upload endpoint (`/api/brand-analyzer/submit`) backed by a dedicated Advegen Google Drive folder using `GOOGLE_DRIVE_FOLDER_ID` and `GOOGLE_SERVICE_ACCOUNT_KEY` in Vercel Environment Variables.
+- Update Brand Analyzer privacy copy before enabling uploads so users know submitted assets leave their device.
+- Until Stage 4 is enabled, Brand Analyzer remains 100% client-side with persistent `localStorage` memory and zero network requests.
