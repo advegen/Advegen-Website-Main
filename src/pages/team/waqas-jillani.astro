@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout title="Waqas Jillani | Mentor at Advegen" description="Waqas Jillani serves as a mentor and advisor to the Advegen squad." canonical="/team/waqas-jillani/" boot={false}>
+  <Header current="/team/" />
+  <section class="member-page">
+    <div class="landing-inner">
+      <a class="member-back" href="/team/">← Back to squad</a>
+      <p class="member-role">Mentor</p>
+      <h1 class="member-name">Waqas Jillani</h1>
+      <p class="member-bio">Advises and mentors the Advegen team on direction, craft and long-term agency growth.</p>
+      <a class="landing-header-cta" href="/contact/">Start a discovery call</a>
+    </div>
+  </section>
+  <Footer />
+  <style>
+    .member-page { background: #faf8fc; padding: clamp(56px, 7vw, 104px) 0; min-height: 60vh; }
+    .member-back { display: inline-block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 13px; font-weight: 700; color: #3d1a54; margin-bottom: 24px; text-decoration: none; }
+    .member-role { font-family: "Plus Jakarta Sans", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a5e00; margin: 0 0 10px; }
+    .member-name { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; color: #1a1622; margin: 0 0 20px; }
+    .member-bio { font-family: "Plus Jakarta Sans", sans-serif; font-size: 18px; line-height: 1.65; color: #322e3b; max-width: 680px; margin: 0 0 32px; }
+  </style>
+</BaseLayout>

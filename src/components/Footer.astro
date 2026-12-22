@@ -18,7 +18,7 @@ const footerNav = [
   <div class="landing-inner">
     <div class="landing-footer-top">
       <div class="landing-footer-lead">
-        <h2>{home.landing.footer.heading}</h2>
+        <h2 data-footer-headline>{home.landing.footer.heading}</h2>
         <a class="landing-footer-cta footer-cta-slide" href={home.landing.footer.cta.href}>
           {home.landing.footer.cta.label}
           <span class="landing-cta-arrow" aria-hidden="true">
@@ -79,3 +79,18 @@ const footerNav = [
     <div class="landing-wordmark" aria-hidden="true">{site.name}</div>
   </div>
 </footer>
+<script>
+  const headlines = [
+    "Let's make your brand grow.",
+    'Build a brand people remember.',
+    'Strategy first. Noise never.',
+    'Ready to sharpen your brand?',
+  ];
+  function rotateFooterHeadline() {
+    const el = document.querySelector<HTMLElement>('[data-footer-headline]');
+    if (!el) return;
+    el.textContent = headlines[Math.floor(Math.random() * headlines.length)];
+  }
+  rotateFooterHeadline();
+  document.addEventListener('astro:page-load', rotateFooterHeadline);
+</script>

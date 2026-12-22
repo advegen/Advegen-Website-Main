@@ -390,3 +390,11 @@ Each step records its exact verification command and result under the step befor
 - **Core Services:** Added `Book discovery call` links (`/contact/?service=...`) alongside `Learn more` on `Branding`, `SEO`, and `Content`.
 - **Footer:** Replaced `WA` / `in` text with inline SVG icons; updated footer CTA to `Start a discovery call`.
 - **Team Credit:** Added `"Advegen's website maker and keeper."` and `'Website Maker & Keeper'` focus tag to Fatima's bio in `src/content/teamProfiles.ts`.
+
+
+## Update — 2026-12-23 (`adb02c9`, `bae7e78`, `a908644` & Team Profiles)
+- **Footer (`adb02c9`):** Removed link arrows, added Instagram/TikTok/Pinterest SVG icons, updated footer links (`HOME`, `ABOUT`, `GET TO KNOW US`, `PROOF OF CONCEPT`, `BRANDVEGEN`, `BRAND ANALYZER`, `FREE BRAND AUDIT`), `© 2027 Advegen. All rights reserved`, slider hover on `Start a discovery call`, and added a CSP-safe rotating footer headline.
+- **Hero & Nav (`bae7e78`):** Added `What we do` (`/services/`) to navbar; removed hero `01/02/03` rail; added rotating Founder's message (purple on white, Saffron highlight) and smooth card hover lift; hid yellow eyebrow bar.
+- **CSP & Production Fixes (`a908644`):** Converted inline scripts (`team/index.astro` dropdown + `index.astro` Founder's message) to bundled `/_astro/*.js` modules compatible with `script-src 'self'`; styled custom SVG chevron on `/team/` dropdown; fixed `/brands-built-on-strategy/` (`Brandvegen` removed, `Your Brand` → `/contact/`, `Brands we like to work with` → `/who-we-work-with/`, status pill wrap fix); fixed `import.meta.env.SITE_URL` TS errors.
+- **All 13 Team Profiles Live:** Added individual pages for `syed-hassan-askari`, `junaid-iqbal-siddiqui`, `waqas-jillani`, `saad`, and `arsal-haider-jaffri` and linked them from `/team/`.
+- **Brand Analyzer Verified:** `https://advegen.vercel.app/brand-analyzer/` returned `HTTP 200`, and `brand-analyzer.ts` passed with `0` network calls.
