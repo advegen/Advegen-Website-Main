@@ -8337,3 +8337,14 @@ html[data-theme="purple-dark"] .squad-tagline {
   color: #f5b82e;
   text-decoration: none;
 }
+
+
+/* Clean light surfaces instead of off-white yellow tint + single-line nav links */
+:root,
+html[data-theme="light-yellow"] {
+  --surface: #faf8fc;
+  --cream: #faf8fc;
+}
+.landing-nav a {
+  white-space: nowrap;
+}

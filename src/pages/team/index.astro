@@ -29,10 +29,6 @@ const filters = [
   { id: 'mentors', label: 'Mentors' },
   { id: 'honorary', label: 'Honorary Co-Founders' },
 ];
-
-function initials(name: string) {
-  return name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-}
 ---
 
 <BaseLayout
@@ -55,17 +51,12 @@ function initials(name: string) {
       </div>
 
       <div class="roster-grid" data-roster-grid>
-        {members.map((member) => (
-          <article class="roster-card" data-groups={member.groups.join(' ')}>
-            <div class="roster-badge" aria-hidden="true">{initials(member.name)}</div>
+        {members.map((member, index) => (
+          <a class="roster-card" href={member.href} data-groups={member.groups.join(' ')}>
+            <span class="roster-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <h2 class="roster-name">{member.name}</h2>
             <p class="roster-role">{member.role}</p>
-            {member.href ? (
-              <a class="roster-pill" href={member.href}>Team Profile</a>
-            ) : (
-              <span class="roster-pill roster-pill-muted">Squad Member</span>
-            )}
-          </article>
+          </a>
         ))}
       </div>
     </div>
@@ -118,83 +109,52 @@ function initials(name: string) {
     .roster-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
     .roster-card {
       background: #3d1a54;
       color: #ffffff;
-      border-radius: 22px;
-      padding: 44px 24px 36px;
+      border-radius: 20px;
+      padding: 36px 24px 32px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+      align-items: flex-start;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease, border-color 240ms ease;
     }
     .roster-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       background: #240e33;
+      border-color: #f5b82e;
     }
     .roster-card[hidden] {
       display: none;
     }
-    .roster-badge {
-      width: 96px;
-      height: 96px;
-      border-radius: 9999px;
-      background: #ffffff;
-      color: #3d1a54;
+    .roster-number {
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 28px;
+      font-size: 40px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 26px;
+      line-height: 1;
+      color: #f5b82e;
+      margin-bottom: 24px;
+      letter-spacing: -0.04em;
     }
     .roster-name {
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
       color: #ffffff;
       margin: 0 0 8px;
+      line-height: 1.2;
     }
     .roster-role {
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       font-size: 13px;
       font-weight: 600;
-      color: #f5b82e;
-      margin: 0 0 24px;
-    }
-    .roster-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 26px;
-      border-radius: 9999px;
-      background: #ffffff;
-      color: #1a1622;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      margin-top: auto;
-      transition: background-color 200ms ease, color 200ms ease;
-    }
-    .roster-pill:hover {
-      background: #f5b82e;
-      color: #1a1622;
-    }
-    .roster-pill-muted {
-      opacity: 0.72;
-      cursor: default;
-    }
-    .roster-pill-muted:hover {
-      background: #ffffff;
+      color: #e4e2e7;
+      margin: 0;
     }
   </style>
 

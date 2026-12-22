@@ -69,13 +69,6 @@ export const brandsPage = {
       href: '/contact/',
       linkLabel: 'Start a discovery call',
     },
-    {
-      name: 'Brands we like to work with',
-      status: 'Explore',
-      note: 'See the sectors and founders we partner best with.',
-      href: '/who-we-work-with/',
-      linkLabel: 'Explore who it is for',
-    },
   ],
   filter: {
     label: 'Filter projects by status',
