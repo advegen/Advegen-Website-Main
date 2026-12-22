@@ -452,12 +452,13 @@ const faq = [
   </style>
 
   <script>
-    type SavedFile = { name: string; size: number; ext: string };
+    import { runBrandAnalysis, type UploadedAsset } from '../../lib/brand-analyzer-engine';
+
     type SavedState = {
-      files: SavedFile[];
+      files: UploadedAsset[];
       unlocked?: { name: string; email: string; expectation: string; rating: string };
     };
-    const STORAGE_KEY = 'advegen:brand-analyzer-pilot:v2';
+    const STORAGE_KEY = 'advegen:brand-analyzer-v2.1';
 
     function loadState(): SavedState {
       try {
@@ -468,21 +469,6 @@ const faq = [
     }
     function saveState(state: SavedState) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    }
-
-    function evaluate(files: SavedFile[]) {
-      const names = files.map((f) => f.name.toLowerCase()).join(' ');
-      const exts = files.map((f) => f.ext);
-      const checks = [
-        { name: 'Strategy', ok: /guide|book|brand|manual|kit/.test(names) || exts.some((e) => ['pdf', 'doc', 'docx', 'ppt', 'pptx'].includes(e)), gap: 'Add a short brand guide or positioning PDF.' },
-        { name: 'Memorability', ok: /logo|mark|icon|wordmark/.test(names) || exts.some((e) => ['svg', 'png', 'jpg', 'jpeg', 'webp'].includes(e)), gap: 'Include your primary logo or mark.' },
-        { name: 'Longevity', ok: exts.includes('svg'), gap: 'Keep an SVG version of your logo so it scales cleanly.' },
-        { name: 'Future-oriented', ok: /font|type/.test(names) || exts.some((e) => ['ttf', 'otf', 'woff', 'woff2'].includes(e)), gap: 'Save your brand font files or type spec.' },
-        { name: 'Market-based', ok: /post|banner|story|deck|social|template/.test(names) || files.length >= 2, gap: 'Add a sample social or campaign creative.' },
-      ];
-      const passed = checks.filter((c) => c.ok).length;
-      const score = files.length === 0 ? 0 : Math.round((passed / checks.length) * 100);
-      return { score, passed, checks };
     }
 
     function initAnalyzer() {
@@ -505,27 +491,41 @@ const faq = [
 
       function render() {
         if (filesEl) {
-          filesEl.innerHTML = state.files.map((f) => `<li><span>${f.name}</span><span>${Math.max(1, Math.round(f.size / 1024))} KB</span></li>`).join('');
+          filesEl.innerHTML = state.files
+            .map((f) => `<li><span>${f.name}</span><span>${Math.max(1, Math.round(f.size / 1024))} KB</span></li>`)
+            .join('');
         }
-        const res = evaluate(state.files);
-        if (scoreEl) scoreEl.textContent = state.files.length ? `${res.score}%` : 'Ready';
+        const report = runBrandAnalysis(state.files);
+        if (scoreEl) scoreEl.textContent = state.files.length ? `${report.finalScore}/100` : 'Ready';
         if (verdictEl) {
-          verdictEl.textContent = state.files.length
-            ? `${res.passed} of 5 brand foundations found across ${state.files.length} file(s).`
-            : 'Add any file above and we will check it against five core brand foundations.';
+          if (!state.files.length) {
+            verdictEl.textContent = 'Add any file above and we will evaluate it with the 4-pillar Advegen BrandAnalyzer v2.1 rubric (35 / 25 / 25 / 15).';
+          } else {
+            const modeLabel = report.mode.replace('_', ' ');
+            verdictEl.textContent = `${report.archetype.name} (${modeLabel} mode) · ${report.archetype.diagnosis}`;
+          }
         }
         if (filtersEl) {
-          filtersEl.innerHTML = res.checks.map((c) => `<div class="ba-pillar-item"><strong>${c.name}</strong><span>${c.ok ? 'Found' : 'Missing'}</span></div>`).join('');
+          filtersEl.innerHTML = report.pillars
+            .map((p) => `<div class="ba-pillar-item"><strong>${p.label}</strong><span>${p.percent === null ? 'N/A in this mode' : `${p.percent}% · Weight ${p.weightLabel}`}</span></div>`)
+            .join('');
         }
         if (gapsEl) {
-          const gaps = res.checks.filter((c) => !c.ok);
-          gapsEl.innerHTML = gaps.length
-            ? gaps.map((g) => `<li><strong>${g.name}:</strong> ${g.gap}</li>`).join('')
-            : '<li>All five foundations are present. Ready for a discovery review.</li>';
+          const items: string[] = [];
+          for (const g of report.gates) {
+            items.push(`<li><strong>Gate (${g.label}, max ${g.cap}):</strong> ${g.reason}</li>`);
+          }
+          for (const e of report.errorFlags) {
+            items.push(`<li><strong>${e.label} (${e.source}):</strong> ${e.diagnosis}</li>`);
+          }
+          if (items.length === 0) {
+            items.push(`<li><strong>Recommended next step:</strong> ${report.archetype.sprint}</li>`);
+          }
+          gapsEl.innerHTML = items.join('');
         }
         if (state.unlocked && unlockedEl && metaEl) {
           unlockedEl.hidden = false;
-          metaEl.textContent = `Saved locally for ${state.unlocked.name} (${state.unlocked.email}) · Rated ${state.unlocked.rating}/5`;
+          metaEl.textContent = `Saved locally for ${state.unlocked.name} (${state.unlocked.email}) · Rated ${state.unlocked.rating}/5 · Archetype: ${report.archetype.name}`;
         }
       }
 
