@@ -23,7 +23,7 @@ const publicRoutes = [
 ];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL(process.env.SITE_URL || 'https://advegen.vercel.app');
+  const base = site ?? new URL(import.meta.env.SITE_URL || 'https://advegen.vercel.app');
   const entries = publicRoutes
     .map((route) => `  <url><loc>${new URL(route, base).toString()}</loc></url>`)
     .join('\n');

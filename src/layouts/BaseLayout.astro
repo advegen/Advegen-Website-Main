@@ -19,7 +19,7 @@ interface Props {
   schema?: SchemaNode[];
 }
 
-const { title, description, canonical, noindex = false, boot = true, schema = [] } = Astro.props;
+const { title, description, canonical, noindex = false, schema = [] } = Astro.props;
 const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
 const schemaJson = JSON.stringify({
   '@context': 'https://schema.org',

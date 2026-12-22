@@ -63,17 +63,18 @@ export const brandsPage = {
       href: undefined,
     },
     {
-      name: 'Brandvegen',
-      status: 'Cohort in preparation',
-      note: 'An education programme built by Abdul Hadi with the Advegen team.',
-      href: '/brandvegen/',
-      linkLabel: 'View Brandvegen',
-    },
-    {
-      name: 'Next project',
+      name: 'Your Brand',
       status: 'Open',
       note: 'The next project slot is open for a discovery call.',
-      href: undefined,
+      href: '/contact/',
+      linkLabel: 'Start a discovery call',
+    },
+    {
+      name: 'Brands we like to work with',
+      status: 'Explore',
+      note: 'See the sectors and founders we partner best with.',
+      href: '/who-we-work-with/',
+      linkLabel: 'Explore who it is for',
     },
   ],
   filter: {

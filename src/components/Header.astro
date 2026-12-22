@@ -1,7 +1,6 @@
 ---
 import { sideNav } from '../content/site';
 import { home } from '../content/home';
-import { themeUi } from '../content/tools';
 
 interface Props {
   current?: string;
@@ -9,11 +8,6 @@ interface Props {
 
 const { current } = Astro.props;
 const arrow = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
-const themeState = {
-  lightYellow: `${themeUi.lightYellow} appearance active. Switch to ${themeUi.lightPurple.toLowerCase()} appearance.`,
-  lightPurple: `${themeUi.lightPurple} appearance active. Switch to ${themeUi.purpleDark.toLowerCase()} appearance.`,
-  purpleDark: `${themeUi.purpleDark} appearance active. Switch to ${themeUi.lightYellow.toLowerCase()} appearance.`,
-};
 ---
 
 <header class="landing-header fatima-header">

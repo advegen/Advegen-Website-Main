@@ -90,13 +90,26 @@ function initials(name: string) {
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 12px 18px;
+      padding: 12px 44px 12px 22px;
       border-radius: 9999px;
-      border: 1px solid #3d1a54;
-      background: #3d1a54;
+      border: 1.5px solid #3d1a54;
+      background-color: #3d1a54;
       color: #ffffff;
       cursor: pointer;
-      outline-offset: 3px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5b82e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 16px 16px;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .roster-select:hover,
+    .roster-select:focus-visible {
+      background-color: #240e33;
+      border-color: #f5b82e;
+      outline: 2px solid #f5b82e;
+      outline-offset: 2px;
     }
     .roster-select option {
       background: #ffffff;
@@ -185,18 +198,21 @@ function initials(name: string) {
     }
   </style>
 
-  <script is:inline>
+  <script>
     function bindRosterSelect() {
-      const select = document.querySelector('[data-roster-select]');
-      const cards = document.querySelectorAll('.roster-card');
-      if (!select) return;
-      select.addEventListener('change', () => {
+      const select = document.querySelector<HTMLSelectElement>('[data-roster-select]');
+      const cards = document.querySelectorAll<HTMLElement>('.roster-card');
+      if (!select || select.dataset.bound === 'true') return;
+      select.dataset.bound = 'true';
+      const applyFilter = () => {
         const value = select.value;
         cards.forEach((card) => {
           const groups = (card.getAttribute('data-groups') || '').split(' ');
           card.hidden = !groups.includes(value);
         });
-      });
+      };
+      select.addEventListener('change', applyFilter);
+      applyFilter();
     }
     bindRosterSelect();
     document.addEventListener('astro:page-load', bindRosterSelect);
