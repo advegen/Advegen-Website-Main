@@ -1,18 +1,69 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageShell from '../../components/PageShell.astro';
+import Footer from '../../components/Footer.astro';
 import LegalDocument from '../../components/LegalDocument.astro';
 import { terms } from '../../content/legal';
 ---
 
-<BaseLayout
-  title={terms.meta.title}
-  description={terms.meta.description}
-  canonical={terms.meta.canonical}
-  noindex
-  boot={false}
->
-  <PageShell>
-    <LegalDocument doc={terms} />
-  </PageShell>
+<BaseLayout title={terms.meta.title} description={terms.meta.description} canonical={terms.meta.canonical} noindex boot={false}>
+  <section class="legal-shell">
+    <div class="landing-inner">
+      <div class="legal-controls">
+        <button type="button" class="legal-tab is-active" data-legal-view="full">Full Document</button>
+        <button type="button" class="legal-tab" data-legal-view="tldr">TL;DR Summary</button>
+        <button type="button" class="legal-tab" data-legal-view="take">Advegen's Take</button>
+      </div>
+
+      <div data-legal-panel="full">
+        <LegalDocument doc={terms} />
+      </div>
+
+      <div class="legal-card" data-legal-panel="tldr" hidden>
+        <p class="legal-eyebrow">Plain Language · No LLM</p>
+        <h2>Terms TL;DR</h2>
+        <ul>
+          <li>Every project starts with a discovery call before any written quote.</li>
+          <li>Quotes are binding only once accepted in writing.</li>
+          <li>Final ownership and deliverables follow the signed project agreement.</li>
+          <li>The free landing page waitlist is free to join; eligibility is confirmed on response.</li>
+        </ul>
+      </div>
+
+      <div class="legal-card" data-legal-panel="take" hidden>
+        <p class="legal-eyebrow">Strategic Note</p>
+        <h2>Advegen's Take</h2>
+        <p>Clear terms protect both sides. We scope honestly, put expectations in writing before work starts, and avoid surprise retainers or vague promises.</p>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+
+  <style>
+    .legal-shell { background: #faf8fc; padding: clamp(48px, 6vw, 88px) 0; min-height: 70vh; }
+    .legal-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .legal-tab { font-family: var(--body); font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 9999px; border: 1px solid #e4e2e7; background: #fff; color: #1a1622; cursor: pointer; }
+    .legal-tab.is-active { background: #3d1a54; border-color: #3d1a54; color: #fff; }
+    .legal-card { background: #fff; border: 1px solid #e4e2e7; border-radius: 20px; padding: clamp(28px, 4vw, 44px); max-width: 780px; }
+    .legal-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #8a5e00; margin: 0 0 8px; }
+    .legal-card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 36px); color: #1a1622; margin: 0 0 16px; }
+    .legal-card p, .legal-card li { font-family: var(--body); font-size: 15px; line-height: 1.65; color: #322e3b; }
+    .legal-card ul { padding-left: 20px; display: grid; gap: 10px; }
+  </style>
+
+  <script>
+    function bindLegalTabs() {
+      const tabs = document.querySelectorAll<HTMLButtonElement>('[data-legal-view]');
+      const panels = document.querySelectorAll<HTMLElement>('[data-legal-panel]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.legalView;
+          tabs.forEach((t) => t.classList.toggle('is-active', t.dataset.legalView === target));
+          panels.forEach((p) => { p.hidden = p.dataset.legalPanel !== target; });
+        });
+      });
+    }
+    bindLegalTabs();
+    document.addEventListener('astro:page-load', bindLegalTabs);
+  </script>
 </BaseLayout>

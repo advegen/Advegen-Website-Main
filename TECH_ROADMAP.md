@@ -65,3 +65,8 @@ Add these **only when the matching real content or design slice is ready** so th
 - Add a server-side upload endpoint (`/api/brand-analyzer/submit`) backed by a dedicated Advegen Google Drive folder using `GOOGLE_DRIVE_FOLDER_ID` and `GOOGLE_SERVICE_ACCOUNT_KEY` in Vercel Environment Variables.
 - Update Brand Analyzer privacy copy before enabling uploads so users know submitted assets leave their device.
 - Until Stage 4 is enabled, Brand Analyzer remains 100% client-side with persistent `localStorage` memory and zero network requests.
+
+
+### Stage 5 — Brand Analyzer LLM Text Report (Future)
+- Allow users to export a clean plain-text (`.txt`) diagnostic report from Brand Analyzer and optionally request an LLM-assisted narrative summary.
+- Keep zero LLM/API calls in the current static pilot.

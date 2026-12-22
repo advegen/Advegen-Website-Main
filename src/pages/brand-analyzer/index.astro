@@ -60,9 +60,14 @@ const faq = [
 
       <div class="ba-result-card" data-ba-result>
         <div class="ba-result-head">
-          <div>
-            <p class="ba-eyebrow-dark">Your Snapshot</p>
-            <p class="ba-score" data-ba-score>Ready</p>
+          <div class="ba-donut-wrap">
+            <svg class="ba-donut" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+              <circle class="ba-donut-track" cx="60" cy="60" r="50" />
+              <circle class="ba-donut-fill" cx="60" cy="60" r="50" data-ba-ring />
+            </svg>
+            <div class="ba-donut-center">
+              <p class="ba-score" data-ba-score>0%</p>
+            </div>
           </div>
           <p class="ba-verdict" data-ba-verdict>
             Add any file above and we will check it against five core brand foundations.
@@ -304,10 +309,40 @@ const faq = [
       gap: 16px;
       margin-bottom: 24px;
     }
+    .ba-donut-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      flex: none;
+    }
+    .ba-donut {
+      transform: rotate(-90deg);
+    }
+    .ba-donut-track {
+      fill: none;
+      stroke: #f4eff8;
+      stroke-width: 12;
+    }
+    .ba-donut-fill {
+      fill: none;
+      stroke: #f5b82e;
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 314.16;
+      stroke-dashoffset: 314.16;
+      transition: stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ba-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .ba-score {
       font-family: var(--display);
       font-weight: 400;
-      font-size: clamp(32px, 4vw, 48px);
+      font-size: 22px;
       color: #3d1a54;
       margin: 0;
     }
@@ -496,7 +531,13 @@ const faq = [
             .join('');
         }
         const report = runBrandAnalysis(state.files);
-        if (scoreEl) scoreEl.textContent = state.files.length ? `${report.finalScore}/100` : 'Ready';
+        const ring = section?.querySelector<SVGCircleElement>('[data-ba-ring]');
+        if (ring) {
+          const circumference = 314.16;
+          const pct = state.files.length ? report.finalScore : 0;
+          ring.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+        }
+        if (scoreEl) scoreEl.textContent = state.files.length ? `${report.finalScore}%` : '0%';
         if (verdictEl) {
           if (!state.files.length) {
             verdictEl.textContent = 'Add any file above and we will evaluate it with the 4-pillar Advegen BrandAnalyzer v2.1 rubric (35 / 25 / 25 / 15).';
