@@ -8237,3 +8237,12 @@ html[data-theme="purple-dark"] .squad-tagline {
     text-align: left;
   }
 }
+
+
+/* Footer CTA slider animation */
+.footer-cta-slide .landing-cta-arrow {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footer-cta-slide:hover .landing-cta-arrow {
+  transform: translateX(4px);
+}
