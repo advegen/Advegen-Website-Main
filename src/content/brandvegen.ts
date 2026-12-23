@@ -9,17 +9,26 @@ export const brandvegen = {
     label: 'Education programme',
     heading: 'Master stroke of branding.',
     subline: 'Why only set the shot. Set the scale, impact and pop.',
-    lede: 'Teaching you branding one brand at a time. Built by Abdul Hadi with the Advegen team, moving across three stages from study to launch.',
+    lede: 'Brandvegen reflects two things at Advegen: our branding prowess and our strategic mindset. Cohort in preparation.',
     status: 'Cohort in preparation',
     image: '/assets/images/brandvegen/hero-bokeh.jpg',
     imageAlt: 'MS Dhoni walking out with a bat against a glowing stadium crowd',
   },
+  recordStrip: {
+    label: 'The Captain Cool benchmark',
+    items: [
+      { value: '07', label: 'Jersey · Calm under pressure' },
+      { value: '3', label: 'ICC white-ball trophies as captain' },
+      { value: '10,773', label: 'ODI runs · 50.57 average' },
+      { value: '350', label: 'ODIs · Longevity at the crease' },
+    ],
+  },
   intro: {
-    label: 'Programme',
-    heading: 'Why only set the shot.',
+    label: 'Why MS Dhoni',
+    heading: 'Read the field first.',
     paragraphs: [
-      'Most people learn digital marketing as a list of buttons, posts and short-term tactics. Brandvegen takes the slower, sharper route. We teach you how to think like MS Dhoni at the crease: read the field, hold your nerve, and play the master stroke of branding when it counts.',
-      'Teaching you branding one brand at a time, this education programme built by Abdul Hadi with the Advegen team sits alongside our core services of Branding, SEO and Content. Enrolment status, dates and price are not published on the site.',
+      'Known as Captain Cool, Mahi, and Thala, MS Dhoni never rushed a finish. He read the field, protected his wicket, and chose the exact moment to shift the match. That is the strategic mindset behind every Advegen brand.',
+      'Built by Abdul Hadi with the Advegen team, Brandvegen teaches you branding one brand at a time. It sits alongside our core services of Branding, SEO and Content. Enrolment, dates and price are not published on the site.',
     ],
     image: '/assets/images/brandvegen/philosophy-kneel.jpg',
     imageAlt: 'MS Dhoni kneeling calmly beside the stumps resting his gloved hands on his bat',
@@ -29,12 +38,12 @@ export const brandvegen = {
     items: [
       { label: 'Status', value: 'Cohort in preparation' },
       { label: 'Built by', value: 'Abdul Hadi with the Advegen team' },
-      { label: 'Stages', value: 'Three stages, from study to launch' },
+      { label: 'Focus', value: 'Branding prowess and strategic mindset' },
     ],
   },
   pillars: {
     label: 'The standard',
-    heading: 'Set the scale, impact and pop.',
+    heading: 'Scale, impact and pop.',
     subline: 'Three measures that separate a brand marketer from someone just running ads.',
     items: [
       {
@@ -43,7 +52,7 @@ export const brandvegen = {
         text: 'Build systems that hold weight beyond a single post, campaign or trend cycle.',
         image: '/assets/images/brandvegen/alt-test-whites.jpg',
         imageAlt: 'MS Dhoni in Test cricket whites reaching high above the stumps with bat and ball in view',
-        position: 'center 20%',
+        position: 'center 25%',
       },
       {
         index: '02',
@@ -52,7 +61,7 @@ export const brandvegen = {
         webp: '/assets/images/brandvegen/impact-drive.webp',
         image: '/assets/images/brandvegen/impact-drive.jpg',
         imageAlt: 'MS Dhoni following through on a lofted drive beside the stumps',
-        position: 'center 18%',
+        position: 'center 15%',
       },
       {
         index: '03',
@@ -60,13 +69,13 @@ export const brandvegen = {
         text: 'Bring clarity, courage and craft so the brand stands out without shouting.',
         image: '/assets/images/brandvegen/pop-celebrate.jpg',
         imageAlt: 'Young MS Dhoni celebrating a match moment with a raised fist',
-        position: 'center 15%',
+        position: 'center 12%',
       },
     ],
   },
   stages: {
     label: 'Three stages',
-    heading: 'Teaching you branding one brand at a time.',
+    heading: 'One brand at a time.',
     subline:
       'From mentor-led study to launch and brand marketing. Each stage builds on the one before it.',
     items: [
@@ -76,6 +85,7 @@ export const brandvegen = {
         text: 'Study branding and apply it hands-on, with mentor-led guidance. Learn to read the field before playing the shot.',
         image: '/assets/images/brandvegen/stage-01-guide.jpg',
         imageAlt: 'MS Dhoni in wicketkeeping pads pointing upward on the field',
+        position: 'center 18%',
         rotated: false,
       },
       {
@@ -84,6 +94,7 @@ export const brandvegen = {
         text: 'Turn theory into work you can stand behind. Launch your own studio or build a personal brand with real structure.',
         image: '/assets/images/brandvegen/stage-02-launch.jpg',
         imageAlt: 'Young MS Dhoni adjusting his bat over his shoulder in light blue kit',
+        position: 'center 18%',
         rotated: false,
       },
       {
@@ -92,6 +103,7 @@ export const brandvegen = {
         text: 'Become a brand marketer and rebrand digital marketing. Step into the final stage and join the Advegen team.',
         image: '/assets/images/brandvegen/stage-03-chepauk.jpg',
         imageAlt: 'MS Dhoni walking out under the floodlights at Chepauk stadium',
+        position: 'center center',
         rotated: true,
       },
     ],

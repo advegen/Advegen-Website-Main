@@ -33,7 +33,6 @@ const faq = [
   <Header current="/brand-analyzer/" />
 
   <section class="ba-hero ba-hero-takeover">
-    <p class="ba-hero-bg-hook" aria-hidden="true">Save your brand before it's too late.</p>
     <img
       src="/assets/images/brand-analyzer-hero.jpg"
       alt="Fielder diving full stretch to catch a cricket ball"
@@ -41,11 +40,15 @@ const faq = [
       loading="eager"
       decoding="async"
     />
-    <div class="landing-inner ba-hero-content">
-      <p class="ba-hero-lede">Drop a logo, creative or brand kit for an instant rubric snapshot.</p>
-      <div class="ba-hero-actions">
-        <a class="ba-cta-saffron" href="#analyzer-drop">Try it now</a>
-      </div>
+    <div class="landing-inner ba-hero-overlay-text">
+      <h1 class="ba-hero-top-hook">Let us save your brand before it's too late.</h1>
+    </div>
+  </section>
+
+  <section class="ba-hero-intro">
+    <div class="landing-inner ba-hero-intro-inner">
+      <p class="ba-hero-intro-desc">Drop a logo, creative or brand kit for an instant rubric snapshot built on Advegen's strategy system.</p>
+      <a class="ba-cta-saffron" href="#analyzer-drop">Try it now</a>
     </div>
   </section>
 
@@ -245,6 +248,47 @@ const faq = [
     .ba-cta-saffron:hover { background: #dda629; }
     .ba-cta-outline { background: #ffffff; color: #1a1622; border-color: #e4e2e7; }
     .ba-cta-outline:hover { border-color: #3d1a54; }
+    .ba-hero-overlay-text {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      padding: clamp(24px, 4vw, 48px) 0;
+    }
+    .ba-hero-top-hook {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(24px, 3.8vw, 52px);
+      line-height: 1.08;
+      color: #ffffff;
+      margin: 0;
+      max-width: 24ch;
+      background: rgba(15, 13, 20, 0.72);
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .ba-hero-intro {
+      background: #240e33;
+      color: #ffffff;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ba-hero-intro-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .ba-hero-intro-desc {
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: #faf8fc;
+      margin: 0;
+      max-width: 640px;
+    }
     .ba-workspace {
       background: #faf8fc;
       padding: clamp(48px, 6vw, 88px) 0;
