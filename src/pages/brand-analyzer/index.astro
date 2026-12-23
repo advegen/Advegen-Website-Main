@@ -43,8 +43,15 @@ const faq = [
           <a class="ba-cta-ghost" href="/resources/">Open Livebook</a>
         </div>
       </div>
-      <div class="ba-hero-visual" aria-hidden="true">
-        <span>Preview Slot</span>
+      <div class="ba-hero-visual">
+        <img
+          src="/assets/images/brand-analyzer-hero.jpg"
+          alt="Fielder diving full stretch to catch a cricket ball"
+          class="ba-hero-img"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="ba-hero-badge">Advegen Rubric</span>
       </div>
     </div>
   </section>
@@ -541,17 +548,31 @@ const faq = [
       align-items: center;
     }
     .ba-hero-visual {
+      position: relative;
       aspect-ratio: 4 / 3;
       border-radius: 20px;
-      background: #3d1a54;
-      border: 1.5px dashed #5a2b7a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e4e2e7;
+      overflow: hidden;
+      background: #240e33;
+      border: 1.5px solid #5a2b7a;
+    }
+    .ba-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .ba-hero-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #f5b82e;
+      color: #1a1622;
       font-family: var(--body);
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
