@@ -40,8 +40,8 @@ const faq = [
       loading="eager"
       decoding="async"
     />
-    <div class="landing-inner ba-hero-overlay-text">
-      <h1 class="ba-hero-top-hook">Let us save your brand before it's too late.</h1>
+    <div class="ba-hero-overlay-text">
+      <h1 class="ba-hero-top-hook">Let us save your Brand</h1>
     </div>
   </section>
 
@@ -249,24 +249,26 @@ const faq = [
     .ba-cta-outline { background: #ffffff; color: #1a1622; border-color: #e4e2e7; }
     .ba-cta-outline:hover { border-color: #3d1a54; }
     .ba-hero-overlay-text {
-      position: relative;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 3;
       width: 100%;
-      display: flex;
-      align-items: flex-start;
-      padding: clamp(24px, 4vw, 48px) 0;
+      padding: clamp(8px, 1.5vw, 18px) clamp(12px, 2vw, 28px) 0;
+      text-align: center;
+      pointer-events: none;
     }
     .ba-hero-top-hook {
       font-family: var(--display);
       font-weight: 400;
-      font-size: clamp(24px, 3.8vw, 52px);
-      line-height: 1.08;
+      font-size: clamp(22px, 5.4vw, 88px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
       color: #ffffff;
       margin: 0;
-      max-width: 24ch;
-      background: rgba(15, 13, 20, 0.72);
-      padding: 12px 18px;
-      border-radius: 10px;
+      white-space: nowrap;
+      width: 100%;
     }
     .ba-hero-intro {
       background: #240e33;
