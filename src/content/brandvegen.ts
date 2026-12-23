@@ -2,22 +2,27 @@ export const brandvegen = {
   meta: {
     title: 'Brandvegen | Branding education programme in Pakistan',
     description:
-      'Brandvegen is an education programme by Abdul Hadi and the Advegen team. Three stages cover branding, launch and brand marketing. Cohort in preparation.',
+      'Brandvegen is an education programme by Abdul Hadi and the Advegen team. Teaching you branding one brand at a time, across three stages from study to launch. Cohort in preparation.',
     canonical: '/brandvegen/',
   },
   hero: {
     label: 'Education programme',
-    heading: 'The Brandvegen education programme.',
-    lede: 'An education programme built by Abdul Hadi with the Advegen team. It moves through three stages, from study to launch.',
+    heading: 'Master stroke of branding.',
+    subline: 'Why only set the shot. Set the scale, impact and pop.',
+    lede: 'Teaching you branding one brand at a time. Built by Abdul Hadi with the Advegen team, moving across three stages from study to launch.',
     status: 'Cohort in preparation',
+    image: '/assets/images/brandvegen/hero-bokeh.jpg',
+    imageAlt: 'MS Dhoni walking out with a bat against a glowing stadium crowd',
   },
   intro: {
     label: 'Programme',
-    heading: 'Built by Abdul Hadi.',
+    heading: 'Why only set the shot.',
     paragraphs: [
-      'Brandvegen is an education programme built by Abdul Hadi with the Advegen team. It sits alongside the agency core services of Branding, SEO and Content.',
-      'The programme moves through three stages, from mentor-led study to launch and brand marketing. Enrolment status, dates and price are not published on the site.',
+      'Most people learn digital marketing as a list of buttons, posts and short-term tactics. Brandvegen takes the slower, sharper route. We teach you how to think like MS Dhoni at the crease: read the field, hold your nerve, and play the master stroke of branding when it counts.',
+      'Teaching you branding one brand at a time, this education programme built by Abdul Hadi with the Advegen team sits alongside our core services of Branding, SEO and Content. Enrolment status, dates and price are not published on the site.',
     ],
+    image: '/assets/images/brandvegen/philosophy-kneel.jpg',
+    imageAlt: 'MS Dhoni kneeling calmly beside the stumps resting his gloved hands on his bat',
   },
   facts: {
     label: 'At a glance',
@@ -27,24 +32,67 @@ export const brandvegen = {
       { label: 'Stages', value: 'Three stages, from study to launch' },
     ],
   },
+  pillars: {
+    label: 'The standard',
+    heading: 'Set the scale, impact and pop.',
+    subline: 'Three measures that separate a brand marketer from someone just running ads.',
+    items: [
+      {
+        index: '01',
+        title: 'Scale',
+        text: 'Build systems that hold weight beyond a single post, campaign or trend cycle.',
+        image: '/assets/images/brandvegen/alt-test-whites.jpg',
+        imageAlt: 'MS Dhoni in Test cricket whites reaching high above the stumps with bat and ball in view',
+        position: 'center 20%',
+      },
+      {
+        index: '02',
+        title: 'Impact',
+        text: 'Shape positioning people remember long after they leave the screen.',
+        webp: '/assets/images/brandvegen/impact-drive.webp',
+        image: '/assets/images/brandvegen/impact-drive.jpg',
+        imageAlt: 'MS Dhoni following through on a lofted drive beside the stumps',
+        position: 'center 18%',
+      },
+      {
+        index: '03',
+        title: 'Pop',
+        text: 'Bring clarity, courage and craft so the brand stands out without shouting.',
+        image: '/assets/images/brandvegen/pop-celebrate.jpg',
+        imageAlt: 'Young MS Dhoni celebrating a match moment with a raised fist',
+        position: 'center 15%',
+      },
+    ],
+  },
   stages: {
     label: 'Three stages',
-    heading: 'How the programme moves.',
+    heading: 'Teaching you branding one brand at a time.',
+    subline:
+      'From mentor-led study to launch and brand marketing. Each stage builds on the one before it.',
     items: [
       {
         index: '01',
         name: 'Study and apply.',
-        text: 'Study branding and apply it hands-on, with mentor-led guidance. This is the first of three stages.',
+        text: 'Study branding and apply it hands-on, with mentor-led guidance. Learn to read the field before playing the shot.',
+        image: '/assets/images/brandvegen/stage-01-guide.jpg',
+        imageAlt: 'MS Dhoni in wicketkeeping pads pointing upward on the field',
+        rotated: false,
       },
       {
         index: '02',
         name: 'Launch a studio or brand.',
-        text: 'Launch your own studio or build a personal brand. This is the second stage of the programme.',
+        text: 'Turn theory into work you can stand behind. Launch your own studio or build a personal brand with real structure.',
+        image: '/assets/images/brandvegen/stage-02-launch.jpg',
+        imageAlt: 'Young MS Dhoni adjusting his bat over his shoulder in light blue kit',
+        rotated: false,
       },
       {
         index: '03',
-        name: 'Join the Advegen team.',
-        text: 'Become a brand marketer and join Advegen. This is the third stage of the programme.',
+        name: 'Become a brand marketer.',
+        text: 'Become a brand marketer and rebrand digital marketing. Step into the final stage and join the Advegen team.',
+        image: '/assets/images/brandvegen/stage-03-chepauk.jpg',
+        imageAlt: 'MS Dhoni walking out under the floodlights at Chepauk stadium',
+        rotated: true,
       },
     ],
   },
@@ -55,7 +103,7 @@ export const brandvegen = {
       {
         question: 'What is Brandvegen?',
         answer:
-          'Brandvegen is an education programme built by Abdul Hadi with the Advegen team. It runs through three stages covering study, launch and brand marketing.',
+          'Brandvegen is an education programme built by Abdul Hadi with the Advegen team. Teaching you branding one brand at a time, it runs through three stages covering study, launch and brand marketing.',
       },
       {
         question: 'Who built Brandvegen?',
@@ -71,8 +119,10 @@ export const brandvegen = {
   },
   cta: {
     label: 'Brandvegen',
-    heading: 'Talk to us about Brandvegen.',
+    heading: 'Rebrand digital marketing.',
     body: 'Cohort in preparation. Send a message through the contact page to ask about the programme.',
     action: { label: 'Start a conversation', href: '/contact/' },
+    image: '/assets/images/brandvegen/cta-bat-raise.jpg',
+    imageAlt: 'MS Dhoni raising his bat toward the stadium crowd',
   },
 } as const;
