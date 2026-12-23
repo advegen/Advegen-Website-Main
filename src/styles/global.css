@@ -8348,3 +8348,19 @@ html[data-theme="light-yellow"] {
 .landing-nav a {
   white-space: nowrap;
 }
+
+
+/* Single-line concise Boldonse display headings (no clashing wrapped lines) */
+.landing-section-head h2,
+.legal-doc-title,
+.legal-card h2 {
+  white-space: nowrap;
+  line-height: 1.15;
+}
+@media (max-width: 640px) {
+  .landing-section-head h2,
+  .legal-doc-title,
+  .legal-card h2 {
+    white-space: normal;
+  }
+}

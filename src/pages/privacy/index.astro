@@ -10,7 +10,7 @@ import { privacy } from '../../content/legal';
     <div class="landing-inner">
       <div class="legal-controls">
         <button type="button" class="legal-tab is-active" data-legal-view="full">Full Document</button>
-        <button type="button" class="legal-tab" data-legal-view="tldr">TL;DR Summary</button>
+        <button type="button" class="legal-tab" data-legal-view="tldr">TLDR</button>
         <button type="button" class="legal-tab" data-legal-view="take">Advegen's Take</button>
       </div>
 
@@ -19,20 +19,44 @@ import { privacy } from '../../content/legal';
       </div>
 
       <div class="legal-card" data-legal-panel="tldr" hidden>
-        <p class="legal-eyebrow">Plain Language · No LLM</p>
-        <h2>Privacy TL;DR</h2>
-        <ul>
-          <li>We only collect what you intentionally send via the contact form, waitlist, WhatsApp or LinkedIn.</li>
-          <li>Brand Analyzer runs locally in your browser during this pilot.</li>
-          <li>We do not sell your personal details.</li>
-          <li>You can ask us to update or delete your details anytime.</li>
-        </ul>
+        <p class="legal-eyebrow">Plain Language</p>
+        <h2>Privacy TLDR</h2>
+        <ol class="tldr-list">
+          <li><strong>Minimum collection:</strong> We only collect details you intentionally submit through our contact form, waitlist, WhatsApp or LinkedIn. Nothing is harvested silently in the background.</li>
+          <li><strong>No data sales:</strong> We never sell, rent or trade your personal details to data brokers, advertisers or unrelated third parties.</li>
+          <li><strong>Local Brand Analyzer:</strong> During this pilot, files dropped into Brand Analyzer are checked inside your browser. Zero files leave your device.</li>
+          <li><strong>Browser memory:</strong> Saved Brand Analyzer progress stays in your own device's localStorage and can be cleared anytime with one click.</li>
+          <li><strong>Hosting logs:</strong> Vercel processes standard request metadata (IP, browser type, timestamps) strictly to deliver pages safely and block abuse.</li>
+          <li><strong>Anti-spam checks:</strong> Forms use rate limiting, validation and hidden honeypot fields to keep submissions clean and reliable.</li>
+          <li><strong>Remote global team:</strong> Advegen operates remotely from Pakistan; information may be processed on global cloud servers under provider safeguards.</li>
+          <li><strong>Third-party links:</strong> External sites like LinkedIn, Instagram, TikTok, Pinterest and WhatsApp follow their own privacy policies.</li>
+          <li><strong>Retention discipline:</strong> We keep enquiries and project messages only as long as needed to reply, deliver agreed work or satisfy legal duties.</li>
+          <li><strong>Your rights:</strong> You may ask to view, correct, restrict, export or delete personal details we hold about you at any time.</li>
+          <li><strong>Adults only:</strong> Our services are built for businesses and individuals aged 18+; we do not knowingly collect data from children under 13.</li>
+          <li><strong>Policy updates:</strong> Any future changes, including optional Drive sync, will be posted here with an updated date before taking effect.</li>
+        </ol>
       </div>
 
       <div class="legal-card" data-legal-panel="take" hidden>
-        <p class="legal-eyebrow">Strategic Note</p>
+        <p class="legal-eyebrow">Strategic View</p>
         <h2>Advegen's Take</h2>
-        <p>Privacy should be readable, not buried in legalese. We collect the minimum needed to run a real discovery call and keep client work protected until approved for publication.</p>
+        <div class="take-grid">
+          <section><h3>1. Privacy without theatre</h3><p>Most agencies bury simple practices inside dense copy designed to look impressive. We prefer stating plainly what we collect, why we need it and where it goes.</p></section>
+          <section><h3>2. Local-first tools</h3><p>Brand Analyzer runs on your device so you can test drafts safely before ever speaking to a team member. Convenience should never force unnecessary uploads.</p></section>
+          <section><h3>3. Respect for client confidentiality</h3><p>Work shared during discovery stays private until written approval clears anything for publication. Client trust outlasts any single case study.</p></section>
+          <section><h3>4. Clean security basics</h3><p>HTTPS, strict Content Security Policy headers, HSTS and input validation are baseline craft, not premium add-ons reserved for enterprise budgets.</p></section>
+          <section><h3>5. Honest future disclosures</h3><p>If optional cloud sync or analytics are added later, we update this document first and make opt-in choices unmistakable.</p></section>
+          <section><h3>6. Direct human accountability</h3><p>If you want your details updated or removed, message us directly on our contact page, WhatsApp or LinkedIn and a real person handles it.</p></section>
+        </div>
+        <div class="take-rules">
+          <h3>Non-Negotiable Terms</h3>
+          <ul>
+            <li>No selling or renting personal data.</li>
+            <li>No hidden file uploads in the local Brand Analyzer pilot.</li>
+            <li>No publishing client names, logos or outcomes without approval.</li>
+            <li>Immediate removal on verified deletion request.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -40,15 +64,19 @@ import { privacy } from '../../content/legal';
   <Footer />
 
   <style>
-    .legal-shell { background: #faf8fc; padding: clamp(48px, 6vw, 88px) 0; min-height: 70vh; }
-    .legal-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .legal-shell { background: #faf8fc; padding: clamp(44px, 5vw, 80px) 0; min-height: 70vh; }
+    .legal-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .legal-tab { font-family: var(--body); font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 9999px; border: 1px solid #e4e2e7; background: #fff; color: #1a1622; cursor: pointer; }
     .legal-tab.is-active { background: #3d1a54; border-color: #3d1a54; color: #fff; }
-    .legal-card { background: #fff; border: 1px solid #e4e2e7; border-radius: 20px; padding: clamp(28px, 4vw, 44px); max-width: 780px; }
+    .legal-card { background: #fff; border: 1px solid #e4e2e7; border-radius: 20px; padding: clamp(28px, 4vw, 48px); max-width: 780px; }
     .legal-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #8a5e00; margin: 0 0 8px; }
-    .legal-card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 36px); color: #1a1622; margin: 0 0 16px; }
-    .legal-card p, .legal-card li { font-family: var(--body); font-size: 15px; line-height: 1.65; color: #322e3b; }
-    .legal-card ul { padding-left: 20px; display: grid; gap: 10px; }
+    .legal-card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3vw, 34px); color: #1a1622; margin: 0 0 20px; line-height: 1.15; }
+    .tldr-list { margin: 0; padding-left: 20px; display: grid; gap: 14px; font-family: var(--body); font-size: 15px; line-height: 1.6; color: #322e3b; }
+    .take-grid { display: grid; gap: 20px; }
+    .take-grid h3, .take-rules h3 { font-family: var(--body); font-size: 16px; font-weight: 800; color: #3d1a54; margin: 0 0 6px; }
+    .take-grid p { font-family: var(--body); font-size: 15px; line-height: 1.65; color: #322e3b; margin: 0; }
+    .take-rules { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e4e2e7; }
+    .take-rules ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; font-family: var(--body); font-size: 14px; font-weight: 600; color: #1a1622; }
   </style>
 
   <script>

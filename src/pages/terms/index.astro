@@ -10,7 +10,7 @@ import { terms } from '../../content/legal';
     <div class="landing-inner">
       <div class="legal-controls">
         <button type="button" class="legal-tab is-active" data-legal-view="full">Full Document</button>
-        <button type="button" class="legal-tab" data-legal-view="tldr">TL;DR Summary</button>
+        <button type="button" class="legal-tab" data-legal-view="tldr">TLDR</button>
         <button type="button" class="legal-tab" data-legal-view="take">Advegen's Take</button>
       </div>
 
@@ -19,20 +19,44 @@ import { terms } from '../../content/legal';
       </div>
 
       <div class="legal-card" data-legal-panel="tldr" hidden>
-        <p class="legal-eyebrow">Plain Language · No LLM</p>
-        <h2>Terms TL;DR</h2>
-        <ul>
-          <li>Every project starts with a discovery call before any written quote.</li>
-          <li>Quotes are binding only once accepted in writing.</li>
-          <li>Final ownership and deliverables follow the signed project agreement.</li>
-          <li>The free landing page waitlist is free to join; eligibility is confirmed on response.</li>
-        </ul>
+        <p class="legal-eyebrow">Plain Language</p>
+        <h2>Terms TLDR</h2>
+        <ol class="tldr-list">
+          <li><strong>Agreement on use:</strong> Browsing this site, submitting an enquiry or accepting a quote means agreeing to these Terms and our Privacy Policy.</li>
+          <li><strong>Discovery first:</strong> Every engagement begins with a discovery call before any written scope, timeline or price is issued.</li>
+          <li><strong>No surprise pricing:</strong> Visiting the website creates no fixed package commitment; only signed written quotations are binding.</li>
+          <li><strong>Third-party costs:</strong> Fonts, stock licences, hosting and paid media spend sit outside agency fees unless explicitly listed in your quote.</li>
+          <li><strong>Your materials stay yours:</strong> You keep full ownership of briefs and brand assets you share; we use them only to deliver agreed work.</li>
+          <li><strong>Our IP stays protected:</strong> Website code, unpaid concepts, BrandAnalyzer logic and Brandvegen curriculum belong to Advegen until agreed transfer.</li>
+          <li><strong>Directional pilot tool:</strong> Brand Analyzer offers guidance inside your browser and does not replace legal, trademark or formal strategy advice.</li>
+          <li><strong>Free waitlist:</strong> Joining the landing page waitlist is free and does not guarantee selection; availability is confirmed when we reply.</li>
+          <li><strong>Acceptable use:</strong> Do not scrape, abuse, impersonate or attempt to breach website security or submit malicious files.</li>
+          <li><strong>Honest limits:</strong> We do not guarantee specific rankings, traffic, leads or revenue; liability follows your signed agreement or paid fees.</li>
+          <li><strong>Good-faith resolution:</strong> Disputes are governed by the laws of Pakistan, starting with a 30-day informal resolution period in writing.</li>
+          <li><strong>Updates apply cleanly:</strong> Revisions take effect when posted here with an updated date; continued use indicates acceptance.</li>
+        </ol>
       </div>
 
       <div class="legal-card" data-legal-panel="take" hidden>
-        <p class="legal-eyebrow">Strategic Note</p>
+        <p class="legal-eyebrow">Strategic View</p>
         <h2>Advegen's Take</h2>
-        <p>Clear terms protect both sides. We scope honestly, put expectations in writing before work starts, and avoid surprise retainers or vague promises.</p>
+        <div class="take-grid">
+          <section><h3>1. Clarity before commitment</h3><p>Good partnerships start with aligned expectations. We never lock clients into vague scopes or inflated retainers before identifying the real problem.</p></section>
+          <section><h3>2. Ownership follows payment</h3><p>You keep everything you bring in. Final deliverables transfer cleanly as defined in the signed agreement once the work is settled in full.</p></section>
+          <section><h3>3. No guaranteed hype metrics</h3><p>No honest agency can guarantee rankings, virality or instant profit. We promise disciplined thinking, clear execution and straight reporting.</p></section>
+          <section><h3>4. Fair boundaries on unpaid concepts</h3><p>Exploratory thinking and frameworks created prior to engagement remain protected until commissioned and paid for under contract.</p></section>
+          <section><h3>5. Calm dispute handling</h3><p>Most misunderstandings resolve with a direct written conversation. Both sides agree to attempt resolution in good faith before escalating.</p></section>
+          <section><h3>6. Living documents</h3><p>As Advegen grows across branding, systems and education, these terms evolve transparently alongside the work we ship.</p></section>
+        </div>
+        <div class="take-rules">
+          <h3>Non-Negotiable Terms</h3>
+          <ul>
+            <li>Written scope and quotation before project work begins.</li>
+            <li>No ranking, traffic or conversion guarantees.</li>
+            <li>Respect for intellectual property on both sides.</li>
+            <li>30-day written good-faith resolution before formal claims.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -40,15 +64,19 @@ import { terms } from '../../content/legal';
   <Footer />
 
   <style>
-    .legal-shell { background: #faf8fc; padding: clamp(48px, 6vw, 88px) 0; min-height: 70vh; }
-    .legal-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .legal-shell { background: #faf8fc; padding: clamp(44px, 5vw, 80px) 0; min-height: 70vh; }
+    .legal-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .legal-tab { font-family: var(--body); font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 9999px; border: 1px solid #e4e2e7; background: #fff; color: #1a1622; cursor: pointer; }
     .legal-tab.is-active { background: #3d1a54; border-color: #3d1a54; color: #fff; }
-    .legal-card { background: #fff; border: 1px solid #e4e2e7; border-radius: 20px; padding: clamp(28px, 4vw, 44px); max-width: 780px; }
+    .legal-card { background: #fff; border: 1px solid #e4e2e7; border-radius: 20px; padding: clamp(28px, 4vw, 48px); max-width: 780px; }
     .legal-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #8a5e00; margin: 0 0 8px; }
-    .legal-card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 36px); color: #1a1622; margin: 0 0 16px; }
-    .legal-card p, .legal-card li { font-family: var(--body); font-size: 15px; line-height: 1.65; color: #322e3b; }
-    .legal-card ul { padding-left: 20px; display: grid; gap: 10px; }
+    .legal-card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3vw, 34px); color: #1a1622; margin: 0 0 20px; line-height: 1.15; }
+    .tldr-list { margin: 0; padding-left: 20px; display: grid; gap: 14px; font-family: var(--body); font-size: 15px; line-height: 1.6; color: #322e3b; }
+    .take-grid { display: grid; gap: 20px; }
+    .take-grid h3, .take-rules h3 { font-family: var(--body); font-size: 16px; font-weight: 800; color: #3d1a54; margin: 0 0 6px; }
+    .take-grid p { font-family: var(--body); font-size: 15px; line-height: 1.65; color: #322e3b; margin: 0; }
+    .take-rules { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e4e2e7; }
+    .take-rules ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; font-family: var(--body); font-size: 14px; font-weight: 600; color: #1a1622; }
   </style>
 
   <script>
