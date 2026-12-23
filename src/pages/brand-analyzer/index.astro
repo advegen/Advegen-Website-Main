@@ -33,6 +33,7 @@ const faq = [
   <Header current="/brand-analyzer/" />
 
   <section class="ba-hero ba-hero-takeover">
+    <p class="ba-hero-bg-hook" aria-hidden="true">Save your brand before it's too late.</p>
     <img
       src="/assets/images/brand-analyzer-hero.jpg"
       alt="Fielder diving full stretch to catch a cricket ball"
@@ -40,14 +41,10 @@ const faq = [
       loading="eager"
       decoding="async"
     />
-    <div class="ba-hero-scrim" aria-hidden="true"></div>
     <div class="landing-inner ba-hero-content">
-      <p class="ba-eyebrow">Advegen Brand Check</p>
-      <h1 class="ba-hero-title">Let us <span class="ba-highlight">save your brand</span> before it's too late.</h1>
       <p class="ba-hero-lede">Drop a logo, creative or brand kit for an instant rubric snapshot.</p>
       <div class="ba-hero-actions">
         <a class="ba-cta-saffron" href="#analyzer-drop">Try it now</a>
-        <a class="ba-cta-ghost" href="/resources/">Open Livebook</a>
       </div>
     </div>
   </section>
@@ -540,10 +537,28 @@ const faq = [
     .ba-hero-takeover {
       position: relative;
       overflow: hidden;
-      min-height: clamp(560px, 78vh, 820px);
+      min-height: clamp(460px, 70vh, 760px);
       display: flex;
-      align-items: flex-start;
-      padding: clamp(44px, 5vw, 72px) 0;
+      align-items: flex-end;
+      padding: clamp(28px, 4vw, 56px) 0;
+      background: #240e33;
+    }
+    .ba-hero-bg-hook {
+      position: absolute;
+      top: clamp(18px, 3vw, 40px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      text-align: center;
+      font-family: var(--display);
+      font-size: clamp(22px, 3.6vw, 56px);
+      line-height: 1;
+      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.22);
+      z-index: 1;
+      margin: 0;
+      pointer-events: none;
+      user-select: none;
     }
     .ba-hero-bg-img {
       position: absolute;
@@ -554,16 +569,15 @@ const faq = [
       object-position: center bottom;
       z-index: 0;
     }
-    .ba-hero-scrim {
-      display: none;
-    }
     .ba-hero-content {
       position: relative;
       z-index: 2;
-      max-width: 760px;
+      max-width: 560px;
     }
-    .ba-hero-takeover .ba-hero-title {
-      line-height: 1.26;
+    .ba-hero-takeover .ba-hero-lede {
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
     .ba-hero-visual {
       position: relative;
