@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<title>Advegen Issue Map & Copy Inventory</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1622; background: #fff; margin: 28px; line-height: 1.45; font-size: 11px; }
+  h1 { color: #240e33; font-size: 20px; border-bottom: 3px solid #f5b82e; padding-bottom: 6px; margin-bottom: 12px; }
+  pre { white-space: pre-wrap; font-family: 'Consolas', 'Courier New', monospace; font-size: 10px; line-height: 1.4; background: #faf8fc; border: 1px solid #e4e2e7; padding: 14px; border-radius: 8px; }
+  @page { size: A4 landscape; margin: 14mm; }
+</style>
+</head>
+<body>
+<h1>Advegen Issue Map &amp; Complete Copy Inventory</h1>
+<pre># Advegen Issue Map &amp; Complete Copy Inventory
+
+&gt; **Date:** 23 December 2026
+&gt; **Live Site:** `https://advegen.vercel.app` (commit `ec0aa97`)
+&gt; **Order of Attack:** 1) Copy &amp; Layout Issue Map → 2) PDF Export → 3) Images → 4) Technical &amp; Non-Technical Polish
+
+---
+
+## Part 1 — Visual, Layout &amp; Copy Issue Map (Issue 1 → Issue 10)
+
+| Issue # | Severity | Screenshot Ref | Location | What Is Broken / Wrong | Planned Fix |
+| :---: | :---: | :--- | :--- | :--- | :--- |
+| **Issue 1** | **P0** | `623e26a5.png`, `c05e7287.png` | `src/components/Footer.astro` | Footer headline (`white-space: nowrap`) crashes directly into the WhatsApp social icon (`&quot;Let&#39;s make your brand grow.&quot;` &amp; `&quot;Strategy first. Noise never.&quot;`). | Reduce max headline size / widen grid column gap (`grid-template-columns: minmax(0, 1.3fr) auto auto`) so text never touches social icons. |
+| **Issue 2** | **P1** | `acbd00d5.png` | `src/pages/team/index.astro` | Team dropdown uses native OS white popup with bright blue hover highlight, clashing with Advegen&#39;s Royal Purple/Saffron theme. | Replace native `&lt;select&gt;` popup with a custom accessible HTML/CSS dropdown styled in `#240E33` / `#F5B82E` / `#FAF8FC`. |
+| **Issue 3** | **P1** | `68909ba3.png` | `src/content/pages.ts` (`/brands-built-on-strategy/`) | `&quot;Current status is recorded as In progress.&quot;` is robotic, redundant, and adds zero meaning for `Emplowise`. | Replace with concise, direct status copy that matches the `v4.7.1` tone without inventing proof. |
+| **Issue 4** | **P1** | `eb2fb064.png` | `src/pages/brands-built-on-strategy/index.astro` | `&quot;What Each Status Says&quot;` cards have inconsistent pill positions (right vs below) and bureaucratic copy (`&quot;Enrolment, dates and price are not published.&quot;`, `&quot;A completed community project.&quot;`). | Lock uniform right/bottom pill layout and tighten copy across all four rows. |
+| **Issue 5** | **P0** | `0a166492.png` | `src/styles/global.css` / `/who-we-work-with/` | `Boldonse` headings inside the 4 Fit Signal cards collide vertically (line 1 overlaps line 2). | Increase `line-height` to `1.22+` for `Boldonse` card headings so ascenders/descenders never touch. |
+| **Issue 6** | **P1** | `5d5939d8.png` | `/who-we-work-with/` &amp; `src/content/pages.ts` | `&quot;FROM CONVERSATION TO SCOPE.&quot;` has tight `line-height`. Right card says `&quot;Twelve checks on logo and marketing.&quot;` (stale — Brand Analyzer is now 4 pillars / 17 criteria). | Loosen `line-height` to `1.15+` and update stale `&quot;Twelve checks&quot;` copy to match Brand Analyzer. |
+| **Issue 7** | **P1** | `8e9c8e35.jpg` | `/brand-analyzer/` (Hero) | Screenshot reflects pre-`f1f86a2` cached build showing cropped Virat Kohli + bottom purple bar. | Verify hard refresh on `ec0aa97` (`width: 100%; height: auto;`, no bottom bar). |
+| **Issue 8** | **P0** | `9a5f655a.png` | `src/pages/brand-analyzer/index.astro` | `0% READINESS` overlaps horizontally and sits outside the left edge of the SVG ring; bottom half of the `210px` donut is clipped behind the 4 flip cards. | Fix `.ba-donut-wrap` flex/grid centering (`position: relative; width: 210px; height: 210px;`) and add `margin-bottom` / clean grid row separation above `.ba-weight-grid`. |
+| **Issue 9** | **P0** | `9a5f655a.png` | `src/pages/brand-analyzer/index.astro` (JS `render()`) | Old JS `data-ba-filters` row renders beneath flip cards with missing spaces (`Mind-Share0%`, `Assets0%`, `Conversion0%`, `Readiness0%`) and overwrites verdict copy with `&quot;BrandAnalyzer v2.1 rubric (35 / 25 / 25 / 15)&quot;`. | Remove technical duplicate text from `render()` and add clean spaces + plain-English verdict copy. |
+| **Issue 10** | **P2** | `9a5f655a.png` | `src/pages/brand-analyzer/index.astro` | `border-top: 4px solid ...` on `.ba-flip-front` clips awkwardly at the rounded corners. | Add `overflow: hidden;` to `.ba-flip-front` and `.ba-flip-back`. |
+
+---
+
+## Part 2 — Complete Website Copy Inventory (Tags, Keywords, Phrases &amp; Paragraphs)
+
+| Page / Component | Tag | Keywords | Exact Phrase / Paragraph | Audit Note |
+| :--- | :--- | :--- | :--- | :--- |
+| **Global Signature** | Brand | branding, strategy | `Branding built on strategy.` | Sole approved signature (`v4.7.1`). |
+| **Header Nav** | Nav | home, services, team, brands, future, partners, contact | `Home`, `What we do`, `Team`, `Brands`, `Future`, `Partners`, `Contact` | Clean single-line 7-link lock. |
+| **Footer Headline** | `h2` | brand, grow, strategy, noise | `Let&#39;s make your brand grow.` / `Build a brand people remember.` / `Strategy first. Noise never.` / `Ready to sharpen your brand?` | **Issue 1:** Collides with WhatsApp icon. |
+| **Footer CTA** | `a` | discovery call | `Start a discovery call` | Clean slider CTA. |
+| **Footer Nav** | Nav | home, about, proof, brandvegen, analyzer, audit | `HOME`, `ABOUT`, `GET TO KNOW US`, `PROOF OF CONCEPT`, `BRANDVEGEN`, `BRAND ANALYZER`, `FREE BRAND AUDIT`, `BRAND BREAKDOWN` (Analyzer only) | Keep aligned. |
+| **Footer Legal** | Fine | terms, privacy, copyright | `Terms &amp; Conditions \| Privacy Policy` &#183; `&#169; 2027 Advegen. All rights reserved` | Clean. |
+| **Brands &#183; Row 01** | `h3` / `p` | Emplowise, in progress | `Emplowise` — `Current status is recorded as In progress.` | **Issue 3:** Robotic copy. |
+| **Brands &#183; Row 02** | `h3` / `p` | Your Brand, open, discovery call | `Your Brand` — `The next project slot is open for a discovery call. Start a discovery call` | Minor repetition (`call`). |
+| **Brands &#183; Status Box** | `h2` / `p` | client work, approved, status | `Published once approved.` &#183; `What each status says.` &#183; `Work is ongoing.` &#183; `The cohort is being prepared. Enrolment, dates and price are not published.` &#183; `A completed community project.` &#183; `The next project slot is open for a discovery call.` | **Issue 4:** Bureaucratic/defensive phrasing. |
+| **Who We Work With &#183; Fit Signals** | `h3` | evidence, pain points, deliverables, budget | `01 A brand to build on evidence` &#183; `02 Pain points you can name` &#183; `03 Deliverables you need` &#183; `04 A budget range to work with` | **Issue 5:** Crushed `line-height` overlap. |
+| **Who We Work With &#183; Scope** | `h2` / `h3` / `p` | discovery call, scope, quote, checklist | `From conversation to scope.` &#183; `01 Discovery call. Pain points and deliverables are identified first.` &#183; `02 Scope and quote. A scope is quoted and priced to your budget.` &#183; `03 Work begins. Discovery, Strategy, Execution, Refinement.` &#183; `Start with the checklist. Twelve checks on logo and marketing.` | **Issue 6:** Stale `&quot;Twelve checks&quot;` copy + tight `line-height`. |
+| **Brandvegen &#183; Hero** | `h1` / `p` | master stroke, branding, scale, impact, pop | `Master stroke of branding.` &#183; `Why only set the shot. Set the scale, impact and pop.` &#183; `Brandvegen reflects two things at Advegen: our branding prowess and our strategic mindset. Cohort in preparation.` | Strong, aligned. |
+| **Brandvegen &#183; Records** | Stat | Captain Cool, 07, ICC, ODI | `07` (`Jersey &#183; Calm under pressure`) &#183; `3` (`ICC white-ball trophies as captain`) &#183; `10,773` (`ODI runs &#183; 50.57 average`) &#183; `350` (`ODIs &#183; Longevity at the crease`) | Public career records. |
+| **Brandvegen &#183; Intro** | `h2` / `p` | MS Dhoni, Mahi, Thala, field, wicket | `Read the field first.` &#183; `Known as Captain Cool, Mahi, and Thala, MS Dhoni never rushed a finish...` &#183; `Built by Abdul Hadi with the Advegen team, Brandvegen teaches you branding one brand at a time.` | Clean, honest status. |
+| **Brandvegen &#183; Standards** | `h2` / `h3` | scale, impact, pop | `Scale, impact and pop.` &#183; `01 Scale` &#183; `02 Impact` &#183; `03 Pop` | Clean. |
+| **Brandvegen &#183; Stages** | `h2` / `h3` | study, launch, brand marketer | `One brand at a time.` &#183; `01 Study and apply.` &#183; `02 Launch a studio or brand.` &#183; `03 Become a brand marketer.` | Clean. |
+| **Brand Analyzer &#183; Hero** | `h1` / `p` | save your brand, strategy, snapshot | `Let us save your Brand` &#183; `Drop a logo, creative or brand kit for an instant rubric snapshot built on Advegen&#39;s strategy system.` | **Issue 7:** Verify hard refresh. |
+| **Brand Analyzer &#183; Result** | `p` / `h3` | readiness, strategy, visuals, creative | `0% READINESS` &#183; `Strategy (35%)` &#183; `Visuals (25%)` &#183; `Creative (25%)` &#183; `Readiness (15%)` | **Issue 8 &amp; 9:** Donut overlap + stale JS row (`Mind-Share0%`). |
+| **Brand Analyzer &#183; WH Grid** | `h3` / `p` | what, why, who, how | `What?` &#183; `Why?` &#183; `Who?` &#183; `How?` (hover/tap flips to plain-English answers) | Clean. |
+| **Brand Analyzer &#183; About** | `h3` / `p` | pilot, breakdown, sync | `Working local pilot` &#183; `Brand Breakdown &amp; sync` | Clean. |
+</pre>
+</body>
+</html>

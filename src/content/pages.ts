@@ -59,15 +59,15 @@ export const brandsPage = {
     {
       name: 'Emplowise',
       status: 'In progress',
-      note: 'Current status is recorded as In progress.',
+      note: 'Active branding engagement currently underway.',
       href: undefined,
     },
     {
       name: 'Your Brand',
       status: 'Open',
-      note: 'The next project slot is open for a discovery call.',
+      note: 'Our next project slot is ready for a new brand.',
       href: '/contact/',
-      linkLabel: 'Start a discovery call',
+      linkLabel: 'Book a discovery call',
     },
   ],
   filter: {

@@ -62,7 +62,7 @@ const faq = [
 
       <div class="ba-result-card" data-ba-result id="brand-breakdown">
         <div class="ba-result-head">
-          <div class="ba-donut-wrap ba-donut-lg">
+        <div class="ba-donut-wrap ba-donut-lg">
             <svg class="ba-donut" viewBox="0 0 120 120" width="210" height="210" aria-hidden="true">
               <circle class="ba-donut-track" cx="60" cy="60" r="50" />
               <circle class="ba-band ba-band-1" cx="60" cy="60" r="50" data-ba-band="0" role="button" tabindex="0" aria-label="Strategy 35%" />
@@ -397,13 +397,40 @@ const faq = [
       max-width: 640px;
     }
     .ba-donut-lg {
+      position: relative;
       width: 210px;
       height: 210px;
       flex-shrink: 0;
+      display: grid;
+      place-items: center;
     }
     .ba-donut-lg .ba-donut {
       width: 210px;
       height: 210px;
+      display: block;
+    }
+    .ba-donut-lg .ba-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      pointer-events: none;
+      text-align: center;
+    }
+    .ba-donut-lg .ba-score {
+      margin: 0;
+      font-size: 40px;
+      line-height: 1;
+    }
+    .ba-result-head {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
     }
     .ba-score-sub {
       display: block;
@@ -480,6 +507,7 @@ const faq = [
       backface-visibility: hidden;
       border-radius: 16px;
       border: 1px solid #e4e2e7;
+      overflow: hidden;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -1032,16 +1060,18 @@ const faq = [
         if (scoreEl) scoreEl.textContent = state.files.length ? `${report.finalScore}%` : '0%';
         if (verdictEl) {
           if (!state.files.length) {
-            verdictEl.textContent = 'Add any file above and we will evaluate it with the 4-pillar Advegen BrandAnalyzer v2.1 rubric (35 / 25 / 25 / 15).';
+            verdictEl.textContent = 'Add any file above to see how your brand stacks up. Click a band on the circle or hover any card below to reveal the simple logic.';
           } else {
             const modeLabel = report.mode.replace('_', ' ');
-            verdictEl.textContent = `${report.archetype.name} (${modeLabel} mode) · ${report.archetype.diagnosis}`;
+            verdictEl.textContent = `${report.archetype.name} (${modeLabel} mode): ${report.archetype.diagnosis}`;
           }
         }
         if (filtersEl) {
-          filtersEl.innerHTML = report.pillars
-            .map((p) => `<div class="ba-pillar-item"><strong>${p.label}</strong><span>${p.percent === null ? 'N/A in this mode' : `${p.percent}% · Weight ${p.weightLabel}`}</span></div>`)
-            .join('');
+          filtersEl.innerHTML = state.files.length
+            ? report.pillars
+                .map((p) => `<div class="ba-pillar-item"><strong>${p.label}</strong> <span>${p.percent === null ? 'Not checked in this mode' : `${p.percent}% · Weight ${p.weightLabel}`}</span></div>`)
+                .join('')
+            : '';
         }
         if (gapsEl) {
           const items: string[] = [];
