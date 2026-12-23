@@ -32,26 +32,22 @@ const faq = [
   <div class="landing-page">
   <Header current="/brand-analyzer/" />
 
-  <section class="ba-hero">
-    <div class="landing-inner ba-hero-grid">
-      <div>
-        <p class="ba-eyebrow">Advegen Brand Check</p>
-        <h1 class="ba-hero-title">Check your <span class="ba-highlight">brand.</span></h1>
-        <p class="ba-hero-lede">Drop a logo, creative or brand kit for an instant rubric snapshot.</p>
-        <div class="ba-hero-actions">
-          <a class="ba-cta-primary" href="#analyzer-drop">Try it now</a>
-          <a class="ba-cta-ghost" href="/resources/">Open Livebook</a>
-        </div>
-      </div>
-      <div class="ba-hero-visual">
-        <img
-          src="/assets/images/brand-analyzer-hero.jpg"
-          alt="Fielder diving full stretch to catch a cricket ball"
-          class="ba-hero-img"
-          loading="eager"
-          decoding="async"
-        />
-        <span class="ba-hero-badge">Advegen Rubric</span>
+  <section class="ba-hero ba-hero-takeover">
+    <img
+      src="/assets/images/brand-analyzer-hero.jpg"
+      alt="Fielder diving full stretch to catch a cricket ball"
+      class="ba-hero-bg-img"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="ba-hero-scrim" aria-hidden="true"></div>
+    <div class="landing-inner ba-hero-content">
+      <p class="ba-eyebrow">Advegen Brand Check</p>
+      <h1 class="ba-hero-title">Let us <span class="ba-highlight">save your brand</span> before it's too late.</h1>
+      <p class="ba-hero-lede">Drop a logo, creative or brand kit for an instant rubric snapshot.</p>
+      <div class="ba-hero-actions">
+        <a class="ba-cta-saffron" href="#analyzer-drop">Try it now</a>
+        <a class="ba-cta-ghost" href="/resources/">Open Livebook</a>
       </div>
     </div>
   </section>
@@ -541,11 +537,33 @@ const faq = [
         grid-template-columns: 1fr;
       }
     }
-    .ba-hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
-      gap: clamp(28px, 4vw, 56px);
+    .ba-hero-takeover {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(460px, 64vh, 640px);
+      display: flex;
       align-items: center;
+      padding: clamp(72px, 9vw, 128px) 0;
+    }
+    .ba-hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      z-index: 0;
+    }
+    .ba-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(36, 14, 51, 0.58);
+      z-index: 1;
+    }
+    .ba-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
     }
     .ba-hero-visual {
       position: relative;
