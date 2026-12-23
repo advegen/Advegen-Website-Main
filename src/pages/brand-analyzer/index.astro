@@ -32,22 +32,19 @@ const faq = [
   <div class="landing-page">
   <Header current="/brand-analyzer/" />
 
-  <section class="ba-hero ba-hero-takeover">
+  <section class="ba-hero ba-hero-exact">
+    <h1 class="sr-only">Let us save your Brand</h1>
     <img
       src="/assets/images/brand-analyzer-hero.jpg"
-      alt="Fielder diving full stretch to catch a cricket ball"
-      class="ba-hero-bg-img"
+      alt="Let us save your Brand — Virat Kohli diving full stretch to catch a cricket ball"
+      class="ba-hero-exact-img"
       loading="eager"
       decoding="async"
     />
-    <div class="ba-hero-overlay-text">
-      <h1 class="ba-hero-top-hook">Let us save your Brand</h1>
-    </div>
-  </section>
-
-  <section class="ba-hero-intro">
-    <div class="landing-inner ba-hero-intro-inner">
-      <p class="ba-hero-intro-desc">Drop a logo, creative or brand kit for an instant rubric snapshot built on Advegen's strategy system.</p>
+    <div class="ba-hero-exact-overlay">
+      <p class="ba-hero-exact-tagline">
+        Drop a logo, creative or brand kit for an instant rubric snapshot built on Advegen's <span class="ba-hl">strategy</span> system.
+      </p>
       <a class="ba-cta-saffron" href="#analyzer-drop">Try it now</a>
     </div>
   </section>
@@ -531,6 +528,54 @@ const faq = [
       .ba-about-squares {
         grid-template-columns: 1fr;
       }
+    }
+    .ba-hero-exact {
+      position: relative;
+      padding: 0;
+      margin: 0;
+      background: #0f0d14;
+      overflow: hidden;
+    }
+    .ba-hero-exact-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ba-hero-exact-overlay {
+      position: absolute;
+      left: clamp(16px, 4vw, 56px);
+      bottom: clamp(16px, 4vw, 48px);
+      z-index: 2;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .ba-hero-exact-tagline {
+      margin: 0;
+      font-family: var(--body);
+      font-size: clamp(14px, 1.35vw, 18px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+    .ba-hl {
+      background: #f5b82e;
+      color: #1a1622;
+      padding: 1px 7px;
+      font-weight: 800;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     .ba-workspace {
       background: #faf8fc;
