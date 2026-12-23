@@ -7,8 +7,6 @@ import { site, sideNav, footerLegal } from '../../content/site';
 import { themeUi } from '../../content/tools';
 import { contact } from '../../content/contact';
 import { serviceSchema } from '../../lib/schema';
-import ServiceList from '../../components/ServiceList.astro';
-import OnDemandBlock from '../../components/OnDemandBlock.astro';
 
 const schema = serviceCards.map((item) =>
   serviceSchema({ name: item.name, description: item.summary, path: '/services/' }),

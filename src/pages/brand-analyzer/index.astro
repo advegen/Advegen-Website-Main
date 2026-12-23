@@ -36,7 +36,7 @@ const faq = [
     <h1 class="sr-only">Let us save your Brand</h1>
     <img
       src="/assets/images/brand-analyzer-hero.jpg"
-      alt="Let us save your Brand — Virat Kohli diving full stretch to catch a cricket ball"
+      alt="Let us save your Brand: Virat Kohli diving full stretch to catch a cricket ball"
       class="ba-hero-exact-img"
       loading="eager"
       decoding="async"
@@ -65,10 +65,10 @@ const faq = [
           <div class="ba-donut-wrap ba-donut-lg">
             <svg class="ba-donut" viewBox="0 0 120 120" width="210" height="210" aria-hidden="true">
               <circle class="ba-donut-track" cx="60" cy="60" r="50" />
-              <circle class="ba-band ba-band-1" cx="60" cy="60" r="50" />
-              <circle class="ba-band ba-band-2" cx="60" cy="60" r="50" />
-              <circle class="ba-band ba-band-3" cx="60" cy="60" r="50" />
-              <circle class="ba-band ba-band-4" cx="60" cy="60" r="50" />
+              <circle class="ba-band ba-band-1" cx="60" cy="60" r="50" data-ba-band="0" role="button" tabindex="0" aria-label="Strategy 35%" />
+              <circle class="ba-band ba-band-2" cx="60" cy="60" r="50" data-ba-band="1" role="button" tabindex="0" aria-label="Visuals 25%" />
+              <circle class="ba-band ba-band-3" cx="60" cy="60" r="50" data-ba-band="2" role="button" tabindex="0" aria-label="Creative 25%" />
+              <circle class="ba-band ba-band-4" cx="60" cy="60" r="50" data-ba-band="3" role="button" tabindex="0" aria-label="Readiness 15%" />
               <circle class="ba-donut-fill" cx="60" cy="60" r="50" data-ba-ring />
             </svg>
             <div class="ba-donut-center">
@@ -162,11 +162,11 @@ const faq = [
           <label>
             <span>How helpful was this check?</span>
             <select name="rating" required>
-              <option value="5">5 / 5 — Very helpful</option>
-              <option value="4">4 / 5 — Helpful</option>
-              <option value="3">3 / 5 — Okay</option>
-              <option value="2">2 / 5 — Needs work</option>
-              <option value="1">1 / 5 — Not useful</option>
+              <option value="5">5 / 5 (Very helpful)</option>
+              <option value="4">4 / 5 (Helpful)</option>
+              <option value="3">3 / 5 (Okay)</option>
+              <option value="2">2 / 5 (Needs work)</option>
+              <option value="1">1 / 5 (Not useful)</option>
             </select>
           </label>
           <div class="ba-form-actions">
@@ -408,7 +408,7 @@ const faq = [
     .ba-score-sub {
       display: block;
       font-family: var(--body);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -421,6 +421,17 @@ const faq = [
       transform: rotate(-90deg);
       transform-origin: 60px 60px;
       opacity: 0.92;
+      cursor: pointer;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+    .ba-band:hover,
+    .ba-band:focus {
+      stroke-width: 14;
+      opacity: 1;
+      outline: none;
+    }
+    .ba-flip-card.is-flipped .ba-flip-inner {
+      transform: rotateY(180deg);
     }
     /* Circumference for r=50 is ~314.16 */
     .ba-band-1 { stroke: #3d1a54; stroke-dasharray: 109.95 314.16; stroke-dashoffset: 0; }
@@ -935,7 +946,7 @@ const faq = [
       background: #f5b82e;
       color: #1a1622;
       font-family: var(--body);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1086,6 +1097,28 @@ const faq = [
         };
         saveState(state);
         render();
+      });
+
+      const bands = section.querySelectorAll('[data-ba-band]');
+      const weightCards = section.querySelectorAll('.ba-weight-grid .ba-flip-card');
+      bands.forEach((band) => {
+        const toggleBand = () => {
+          const idx = Number(band.getAttribute('data-ba-band'));
+          weightCards.forEach((card, i) => {
+            if (i === idx) card.classList.toggle('is-flipped');
+            else card.classList.remove('is-flipped');
+          });
+        };
+        band.addEventListener('click', toggleBand);
+        band.addEventListener('keydown', (e) => {
+          if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
+            e.preventDefault();
+            toggleBand();
+          }
+        });
+      });
+      weightCards.forEach((card) => {
+        card.addEventListener('click', () => card.classList.toggle('is-flipped'));
       });
 
       render();
