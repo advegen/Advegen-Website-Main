@@ -63,28 +63,91 @@ const faq = [
 
       <ul class="ba-file-list" data-ba-files></ul>
 
-      <div class="ba-result-card" data-ba-result>
+      <div class="ba-result-card" data-ba-result id="brand-breakdown">
         <div class="ba-result-head">
-          <div class="ba-donut-wrap">
-            <svg class="ba-donut" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+          <div class="ba-donut-wrap ba-donut-lg">
+            <svg class="ba-donut" viewBox="0 0 120 120" width="210" height="210" aria-hidden="true">
               <circle class="ba-donut-track" cx="60" cy="60" r="50" />
+              <circle class="ba-band ba-band-1" cx="60" cy="60" r="50" />
+              <circle class="ba-band ba-band-2" cx="60" cy="60" r="50" />
+              <circle class="ba-band ba-band-3" cx="60" cy="60" r="50" />
+              <circle class="ba-band ba-band-4" cx="60" cy="60" r="50" />
               <circle class="ba-donut-fill" cx="60" cy="60" r="50" data-ba-ring />
             </svg>
             <div class="ba-donut-center">
               <p class="ba-score" data-ba-score>0%</p>
+              <span class="ba-score-sub">Readiness</span>
             </div>
           </div>
-          <p class="ba-verdict" data-ba-verdict>
-            Add any file above and we will check it against five core brand foundations.
-          </p>
+          <div class="ba-verdict-box">
+            <p class="ba-verdict" data-ba-verdict>
+              Add any file above to see how your brand stacks up. Hover or tap any card below to flip and read the simple logic.
+            </p>
+            <p class="ba-breakdown-note">Full Brand Breakdown PDF &amp; playbook landing page coming next.</p>
+          </div>
+        </div>
+        <div class="ba-weight-grid" aria-label="Score weightage">
+          <div class="ba-flip-card" tabindex="0">
+            <div class="ba-flip-inner">
+              <div class="ba-flip-front" style="border-top: 4px solid #3d1a54;">
+                <span class="ba-weight-pill" style="background: #3d1a54; color: #ffffff;">35%</span>
+                <h3>Strategy</h3>
+                <p>Hover to see what we check</p>
+              </div>
+              <div class="ba-flip-back" style="background: #3d1a54; color: #ffffff;">
+                <h3>Strategy (35%)</h3>
+                <p>Is your brand clear on who it serves and why it matters before anyone sees a logo?</p>
+              </div>
+            </div>
+          </div>
+          <div class="ba-flip-card" tabindex="0">
+            <div class="ba-flip-inner">
+              <div class="ba-flip-front" style="border-top: 4px solid #5a2b7a;">
+                <span class="ba-weight-pill" style="background: #5a2b7a; color: #ffffff;">25%</span>
+                <h3>Visuals</h3>
+                <p>Hover to see what we check</p>
+              </div>
+              <div class="ba-flip-back" style="background: #5a2b7a; color: #ffffff;">
+                <h3>Visuals (25%)</h3>
+                <p>Do your logo, colours and type work together so people recognise you instantly?</p>
+              </div>
+            </div>
+          </div>
+          <div class="ba-flip-card" tabindex="0">
+            <div class="ba-flip-inner">
+              <div class="ba-flip-front" style="border-top: 4px solid #f5b82e;">
+                <span class="ba-weight-pill" style="background: #f5b82e; color: #1a1622;">25%</span>
+                <h3>Creative</h3>
+                <p>Hover to see what we check</p>
+              </div>
+              <div class="ba-flip-back" style="background: #f5b82e; color: #1a1622;">
+                <h3>Creative (25%)</h3>
+                <p>Do your visuals and message hold attention and guide people toward a clear action?</p>
+              </div>
+            </div>
+          </div>
+          <div class="ba-flip-card" tabindex="0">
+            <div class="ba-flip-inner">
+              <div class="ba-flip-front" style="border-top: 4px solid #8a5e00;">
+                <span class="ba-weight-pill" style="background: #8a5e00; color: #ffffff;">15%</span>
+                <h3>Readiness</h3>
+                <p>Hover to see what we check</p>
+              </div>
+              <div class="ba-flip-back" style="background: #8a5e00; color: #ffffff;">
+                <h3>Readiness (15%)</h3>
+                <p>Can your files scale cleanly across web, mobile and social without breaking?</p>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="ba-pillar-grid" data-ba-filters></div>
       </div>
 
       <div class="ba-unlock-wrap">
         <form class="ba-unlock-form" data-ba-form>
-          <h2>Save your snapshot</h2>
-          <p class="ba-form-lede">Unlock the full gap notes and keep your check saved in this browser.</p>
+          <p class="ba-eyebrow-dark">Keep your report</p>
+          <h2>Want to save this check?</h2>
+          <p class="ba-form-lede">Enter your details to unlock plain-English notes and keep this snapshot saved in your browser.</p>
           <div class="ba-form-grid">
             <label>
               <span>Your name</span>
@@ -128,26 +191,71 @@ const faq = [
 
   <section class="ba-about">
     <div class="landing-inner">
-      <div class="ba-about-grid">
-        <article class="ba-info-card">
-          <p class="ba-eyebrow-dark">What it is</p>
-          <h3>A fast, honest starting check</h3>
-          <p>Brand Analyzer reviews your uploaded brand assets in seconds and shows which core foundations are covered and where gaps remain.</p>
-        </article>
-        <article class="ba-info-card">
-          <p class="ba-eyebrow-dark">What it doesn't do</p>
-          <h3>No fake AI grades or uploads</h3>
-          <p>It does not replace strategy workshops, upload private files to a server, or hand out generic design scores.</p>
-        </article>
-        <article class="ba-info-card">
-          <p class="ba-eyebrow-dark">How much is built</p>
+      <div class="ba-wh-grid" aria-label="How Brand Analyzer works">
+        <div class="ba-flip-card ba-wh-card" tabindex="0">
+          <div class="ba-flip-inner">
+            <div class="ba-flip-front ba-wh-front">
+              <span class="ba-eyebrow-dark">01</span>
+              <h3>What?</h3>
+              <p>Hover to flip</p>
+            </div>
+            <div class="ba-flip-back ba-wh-back">
+              <h3>What it is</h3>
+              <p>A fast, honest starting check that spots what is strong and what is missing in your brand files.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ba-flip-card ba-wh-card" tabindex="0">
+          <div class="ba-flip-inner">
+            <div class="ba-flip-front ba-wh-front">
+              <span class="ba-eyebrow-dark">02</span>
+              <h3>Why?</h3>
+              <p>Hover to flip</p>
+            </div>
+            <div class="ba-flip-back ba-wh-back">
+              <h3>Why it exists</h3>
+              <p>So you see structural gaps in minutes without fake AI grades, sales pressure, or uploading private files.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ba-flip-card ba-wh-card" tabindex="0">
+          <div class="ba-flip-inner">
+            <div class="ba-flip-front ba-wh-front">
+              <span class="ba-eyebrow-dark">03</span>
+              <h3>Who?</h3>
+              <p>Hover to flip</p>
+            </div>
+            <div class="ba-flip-back ba-wh-back">
+              <h3>Who it helps</h3>
+              <p>Founders, teams and designers checking a logo, creative or brand kit before a launch or redesign.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ba-flip-card ba-wh-card" tabindex="0">
+          <div class="ba-flip-inner">
+            <div class="ba-flip-front ba-wh-front">
+              <span class="ba-eyebrow-dark">04</span>
+              <h3>How?</h3>
+              <p>Hover to flip</p>
+            </div>
+            <div class="ba-flip-back ba-wh-back">
+              <h3>How it runs</h3>
+              <p>Pure browser logic using Astro and TypeScript. Zero tracking, zero server uploads, private on your device.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-about-squares">
+        <article class="ba-info-card ba-square-card">
+          <p class="ba-eyebrow-dark">What is built now</p>
           <h3>Working local pilot</h3>
-          <p>Drag-and-drop checks, five-foundation scoring, gap notes and browser memory are live. Cloud Drive sync is on the future roadmap.</p>
+          <p>Drag-and-drop checks, four colour-banded score pillars, flip cards, gap notes and browser memory are live today.</p>
         </article>
-        <article class="ba-info-card">
-          <p class="ba-eyebrow-dark">How it's built</p>
-          <h3>Zero tracking, pure browser logic</h3>
-          <p>Built with Astro and TypeScript using local file inspection and browser storage so your work stays private.</p>
+        <article class="ba-info-card ba-square-card">
+          <p class="ba-eyebrow-dark">What comes next</p>
+          <h3>Brand Breakdown &amp; sync</h3>
+          <p>A full Brand Breakdown PDF playbook landing page, LLM text reports, and optional Google Drive sync are on the roadmap.</p>
         </article>
       </div>
     </div>
@@ -168,7 +276,7 @@ const faq = [
     </div>
   </section>
 
-  <Footer />
+  <Footer showBrandBreakdown={true} />
   </div>
 
   <style>
@@ -290,6 +398,139 @@ const faq = [
       color: #faf8fc;
       margin: 0;
       max-width: 640px;
+    }
+    .ba-donut-lg {
+      width: 210px;
+      height: 210px;
+      flex-shrink: 0;
+    }
+    .ba-donut-lg .ba-donut {
+      width: 210px;
+      height: 210px;
+    }
+    .ba-score-sub {
+      display: block;
+      font-family: var(--body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #5f5b66;
+    }
+    .ba-band {
+      fill: none;
+      stroke-width: 11;
+      stroke-linecap: butt;
+      transform: rotate(-90deg);
+      transform-origin: 60px 60px;
+      opacity: 0.92;
+    }
+    /* Circumference for r=50 is ~314.16 */
+    .ba-band-1 { stroke: #3d1a54; stroke-dasharray: 109.95 314.16; stroke-dashoffset: 0; }
+    .ba-band-2 { stroke: #5a2b7a; stroke-dasharray: 78.54 314.16; stroke-dashoffset: -109.95; }
+    .ba-band-3 { stroke: #f5b82e; stroke-dasharray: 78.54 314.16; stroke-dashoffset: -188.49; }
+    .ba-band-4 { stroke: #8a5e00; stroke-dasharray: 47.12 314.16; stroke-dashoffset: -267.03; }
+    .ba-verdict-box {
+      max-width: 560px;
+    }
+    .ba-breakdown-note {
+      margin: 10px 0 0;
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 600;
+      color: #5a2b7a;
+    }
+    .ba-weight-grid,
+    .ba-wh-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .ba-flip-card {
+      perspective: 900px;
+      min-height: 165px;
+      cursor: pointer;
+    }
+    .ba-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 165px;
+      transition: transform 0.55s ease;
+      transform-style: preserve-3d;
+    }
+    .ba-flip-card:hover .ba-flip-inner,
+    .ba-flip-card:focus-within .ba-flip-inner,
+    .ba-flip-card:focus .ba-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .ba-flip-front,
+    .ba-flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      border: 1px solid #e4e2e7;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .ba-flip-front {
+      background: #faf8fc;
+      color: #1a1622;
+    }
+    .ba-flip-back {
+      transform: rotateY(180deg);
+      border-color: transparent;
+    }
+    .ba-flip-front h3,
+    .ba-flip-back h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 18px;
+    }
+    .ba-flip-front p,
+    .ba-flip-back p {
+      margin: 0;
+      font-family: var(--body);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .ba-weight-pill {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ba-wh-back {
+      background: #240e33;
+      color: #ffffff;
+    }
+    .ba-about-squares {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .ba-square-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 900px) {
+      .ba-weight-grid,
+      .ba-wh-grid,
+      .ba-about-squares {
+        grid-template-columns: 1fr;
+      }
     }
     .ba-workspace {
       background: #faf8fc;

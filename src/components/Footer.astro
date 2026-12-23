@@ -2,8 +2,13 @@
 import { site } from '../content/site';
 import { home } from '../content/home';
 
+interface Props {
+  showBrandBreakdown?: boolean;
+}
+const { showBrandBreakdown = false } = Astro.props;
+
 const arrowRight = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
-const footerNav = [
+const baseFooterNav = [
   { label: 'HOME', href: '/' },
   { label: 'ABOUT', href: '/team/' },
   { label: 'GET TO KNOW US', href: '/why-work-with-us/' },
@@ -12,6 +17,9 @@ const footerNav = [
   { label: 'BRAND ANALYZER', href: '/brand-analyzer/' },
   { label: 'FREE BRAND AUDIT', href: '/contact/?service=Branding' },
 ];
+const footerNav = showBrandBreakdown
+  ? [...baseFooterNav, { label: 'BRAND BREAKDOWN', href: '/brand-analyzer/#brand-breakdown' }]
+  : baseFooterNav;
 ---
 
 <footer class="landing-footer band-dark">
@@ -78,6 +86,19 @@ const footerNav = [
     <div class="landing-wordmark" aria-hidden="true">{site.name}</div>
   </div>
 </footer>
+<style>
+  [data-footer-headline] {
+    white-space: nowrap;
+    font-size: clamp(1.35rem, 2.7vw, 2.65rem);
+    line-height: 1.08;
+  }
+  @media (max-width: 640px) {
+    [data-footer-headline] {
+      white-space: normal;
+      font-size: clamp(1.4rem, 6.2vw, 2rem);
+    }
+  }
+</style>
 <script>
   const headlines = [
     "Let's make your brand grow.",
